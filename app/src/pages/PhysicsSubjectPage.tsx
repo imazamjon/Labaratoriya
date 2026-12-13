@@ -1,0 +1,127 @@
+// Physics lab list — same layout and ornaments as the chemistry SubjectPage.
+import { ArrowRight, Clock, Play, RotateCcw, Ruler } from 'lucide-react'
+import { physicsLabs, physicsProgressId, type PhysicsLab } from '../content/physics'
+import { subjects } from '../content/chemistry'
+import { useT, useTr } from '../i18n'
+import { AtomTileArt } from '../assets/art'
+import {
+  AppHeader, Badge, ButtonLink, Card, CornerBrackets, GirihPattern, HoshiyaBand, IslimiBorder, PageOrnaments, ProgressBar, ProgressRing,
+  StarMedallion, lessonFraction, lessonStatus, useProgress, type BadgeTone, type LessonProgress, type MedallionTone,
+} from '../ui'
+
+const levelTone: Record<PhysicsLab['level'], BadgeTone> = { basic: 'accent', intermediate: 'brand', advanced: 'gold' }
+
+export default function PhysicsSubjectPage() {
+  const t = useT()
+  const tr = useTr()
+  const progress = useProgress()
+  const physics = subjects.find(s => s.id === 'physics')
+  const labs = [...physicsLabs].sort((a, b) => a.order - b.order)
+  const count = labs.length
+  const doneCount = labs.filter(l => progress[physicsProgressId(l.id)]?.done).length
+  const totalMin = labs.reduce((s, l) => s + l.durationMin, 0)
+  const name = physics ? tr(physics.name) : ''
+
+  return (
+    <div className="relative isolate min-h-full overflow-x-clip bg-canvas">
+      <PageOrnaments spin={false} />
+      <AppHeader crumbs={[{ label: t('nav.home'), to: '/' }, { label: name }]} />
+      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        {/* ── Intro ── */}
+        <section className="relative mt-5 overflow-hidden rounded-[24px] border border-line bg-surface shadow-card sm:mt-8">
+          <GirihPattern tone="brand" opacity={0.06} size={64} fade="left" />
+          <div className="relative flex flex-col gap-6 p-5 sm:flex-row sm:items-center sm:p-8">
+            <AtomTileArt className="size-24 shrink-0 drop-shadow-[0_10px_18px_rgb(14_42_77/0.22)] sm:size-32" />
+            <div className="min-w-0 flex-1">
+              <p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-gold">{physics ? tr(physics.tagline) : ''}</p>
+              <h1 className="mb-0 mt-2 text-[34px] font-extrabold leading-tight text-ink sm:text-[40px]">{name}</h1>
+              <p className="mb-0 mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{t('physics.lead')}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Badge tone="neutral" size="md">{t('common.lessonsCount', { n: count })}</Badge>
+                {totalMin > 0 && <Badge tone="neutral" size="md" icon={<Clock aria-hidden="true" />}>{t('subject.totalTime', { n: totalMin })}</Badge>}
+              </div>
+              <p className="mb-0 mt-3 flex items-start gap-2 text-sm font-medium text-ok">
+                <Ruler aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                {t('physics.note')}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:gap-2">
+              <ProgressRing value={count ? doneCount / count : 0} size={84} thickness={7} tone="ok" label={t('common.progress')}>
+                <span className="text-base">{doneCount}/{count}</span>
+              </ProgressRing>
+              <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">{t('common.progress')}</span>
+            </div>
+          </div>
+          <IslimiBorder variant="band" tone="gold" height={10} opacity={0.5} />
+        </section>
+
+        <HoshiyaBand className="mt-8" opacity={0.5} />
+
+        {/* ── Labs ── */}
+        <section className="mt-6" aria-labelledby="physics-labs">
+          <div className="mb-4 flex items-center gap-3">
+            <h2 id="physics-labs" className="m-0 text-2xl font-extrabold text-ink">{t('common.lessons')}</h2>
+            <IslimiBorder tone="gold" className="flex-1" opacity={0.7} />
+          </div>
+          <ol className="m-0 grid list-none gap-4 p-0">
+            {labs.map((l, i) => (
+              <LabRow key={l.id} lab={l} p={progress[physicsProgressId(l.id)]} delay={i * 50} />
+            ))}
+          </ol>
+        </section>
+      </main>
+    </div>
+  )
+}
+
+function LabRow({ lab, p, delay }: { lab: PhysicsLab; p?: LessonProgress; delay: number }) {
+  const t = useT()
+  const tr = useTr()
+  const status = lessonStatus(p)
+  const medal: MedallionTone = status === 'done' ? 'ok' : status === 'inProgress' ? 'brand' : 'gold'
+  const statusBadge =
+    status === 'done' ? <Badge tone="ok" dot>{t('subject.status.done')}</Badge>
+    : status === 'inProgress' ? <Badge tone="brand" dot>{t('subject.status.inProgress')}</Badge>
+    : <Badge tone="gold" dot>{t('subject.status.new')}</Badge>
+  const titleId = `physics-lab-${lab.id}`
+  const to = `/physics/${lab.id}`
+
+  return (
+    <li className="animate-fade-up" style={{ animationDelay: `${delay}ms` }}>
+      <Card className="flex flex-col gap-4 transition-shadow hover:shadow-raised sm:flex-row sm:items-center sm:gap-5">
+        <CornerBrackets corners={['tl', 'br']} size={14} inset={5} opacity={0.45} />
+        <StarMedallion tone={medal} size={56} label={t('common.lessonN', { n: String(lab.order) })}>{lab.order}</StarMedallion>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">{t('common.lessonN', { n: String(lab.order) })}</span>
+            {statusBadge}
+          </div>
+          <h3 id={titleId} className="mb-0 mt-1.5 text-lg font-bold leading-snug text-ink sm:text-xl">{tr(lab.title)}</h3>
+          <p className="mb-0 mt-1 line-clamp-2 text-sm leading-relaxed text-ink-soft">{tr(lab.summary)}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Badge tone="neutral" icon={<Clock aria-hidden="true" />}>{t('common.minutes', { n: lab.durationMin })}</Badge>
+            <Badge tone={levelTone[lab.level]}>{t(`level.${lab.level}`)}</Badge>
+            <Badge tone="neutral" className="font-mono">{lab.formula}</Badge>
+          </div>
+          {status === 'inProgress' && p && (
+            <ProgressBar
+              className="mt-3 max-w-sm"
+              value={lessonFraction(p)}
+              label={t('common.progress')}
+              valueText={t('common.stepOf', { n: Math.min(p.stepIndex + 1, p.total), total: p.total })}
+            />
+          )}
+        </div>
+        <div className="shrink-0">
+          {status === 'done' ? (
+            <ButtonLink to={to} variant="secondary" icon={<RotateCcw aria-hidden="true" />} aria-describedby={titleId}>{t('subject.repeat')}</ButtonLink>
+          ) : status === 'inProgress' ? (
+            <ButtonLink to={to} iconRight={<ArrowRight aria-hidden="true" />} aria-describedby={titleId}>{t('common.continue')}</ButtonLink>
+          ) : (
+            <ButtonLink to={to} icon={<Play aria-hidden="true" />} aria-describedby={titleId}>{t('common.start')}</ButtonLink>
+          )}
+        </div>
+      </Card>
+    </li>
+  )
+}

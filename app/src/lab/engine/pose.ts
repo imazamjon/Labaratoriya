@@ -1,0 +1,176 @@
+/**
+ * Hand poses while carrying a tool (user feedback):
+ * - reagentBottle / washBottle tilt ~110° around their grip so the spout points down into the vessel below;
+ *   the carried position is pulled ("magnet") so the tilted spout sits right above the target mouth.
+ * - dropper stays vertical; its tip is pulled to be exactly above a nearby vessel mouth.
+ * Pure geometry: used by the store (dragTo), physics (pour flow) and the Stage (rotation, stream).
+ */
+import type { EquipmentKind, Point } from '../../contracts/types'
+import { anchorLocal, anchorWorld, burnerMouth, HEATERS, isDescendant, LIQUID_HOLDERS, localWorld, SAMPLE_VESSELS } from './geometry'
+import { isGasBurner } from './burners'
+import type { LabItem } from './types'
+
+export const POUR_TOOLS: EquipmentKind[] = ['reagentBottle', 'washBottle', 'beaker', 'erlenmeyer', 'testTube']
+/** pour flow while tilted, mL per real second */
+export const POUR_ML_S: Partial<Record<EquipmentKind, number>> = { reagentBottle: 0.25, washBottle: 3 }
+
+export function tiltDeg(kind: EquipmentKind): number {
+  return kind === 'washBottle' ? 100 : 110
+}
+
+/** An igniter whose tip is within this distance of an open gas burner's outlet (or a spirit lamp wick) tilts toward it. */
+export const IGNITER_AIM_RANGE = 120
+export const IGNITER_AIM_DEG = 35
+/** Largest lean (deg) when the igniter follows the cursor. */
+export const IGNITER_FOLLOW_DEG = 50
+/** Spirit lamp wick (local units, top of the wick holder). */
+const LAMP_WICK_LOCAL: Point = { x: 45, y: 34 }
+
+/** World point of a spirit lamp's wick, following the lamp's rotation. */
+export function lampWickPoint(lamp: LabItem): Point {
+  return localWorld(lamp, LAMP_WICK_LOCAL)
+}
+
+/**
+ * Visual tilt (deg, + = clockwise around the grip) of an igniter near an open gas burner or a spirit lamp; 0 when none is near.
+ * The nozzle leans toward the stage `pointer` (same space as items), clamped to ±IGNITER_FOLLOW_DEG;
+ * without a pointer it leans toward the burner's gas point / the lamp wick.
+ */
+export function igniterAimDeg(items: Record<string, LabItem>, it: LabItem, pointer: Point | null = null): number {
+  if (it.kind !== 'igniter') return 0
+  const tip = anchorWorld(it, 'tip')
+  const grip = anchorWorld(it, 'grip')
+  if (!tip || !grip) return 0
+  let best: Point | null = null
+  let bestD = IGNITER_AIM_RANGE
+  for (const k in items) {
+    const h = items[k]
+    let mouth: Point | null
+    if (isGasBurner(h.kind)) {
+      if (!h.flags.open) continue
+      mouth = burnerMouth(h)
+    } else if (h.kind === 'spiritLamp') {
+      mouth = lampWickPoint(h)
+    } else continue
+    if (!mouth) continue
+    const d = Math.hypot(mouth.x - tip.x, mouth.y - tip.y)
+    if (d < bestD) { bestD = d; best = mouth }
+  }
+  if (!best) return 0
+  const target = pointer ?? best
+  const dx = target.x - grip.x
+  const dy = target.y - grip.y
+  if (Math.hypot(dx, dy) < 1) return best.x >= grip.x ? IGNITER_AIM_DEG : -IGNITER_AIM_DEG
+  // the nozzle points up at rest: angle from "up", clockwise positive
+  const deg = (Math.atan2(dx, -dy) * 180) / Math.PI
+  return Math.max(-IGNITER_FOLLOW_DEG, Math.min(IGNITER_FOLLOW_DEG, deg))
+}
+
+function rot(p: Point, deg: number): Point {
+  const a = (deg * Math.PI) / 180
+  const c = Math.cos(a)
+  const s = Math.sin(a)
+  return { x: p.x * c - p.y * s, y: p.x * s + p.y * c }
+}
+
+export function spoutLocal(kind: EquipmentKind): Point | undefined {
+  return anchorLocal(kind, kind === 'washBottle' ? 'tip' : 'mouth')
+}
+
+/** World position of the spout when the item is tilted by dir × tiltDeg around its grip. */
+export function spoutWorld(it: LabItem, dir: number): Point | null {
+  const g = anchorLocal(it.kind, 'grip')
+  const m = spoutLocal(it.kind)
+  if (!g || !m) return null
+  const r = rot({ x: m.x - g.x, y: m.y - g.y }, dir * tiltDeg(it.kind))
+  return { x: it.x + g.x + r.x, y: it.y + g.y + r.y }
+}
+
+export interface PourFind { target: string; dir: 1 | -1; dx: number; dy: number }
+
+/** Vessel to pour into from a carried bottle: the tilted spout is near and above its mouth. */
+export function findPour(items: Record<string, LabItem>, it: LabItem): PourFind | null {
+  if (!POUR_TOOLS.includes(it.kind)) return null
+  let best: PourFind | null = null
+  let bestD = 80
+  for (const dir of [1, -1] as const) {
+    const sp = spoutWorld(it, dir)
+    if (!sp) continue
+    for (const k in items) {
+      const v = items[k]
+      if (v.id === it.id || !SAMPLE_VESSELS.includes(v.kind) || isDescendant(items, v.id, it.id)) continue
+      const m = anchorWorld(v, 'mouth')
+      if (!m) continue
+      const ddx = m.x - sp.x
+      const ddy = m.y - sp.y // > 0: mouth below the spout
+      if (ddy < -50 || ddy > 170) continue
+      const d = Math.abs(ddx) + Math.max(0, -ddy) * 0.6
+      if (d < bestD) { bestD = d; best = { target: v.id, dir, dx: ddx, dy: ddy < 16 ? ddy - 16 : 0 } }
+    }
+  }
+  return best
+}
+
+/** Dropper (or syringe) carried near a vessel: horizontal pull so its tip is exactly above (or in) the mouth. */
+export function dropperAlign(items: Record<string, LabItem>, it: LabItem): { target: string; dx: number } | null {
+  if (it.kind !== 'dropper' && it.kind !== 'syringe') return null
+  const tip = anchorWorld(it, 'tip')
+  if (!tip) return null
+  let best: { target: string; dx: number } | null = null
+  let bestD = 46
+  for (const k in items) {
+    const v = items[k]
+    if (v.id === it.id || !LIQUID_HOLDERS.includes(v.kind) || v.kind === 'dropper' || v.kind === 'syringe' || v.kind === 'washBottle') continue
+    const m = anchorWorld(v, 'mouth')
+    if (!m) continue
+    const ddy = m.y - tip.y
+    if (ddy < -60 || ddy > 150) continue
+    const ddx = m.x - tip.x
+    if (Math.abs(ddx) < bestD) { bestD = Math.abs(ddx); best = { target: v.id, dx: ddx } }
+  }
+  return best
+}
+
+// ───────── rotation by the hand (mouse wheel / Q E) ─────────
+
+/** Tools the user may turn with the wheel / Q E. Generic: add more kinds here later. */
+export const ROTATABLE: EquipmentKind[] = ['tongs', 'spiritLamp', 'bunsenBurner', 'microBurner']
+/** Degrees per wheel notch / key press; Shift = fine step. */
+export const ROT_STEP = 5
+export const ROT_STEP_FINE = 1
+/** Rotation range (degrees, clockwise positive). */
+export const ROT_MIN = -170
+export const ROT_MAX = 170
+/** Burners and the spirit lamp only lean this far (deg) so the flame stays usable. */
+export const HEATER_ROT_MAX = 45
+/** A vessel held by turned tongs pours once it is tilted at least this much (mouth below the bottom). */
+export const HELD_POUR_DEG = 95
+/** pour flow from a vessel tipped by tongs, mL per real second */
+export const HELD_POUR_ML_S: Partial<Record<EquipmentKind, number>> = { testTube: 1, beaker: 4, erlenmeyer: 3 }
+
+export function clampRot(deg: number, kind?: EquipmentKind): number {
+  const lim = kind && HEATERS.includes(kind) ? HEATER_ROT_MAX : ROT_MAX
+  return Math.max(-lim, Math.min(lim, Math.round(deg * 10) / 10))
+}
+
+/** Vessel below the mouth of a vessel tipped over by the tongs (pours into it). */
+export function findHeldPour(items: Record<string, LabItem>, v: LabItem): { target: string; dir: 1 | -1 } | null {
+  const rot = v.rot ?? 0
+  if (Math.abs(rot) < HELD_POUR_DEG || !SAMPLE_VESSELS.includes(v.kind)) return null
+  const sp = anchorWorld(v, 'mouth')
+  if (!sp) return null
+  let best: string | null = null
+  let bestD = Infinity
+  for (const k in items) {
+    const u = items[k]
+    if (u.id === v.id || !SAMPLE_VESSELS.includes(u.kind) || u.flags.heldBy === 'tongs' || isDescendant(items, u.id, v.id)) continue
+    const m = anchorWorld(u, 'mouth')
+    if (!m) continue
+    const dy = m.y - sp.y
+    const dx = Math.abs(m.x - sp.x)
+    if (dy < -20 || dy > 260 || dx > 70) continue
+    const d = dx + Math.max(0, dy) * 0.3
+    if (d < bestD) { bestD = d; best = u.id }
+  }
+  return best ? { target: best, dir: rot > 0 ? 1 : -1 } : null
+}

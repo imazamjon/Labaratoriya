@@ -1,0 +1,25 @@
+import type { Lesson, LessonStep, LocalizedText, StepGoal } from '../../../contracts/types'
+import { heatingWater } from './heating-water'
+const t=(uz:string,ru:string,en:string):LocalizedText=>({uz,ru,en})
+const step=(id:string,title:LocalizedText,instruction:LocalizedText,goal:StepGoal):LessonStep=>({id,title,instruction,goal,safety:[]})
+const common=(id:string)=>heatingWater.steps.find(s=>s.id===id)!
+const extract=t('Maydalangan qand lavlagisi va suv bor stakanni uchoyoqqa qo‘ying. Iliq suvda saxaroza bo‘laklardan suvga o‘tadi.','Поставьте стакан со стружкой свёклы и водой на треногу. В тёплой воде сахароза переходит из стружки в раствор.','Place the beaker containing beet shreds and water on the tripod. Warm water extracts sucrose from the shreds.')
+const filter=t('Gorelkani o‘chiring. Qisqich yordamida lavlagili stakanni olib, tiniq sharbat yig‘iladigan bo‘sh stakan voronkasiga kamida 5 ml quying. Qog‘ozda tola, filtratda esa erigan saxaroza qoladi.','Выключите горелку. Щипцами возьмите стакан и перелейте не менее 5 мл в воронку пустого стакана. Бумага задерживает волокна, сахароза проходит с соком.','Turn off the burner. Use tongs to lift the beet beaker and pour at least 5 mL through the empty beaker’s funnel. Fibre stays on the paper and dissolved sugar passes through.')
+const boil=t('Filtratli stakanni uchoyoqqa qo‘ying. Gorelkani yana yoqing va suvning bir qismini bug‘lating. Sharbat siropga aylanganda gorelkani o‘chiring.','Поставьте фильтрат на треногу. Снова зажгите горелку и выпарите часть воды. Выключите нагрев, когда сок станет сиропом.','Place the filtrate on the tripod. Relight the burner and evaporate some water. Turn off the heat once the juice becomes syrup.')
+const cool=t('Suv qo‘shmang. Termometrni siropga tushirib, sovishini kuting. Modelda 35 °C yoki pastda konsentrlangan sirop ichida kristallar ko‘rinadi.','Не добавляйте воду. Опустите термометр в сироп и дайте ему остыть. В модели кристаллы видны в концентрированном сиропе при 35 °C и ниже.','Add no water. Place the thermometer in the syrup and let it cool. In this model crystals become visible in concentrated syrup at 35 °C or below.')
+const collect=t('Sovigan sirop va kristallarni yangi filtr o‘rnatilgan kolbaga quying. Sirop pastga oqadi, shakar kristallari filtrda qoladi. Sanoatda bu ajratish sentrifugada bajariladi.','Перелейте охлаждённую смесь в колбу со свежим фильтром. Сироп стекает, кристаллы остаются. В промышленности для разделения используют центрифугу.','Pour the cooled mixture into the flask with a fresh filter. Syrup drains through and crystals remain. Industrial plants use a centrifuge for this separation.')
+const question=t('Birinchi filtrlashda saxaroza qayerda qoladi?','Где сахароза после первого фильтрования?','Where is the sucrose after the first filtration?')
+export const beetSugar:Lesson={
+ id:'beet-sugar',order:17,durationMin:15,level:'basic',title:t('Lavlagidan shakar olish','Получение сахара из свёклы','Extracting beet sugar'),
+ summary:t('Lavlagi sharbatidan saxaroza kristallarini ajrating.','Выделите кристаллы сахарозы из свекольного сока.','Recover sucrose crystals from beet juice.'),goals:[filter,collect],theory:[extract,filter,boil,cool,collect],equations:[],reagents:[],
+ bench:[...heatingWater.bench.map(it=>it.id==='beaker'?{...it,id:'beet',contents:[{substance:'water' as const,ml:20}]}:it),{id:'beaker',kind:'beaker',x:1000,y:610},{id:'collector',kind:'erlenmeyer',x:1210,y:564}],
+ steps:[common('ppe'),step('place-beet',common('beaker-on-tripod').title,extract,{type:'sugarPhase',phase:'beetPositioned'}),common('light'),
+ step('warm',t('Lavlagini iliting','Прогрейте свёклу','Warm the beet'),t('Termometr bilan kuzating. Lavlagili stakan modelda 55 °C ga yetishi kerak.','Следите за термометром. В модели прогрейте свёклу до 55 °C.','Monitor the thermometer. Warm the beet sample to 55 °C in the model.'),{type:'sugarPhase',phase:'warm'}),
+ {...common('off'),id:'off-extraction'},step('extract',t('Sharbatni ajrating','Извлеките сок','Extract the juice'),t('Iliq lavlagili stakanni bosib ekstraksiyani yakunlang.','Нажмите на тёплый стакан со свёклой, чтобы завершить экстракцию.','Click the warm beet beaker to complete extraction.'),{type:'process',station:'beet'}),
+ step('filter',t('Tolalarni filtrlang','Отфильтруйте волокна','Filter the fibres'),filter,{type:'add',substance:'sucrose',to:'beaker',target:'beaker',minMl:5}),
+ step('place-juice',common('beaker-on-tripod').title,boil,{type:'sugarPhase',phase:'positioned'}),{...common('light'),id:'relight'},common('blue-flame'),
+ step('syrup',t('Siropni quyultiring','Сгустите сироп','Concentrate the syrup'),boil,{type:'sugarPhase',phase:'syrup'}),common('off'),
+ step('cool',t('Siropni soviting','Охладите сироп','Cool the syrup'),cool,{type:'sugarPhase',phase:'cooled'}),
+ step('collect',t('Kristallarni yig‘ing','Соберите кристаллы','Collect the crystals'),collect,{type:'sugarPhase',phase:'collected'}),common('quiz')],
+ quiz:[{id:'filtrate',question,options:[t('Tolada','В волокнах','In the fibres'),t('Filtratda','В фильтрате','In the filtrate'),t('Bug‘da','В паре','In the vapour')],correct:1,explanation:filter}]
+}

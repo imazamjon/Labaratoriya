@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "zehnup-api" generated at 2026-12-08T18:51:01.617Z.

@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1"],
+      "port": 8765
+    },
+    {
+      "name": "app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "app", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "ilmlab-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "ilmlab", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "ilmlab",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "ilmlab", "run", "preview"],
+      "port": 4173
+    }
+  ]
+}

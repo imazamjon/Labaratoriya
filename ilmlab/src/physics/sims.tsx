@@ -1,0 +1,942 @@
+/**
+ * Physics lab stages: inline SVG, animated with requestAnimationFrame, real-time physics.
+ * Each sim takes the current parameter value; the page shows readouts and the table.
+ * Colours: the shared Samarkand tile palette (TILE) so physics looks like the chemistry lab.
+ */
+import { useEffect, useRef, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { TILE } from '../assets/art'
+import {
+  ALUMINIUM_RHO, BALL_ACCEL, DENSITY_BODIES, LAMP_R, LAMP_U, MIX_COLD_M, MIX_COLD_T, MIX_HOT_T, RESISTOR_R, RHEOSTAT_U, SPRING_K, WATER_RHO,
+  mixTemp, type PhysicsSimId,
+} from '../content/physics'
+import { useLang } from '../i18n'
+import type { Lang } from '../contracts/types'
+
+type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg'
+const UNITS: Record<UnitKey, Record<Lang, string>> = {
+  C: { uz: '°C', ru: '°C', en: '°C' },
+  deg: { uz: '°', ru: '°', en: '°' },
+  ml: { uz: 'ml', ru: 'мл', en: 'mL' },
+  N: { uz: 'N', ru: 'Н', en: 'N' },
+  V: { uz: 'V', ru: 'В', en: 'V' },
+  s: { uz: 's', ru: 'с', en: 's' },
+  m: { uz: 'm', ru: 'м', en: 'm' },
+  g: { uz: 'g', ru: 'г', en: 'g' },
+  cm: { uz: 'sm', ru: 'см', en: 'cm' },
+  Ohm: { uz: 'Om', ru: 'Ом', en: 'Ω' },
+}
+/** Fixed-digit number + unit in the current language (decimal comma for uz/ru). */
+function useQ() {
+  const { lang } = useLang()
+  return (v: number, digits: number, unit: UnitKey) => {
+    const s = v.toFixed(digits)
+    return `${lang === 'en' ? s : s.replace('.', ',')} ${UNITS[unit][lang]}`
+  }
+}
+
+const g = 9.8
+const W = 640
+const H = 420
+const FLOOR = 392
+const STEEL = '#6b7c90'
+const STEEL_DARK = '#46566a'
+const WOOD = '#b98a57'
+const WOOD_DARK = '#8a6237'
+const INK = '#16263b'
+
+/** Seconds since mount, updated every animation frame (frozen at 0 when `run` is false). */
+function useClock(run: boolean) {
+  const [t, setT] = useState(0)
+  useEffect(() => {
+    if (!run) return
+    let raf = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      setT((now - start) / 1000)
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [run])
+  return t
+}
+
+/** Damped spring follow: value eases (with a small overshoot) towards `target`. */
+function useSpringValue(target: number, instant: boolean, stiffness = 60, damping = 7) {
+  const [v, setV] = useState(target)
+  const state = useRef({ x: target, vel: 0 })
+  useEffect(() => {
+    if (instant) {
+      state.current = { x: target, vel: 0 }
+      setV(target)
+      return
+    }
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(0.04, (now - last) / 1000)
+      last = now
+      const s = state.current
+      const a = -stiffness * (s.x - target) - damping * s.vel
+      s.vel += a * dt
+      s.x += s.vel * dt
+      setV(s.x)
+      if (Math.abs(s.x - target) > 1e-4 || Math.abs(s.vel) > 1e-4) raf = requestAnimationFrame(tick)
+      else setV(target)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target, instant, stiffness, damping])
+  return v
+}
+
+/* ───────────────────────── shared bits ───────────────────────── */
+function Floor() {
+  return (
+    <g>
+      <rect x="0" y={FLOOR} width={W} height={H - FLOOR} fill="#e7dcc6" />
+      <rect x="0" y={FLOOR} width={W} height="3" fill="#cdbb98" />
+    </g>
+  )
+}
+
+/** Retort stand: base on the floor, vertical rod at x, horizontal arm at armY reaching to armX. */
+function Stand({ x, armY, armX }: { x: number; armY: number; armX: number }) {
+  return (
+    <g>
+      <rect x={x - 46} y={FLOOR - 12} width="110" height="12" rx="3" fill={STEEL_DARK} />
+      <rect x={x - 4} y={armY - 14} width="8" height={FLOOR - armY + 2} rx="3" fill={STEEL} />
+      <rect x={Math.min(x, armX) - 2} y={armY - 4} width={Math.abs(armX - x) + 8} height="8" rx="3" fill={STEEL} />
+      <rect x={x - 9} y={armY - 9} width="18" height="18" rx="3" fill={STEEL_DARK} />
+    </g>
+  )
+}
+
+function Label({ x, y, children, anchor = 'middle', size = 15, color = INK }: { x: number | string; y: number | string; children: React.ReactNode; anchor?: 'start' | 'middle' | 'end'; size?: number; color?: string }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={700} fill={color} fontFamily="Manrope Variable, Inter Variable, sans-serif">
+      {children}
+    </text>
+  )
+}
+
+/** Analog dial meter (ammeter / voltmeter) centred at cx, cy. */
+function Dial({ cx, cy, r, letter, value, max, color }: { cx: number; cy: number; r: number; letter: string; value: number; max: number; color: string }) {
+  const angle = (-60 + 120 * Math.min(1, Math.max(0, value / max))) * (Math.PI / 180)
+  const ticks = Array.from({ length: 7 }, (_, i) => (-60 + i * 20) * (Math.PI / 180))
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={r + 4} fill={STEEL_DARK} />
+      <circle cx={cx} cy={cy} r={r} fill="#fbf7ee" />
+      {ticks.map((a, i) => (
+        <line key={i} x1={cx + Math.sin(a) * (r - 4)} y1={cy - Math.cos(a) * (r - 4)} x2={cx + Math.sin(a) * (r - 11)} y2={cy - Math.cos(a) * (r - 11)} stroke={INK} strokeWidth="1.6" />
+      ))}
+      <line x1={cx} y1={cy + 4} x2={cx + Math.sin(angle) * (r - 8)} y2={cy + 4 - Math.cos(angle) * (r - 8)} stroke={TILE.terracotta} strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx={cx} cy={cy + 4} r="3.4" fill={INK} />
+      <Label x={cx} y={cy + r * 0.62} size={14} color={color}>{letter}</Label>
+    </g>
+  )
+}
+
+/* ───────────────────────── 1. Pendulum ───────────────────────── */
+/** Is this apparatus part on the bench? (all parts are present when the lab has no assembly step) */
+type Has = (id: string) => boolean
+
+function Pendulum({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const t = useClock(!reduce)
+  const len = useSpringValue(value, reduce, 30, 10)
+  const px = 380
+  const py = 58
+  const Lpx = len * 230
+  const T = 2 * Math.PI * Math.sqrt(Math.max(0.05, len) / g)
+  const theta0 = (14 * Math.PI) / 180
+  const th = theta0 * Math.cos((2 * Math.PI * t) / T)
+  const bx = px + Lpx * Math.sin(th)
+  const by = py + Lpx * Math.cos(th)
+  return (
+    <g>
+      <Floor />
+      {has('stand') && <Stand x={200} armY={py} armX={px} />}
+      {has('bob') && <g>
+      {/* swing arc + vertical reference */}
+      <line x1={px} y1={py} x2={px} y2={py + Lpx + 30} stroke={TILE.lapis} strokeWidth="1.2" strokeDasharray="5 5" opacity="0.45" />
+      <path
+        d={`M${px + Lpx * Math.sin(-theta0)} ${py + Lpx * Math.cos(theta0)} A${Lpx} ${Lpx} 0 0 0 ${px + Lpx * Math.sin(theta0)} ${py + Lpx * Math.cos(theta0)}`}
+        fill="none" stroke={TILE.gold} strokeWidth="1.4" strokeDasharray="3 5" opacity="0.8"
+      />
+      <line x1={px} y1={py} x2={bx} y2={by} stroke={INK} strokeWidth="1.6" />
+      <circle cx={px} cy={py} r="4" fill={STEEL_DARK} />
+      <circle cx={bx} cy={by} r="15" fill={TILE.lapis} />
+      <circle cx={bx - 5} cy={by - 5} r="4.5" fill="#fff" opacity="0.35" />
+      {/* length ruler */}
+      <g opacity="0.9">
+        <line x1={px + 150} y1={py} x2={px + 150} y2={py + Lpx} stroke={TILE.goldDeep} strokeWidth="1.5" />
+        <line x1={px + 142} y1={py} x2={px + 158} y2={py} stroke={TILE.goldDeep} strokeWidth="1.5" />
+        <line x1={px + 142} y1={py + Lpx} x2={px + 158} y2={py + Lpx} stroke={TILE.goldDeep} strokeWidth="1.5" />
+        <Label x={px + 166} y={py + Lpx / 2 + 5} anchor="start" color={TILE.goldDeep}>l</Label>
+      </g>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 2. Spring (Hooke) ───────────────────────── */
+function Spring({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const PX_PER_CM = 14
+  const top = 62
+  const natural = 110
+  const stretchCm = has('weight') ? ((value / 1000) * g / SPRING_K) * 100 : 0
+  const x = useSpringValue(stretchCm, reduce, 40, 3.2)
+  const end = top + natural + x * PX_PER_CM
+  const cx = 320
+  const coils = 14
+  const pts: string[] = [`M${cx} ${top}`, `L${cx} ${top + 10}`]
+  const span = end - top - 20
+  for (let i = 0; i < coils; i++) {
+    const y = top + 10 + (span * (i + 0.5)) / coils
+    pts.push(`L${cx + (i % 2 ? -16 : 16)} ${y}`)
+  }
+  pts.push(`L${cx} ${end - 10}`, `L${cx} ${end}`)
+  const q = useQ()
+  const massH = 22 + value / 9
+  const massW = 46 + value / 12
+  const zeroY = top + natural
+  return (
+    <g>
+      <Floor />
+      {has('stand') && <Stand x={180} armY={top - 6} armX={cx + 20} />}
+      {has('spring') && <path d={pts.join(' ')} fill="none" stroke={STEEL_DARK} strokeWidth="2.6" strokeLinejoin="round" />}
+      {/* hook + mass */}
+      {has('spring') && <path d={`M${cx} ${end} q0 8 -6 8`} fill="none" stroke={STEEL_DARK} strokeWidth="2.4" />}
+      {has('weight') && <g>
+      <rect x={cx - massW / 2} y={end + 8} width={massW} height={massH} rx="5" fill={TILE.lapis} />
+      <rect x={cx - massW / 2} y={end + 8} width={massW} height="5" rx="2" fill={TILE.lapisLight} />
+      <Label x={cx} y={end + 8 + massH / 2 + 5} size={13} color="#fff">{q(value, 0, 'g')}</Label>
+      </g>}
+      {/* ruler (cm) */}
+      {has('ruler') && <g>
+        <rect x="420" y={zeroY - 10} width="44" height={20 * PX_PER_CM} rx="4" fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: 19 }, (_, i) => (
+          <g key={i}>
+            <line x1="420" y1={zeroY + i * PX_PER_CM} x2={i % 5 === 0 ? 438 : 430} y2={zeroY + i * PX_PER_CM} stroke={INK} strokeWidth={i % 5 === 0 ? 1.4 : 0.9} />
+            {i % 5 === 0 && <Label x={446} y={zeroY + i * PX_PER_CM + 4} anchor="start" size={11}>{i}</Label>}
+          </g>
+        ))}
+        {has('spring') && <g>
+        <line x1={cx + 26} y1={zeroY} x2="420" y2={zeroY} stroke={TILE.lapis} strokeWidth="1" strokeDasharray="4 4" opacity="0.5" />
+        <line x1={cx + 26} y1={end} x2="420" y2={end} stroke={TILE.terracotta} strokeWidth="1.6" strokeDasharray="4 3" />
+        <path d={`M414 ${end} l-9 -5 v10 z`} fill={TILE.terracotta} />
+        </g>}
+        <Label x={442} y={zeroY - 18} anchor="middle" size={12} color={TILE.goldDeep}>{q(0, 0, 'cm').replace('0 ', '')}</Label>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 3. Ohm's law ───────────────────────── */
+/** value = U with R fixed (ohm), or value = R with U fixed (rheostat). */
+function Ohm({ value, rheostat = false, reduce, has }: { value: number; rheostat?: boolean; reduce: boolean; has: Has }) {
+  const U = rheostat ? RHEOSTAT_U : value
+  const R = rheostat ? value : RESISTOR_R
+  return <OhmCircuit U={U} R={R} rheostat={rheostat} slider={(R - 2) / 10} reduce={reduce} has={has} />
+}
+
+/** Lab 56: bulb in series with a rheostat; value = rheostat resistance (0–20 Ω). */
+function LampCircuit({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  return <OhmCircuit U={LAMP_U} R={LAMP_R + value} rheostat lamp rheoR={value} slider={value / 20} reduce={reduce} has={has} />
+}
+
+function OhmCircuit({ U, R, rheostat, lamp = false, rheoR = 0, slider, reduce, has }: {
+  U: number; R: number; rheostat: boolean; lamp?: boolean; rheoR?: number; slider: number; reduce: boolean; has: Has
+}) {
+  const loadId = rheostat ? 'rheostat' : 'resistor'
+  // current flows only through a closed circuit: source, load(s), ammeter and a closed key
+  const closed = has('battery') && has(loadId) && has('ammeter') && has('key') && (!lamp || has('lamp'))
+  const value = has('battery') ? U : 0
+  const t = useClock(!reduce && closed)
+  const q = useQ()
+  const I = closed ? U / R : 0
+  // circuit rectangle
+  const x0 = 120, y0 = 150, x1 = 520, y1 = 340
+  const perim = 2 * (x1 - x0 + (y1 - y0))
+  const pointAt = (d: number): [number, number] => {
+    let s = ((d % perim) + perim) % perim
+    const w = x1 - x0, h = y1 - y0
+    if (s < w) return [x0 + s, y0]
+    s -= w
+    if (s < h) return [x1, y0 + s]
+    s -= h
+    if (s < w) return [x1 - s, y1]
+    s -= w
+    return [x0, y1 - s]
+  }
+  const speed = I * 40 // px per second, proportional to current
+  const electrons = Array.from({ length: 22 }, (_, i) => pointAt((i * perim) / 22 + t * speed))
+  const glow = Math.min(1, I / 3)
+  return (
+    <g>
+      <rect x="40" y="20" width="560" height="372" rx="18" fill="#fffaf0" stroke="#e5d7bb" />
+      {/* wires */}
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {closed && electrons.map(([ex, ey], i) => (
+        <circle key={i} cx={ex} cy={ey} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />
+      ))}
+      {/* gaps in the wire where a part is still missing */}
+      {!has('battery') && <rect x={x0 - 26} y="218" width="52" height="54" fill="#fffaf0" />}
+      {!has(loadId) && <rect x="262" y={y0 - 16} width="116" height="32" fill="#fffaf0" />}
+      {!has('ammeter') && <rect x={x1 - 44} y="200" width="88" height="90" fill="#fffaf0" />}
+      {/* battery (left side) */}
+      {has('battery') && <g>
+      <rect x={x0 - 26} y="218" width="52" height="54" fill="#fffaf0" />
+      <line x1={x0 - 22} y1="232" x2={x0 + 22} y2="232" stroke={INK} strokeWidth="3.5" />
+      <line x1={x0 - 12} y1="246" x2={x0 + 12} y2="246" stroke={INK} strokeWidth="6" />
+      <line x1={x0 - 22} y1="260" x2={x0 + 22} y2="260" stroke={INK} strokeWidth="3.5" />
+      <Label x={x0 - 38} y="236" anchor="end" size={14} color={TILE.terracotta}>+</Label>
+      <Label x={x0 - 38} y="266" anchor="end" size={14}>−</Label>
+      <Label x={x0 + 34} y="252" anchor="start" size={14} color={TILE.lapis}>{q(value, 1, 'V')}</Label>
+      </g>}
+      {/* resistor (top) */}
+      {!has(loadId) ? null : rheostat ? (
+        <g>
+          {/* rheostat: coil + sliding contact; the slider position follows R */}
+          <rect x="268" y={y0 - 12} width="104" height="24" rx="4" fill="#efe3c9" stroke={INK} strokeWidth="2.4" />
+          {Array.from({ length: 16 }, (_, i) => <line key={i} x1={274 + i * 6} y1={y0 - 10} x2={274 + i * 6} y2={y0 + 10} stroke={TILE.goldDeep} strokeWidth="1.6" />)}
+          <path d={`M${272 + slider * 96} ${y0 - 30} v14 l-5 -6 m5 6 l5 -6`} fill="none" stroke={TILE.terracotta} strokeWidth="2.6" strokeLinecap="round" />
+          <rect x={264 + slider * 96} y={y0 - 40} width="16" height="10" rx="2" fill={TILE.terracotta} />
+        </g>
+      ) : (
+        <g>
+          <rect x="282" y={y0 - 14} width="76" height="28" rx="4" fill="#efe3c9" stroke={INK} strokeWidth="2.4" />
+          {[0, 1, 2].map(i => <rect key={i} x={296 + i * 18} y={y0 - 14} width="6" height="28" fill={[TILE.terracotta, TILE.gold, TILE.lapis][i]} />)}
+        </g>
+      )}
+      {has(loadId) && <Label x="320" y={y0 + 34} size={13}>{lamp ? `Rᵣ = ${q(rheoR, 0, 'Ohm')}` : `R = ${q(R, 0, 'Ohm')}`}</Label>}
+      {/* bulb in series (bottom right) */}
+      {lamp && <rect x="400" y={y1 - 34} width="70" height="58" fill="#fffaf0" />}
+      {lamp && has('lamp') && (() => {
+        const glowL = Math.min(1, I / 1.5)
+        const lx = 435, ly = y1
+        return (
+          <g>
+            {closed && <circle cx={lx} cy={ly - 4} r={18 + glowL * 26} fill={TILE.gold} opacity={0.12 + glowL * 0.35} />}
+            <line x1="400" y1={ly} x2={lx - 10} y2={ly} stroke={INK} strokeWidth="3" />
+            <line x1={lx + 10} y1={ly} x2="470" y2={ly} stroke={INK} strokeWidth="3" />
+            <circle cx={lx} cy={ly - 4} r="17" fill={closed ? `rgb(250 ${200 + glowL * 40} ${80 + glowL * 60})` : '#f3ede0'} stroke={INK} strokeWidth="2.4" />
+            <path d={`M${lx - 9} ${ly + 4} l6 -14 l3 6 l3 -6 l6 14`} fill="none" stroke={closed ? TILE.terracotta : STEEL_DARK} strokeWidth="1.8" strokeLinejoin="round" />
+            <Label x={lx} y={ly + 34} size={12}>{`Rₗ = ${q(LAMP_R, 0, 'Ohm')}`}</Label>
+          </g>
+        )
+      })()}
+      {/* voltmeter in parallel with the resistor */}
+      {!lamp && has('voltmeter') && <g>
+      <path d={`M262 ${y0} V72 H286 M354 72 H378 V${y0}`} fill="none" stroke={INK} strokeWidth="2.4" />
+      <circle cx="262" cy={y0} r="4" fill={INK} />
+      <circle cx="378" cy={y0} r="4" fill={INK} />
+      <Dial cx={320} cy={72} r={32} letter="V" value={closed ? value : 0} max={12} color={TILE.lapis} />
+      </g>}
+      {/* ammeter in series (right side) */}
+      {has('ammeter') && <g>
+      <rect x={x1 - 44} y="200" width="88" height="90" fill="#fffaf0" />
+      <Dial cx={x1} cy={245} r={38} letter="A" value={I} max={lamp ? 1.5 : 3} color={TILE.terracotta} />
+      </g>}
+      {/* key / switch at the bottom: open gap until the key is placed */}
+      <rect x="296" y={y1 - 6} width="48" height="12" fill="#fffaf0" />
+      <circle cx="300" cy={y1} r="5" fill={INK} />
+      <circle cx="340" cy={y1} r="5" fill={INK} />
+      {has('key') && <g>
+        <line x1="300" y1={y1} x2="340" y2={y1 - 3} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+        <rect x="314" y={y1 - 16} width="12" height="12" rx="3" fill={TILE.terracotta} />
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 4. Archimedes ───────────────────────── */
+function Archimedes({ value, dipped, reduce, has }: { value: number; dipped: boolean; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const d = useSpringValue(dipped ? 1 : 0, reduce, 14, 7.5)
+  const side = 13 * Math.cbrt(value)
+  const cx = 320
+  const scaleTop = 40
+  const beakerTop = 236
+  const beakerBottom = FLOOR - 4
+  const baseWater = 300
+  // cube top in air vs fully submerged
+  const airTop = 168
+  const waterTop = 322 - side / 2
+  const cubeTop = airTop + (waterTop - airTop) * Math.max(0, Math.min(1, d))
+  const cubeBottom = cubeTop + side
+  const beakerW = 190
+  // water rises by the submerged volume
+  const submergedFrac = has('beaker') && has('body') ? Math.max(0, Math.min(1, (cubeBottom - baseWater) / side)) : 0
+  const rise = (submergedFrac * value) / 30
+  const waterY = baseWater - rise
+  const vol = has('body') ? value * 1e-6 : 0
+  const Pair = ALUMINIUM_RHO * g * vol
+  const reading = Pair - WATER_RHO * g * vol * submergedFrac
+  const SCALE_PX_PER_N = 12
+  const pointerY = scaleTop + 22 + reading * SCALE_PX_PER_N
+  return (
+    <g>
+      <Floor />
+      {has('stand') && <Stand x={170} armY={scaleTop} armX={cx + 10} />}
+      {/* dynamometer */}
+      {has('dynamometer') && <g>
+      <rect x={cx - 22} y={scaleTop + 8} width="44" height="112" rx="8" fill="#fbf2dd" stroke={STEEL_DARK} strokeWidth="2" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <g key={i}>
+          <line x1={cx - 16} y1={scaleTop + 22 + i * SCALE_PX_PER_N} x2={cx - 4} y2={scaleTop + 22 + i * SCALE_PX_PER_N} stroke={INK} strokeWidth="1.1" />
+          <Label x={cx + 4} y={scaleTop + 26 + i * SCALE_PX_PER_N} anchor="start" size={9}>{i}</Label>
+        </g>
+      ))}
+      <path d={`M${cx - 26} ${pointerY} l10 -5 v10 z`} fill={TILE.terracotta} />
+      <line x1={cx - 16} y1={pointerY} x2={cx + 18} y2={pointerY} stroke={TILE.terracotta} strokeWidth="2" />
+      <Label x={cx + 34} y={scaleTop + 66} anchor="start" size={14} color={TILE.terracotta}>{q(reading, 2, 'N')}</Label>
+      </g>}
+      {/* beaker + water */}
+      {has('beaker') && <g>
+      <rect x={cx - beakerW / 2} y={waterY} width={beakerW} height={beakerBottom - waterY} fill={TILE.turquoiseLight} opacity="0.35" />
+      <rect x={cx - beakerW / 2} y={waterY} width={beakerW} height="2.5" fill={TILE.turquoise} opacity="0.8" />
+      </g>}
+      {/* cube on its thread */}
+      {has('body') && <g>
+      <line x1={cx} y1={scaleTop + 120} x2={cx} y2={cubeTop} stroke={INK} strokeWidth="1.5" />
+      <rect x={cx - side / 2} y={cubeTop} width={side} height={side} rx="3" fill="#a9b6c4" stroke={STEEL_DARK} strokeWidth="1.6" />
+      <rect x={cx - side / 2 + 3} y={cubeTop + 3} width={side - 6} height="4" rx="2" fill="#fff" opacity="0.5" />
+      <Label x={cx} y={cubeTop + side / 2 + 5} size={11}>Al</Label>
+      </g>}
+      {/* water over the submerged part of the cube */}
+      {submergedFrac > 0 && (
+        <rect x={cx - side / 2} y={Math.max(cubeTop, waterY)} width={side} height={cubeBottom - Math.max(cubeTop, waterY)} fill={TILE.turquoiseLight} opacity="0.35" />
+      )}
+      {has('beaker') && <g>
+      <path d={`M${cx - beakerW / 2 - 4} ${beakerTop} V${beakerBottom} H${cx + beakerW / 2 + 4} V${beakerTop}`} fill="none" stroke={TILE.glass} strokeWidth="4" strokeLinejoin="round" />
+      {[0, 1, 2, 3].map(i => <line key={i} x1={cx + beakerW / 2 - 18} y1={beakerBottom - 30 - i * 26} x2={cx + beakerW / 2} y2={beakerBottom - 30 - i * 26} stroke={TILE.glass} strokeWidth="1.5" />)}
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 5. Free fall ───────────────────────── */
+function FreeFall({ value, dropKey, reduce, has }: { value: number; dropKey: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const PX_PER_M = 62
+  const ground = FLOOR - 2
+  const r = 12
+  const fallT = Math.sqrt((2 * value) / g)
+  const [startAt, setStartAt] = useState<number | null>(null)
+  const [now, setNow] = useState(0)
+  useEffect(() => {
+    if (dropKey === 0) return
+    if (reduce) { setStartAt(-1); return }
+    setStartAt(performance.now())
+  }, [dropKey, reduce])
+  // reset to the platform when the height changes
+  useEffect(() => { setStartAt(null) }, [value])
+  useEffect(() => {
+    if (startAt === null || startAt < 0) return
+    let raf = 0
+    const tick = (n: number) => {
+      setNow(n)
+      if ((n - startAt) / 1000 < fallT + 0.05) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [startAt, fallT])
+  const elapsed = startAt === null ? 0 : startAt < 0 ? fallT : Math.min(fallT, Math.max(0, (now - startAt) / 1000))
+  const topY = ground - value * PX_PER_M
+  const y = topY + 0.5 * g * elapsed * elapsed * PX_PER_M
+  const bx = 330
+  const ghosts: number[] = []
+  if (startAt !== null) for (let s = 0.1; s < elapsed; s += 0.1) ghosts.push(topY + 0.5 * g * s * s * PX_PER_M)
+  return (
+    <g>
+      <Floor />
+      {/* height scale */}
+      {has('ruler') && <g>
+      <rect x="150" y={ground - 5 * PX_PER_M - 8} width="40" height={5 * PX_PER_M + 8} rx="4" fill="#fbf2dd" stroke={TILE.goldDeep} />
+      {Array.from({ length: 11 }, (_, i) => (
+        <g key={i}>
+          <line x1="190" y1={ground - i * 0.5 * PX_PER_M} x2={i % 2 === 0 ? 172 : 180} y2={ground - i * 0.5 * PX_PER_M} stroke={INK} strokeWidth={i % 2 === 0 ? 1.5 : 1} />
+          {i % 2 === 0 && <Label x={164} y={ground - i * 0.5 * PX_PER_M + 4} anchor="end" size={11}>{q(i / 2, i % 2 ? 1 : 0, 'm')}</Label>}
+        </g>
+      ))}
+      </g>}
+      {/* release platform */}
+      {has('platform') && <g>
+      <rect x={bx - 70} y={topY + r} width="60" height="6" rx="2" fill={WOOD} />
+      <rect x={bx - 74} y={topY + r - 2} width="6" height="12" rx="2" fill={WOOD_DARK} />
+      {has('ruler') && <line x1="190" y1={topY + r} x2={bx - 74} y2={topY + r} stroke={TILE.terracotta} strokeWidth="1.2" strokeDasharray="4 4" />}
+      </g>}
+      {/* stroboscope trail every 0.1 s */}
+      {has('ball') && <g>
+      {ghosts.map((gy, i) => <circle key={i} cx={bx} cy={gy} r={r} fill={TILE.lapis} opacity="0.13" />)}
+      <circle cx={bx} cy={Math.min(y, ground - r)} r={r} fill={TILE.terracotta} />
+      <circle cx={bx - 4} cy={Math.min(y, ground - r) - 4} r="3.5" fill="#fff" opacity="0.4" />
+      </g>}
+      {/* timer */}
+      {has('stopwatch') && <g>
+      <rect x="440" y="44" width="120" height="48" rx="10" fill={INK} />
+      <text x="500" y="76" textAnchor="middle" fontSize="22" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">
+        {q(elapsed, 2, 's')}
+      </text>
+      </g>}
+    </g>
+  )
+}
+
+/** Elapsed seconds of a run started by `runKey` (0 = not started), capped at `duration`; resets when `resetOn` changes. */
+function useRun(runKey: number, duration: number, reduce: boolean, resetOn: unknown) {
+  const [startAt, setStartAt] = useState<number | null>(null)
+  const [now, setNow] = useState(0)
+  useEffect(() => {
+    if (runKey === 0) return
+    setStartAt(reduce ? -1 : performance.now())
+  }, [runKey, reduce])
+  useEffect(() => { setStartAt(null) }, [resetOn])
+  useEffect(() => {
+    if (startAt === null || startAt < 0) return
+    let raf = 0
+    const tick = (n: number) => {
+      setNow(n)
+      if ((n - startAt) / 1000 < duration + 0.05) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [startAt, duration])
+  const started = startAt !== null
+  const elapsed = startAt === null ? 0 : startAt < 0 ? duration : Math.min(duration, Math.max(0, (now - startAt) / 1000))
+  return { started, elapsed }
+}
+
+function Timer({ x, y, seconds }: { x: number; y: number; seconds: number }) {
+  const q = useQ()
+  return (
+    <g>
+      <rect x={x} y={y} width="120" height="48" rx="10" fill={INK} />
+      <text x={x + 60} y={y + 32} textAnchor="middle" fontSize="22" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">
+        {q(seconds, 2, 's')}
+      </text>
+    </g>
+  )
+}
+
+/* ───────────────────────── 6. Rolling ball on an inclined chute (average speed) ───────────────────────── */
+function Chute({ value, runKey, reduce, has }: { value: number; runKey: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const LEN_M = 1.3
+  const A: [number, number] = [70, 120]
+  const B: [number, number] = [590, 330]
+  const lenPx = Math.hypot(B[0] - A[0], B[1] - A[1])
+  const ux = (B[0] - A[0]) / lenPx
+  const uy = (B[1] - A[1]) / lenPx
+  const pxPerM = lenPx / LEN_M
+  const nx = uy, ny = -ux // normal pointing up-right of the chute
+  const at = (m: number, lift = 0): [number, number] => [A[0] + ux * m * pxPerM + nx * lift, A[1] + uy * m * pxPerM + ny * lift]
+  const r = 11
+  const fallT = Math.sqrt((2 * value) / BALL_ACCEL)
+  const { started, elapsed } = useRun(runKey, fallT, reduce, value)
+  const s = 0.5 * BALL_ACCEL * elapsed * elapsed
+  const [bx, by] = at(Math.min(s, value) + 0.0, r + 3)
+  const ghosts: number[] = []
+  if (started) for (let tt = 0.25; tt < elapsed; tt += 0.25) ghosts.push(0.5 * BALL_ACCEL * tt * tt)
+  const [sx, sy] = at(value, 0)
+  const angle = (Math.atan2(uy, ux) * 180) / Math.PI
+  return (
+    <g>
+      <Floor />
+      {/* support */}
+      {has('supports') && <g>
+      <rect x={A[0] - 14} y={A[1] + 8} width="14" height={FLOOR - A[1] - 8} rx="3" fill={WOOD_DARK} />
+      <rect x={B[0] - 8} y={B[1] + 6} width="12" height={FLOOR - B[1] - 6} rx="3" fill={WOOD_DARK} />
+      </g>}
+      {/* chute */}
+      {has('chute') && <g transform={`rotate(${angle} ${A[0]} ${A[1]})`}>
+        <rect x={A[0]} y={A[1]} width={lenPx} height="12" rx="3" fill={WOOD} />
+        <rect x={A[0]} y={A[1] - 3} width={lenPx} height="4" rx="2" fill={WOOD_DARK} />
+        {Array.from({ length: 14 }, (_, i) => (
+          <g key={i}>
+            <line x1={A[0] + i * 0.1 * pxPerM} y1={A[1] + 2} x2={A[0] + i * 0.1 * pxPerM} y2={A[1] + (i % 2 === 0 ? 12 : 7)} stroke={INK} strokeWidth="1" />
+            {i % 2 === 0 && i > 0 && (
+              <text x={A[0] + i * 0.1 * pxPerM} y={A[1] + 26} textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} fontFamily="Manrope Variable, sans-serif">{q(i / 10, 1, 'm')}</text>
+            )}
+          </g>
+        ))}
+      </g>}
+      {/* stopper at distance s */}
+      {has('stopper') && <g transform={`rotate(${angle} ${sx} ${sy})`}>
+        <rect x={sx} y={sy - 30} width="10" height="30" rx="2" fill={TILE.terracotta} />
+      </g>}
+      {/* stroboscope trail every 0.25 s */}
+      {has('ball') && <g>
+      {ghosts.map((gs, i) => { const [gx, gy] = at(gs, r + 3); return <circle key={i} cx={gx} cy={gy} r={r} fill={TILE.lapis} opacity="0.14" /> })}
+      <circle cx={bx} cy={by} r={r} fill={TILE.lapis} />
+      <circle cx={bx - 4} cy={by - 4} r="3.4" fill="#fff" opacity="0.4" />
+      </g>}
+      {has('stopwatch') && <Timer x={470} y={44} seconds={elapsed} />}
+    </g>
+  )
+}
+
+/* ───────────────────────── 7. Density: electronic scale + measuring cylinder ───────────────────────── */
+function BodyShape({ kind, x, y, color }: { kind: 'cube' | 'cylinder' | 'sphere' | 'bar'; x: number; y: number; color: string }) {
+  // (x, y) = bottom centre
+  if (kind === 'sphere') return <g><circle cx={x} cy={y - 15} r="15" fill={color} /><circle cx={x - 5} cy={y - 20} r="4" fill="#fff" opacity="0.35" /></g>
+  if (kind === 'cylinder') return <g><rect x={x - 10} y={y - 40} width="20" height="40" rx="3" fill={color} /><ellipse cx={x} cy={y - 40} rx="10" ry="3.5" fill="#fff" opacity="0.3" /></g>
+  if (kind === 'bar') return <rect x={x - 10} y={y - 46} width="20" height="46" rx="2" fill={color} opacity="0.85" />
+  return <g><rect x={x - 15} y={y - 30} width="30" height="30" rx="2" fill={color} /><rect x={x - 15} y={y - 30} width="30" height="5" fill="#fff" opacity="0.3" /></g>
+}
+
+function Density({ value, dipped, reduce, has }: { value: number; dipped: boolean; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const body = DENSITY_BODIES[Math.max(0, Math.min(DENSITY_BODIES.length - 1, Math.round(value)))]
+  const d = useSpringValue(dipped ? 1 : 0, reduce, 16, 8)
+  // measuring cylinder: 0..100 ml over 220 px
+  const cylX = 450, cylTop = 110, cylBottom = FLOOR - 10, cylW = 64
+  const pxPerMl = (cylBottom - cylTop - 20) / 100
+  const inCyl = d > 0.98 && has('body')
+  const level = has('water') ? 50 + (inCyl ? body.volume : 0) : 0
+  const waterY = cylBottom - level * pxPerMl
+  // body path: scale pan (180, 300) → arc → cylinder bottom
+  const sx = 180, sy = 300
+  const ex = cylX, ey = cylBottom - 4
+  const px = sx + (ex - sx) * d
+  const py = sy + (ey - sy) * d - Math.sin(Math.PI * d) * 220
+  const reading = d < 0.02 && has('body') ? body.mass : 0
+  return (
+    <g>
+      <Floor />
+      {/* electronic scale */}
+      {has('scale') && <g>
+      <rect x="110" y="304" width="140" height="70" rx="10" fill="#dfe5ec" stroke={STEEL_DARK} strokeWidth="2" />
+      <rect x="120" y="296" width="120" height="10" rx="4" fill={STEEL} />
+      <rect x="128" y="324" width="104" height="34" rx="6" fill={INK} />
+      <text x="180" y="348" textAnchor="middle" fontSize="18" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{q(reading, 1, 'g')}</text>
+      </g>}
+      {/* measuring cylinder */}
+      {has('water') && <g>
+      <rect x={cylX - cylW / 2} y={waterY} width={cylW} height={cylBottom - waterY} fill={TILE.turquoiseLight} opacity="0.35" />
+      <rect x={cylX - cylW / 2} y={waterY} width={cylW} height="2.5" fill={TILE.turquoise} opacity="0.8" />
+      </g>}
+      {has('cylinder') && <g>
+      <path d={`M${cylX - cylW / 2 - 3} ${cylTop} V${cylBottom} H${cylX + cylW / 2 + 3} V${cylTop}`} fill="none" stroke={TILE.glass} strokeWidth="4" strokeLinejoin="round" />
+      <rect x={cylX - cylW / 2 - 18} y={cylBottom} width={cylW + 36} height="8" rx="3" fill={TILE.glass} />
+      {Array.from({ length: 11 }, (_, i) => (
+        <g key={i}>
+          <line x1={cylX + cylW / 2 - 14} y1={cylBottom - i * 10 * pxPerMl} x2={cylX + cylW / 2} y2={cylBottom - i * 10 * pxPerMl} stroke={INK} strokeWidth="1.2" />
+          {i % 2 === 0 && <Label x={cylX + cylW / 2 + 8} y={cylBottom - i * 10 * pxPerMl + 4} anchor="start" size={11}>{i * 10}</Label>}
+        </g>
+      ))}
+      <Label x={cylX + cylW / 2 + 8} y={cylTop - 8} anchor="start" size={12} color={TILE.goldDeep}>{q(0, 0, 'ml').replace('0 ', '')}</Label>
+      </g>}
+      {has('water') && <g>
+      <line x1={cylX - cylW / 2 - 30} y1={waterY} x2={cylX - cylW / 2 - 4} y2={waterY} stroke={TILE.terracotta} strokeWidth="1.6" strokeDasharray="4 3" />
+      <Label x={cylX - cylW / 2 - 34} y={waterY + 5} anchor="end" size={13} color={TILE.terracotta}>{q(level, 1, 'ml')}</Label>
+      </g>}
+      {/* the body */}
+      {has('body') && <BodyShape kind={body.shape} x={px} y={py} color={body.color} />}
+    </g>
+  )
+}
+
+/* ───────────────────────── 8. Mixing hot and cold water (calorimeter) ───────────────────────── */
+const CAL_X = 380
+const PX_PER_G = 0.48
+function Mixing({ value, dipped, reduce, has }: { value: number; dipped: boolean; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const canPour = has('hot') && has('calorimeter')
+  const p = Math.max(0, Math.min(1, useSpringValue(dipped && canPour ? 1 : 0, reduce, 9, 6)))
+  const poured = Math.min(1, p / 0.85) // fraction of the hot water already in the calorimeter
+  const coldM = has('cold') ? MIX_COLD_M : 0
+  const inCal = coldM + value * poured
+  const tMix = coldM > 0 ? (MIX_COLD_M * MIX_COLD_T + value * poured * MIX_HOT_T) / (MIX_COLD_M + value * poured) : poured > 0 ? MIX_HOT_T : MIX_COLD_T
+  // the thermometer lags a little behind the water, like a real one
+  const tShown = useSpringValue(tMix, reduce, 6, 5)
+  const calTop = 196, calBottom = FLOOR - 8, calW = 176
+  const levelY = calBottom - 6 - inCal * PX_PER_G
+  const warm = coldM > 0 ? (tMix - MIX_COLD_T) / (MIX_HOT_T - MIX_COLD_T) : 1
+  // hot-water beaker: from the table (left) up beside the calorimeter, then tilts about its lip
+  const bx0 = 150, by0 = 300, bx1 = CAL_X - 126, by1 = 182
+  const lift = Math.min(1, p / 0.35)
+  const bx = bx0 + (bx1 - bx0) * lift
+  const by = by0 + (by1 - by0) * lift
+  const tilt = p > 0.35 ? Math.min(1, (p - 0.35) / 0.3) * 68 : 0
+  const lip: [number, number] = [bx + 46, by - 132]
+  const hotLeft = value * (1 - poured)
+  const streaming = p > 0.55 && poured < 1
+  const thermoX = CAL_X + 52
+  const tToY = (t: number) => 370 - t * 2.1
+  return (
+    <g>
+      <Floor />
+      {/* little table under the hot beaker */}
+      <rect x={bx0 - 60} y={by0 + 4} width="120" height="10" rx="3" fill={WOOD} />
+      <rect x={bx0 - 50} y={by0 + 14} width="10" height={FLOOR - by0 - 14} fill={WOOD_DARK} />
+      <rect x={bx0 + 40} y={by0 + 14} width="10" height={FLOOR - by0 - 14} fill={WOOD_DARK} />
+      {/* calorimeter: outer + inner vessel */}
+      {has('calorimeter') && <g>
+        <rect x={CAL_X - calW / 2 - 12} y={calTop - 8} width={calW + 24} height={calBottom - calTop + 16} rx="12" fill="#d9dee5" stroke={STEEL_DARK} strokeWidth="2" />
+        <rect x={CAL_X - calW / 2} y={calTop} width={calW} height={calBottom - calTop} rx="6" fill="#fbfcfd" stroke={STEEL} strokeWidth="2" />
+      </g>}
+      {has('calorimeter') && inCal > 0 && <g>
+        <rect x={CAL_X - calW / 2 + 2} y={levelY} width={calW - 4} height={calBottom - 2 - levelY} rx="4" fill={TILE.turquoiseLight} opacity={0.4 - 0.3 * warm} />
+        {/* warmer water: an orange tint that grows with the temperature */}
+        <rect x={CAL_X - calW / 2 + 2} y={levelY} width={calW - 4} height={calBottom - 2 - levelY} rx="4" fill="rgb(238 130 90)" opacity={0.5 * warm} />
+        <rect x={CAL_X - calW / 2 + 2} y={levelY} width={calW - 4} height="2.5" fill={TILE.turquoise} opacity="0.8" />
+      </g>}
+      {/* pouring stream */}
+      {streaming && <path d={`M${lip[0] + 4} ${lip[1] + 2} Q${lip[0] + 26} ${lip[1] + 10} ${lip[0] + 30} ${levelY}`} fill="none" stroke="rgb(238 130 90)" strokeWidth="6" strokeLinecap="round" opacity="0.65" />}
+      {/* hot water beaker */}
+      {has('hot') && (
+        <g transform={`translate(${bx} ${by}) rotate(${tilt} 46 -132)`}>
+          <rect x="-44" y={-6 - hotLeft * PX_PER_G} width="88" height={hotLeft * PX_PER_G} fill="rgb(238 130 90)" opacity="0.55" />
+          <path d="M-46 -132 V0 H46 V-132" fill="none" stroke={TILE.glass} strokeWidth="4" strokeLinejoin="round" />
+          <path d="M46 -132 l8 -6" stroke={TILE.glass} strokeWidth="4" strokeLinecap="round" />
+          <Label x="0" y="-40" size={13} color={TILE.terracotta}>{q(MIX_HOT_T, 0, 'C')}</Label>
+          <Label x="0" y="-22" size={12}>{q(value, 0, 'g')}</Label>
+        </g>
+      )}
+      {has('cold') && has('calorimeter') && poured === 0 && <Label x={CAL_X - 18} y={levelY + 26} size={12} color={TILE.lapis}>{`${q(MIX_COLD_M, 0, 'g')} · ${q(MIX_COLD_T, 0, 'C')}`}</Label>}
+      {/* thermometer */}
+      {has('thermometer') && <g>
+        <rect x={thermoX - 7} y="132" width="14" height="250" rx="7" fill="#fbfcfd" stroke={STEEL_DARK} strokeWidth="1.6" />
+        <circle cx={thermoX} cy="376" r="10" fill={TILE.terracotta} />
+        <rect x={thermoX - 3} y={tToY(tShown)} width="6" height={376 - tToY(tShown)} fill={TILE.terracotta} />
+        {[0, 20, 40, 60, 80, 100].map(tt => (
+          <g key={tt}>
+            <line x1={thermoX + 7} y1={tToY(tt)} x2={thermoX + 14} y2={tToY(tt)} stroke={INK} strokeWidth="1.2" />
+            <Label x={thermoX + 18} y={tToY(tt) + 4} anchor="start" size={10}>{tt}</Label>
+          </g>
+        ))}
+        <rect x={thermoX + 40} y="40" width="132" height="48" rx="10" fill={INK} />
+        <text x={thermoX + 106} y="72" textAnchor="middle" fontSize="22" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{q(tShown, 1, 'C')}</text>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 9. Plane mirror ───────────────────────── */
+function Mirror({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const a = useSpringValue(value, reduce, 40, 9)
+  const cx = 320, cy = 300, r = 200
+  const rad = (a * Math.PI) / 180
+  const src: [number, number] = [cx - r * Math.sin(rad), cy - r * Math.cos(rad)]
+  const out: [number, number] = [cx + r * Math.sin(rad), cy - r * Math.cos(rad)]
+  const through: [number, number] = [cx + 90 * Math.sin(rad), cy + 90 * Math.cos(rad)]
+  const lit = has('laser')
+  const arc = (from: number, to: number, rr: number) => {
+    const p1 = [cx + rr * Math.sin(from), cy - rr * Math.cos(from)], p2 = [cx + rr * Math.sin(to), cy - rr * Math.cos(to)]
+    return `M${p1[0]} ${p1[1]} A${rr} ${rr} 0 0 ${to > from ? 1 : 0} ${p2[0]} ${p2[1]}`
+  }
+  return (
+    <g>
+      <rect x="40" y="20" width="560" height="372" rx="18" fill="#fffaf0" stroke="#e5d7bb" />
+      {/* protractor disc */}
+      {has('protractor') && <g>
+        <path d={`M${cx - r - 14} ${cy} A${r + 14} ${r + 14} 0 0 1 ${cx + r + 14} ${cy} Z`} fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1.6" />
+        {Array.from({ length: 19 }, (_, i) => {
+          const t = ((i * 10 - 90) * Math.PI) / 180
+          return (
+            <g key={i}>
+              <line x1={cx + (r + 14) * Math.sin(t)} y1={cy - (r + 14) * Math.cos(t)} x2={cx + (r + 2) * Math.sin(t)} y2={cy - (r + 2) * Math.cos(t)} stroke={INK} strokeWidth="1.2" />
+              {i % 3 === 0 && <Label x={cx + (r - 14) * Math.sin(t)} y={cy - (r - 14) * Math.cos(t) + 4} size={10} color={TILE.goldDeep}>{Math.abs(i * 10 - 90)}</Label>}
+            </g>
+          )
+        })}
+        {/* normal */}
+        <line x1={cx} y1={cy} x2={cx} y2={cy - r - 14} stroke={TILE.lapis} strokeWidth="1.4" strokeDasharray="6 5" />
+      </g>}
+      {/* mirror */}
+      {has('mirror') && <g>
+        <rect x={cx - 190} y={cy} width="380" height="10" fill="#cfe3ee" stroke={STEEL_DARK} strokeWidth="1.6" />
+        {Array.from({ length: 24 }, (_, i) => <line key={i} x1={cx - 186 + i * 16} y1={cy + 10} x2={cx - 196 + i * 16} y2={cy + 22} stroke={STEEL_DARK} strokeWidth="1.2" />)}
+      </g>}
+      {/* rays */}
+      {lit && <g>
+        <line x1={src[0]} y1={src[1]} x2={cx} y2={cy} stroke="#e0362b" strokeWidth="3" />
+        <path d={`M${(src[0] + cx) / 2} ${(src[1] + cy) / 2} l${-10 * Math.sin(rad) - 6 * Math.cos(rad)} ${-10 * Math.cos(rad) + 6 * Math.sin(rad)} M${(src[0] + cx) / 2} ${(src[1] + cy) / 2} l${-10 * Math.sin(rad) + 6 * Math.cos(rad)} ${-10 * Math.cos(rad) - 6 * Math.sin(rad)}`} stroke="#e0362b" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+        {has('mirror')
+          ? <line x1={cx} y1={cy} x2={out[0]} y2={out[1]} stroke="#e0362b" strokeWidth="3" />
+          : <line x1={cx} y1={cy} x2={through[0]} y2={through[1]} stroke="#e0362b" strokeWidth="3" strokeDasharray="6 5" opacity="0.6" />}
+        {has('protractor') && <path d={arc(-rad, 0, 58)} fill="none" stroke={TILE.lapis} strokeWidth="2" />}
+        {has('protractor') && <Label x={cx - 70 * Math.sin(rad / 2)} y={cy - 70 * Math.cos(rad / 2) + 5} size={14} color={TILE.lapis}>α</Label>}
+        {has('protractor') && has('mirror') && <path d={arc(0, rad, 70)} fill="none" stroke={TILE.terracotta} strokeWidth="2" />}
+        {has('protractor') && has('mirror') && <Label x={cx + 84 * Math.sin(rad / 2)} y={cy - 84 * Math.cos(rad / 2) + 5} size={14} color={TILE.terracotta}>β</Label>}
+      </g>}
+      {/* light source on the rim, aimed at the centre */}
+      {lit && (
+        <g transform={`translate(${src[0]} ${src[1]}) rotate(${90 - a})`}>
+          <rect x="-34" y="-9" width="34" height="18" rx="4" fill={INK} />
+          <rect x="-6" y="-6" width="6" height="12" rx="2" fill="#e0362b" />
+        </g>
+      )}
+      {lit && has('protractor') && (
+        <g>
+          <rect x="470" y="44" width="110" height="62" rx="10" fill={INK} />
+          <text x="525" y="70" textAnchor="middle" fontSize="16" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{`α = ${q(a, 0, 'deg').replace(' ', '')}`}</text>
+          <text x="525" y="94" textAnchor="middle" fontSize="16" fontWeight="700" fill="#f2b8a0" fontFamily="ui-monospace, monospace">{has('mirror') ? `β = ${q(a, 0, 'deg').replace(' ', '')}` : 'β = —'}</text>
+        </g>
+      )}
+    </g>
+  )
+}
+
+/* ───────────────────────── Assembly slots ───────────────────────── */
+export interface SlotRect { x: number; y: number; w: number; h: number }
+
+/** Where each apparatus part goes on the stage (SVG units, 640 × 420). */
+export function partSlots(sim: PhysicsSimId, value: number): Record<string, SlotRect> {
+  switch (sim) {
+    case 'pendulum': {
+      const Lpx = value * 230
+      return { stand: { x: 140, y: 36, w: 136, h: FLOOR - 30 }, bob: { x: 352, y: 58 + Lpx - 28, w: 56, h: 56 } }
+    }
+    case 'spring': {
+      const stretch = ((value / 1000) * g / SPRING_K) * 100 * 14
+      return {
+        stand: { x: 124, y: 40, w: 136, h: FLOOR - 34 },
+        spring: { x: 296, y: 60, w: 48, h: 114 },
+        weight: { x: 320 - 48, y: 172 + stretch + 4, w: 96, h: 30 + value / 9 },
+        ruler: { x: 412, y: 160, w: 60, h: 20 * 14 - 30 },
+      }
+    }
+    case 'ohm':
+    case 'rheostat':
+      return {
+        battery: { x: 82, y: 208, w: 76, h: 74 },
+        [sim === 'rheostat' ? 'rheostat' : 'resistor']: { x: 258, y: 104, w: 124, h: 64 },
+        voltmeter: { x: 280, y: 32, w: 80, h: 80 },
+        ammeter: { x: 472, y: 197, w: 96, h: 96 },
+        key: { x: 284, y: 316, w: 72, h: 40 },
+      }
+    case 'archimedes': {
+      const side = 13 * Math.cbrt(value)
+      return {
+        stand: { x: 116, y: 28, w: 120, h: FLOOR - 22 },
+        dynamometer: { x: 292, y: 42, w: 56, h: 124 },
+        body: { x: 320 - side / 2 - 8, y: 160, w: side + 16, h: side + 16 },
+        beaker: { x: 218, y: 232, w: 204, h: FLOOR - 228 },
+      }
+    }
+    case 'freefall': {
+      const topY = FLOOR - 2 - value * 62
+      return {
+        ruler: { x: 140, y: FLOOR - 2 - 5 * 62 - 14, w: 60, h: 5 * 62 + 18 },
+        platform: { x: 248, y: topY + 4, w: 80, h: 26 },
+        ball: { x: 312, y: topY - 18, w: 36, h: 36 },
+        stopwatch: { x: 434, y: 38, w: 132, h: 60 },
+      }
+    }
+    case 'chute': {
+      const A = [70, 120], B = [590, 330]
+      const len = Math.hypot(B[0] - A[0], B[1] - A[1])
+      const ux = (B[0] - A[0]) / len, uy = (B[1] - A[1]) / len
+      const px = len / 1.3
+      const sx = A[0] + ux * value * px, sy = A[1] + uy * value * px
+      return {
+        supports: { x: 50, y: 126, w: 36, h: FLOOR - 122 },
+        chute: { x: 96, y: 150, w: 470, h: 120 },
+        ball: { x: A[0] + 6, y: A[1] - 32, w: 36, h: 36 },
+        stopper: { x: sx - 14, y: sy - 40, w: 34, h: 44 },
+        stopwatch: { x: 464, y: 38, w: 132, h: 60 },
+      }
+    }
+    case 'mixing':
+      return {
+        calorimeter: { x: CAL_X - 102, y: 184, w: 204, h: FLOOR - 176 },
+        cold: { x: CAL_X - 80, y: 320, w: 120, h: 56 },
+        hot: { x: 98, y: 162, w: 104, h: 144 },
+        thermometer: { x: CAL_X + 36, y: 124, w: 40, h: 266 },
+      }
+    case 'lamp':
+      return {
+        battery: { x: 82, y: 208, w: 76, h: 74 },
+        rheostat: { x: 258, y: 104, w: 124, h: 64 },
+        lamp: { x: 402, y: 306, w: 66, h: 62 },
+        ammeter: { x: 472, y: 197, w: 96, h: 96 },
+        key: { x: 284, y: 316, w: 72, h: 40 },
+      }
+    case 'mirror': {
+      const rad = (value * Math.PI) / 180
+      return {
+        protractor: { x: 104, y: 84, w: 432, h: 212 },
+        mirror: { x: 124, y: 296, w: 392, h: 32 },
+        laser: { x: 320 - 200 * Math.sin(rad) - 26, y: 300 - 200 * Math.cos(rad) - 26, w: 52, h: 52 },
+      }
+    }
+    case 'density':
+      return {
+        scale: { x: 104, y: 290, w: 152, h: 90 },
+        body: { x: 152, y: 246, w: 56, h: 52 },
+        cylinder: { x: 404, y: 100, w: 92, h: FLOOR - 92 },
+        water: { x: 416, y: 250, w: 68, h: 120 },
+      }
+  }
+}
+
+function Slots({ slots, open, hint, onSlot }: { slots: Record<string, SlotRect>; open: string[]; hint?: string; onSlot?: (id: string) => void }) {
+  return (
+    <g>
+      {open.map(id => {
+        const s = slots[id]
+        if (!s) return null
+        const hot = hint === id
+        return (
+          <g key={id} data-slot={id} onClick={() => onSlot?.(id)} style={{ cursor: onSlot ? 'pointer' : undefined }}>
+            {/* generous invisible hit area for drops */}
+            <rect x={s.x - 14} y={s.y - 14} width={s.w + 28} height={s.h + 28} fill="transparent" />
+            <rect
+              x={s.x} y={s.y} width={s.w} height={s.h} rx="10"
+              fill={hot ? 'rgb(42 169 163 / 0.16)' : 'rgb(29 78 137 / 0.05)'}
+              stroke={hot ? TILE.turquoiseDeep : TILE.lapis} strokeWidth={hot ? 2.4 : 1.6} strokeDasharray="7 6"
+              opacity={hot ? 1 : 0.7}
+            >
+              {!hot && <animate attributeName="stroke-dashoffset" from="0" to="26" dur="1.6s" repeatCount="indefinite" />}
+            </rect>
+            <text x={s.x + s.w / 2} y={s.y + s.h / 2 + 8} textAnchor="middle" fontSize="24" fontWeight="800" fill={TILE.lapis} opacity="0.35" fontFamily="Manrope Variable, sans-serif">+</text>
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
+export interface PhysicsStageProps {
+  sim: PhysicsSimId
+  value: number
+  /** Archimedes / density: body lowered into the water. */
+  dipped?: boolean
+  /** Free fall / chute: increments on every run. */
+  dropKey?: number
+  label: string
+  /** Parts already on the bench; undefined = everything is set up. */
+  placed?: ReadonlySet<string>
+  /** Empty places to show (parts still missing whose prerequisites are on the bench). */
+  openSlots?: string[]
+  /** Slot to highlight (the part being carried). */
+  hintSlot?: string
+  onSlot?: (id: string) => void
+}
+
+export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, placed, openSlots = [], hintSlot, onSlot }: PhysicsStageProps) {
+  const reduce = useReducedMotion() ?? false
+  const has: Has = id => !placed || placed.has(id)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full max-h-full select-none">
+      {sim === 'pendulum' && <Pendulum value={value} reduce={reduce} has={has} />}
+      {sim === 'spring' && <Spring value={value} reduce={reduce} has={has} />}
+      {sim === 'ohm' && <Ohm value={value} reduce={reduce} has={has} />}
+      {sim === 'rheostat' && <Ohm value={value} rheostat reduce={reduce} has={has} />}
+      {sim === 'archimedes' && <Archimedes value={value} dipped={dipped} reduce={reduce} has={has} />}
+      {sim === 'freefall' && <FreeFall value={value} dropKey={dropKey} reduce={reduce} has={has} />}
+      {sim === 'chute' && <Chute value={value} runKey={dropKey} reduce={reduce} has={has} />}
+      {sim === 'density' && <Density value={value} dipped={dipped} reduce={reduce} has={has} />}
+      {sim === 'mixing' && <Mixing value={value} dipped={dipped} reduce={reduce} has={has} />}
+      {sim === 'lamp' && <LampCircuit value={value} reduce={reduce} has={has} />}
+      {sim === 'mirror' && <Mirror value={value} reduce={reduce} has={has} />}
+      {openSlots.length > 0 && <Slots slots={partSlots(sim, value)} open={openSlots} hint={hintSlot} onSlot={onSlot} />}
+    </svg>
+  )
+}

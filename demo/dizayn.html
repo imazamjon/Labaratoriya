@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suv laboratoriyasi · 360° tajriba</title>
+<link rel="icon" type="image/svg+xml" href="suv-logo.svg">
+<link rel="stylesheet" href="laboratoriya.css">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="kolba3d.js"></script>
+<script defer src="laboratoriya.js"></script>
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="#top"><img src="suv-logo.svg" alt="" width="42" height="42"><strong>Suv laboratoriyasi</strong></a><nav aria-label="Sahifa bo‘limlari"><a href="#tajriba">Tajriba</a><a href="#harorat">Harorat</a><a href="#natija">Natija</a></nav></div></div>
+<main id="top">
+<header class="page-header"><div><span class="eyebrow">Virtual kimyo laboratoriyasi</span><h1>Suv qanday hosil bo‘ladi?</h1><p>Tajriba xonasini aylanib ko‘ring va suv hosil bo‘lishini kuzating.</p></div><span class="equation">2H₂ + O₂ → 2H₂O</span></header>
+<div class="layout">
+<section id="tajriba" class="card scene" aria-label="360 darajali 3D laboratoriya">
+<div class="scene-head"><strong>Tajriba xonasi</strong><div class="head-right"><button id="ppe-badge" type="button" title="Himoya vositalari"><i data-for="goggles">🥽</i><i data-for="coat">🥼</i><i data-for="gloves">🧤</i></button><button id="sound" type="button" aria-pressed="true" title="Ovozni o‘chirish/yoqish">🔊</button><span id="camera-angle">360° · 20°</span></div></div>
+<div class="controls"><button id="four-tab" aria-pressed="true">Kolba · 4D</button><button id="photo-tab" aria-pressed="false">Kolba · yaqin plan</button><button id="flat" aria-pressed="false">2D sxema</button><button id="spatial" aria-pressed="false">360° xona</button></div>
+<div class="viewport"><div id="scheme"></div>
+<div id="photo-scene" aria-label="Laboratoriya stolidagi shaffof kolba"><div class="photo-frame"><img src="kolba.png" alt="Derazadan tushgan tabiiy yorug‘likda laboratoriya stolidagi shisha kolba"><div class="vessel"><button id="tap-flask" aria-label="Kolbani sekin turtish" title="Kolbani sekin turtish"><img src="kolba.png" alt=""></button><div id="photo-fog"></div><button id="water-hit" type="button" aria-label="Kolba ichidagi suvni bosish: miqdor va harorat"></button><div id="photo-flame"></div><div id="photo-water"></div><div id="photo-drops"></div><div id="photo-atoms" hidden></div></div><div class="hint" id="hint-tap" style="left:31%;top:30%"><i></i>Kolbaga urib ko‘ring</div><div class="hint" id="hint-water" style="left:50%;top:83%"><i></i>Suvni bosing</div><div id="glass-chip"></div></div></div>
+<canvas id="lab" tabindex="0" aria-label="3D laboratoriya. Yo‘nalish tugmalari bilan kamerani aylantiring. Plyus va minus bilan masshtabni o‘zgartiring."></canvas>
+<div class="view-tools" aria-label="Kamera boshqaruvi">
+<button id="gas-layer" aria-pressed="true">Gaz molekulalari</button>
+<button id="look" type="button" aria-pressed="false">Atrofga qarash</button>
+<button id="zoom-in" type="button" aria-label="Yaqinlashtirish">+</button>
+<button id="zoom-out" type="button" aria-label="Uzoqlashtirish">−</button>
+<button id="reset-camera" type="button">Kamerani tiklash</button>
+</div>
+<span id="spark-target" hidden>◎</span>
+<button id="spark" hidden title="Belgini kolbaga sudrang yoki bosing">ϟ Virtual uchqun</button>
+<span id="gas-key" class="tip" style="bottom:auto;top:52px">Och ko‘k · H (vodorod)　 Qizil · O (kislorod)</span>
+<span class="tip" id="camera-tip">Sahnani tortib aylantiring · G‘ildirak bilan yaqinlashing</span>
+<div id="flash"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="info-card" hidden role="dialog" aria-label="Kolba ichidagi ma’lumot">
+ <div class="info-head"><strong>💧 Kolba ichida</strong><button id="info-close" type="button" aria-label="Yopish">×</button></div>
+ <span id="info-state" class="pill"></span>
+ <div class="info-body">
+  <figure><div class="tube"><i id="tube-fill"></i></div><figcaption>Suv<br>0–0.15 mL</figcaption></figure>
+  <figure><div class="thermo"><i id="thermo-fill"></i></div><figcaption>Harorat</figcaption></figure>
+  <dl id="info-list"></dl>
+ </div>
+ <p id="info-compare"></p>
+</div>
+<div id="entry" role="dialog" aria-modal="true" aria-labelledby="entry-title"><div class="entry-box">
+ <span class="eyebrow">Laboratoriya eshigi</span>
+ <h2 id="entry-title">Siz laboratoriyaga kirdingiz</h2>
+ <p>Stol ustida 250 mL lik shisha kolba turibdi. Ichida 2 hajm vodorod va 1 hajm kislorod aralashmasi bor. Bu portlovchi “qaldiroq gaz”. Ishni boshlashdan oldin himoya vositalarini kiying.</p>
+ <div class="gear">
+  <button type="button" data-gear="goggles" aria-pressed="false"><b>🥽</b><strong>Himoya ko‘zoynagi</strong><span>Ko‘zni shisha siniqlari va uchqundan saqlaydi</span></button>
+  <button type="button" data-gear="coat" aria-pressed="false"><b>🥼</b><strong>Laboratoriya xalati</strong><span>Teri va kiyimni issiqlikdan himoya qiladi</span></button>
+  <button type="button" data-gear="gloves" aria-pressed="false"><b>🧤</b><strong>Qo‘lqop</strong><span>Issiq shisha va kimyoviy moddadan saqlaydi</span></button>
+ </div>
+ <button id="enter" type="button" class="primary" disabled>Yana 3 ta vosita kiying</button>
+ <p id="entry-msg"></p>
+</div></div>
+</div>
+<div id="safety-banner" class="safety-banner mid" role="status"><b id="banner-level">O‘rta xavf</b><span id="banner-text"></span></div>
+<p id="observation" style="padding:8px 14px"></p>
+<div class="controls">
+<button id="play" class="primary" type="button">▶ Reaksiyani boshlash</button>
+<button id="restart" type="button">↺ Qayta boshlash</button>
+<button id="inside-btn" type="button">💧 Kolba ichida</button>
+<label for="speed">Tezlik <select id="speed"><option value=".5">0,5×</option><option selected value="1">1×</option><option value="2">2×</option></select></label>
+</div>
+<div class="playback"><label class="timeline-label" for="timeline">Tajriba vaqti <output id="elapsed">0 / 24 s</output></label>
+<input id="timeline" type="range" min="0" max="24" step="0.1" value="0">
+<div class="steps" aria-label="Tajriba bosqichlari">
+<button type="button" data-time="0" aria-current="step"><strong>1 · Tayyorlanish</strong><span>H₂ va O₂ kamerada</span></button>
+<button type="button" data-time="4"><strong>2 · Reaksiya va qizish</strong><span>Bog‘lar qayta tuziladi</span></button>
+<button type="button" data-time="10"><strong>3 · Sovish</strong><span>Harorat pasayadi</span></button>
+<button type="button" data-time="21"><strong>4 · Natija</strong><span>2 ta suv molekulasi</span></button>
+</div>
+</div>
+</section>
+<aside>
+<section class="card safety"><div class="monitor-head"><h2>⚠ Ehtiyot choralari</h2><span id="danger" class="danger mid">O‘rta xavf</span></div><p id="safety-step" class="safety-step">1-bosqich · Tayyorlanish</p><ul id="safety-list"></ul></section>
+<section class="card"><h2>Atomlar qanday birlashadi?</h2><div class="tabs"><button id="diagram-tab" aria-pressed="true">Diagramma</button><button id="text-tab" aria-pressed="false">Izoh</button></div><div id="atom-panel"></div></section>
+<section id="harorat" class="card monitor"><div class="monitor-head"><h2>Harorat</h2><span id="phase" role="status">Tayyor</span></div>
+<div class="thermometers"><div>Kolba ichidagi gaz<strong><output id="temperature">22.0</output> °C</strong></div><div>Shisha devori<strong><output id="wall-temperature">22.0</output> °C</strong></div></div>
+<p id="phase-description">Kamerada vodorod va kislorod molekulalari mavjud.</p>
+<canvas id="graph" role="img" aria-label="Model haroratining vaqt bo‘yicha grafigi"></canvas>
+<p class="note">Yashil — gaz (chap shkala, 0–3000 °C), sariq — shisha (o‘ng shkala, 0–60 °C). Qiymatlar 250 mL kolba uchun hisoblangan.</p>
+</section>
+<section id="natija" class="card result"><h2>Reaksiya natijasi</h2><dl><div><dt>Vodorod</dt><dd id="hydrogen">2 H₂</dd></div><div><dt>Kislorod</dt><dd id="oxygen">1 O₂</dd></div><div><dt>Suv</dt><dd id="water">0 H₂O</dd></div></dl><p id="result-note">Suv hosil bo‘lganda hisoblagich yangilanadi.</p></section>
+</aside>
+</div>
+</main>
+</body>
+</html>

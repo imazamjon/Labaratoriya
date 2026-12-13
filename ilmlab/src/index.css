@@ -1,0 +1,163 @@
+/* Design agent owns this file: Tailwind v4 theme tokens + global styles.
+   Token NAMES below are a contract (others use them as Tailwind classes: bg-surface, text-ink, border-line, bg-brand …).
+   The design agent may change VALUES and add tokens, but must not rename/remove these.
+   Full documentation: docs/design-system.md */
+@import "tailwindcss";
+
+/* ───────── Fonts (bundled offline, latin + cyrillic subsets only to keep dist/index.html small) ─────────
+   Inter  — body/UI text. Manrope — display headings. Both cover Uzbek Latin (o‘ g‘ ʼ) and Russian Cyrillic.
+   Subscript digits (₂ ₄) fall back to the system font, which has them. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@theme {
+  /* ── Contract tokens (names frozen) ── */
+  --color-ink: #14212d;          /* main text — 15.9:1 on white */
+  --color-ink-soft: #4d5a67;     /* secondary text — 6.9:1 on white, 6.2:1 on canvas */
+  --color-surface: #ffffff;      /* cards, panels */
+  --color-canvas: #f5f1e8;       /* page background (warm ivory, “koshin” ground) */
+  --color-line: #e4ded2;         /* hairline borders (warm) */
+  --color-brand: #1d4e89;        /* lapis / Samarqand ko‘ki — primary actions — 8.4:1 on white */
+  --color-brand-soft: #e7eef8;   /* brand tint backgrounds */
+  --color-accent: #137c79;       /* firuza (turquoise), text-safe — 5.0:1 on white */
+  --color-gold: #9a6a1d;         /* oltin naqsh, text-safe antique gold — 4.7:1 on white */
+  --color-danger: #b8382a;       /* 5.8:1 on white */
+  --color-warn: #b45309;         /* 5.0:1 on white */
+  --color-ok: #23773f;           /* 5.3:1 on white */
+  --color-bench: #fbfbfa;        /* lab stage background (clean, no ornament) */
+  --font-sans: "Inter Variable", "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius-card: 16px;
+
+  /* ── Extended palette (added by design) ── */
+  --color-ink-faint: #7b8692;        /* placeholders, disabled, meta — large text only (3.7:1) */
+  --color-surface-2: #fbf9f4;        /* recessed ivory surface inside cards */
+  --color-line-strong: #cfc6b5;      /* stronger borders, dividers on canvas */
+  --color-brand-strong: #163d6c;     /* primary hover/pressed */
+  --color-brand-deep: #0e2a4d;       /* night-lapis for dark accents */
+  --color-accent-bright: #2aa9a3;    /* decoration only (not for text) */
+  --color-accent-soft: #e1f2f0;
+  --color-gold-bright: #d0a24a;      /* ornament gold (not for text) */
+  --color-gold-soft: #f7eedb;
+  --color-terracotta: #a94a28;       /* g‘isht / terracotta — 5.4:1 on white */
+  --color-terracotta-soft: #f8e7dd;
+  --color-danger-soft: #fbe9e6;
+  --color-warn-soft: #fdf0dc;
+  --color-ok-soft: #e3f2e7;
+  --color-chip: #eef0f2;             /* formula chip background */
+
+  --font-display: "Manrope Variable", "Inter Variable", system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(20 33 45 / 0.04), 0 6px 18px -8px rgb(20 33 45 / 0.10);
+  --shadow-raised: 0 2px 4px rgb(20 33 45 / 0.05), 0 16px 36px -12px rgb(20 33 45 / 0.20);
+  --shadow-pop: 0 14px 44px -10px rgb(14 42 77 / 0.30), 0 2px 8px rgb(14 42 77 / 0.08);
+  --shadow-focus: 0 0 0 3px rgb(29 78 137 / 0.28);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: zu-shimmer 1.6s linear infinite;
+  --animate-fade-up: zu-fade-up 0.5s var(--ease-soft) both;
+  --animate-spin-slow: zu-spin-slow 240s linear infinite;  /* big ornament rosettes; off under reduced motion */
+
+  @keyframes zu-spin-slow {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes zu-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes zu-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ───────── Globals ───────── */
+@layer base {
+  :root { color-scheme: light; }
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05", "cv08", "ss03";  /* Inter: l with tail, I with serifs (Cl ≠ CI in formulas), round quotes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+  ::selection { background: var(--color-brand-soft); color: var(--color-brand-strong); }
+
+  /* Visible focus for every focusable element (components may refine it). */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  /* Subtle scrollbars for panels */
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+}
+
+/* Skeleton shimmer */
+.zu-skeleton {
+  background: linear-gradient(90deg, rgb(20 33 45 / 0.06) 0%, rgb(20 33 45 / 0.11) 40%, rgb(20 33 45 / 0.06) 80%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Toast countdown bar */
+@keyframes zu-toast-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* Respect reduced motion everywhere (framer-motion components also check useReducedMotion). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin-slow { animation: none !important; }
+}
