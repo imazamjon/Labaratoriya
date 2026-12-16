@@ -6,6 +6,7 @@ import { LANGS, LANG_NAMES, useLang, useT } from '../i18n'
 import { cn, focusRing } from './cn'
 import { Logo } from './Logo'
 import { Segmented } from './Tabs'
+import { AccountMenu, CenterChip } from '../account/HeaderSlots'
 
 /* ───────────────────────── LangSwitch ───────────────────────── */
 export interface LangSwitchProps {
@@ -113,6 +114,7 @@ export function AppHeader({ breadcrumb, crumbs, right, children, sticky = true, 
           <span className="hidden sm:inline"><Logo size={30} /></span>
           <span className="sm:hidden"><Logo size={30} variant="mark" /></span>
         </Link>
+        <CenterChip />
         {crumbNode && (
           <>
             <span aria-hidden="true" className="hidden h-6 w-px bg-line sm:block" />
@@ -124,6 +126,7 @@ export function AppHeader({ breadcrumb, crumbs, right, children, sticky = true, 
           {right}
           {children}
           {showLang && <LangSwitch />}
+          <AccountMenu />
         </div>
       </div>
     </header>

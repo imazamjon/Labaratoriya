@@ -4,6 +4,9 @@
  * other agents depend on these names. Record every addition in docs/progress.md.
  */
 import type { ComponentType } from 'react'
+import type { Grade8LessonId, Grade8ReactionId, Grade8SubstanceId } from './grade8'
+import type { Grade9LessonId, Grade9ReactionId, Grade9SubstanceId } from './grade9'
+import type { DemoLessonId, DemoReactionId, DemoSubstanceId } from './demos'
 
 // ───────────────────────── i18n ─────────────────────────
 export type Lang = 'uz' | 'ru' | 'en'
@@ -11,7 +14,8 @@ export type Lang = 'uz' | 'ru' | 'en'
 export interface LocalizedText { uz: string; ru: string; en: string }
 
 // ───────────────────────── Substances ─────────────────────────
-export type SubstanceId =
+/** Substances of the original (grade-7) course. Grade 8/9 and demo substances live in ./grade8, ./grade9, ./demos. */
+export type CoreSubstanceId =
   | 'water' | 'h2' | 'o2' | 'air' | 'steam'
   | 'hcl' | 'naoh' | 'nacl'
   | 'cuso4' | 'cuoh2' | 'cuo' | 'na2so4'
@@ -21,6 +25,7 @@ export type SubstanceId =
   | 'na2co3' | 'co2' | 'agno3' | 'agcl' | 'nano3' | 'sand' | 'red-cabbage' | 'cu2oh2co3'
   // (added by content, grade-7 practicals: oxygen, hydrogen, oxides)
   | 'h2o2' | 'mno2' | 'zn' | 'zncl2' | 'cu' | 'cucl2'
+export type SubstanceId = CoreSubstanceId | Grade8SubstanceId | Grade9SubstanceId | DemoSubstanceId
 
 export type Hazard = 'flammable' | 'explosive' | 'corrosive' | 'toxic' | 'oxidizer' | 'irritant' | 'hot'
 export type MatterState = 'solid' | 'liquid' | 'gas' | 'aqueous'
@@ -43,7 +48,7 @@ export interface SubstanceDef {
   acidBase?: { kind: 'acid' | 'base'; n: number }
 }
 
-export type ReactionId =
+export type CoreReactionId =
   | 'h2-o2-combustion'
   | 'hcl-naoh-neutralization'
   | 'cuso4-naoh-precipitation'
@@ -55,6 +60,7 @@ export type ReactionId =
   | 'cuso4-na2co3-precipitation'
   // (added by content, grade-7 practicals)
   | 'h2o2-decomposition' | 'o2-splint-flare' | 'zn-hcl-gas' | 'h2-air-pop' | 'cu-oxidation' | 'cuo-hcl'
+export type ReactionId = CoreReactionId | Grade8ReactionId | Grade9ReactionId | DemoReactionId
 
 export interface ReactionDef {
   id: ReactionId
@@ -171,13 +177,14 @@ export interface EquipmentDef {
 }
 
 // ───────────────────────── Lessons ─────────────────────────
-export type LessonId = 'safety-and-tools' | 'heating-water' | 'indicators' | 'precipitation' | 'water-synthesis' | 'table-salt' | 'beet-sugar' | 'potassium-sulfate' | 'rubber' | 'starch-paste'
+export type CoreLessonId = 'safety-and-tools' | 'heating-water' | 'indicators' | 'precipitation' | 'water-synthesis' | 'table-salt' | 'beet-sugar' | 'potassium-sulfate' | 'rubber' | 'starch-paste'
   // (added by content) introductory lab works 1–10 and the practical test
   | 'intro-equipment' | 'spirit-lamp-flame' | 'physical-properties' | 'separating-mixtures' | 'evaporating-salt'
   | 'physical-chemical-changes' | 'reaction-signs' | 'water-purity' | 'indicators-basic' | 'neutralisation-basic'
   | 'practical-test'
   // (added by content) grade-7 textbook practicals
   | 'oxygen-preparation' | 'hydrogen-preparation' | 'oxides'
+export type LessonId = CoreLessonId | Grade8LessonId | Grade9LessonId | DemoLessonId
 export type PPE = 'goggles' | 'gloves' | 'labCoat'
 
 /** Machine-checkable goal of a lesson step. The engine evaluates it every tick. */
@@ -229,10 +236,35 @@ export interface BenchItem {
   label?: string
 }
 
+/** School grade a lab belongs to (subject page → grade → labs). */
+export type Grade = 7 | 8 | 9
+
+/**
+ * Homework task, checked automatically on the homework page.
+ * - choice: pick one option (`correct` = index);
+ * - number: type a number; accepted when |input − answer| ≤ tolerance (default 1 % of |answer|, at least 0.01);
+ * - open: written answer, not graded — the student compares with `sample` after submitting (self-check).
+ */
+export type HomeworkTask =
+  | { id: string; kind: 'choice'; question: LocalizedText; options: LocalizedText[]; correct: number; explanation: LocalizedText }
+  | { id: string; kind: 'number'; question: LocalizedText; answer: number; tolerance?: number; unit?: string; explanation: LocalizedText }
+  | { id: string; kind: 'open'; question: LocalizedText; sample: LocalizedText }
+
+/** A formula used in the lesson, with what each letter means: { formula: 'n = m / M', meaning: … }. */
+export interface FormulaNote { formula: string; meaning: LocalizedText }
+
 export interface Lesson {
   sequenceGuide?: boolean
+  /** School grade (default 7). */
+  grade?: Grade
+  /** 'demo' = a short show-experiment in the "Qiziqarli tajribalar" section (default 'lab'). */
+  track?: 'lab' | 'demo'
+  /** Key formulas of the lesson (shown in the theory tab under the equations). */
+  formulas?: FormulaNote[]
+  /** Homework: 3–6 tasks, auto-checked. */
+  homework?: HomeworkTask[]
   id: LessonId
-  order: number                        // 1..5
+  order: number                        // position inside its grade (or inside the demos)
   title: LocalizedText
   summary: LocalizedText
   goals: LocalizedText[]

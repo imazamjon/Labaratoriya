@@ -1,6 +1,7 @@
 // Physics lab: animated stage + one control → measurement table → conclusion. Layout mirrors the chemistry lab
 // (stage on the left, "Experiment | Theory" side panel on the right; stacked on phones).
 import { useEffect, useMemo, useState } from 'react'
+import { reportProgress } from '../account/sync'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, CheckCircle2, FlaskConical, Lightbulb, Lock, Play, Plus, Sigma, Target, Trash2 } from 'lucide-react'
 import type { Lang, LocalizedText } from '../contracts/types'
@@ -32,8 +33,10 @@ function saveProgress(lab: PhysicsLab, rows: number, done: boolean) {
   try {
     const map = readProgress()
     const total = lab.minRows + 1
-    map[physicsProgressId(lab.id)] = { done, stepIndex: done ? total : Math.min(rows, lab.minRows), total, updatedAt: Date.now() }
+    const entry = { done, stepIndex: done ? total : Math.min(rows, lab.minRows), total, updatedAt: Date.now() }
+    map[physicsProgressId(lab.id)] = entry
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(map))
+    reportProgress(physicsProgressId(lab.id), entry)
   } catch { /* storage unavailable */ }
 }
 

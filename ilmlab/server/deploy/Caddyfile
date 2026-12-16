@@ -1,0 +1,25 @@
+# IlmLab — Caddy (Caddy 2.7+). Replace ilmlab.uz with your domain.
+#
+# DNS: two A records pointing at the VPS:   ilmlab.uz   and   *.ilmlab.uz
+# A center added in the admin panel gets its HTTPS certificate on its first visit
+# (on-demand TLS). Caddy asks the IlmLab server first, so certificates are issued
+# only for the main site, admin.ilmlab.uz and centers that exist.
+
+{
+	email admin@ilmlab.uz   # Let's Encrypt notices; use your own address
+	on_demand_tls {
+		ask http://127.0.0.1:8787/api/tls-check
+	}
+}
+
+https:// {
+	tls {
+		on_demand
+	}
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8787
+}
+
+http:// {
+	redir https://{host}{uri} permanent
+}

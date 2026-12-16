@@ -36,9 +36,9 @@ export default {
   'dash.stat.offline': { uz: 'Oflayn ishlaydi', ru: 'Работает офлайн', en: 'Works offline' },
   'dash.subjects': { uz: 'Fanlar', ru: 'Предметы', en: 'Subjects' },
   'dash.subjects.lead': {
-    uz: 'Kimyo, fizika, biologiya va odam anatomiyasi laboratoriyalari ochiq. Matematika tez orada qo‘shiladi.',
-    ru: 'Лаборатории химии, физики, биологии и анатомии человека открыты. Математика появится позже.',
-    en: 'Chemistry, physics, biology and human anatomy labs are open. Mathematics is coming soon.',
+    uz: 'Kimyo va fizika laboratoriyalari ochiq. Biologiya, odam anatomiyasi va matematika tez orada qo‘shiladi.',
+    ru: 'Лаборатории химии и физики открыты. Биология, анатомия человека и математика появятся позже.',
+    en: 'Chemistry and physics labs are open. Biology, human anatomy and mathematics are coming soon.',
   },
   'dash.continue': { uz: 'To‘xtagan joyingizdan davom eting', ru: 'Продолжите с того места, где остановились', en: 'Pick up where you left off' },
   'dash.continue.step': { uz: '{total} ta qadamdan {n}-qadam', ru: 'Шаг {n} из {total}', en: 'Step {n} of {total}' },

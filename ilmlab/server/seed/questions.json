@@ -1,0 +1,3789 @@
+[
+ {
+  "key": "chemistry:intro-equipment:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya jihozlari va xavfsizlik qoidalari bilan tanishish",
+   "ru": "Знакомство с лабораторным оборудованием и правилами безопасности",
+   "en": "Lab equipment and safety rules"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaysi biri laboratoriyada man etiladi?",
+   "ru": "Что запрещено в лаборатории?",
+   "en": "Which of these is forbidden in the lab?"
+  },
+  "options": [
+   {
+    "uz": "Ko‘zoynak taqish",
+    "ru": "Носить очки",
+    "en": "Wearing goggles"
+   },
+   {
+    "uz": "Moddalarni tatib ko‘rish",
+    "ru": "Пробовать вещества на вкус",
+    "en": "Tasting substances"
+   },
+   {
+    "uz": "Yorliqni o‘qish",
+    "ru": "Читать этикетку",
+    "en": "Reading the label"
+   },
+   {
+    "uz": "Xalat kiyish",
+    "ru": "Носить халат",
+    "en": "Wearing a lab coat"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Hech qanday moddani tatib ko‘rish mumkin emas — ko‘plari zaharli yoki o‘yuvchi.",
+   "ru": "Никакое вещество нельзя пробовать на вкус — многие ядовиты или едки.",
+   "en": "Never taste any substance — many are poisonous or corrosive."
+  }
+ },
+ {
+  "key": "chemistry:intro-equipment:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya jihozlari va xavfsizlik qoidalari bilan tanishish",
+   "ru": "Знакомство с лабораторным оборудованием и правилами безопасности",
+   "en": "Lab equipment and safety rules"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Probirka qayerda saqlanadi?",
+   "ru": "Где должна стоять пробирка?",
+   "en": "Where should a test tube stand?"
+  },
+  "options": [
+   {
+    "uz": "Stol ustida yotgan holda",
+    "ru": "Лёжа на столе",
+    "en": "Lying on the bench"
+   },
+   {
+    "uz": "Probirka tagligida",
+    "ru": "В штативе для пробирок",
+    "en": "In the test-tube rack"
+   },
+   {
+    "uz": "Cho‘ntakda",
+    "ru": "В кармане",
+    "en": "In a pocket"
+   },
+   {
+    "uz": "Gorelka ustida",
+    "ru": "Над горелкой",
+    "en": "Above the burner"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Taglik probirkani tik va mahkam ushlaydi.",
+   "ru": "Штатив держит пробирку вертикально и устойчиво.",
+   "en": "The rack holds the tube upright and steady."
+  }
+ },
+ {
+  "key": "chemistry:intro-equipment:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya jihozlari va xavfsizlik qoidalari bilan tanishish",
+   "ru": "Знакомство с лабораторным оборудованием и правилами безопасности",
+   "en": "Lab equipment and safety rules"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Suyuqlikni tomchilab qo‘shish uchun qaysi asbob kerak?",
+   "ru": "Какой прибор нужен, чтобы добавлять жидкость по каплям?",
+   "en": "Which tool adds a liquid drop by drop?"
+  },
+  "options": [
+   {
+    "uz": "Shpatel",
+    "ru": "Шпатель",
+    "en": "Spatula"
+   },
+   {
+    "uz": "Qisqich",
+    "ru": "Щипцы",
+    "en": "Tongs"
+   },
+   {
+    "uz": "Tomizgich",
+    "ru": "Пипетка",
+    "en": "Dropper"
+   },
+   {
+    "uz": "Termometr",
+    "ru": "Термометр",
+    "en": "Thermometer"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Tomizgich (pipetka) suyuqlikni tomchilab beradi: 1 tomchi ≈ 0,05 ml.",
+   "ru": "Пипетка даёт жидкость по каплям: 1 капля ≈ 0,05 мл.",
+   "en": "A dropper releases liquid in drops: 1 drop ≈ 0.05 mL."
+  }
+ },
+ {
+  "key": "chemistry:intro-equipment:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya jihozlari va xavfsizlik qoidalari bilan tanishish",
+   "ru": "Знакомство с лабораторным оборудованием и правилами безопасности",
+   "en": "Lab equipment and safety rules"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Termometr ko‘rsatkichi qanday o‘qiladi?",
+   "ru": "Как правильно снимать показание термометра?",
+   "en": "How do you read a thermometer correctly?"
+  },
+  "options": [
+   {
+    "uz": "Kolbachasini suyuqlikdan chiqarib",
+    "ru": "Вынув шарик из жидкости",
+    "en": "With the bulb out of the liquid"
+   },
+   {
+    "uz": "Ko‘z darajasida, kolbachasi suyuqlikda",
+    "ru": "На уровне глаз, шарик в жидкости",
+    "en": "At eye level, bulb in the liquid"
+   },
+   {
+    "uz": "Termometrni chayqatib",
+    "ru": "Встряхивая термометр",
+    "en": "While shaking it"
+   },
+   {
+    "uz": "Yuqoridan qarab",
+    "ru": "Глядя сверху",
+    "en": "Looking from above"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Kolbacha suyuqlikda bo‘lishi va shkala ko‘z darajasida o‘qilishi kerak.",
+   "ru": "Шарик должен быть в жидкости, а шкалу читают на уровне глаз.",
+   "en": "The bulb must be in the liquid and the scale read at eye level."
+  }
+ },
+ {
+  "key": "chemistry:intro-equipment:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya jihozlari va xavfsizlik qoidalari bilan tanishish",
+   "ru": "Знакомство с лабораторным оборудованием и правилами безопасности",
+   "en": "Lab equipment and safety rules"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Probirka ko‘pi bilan qanchaga to‘ldiriladi?",
+   "ru": "На сколько максимум наполняют пробирку?",
+   "en": "How full may a test tube be filled at most?"
+  },
+  "options": [
+   {
+    "uz": "To‘liq",
+    "ru": "Доверху",
+    "en": "To the top"
+   },
+   {
+    "uz": "Yarmigacha",
+    "ru": "Наполовину",
+    "en": "Half full"
+   },
+   {
+    "uz": "Uchdan bir qismigacha",
+    "ru": "На треть",
+    "en": "One third full"
+   },
+   {
+    "uz": "Farqi yo‘q",
+    "ru": "Неважно",
+    "en": "It does not matter"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Uchdan birdan ko‘p to‘ldirilgan probirkada suyuqlik chayqatganda yoki isitganda sachraydi.",
+   "ru": "Из пробирки, заполненной больше чем на треть, жидкость выплёскивается при встряхивании и нагревании.",
+   "en": "A tube more than one third full splashes when shaken or heated."
+  }
+ },
+ {
+  "key": "chemistry:spirit-lamp-flame:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Spirt lampa alangasining tuzilishini o‘rganish",
+   "ru": "Изучение строения пламени спиртовки",
+   "en": "The structure of a spirit-lamp flame"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Alanganing qaysi qismi eng issiq?",
+   "ru": "Какая зона пламени самая горячая?",
+   "en": "Which zone of the flame is the hottest?"
+  },
+  "options": [
+   {
+    "uz": "Pastki qorong‘i qism",
+    "ru": "Нижняя тёмная",
+    "en": "The dark lower zone"
+   },
+   {
+    "uz": "O‘rta yorqin qism",
+    "ru": "Средняя светящаяся",
+    "en": "The bright middle zone"
+   },
+   {
+    "uz": "Yuqori tashqi qism",
+    "ru": "Верхняя наружная",
+    "en": "The outer upper zone"
+   },
+   {
+    "uz": "Hammasi bir xil",
+    "ru": "Все одинаковы",
+    "en": "All are the same"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Tashqi qismda spirt havo kislorodi bilan to‘liq yonadi.",
+   "ru": "В наружной зоне спирт полностью сгорает в кислороде воздуха.",
+   "en": "In the outer zone the alcohol burns completely in the oxygen of the air."
+  }
+ },
+ {
+  "key": "chemistry:spirit-lamp-flame:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Spirt lampa alangasining tuzilishini o‘rganish",
+   "ru": "Изучение строения пламени спиртовки",
+   "en": "The structure of a spirit-lamp flame"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Spirt lampa qanday o‘chiriladi?",
+   "ru": "Как гасят спиртовку?",
+   "en": "How do you put out a spirit lamp?"
+  },
+  "options": [
+   {
+    "uz": "Puflab",
+    "ru": "Задувают",
+    "en": "Blow it out"
+   },
+   {
+    "uz": "Qalpoq bilan yopib",
+    "ru": "Накрывают колпачком",
+    "en": "Cover it with its cap"
+   },
+   {
+    "uz": "Suv sepib",
+    "ru": "Заливают водой",
+    "en": "Pour water on it"
+   },
+   {
+    "uz": "Ag‘darib",
+    "ru": "Переворачивают",
+    "en": "Turn it over"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Qalpoq havo kirishini to‘xtatadi; puflash alangani spirt idishiga urib yuborishi mumkin.",
+   "ru": "Колпачок прекращает доступ воздуха; при задувании пламя может уйти в резервуар.",
+   "en": "The cap cuts off the air; blowing can push the flame into the reservoir."
+  }
+ },
+ {
+  "key": "chemistry:spirit-lamp-flame:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Spirt lampa alangasining tuzilishini o‘rganish",
+   "ru": "Изучение строения пламени спиртовки",
+   "en": "The structure of a spirit-lamp flame"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Spirt lampada qaysi modda yonadi?",
+   "ru": "Какое вещество горит в спиртовке?",
+   "en": "What burns in a spirit lamp?"
+  },
+  "options": [
+   {
+    "uz": "Metan",
+    "ru": "Метан",
+    "en": "Methane"
+   },
+   {
+    "uz": "Etil spirti",
+    "ru": "Этиловый спирт",
+    "en": "Ethanol"
+   },
+   {
+    "uz": "Vodorod",
+    "ru": "Водород",
+    "en": "Hydrogen"
+   },
+   {
+    "uz": "Benzin",
+    "ru": "Бензин",
+    "en": "Petrol"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Spirt lampada etil spirti yonadi: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O.",
+   "ru": "В спиртовке горит этиловый спирт: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O.",
+   "en": "A spirit lamp burns ethanol: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O."
+  }
+ },
+ {
+  "key": "chemistry:spirit-lamp-flame:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Spirt lampa alangasining tuzilishini o‘rganish",
+   "ru": "Изучение строения пламени спиртовки",
+   "en": "The structure of a spirit-lamp flame"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Nega spirt lampani boshqa yonib turgan lampadan yoqib bo‘lmaydi?",
+   "ru": "Почему нельзя зажигать спиртовку от другой горящей?",
+   "en": "Why must a spirit lamp never be lit from another lit lamp?"
+  },
+  "options": [
+   {
+    "uz": "Alanga rangi o‘zgaradi",
+    "ru": "Изменится цвет пламени",
+    "en": "The flame changes colour"
+   },
+   {
+    "uz": "Spirt to‘kilib yong‘in chiqishi mumkin",
+    "ru": "Спирт может пролиться и вспыхнуть",
+    "en": "Alcohol may spill and catch fire"
+   },
+   {
+    "uz": "Pilik tez tugaydi",
+    "ru": "Фитиль быстро сгорит",
+    "en": "The wick burns down fast"
+   },
+   {
+    "uz": "Hech qanday sabab yo‘q",
+    "ru": "Причин нет",
+    "en": "There is no reason"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Lampani egganda spirt to‘kiladi va alangalanib ketadi.",
+   "ru": "При наклоне спиртовки спирт проливается и вспыхивает.",
+   "en": "When a lamp is tilted, alcohol spills and ignites."
+  }
+ },
+ {
+  "key": "chemistry:physical-properties:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Moddalarning fizik xossalarini kuzatish",
+   "ru": "Наблюдение физических свойств веществ",
+   "en": "Observing physical properties of substances"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaysi biri fizik xossa emas?",
+   "ru": "Что из этого не физическое свойство?",
+   "en": "Which is NOT a physical property?"
+  },
+  "options": [
+   {
+    "uz": "Rang",
+    "ru": "Цвет",
+    "en": "Colour"
+   },
+   {
+    "uz": "Qaynash harorati",
+    "ru": "Температура кипения",
+    "en": "Boiling point"
+   },
+   {
+    "uz": "Yonish qobiliyati",
+    "ru": "Способность гореть",
+    "en": "Ability to burn"
+   },
+   {
+    "uz": "Zichlik",
+    "ru": "Плотность",
+    "en": "Density"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Yonish — moddaning boshqa moddalarga aylanishi, yaʼni kimyoviy xossa.",
+   "ru": "Горение — превращение вещества в другие вещества, то есть химическое свойство.",
+   "en": "Burning turns a substance into other substances — it is a chemical property."
+  }
+ },
+ {
+  "key": "chemistry:physical-properties:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Moddalarning fizik xossalarini kuzatish",
+   "ru": "Наблюдение физических свойств веществ",
+   "en": "Observing physical properties of substances"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "CuSO₄ eritmasi suyultirilganda nima o‘zgaradi?",
+   "ru": "Что меняется при разбавлении раствора CuSO₄?",
+   "en": "What changes when CuSO₄ solution is diluted?"
+  },
+  "options": [
+   {
+    "uz": "Modda boshqa moddaga aylanadi",
+    "ru": "Вещество превращается в другое",
+    "en": "It becomes another substance"
+   },
+   {
+    "uz": "Faqat konsentratsiya va rang jadalligi",
+    "ru": "Только концентрация и яркость цвета",
+    "en": "Only the concentration and colour strength"
+   },
+   {
+    "uz": "Cho‘kma tushadi",
+    "ru": "Выпадает осадок",
+    "en": "A precipitate forms"
+   },
+   {
+    "uz": "Gaz ajraladi",
+    "ru": "Выделяется газ",
+    "en": "A gas is given off"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Suyultirishda yangi modda hosil bo‘lmaydi — bu fizik jarayon.",
+   "ru": "При разбавлении новое вещество не образуется — это физический процесс.",
+   "en": "Dilution makes no new substance — it is a physical process."
+  }
+ },
+ {
+  "key": "chemistry:physical-properties:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Moddalarning fizik xossalarini kuzatish",
+   "ru": "Наблюдение физических свойств веществ",
+   "en": "Observing physical properties of substances"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "NaCl eritmasini suvdan ko‘z bilan farqlash mumkinmi?",
+   "ru": "Можно ли на глаз отличить раствор NaCl от воды?",
+   "en": "Can you tell NaCl solution from water by eye?"
+  },
+  "options": [
+   {
+    "uz": "Ha, rangi bo‘yicha",
+    "ru": "Да, по цвету",
+    "en": "Yes, by colour"
+   },
+   {
+    "uz": "Ha, tiniqligi bo‘yicha",
+    "ru": "Да, по прозрачности",
+    "en": "Yes, by clarity"
+   },
+   {
+    "uz": "Yo‘q, ikkalasi rangsiz va tiniq",
+    "ru": "Нет, оба бесцветны и прозрачны",
+    "en": "No, both are colourless and clear"
+   },
+   {
+    "uz": "Ha, hidi bo‘yicha",
+    "ru": "Да, по запаху",
+    "en": "Yes, by smell"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Rangsiz eritmalarni farqlash uchun boshqa xossalar yoki reaksiyalar kerak.",
+   "ru": "Чтобы различить бесцветные растворы, нужны другие свойства или реакции.",
+   "en": "Other properties or reactions are needed to tell colourless solutions apart."
+  }
+ },
+ {
+  "key": "chemistry:physical-properties:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Moddalarning fizik xossalarini kuzatish",
+   "ru": "Наблюдение физических свойств веществ",
+   "en": "Observing physical properties of substances"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Moddaning hidi qanday aniqlanadi?",
+   "ru": "Как правильно определить запах вещества?",
+   "en": "How should you smell a substance?"
+  },
+  "options": [
+   {
+    "uz": "Idishga burunni yaqinlashtirib",
+    "ru": "Поднеся сосуд к носу",
+    "en": "Put your nose to the container"
+   },
+   {
+    "uz": "Bug‘ni qo‘l bilan o‘zingizga yelpitib",
+    "ru": "Направляя пары к себе рукой",
+    "en": "Waft the vapour towards you with your hand"
+   },
+   {
+    "uz": "Tatib ko‘rib",
+    "ru": "Попробовав на вкус",
+    "en": "By tasting it"
+   },
+   {
+    "uz": "Qizdirib",
+    "ru": "Нагрев его",
+    "en": "By heating it"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Bug‘ni yelpitish xavfli moddalar bilan nafas yo‘llarini kuydirishdan saqlaydi.",
+   "ru": "Направление паров рукой защищает дыхательные пути от едких веществ.",
+   "en": "Wafting protects your airways from harmful vapours."
+  }
+ },
+ {
+  "key": "chemistry:separating-mixtures:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Aralashmalarni ajratish: tindirish va quyib olish",
+   "ru": "Разделение смесей: отстаивание и декантация",
+   "en": "Separating mixtures: settling and decanting"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaysi biri aralashma?",
+   "ru": "Что из этого смесь?",
+   "en": "Which of these is a mixture?"
+  },
+  "options": [
+   {
+    "uz": "Distillangan suv",
+    "ru": "Дистиллированная вода",
+    "en": "Distilled water"
+   },
+   {
+    "uz": "Loyqa suv",
+    "ru": "Мутная вода",
+    "en": "Muddy water"
+   },
+   {
+    "uz": "Kislorod",
+    "ru": "Кислород",
+    "en": "Oxygen"
+   },
+   {
+    "uz": "Mis",
+    "ru": "Медь",
+    "en": "Copper"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Loyqa suvda suv va qum (loy) zarrachalari bor — u aralashma.",
+   "ru": "В мутной воде есть вода и частицы песка (глины) — это смесь.",
+   "en": "Muddy water contains water and grains of sand or clay — it is a mixture."
+  }
+ },
+ {
+  "key": "chemistry:separating-mixtures:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Aralashmalarni ajratish: tindirish va quyib olish",
+   "ru": "Разделение смесей: отстаивание и декантация",
+   "en": "Separating mixtures: settling and decanting"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Dekantatsiya nima?",
+   "ru": "Что такое декантация?",
+   "en": "What is decanting?"
+  },
+  "options": [
+   {
+    "uz": "Suvni qaynatish",
+    "ru": "Кипячение воды",
+    "en": "Boiling the water"
+   },
+   {
+    "uz": "Cho‘kma ustidagi suyuqlikni quyib olish",
+    "ru": "Сливание жидкости с осадка",
+    "en": "Pouring the liquid off a sediment"
+   },
+   {
+    "uz": "Tuzni eritish",
+    "ru": "Растворение соли",
+    "en": "Dissolving salt"
+   },
+   {
+    "uz": "Aralashmani chayqatish",
+    "ru": "Взбалтывание смеси",
+    "en": "Shaking the mixture"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Dekantatsiyada cho‘kma idishda qoladi, tiniq suyuqlik boshqa idishga quyiladi.",
+   "ru": "При декантации осадок остаётся в сосуде, прозрачную жидкость сливают в другой.",
+   "en": "In decanting the sediment stays put and the clear liquid is poured into another vessel."
+  }
+ },
+ {
+  "key": "chemistry:separating-mixtures:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Aralashmalarni ajratish: tindirish va quyib olish",
+   "ru": "Разделение смесей: отстаивание и декантация",
+   "en": "Separating mixtures: settling and decanting"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Tuzli suvdan tuzni filtrlash bilan ajratish mumkinmi?",
+   "ru": "Можно ли отделить соль от солёной воды фильтрованием?",
+   "en": "Can salt be separated from salty water by filtering?"
+  },
+  "options": [
+   {
+    "uz": "Ha",
+    "ru": "Да",
+    "en": "Yes"
+   },
+   {
+    "uz": "Yo‘q, tuz eritmada filtrdan o‘tadi",
+    "ru": "Нет, соль в растворе проходит через фильтр",
+    "en": "No, dissolved salt passes through the filter"
+   },
+   {
+    "uz": "Faqat sovuq suvda",
+    "ru": "Только в холодной воде",
+    "en": "Only in cold water"
+   },
+   {
+    "uz": "Faqat tindirilgandan keyin",
+    "ru": "Только после отстаивания",
+    "en": "Only after settling"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Erigan moddalar filtrdan o‘tadi; ularni bug‘latish bilan ajratiladi.",
+   "ru": "Растворённые вещества проходят через фильтр; их выделяют выпариванием.",
+   "en": "Dissolved substances pass through a filter; they are recovered by evaporation."
+  }
+ },
+ {
+  "key": "chemistry:separating-mixtures:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Aralashmalarni ajratish: tindirish va quyib olish",
+   "ru": "Разделение смесей: отстаивание и декантация",
+   "en": "Separating mixtures: settling and decanting"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Nega qum suvda tez cho‘kadi?",
+   "ru": "Почему песок быстро оседает в воде?",
+   "en": "Why does sand settle quickly in water?"
+  },
+  "options": [
+   {
+    "uz": "U suvda eriydi",
+    "ru": "Он растворяется",
+    "en": "It dissolves"
+   },
+   {
+    "uz": "Uning zichligi suvnikidan katta",
+    "ru": "Его плотность больше, чем у воды",
+    "en": "It is denser than water"
+   },
+   {
+    "uz": "U suvdan yengil",
+    "ru": "Он легче воды",
+    "en": "It is lighter than water"
+   },
+   {
+    "uz": "U suv bilan reaksiyaga kirishadi",
+    "ru": "Он реагирует с водой",
+    "en": "It reacts with water"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Qumning zichligi ≈2,65 g/ml, suvniki 1 g/ml — og‘ir zarrachalar cho‘kadi.",
+   "ru": "Плотность песка ≈2,65 г/мл, воды — 1 г/мл: тяжёлые частицы оседают.",
+   "en": "Sand is ≈2.65 g/mL and water 1 g/mL — the heavier grains sink."
+  }
+ },
+ {
+  "key": "chemistry:evaporating-salt:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Bug‘latish orqali tuzni ajratib olish",
+   "ru": "Выделение соли выпариванием",
+   "en": "Recovering salt by evaporation"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Tuzli suv qizdirilganda nima bug‘lanadi?",
+   "ru": "Что испаряется при нагревании солёной воды?",
+   "en": "What evaporates when salt water is heated?"
+  },
+  "options": [
+   {
+    "uz": "Tuz",
+    "ru": "Соль",
+    "en": "The salt"
+   },
+   {
+    "uz": "Suv",
+    "ru": "Вода",
+    "en": "The water"
+   },
+   {
+    "uz": "Ikkalasi",
+    "ru": "Оба",
+    "en": "Both"
+   },
+   {
+    "uz": "Hech narsa",
+    "ru": "Ничего",
+    "en": "Nothing"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Suv 100 °C da qaynaydi, NaCl esa faqat 1465 °C da — tuz idishda qoladi.",
+   "ru": "Вода кипит при 100 °C, а NaCl — лишь при 1465 °C, поэтому соль остаётся.",
+   "en": "Water boils at 100 °C but NaCl only at 1465 °C, so the salt stays behind."
+  }
+ },
+ {
+  "key": "chemistry:evaporating-salt:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Bug‘latish orqali tuzni ajratib olish",
+   "ru": "Выделение соли выпариванием",
+   "en": "Recovering salt by evaporation"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qachon isitishni to‘xtatish kerak?",
+   "ru": "Когда нужно прекратить нагрев?",
+   "en": "When should you stop heating?"
+  },
+  "options": [
+   {
+    "uz": "Eritma ilishi bilan",
+    "ru": "Как только раствор потеплеет",
+    "en": "As soon as it is warm"
+   },
+   {
+    "uz": "Kristallar paydo bo‘lishi bilan",
+    "ru": "Как только появятся кристаллы",
+    "en": "As soon as crystals appear"
+   },
+   {
+    "uz": "Stakan qizarguncha",
+    "ru": "Когда стакан раскалится",
+    "en": "When the beaker glows"
+   },
+   {
+    "uz": "Hech qachon",
+    "ru": "Никогда",
+    "en": "Never"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Qolgan suv issiq shishadan bug‘lanadi; quruq tuzni qizdirish sachrash va yorilishga olib keladi.",
+   "ru": "Остаток воды испарится от горячего стекла; нагрев сухой соли приводит к разбрызгиванию и трещинам.",
+   "en": "The rest of the water evaporates from the hot glass; heating dry salt makes it spit and the glass crack."
+  }
+ },
+ {
+  "key": "chemistry:evaporating-salt:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Bug‘latish orqali tuzni ajratib olish",
+   "ru": "Выделение соли выпариванием",
+   "en": "Recovering salt by evaporation"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Bug‘latish qaysi aralashmani ajratadi?",
+   "ru": "Какую смесь разделяют выпариванием?",
+   "en": "Which mixture is separated by evaporation?"
+  },
+  "options": [
+   {
+    "uz": "Qum va suv",
+    "ru": "Песок и вода",
+    "en": "Sand and water"
+   },
+   {
+    "uz": "Tuz eritmasi",
+    "ru": "Раствор соли",
+    "en": "Salt solution"
+   },
+   {
+    "uz": "Temir va oltingugurt",
+    "ru": "Железо и сера",
+    "en": "Iron and sulfur"
+   },
+   {
+    "uz": "Havo",
+    "ru": "Воздух",
+    "en": "Air"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Erigan qattiq moddani eritmadan ajratish uchun erituvchi bug‘latiladi.",
+   "ru": "Чтобы выделить растворённое твёрдое вещество, растворитель выпаривают.",
+   "en": "To recover a dissolved solid, the solvent is evaporated."
+  }
+ },
+ {
+  "key": "chemistry:evaporating-salt:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Bug‘latish orqali tuzni ajratib olish",
+   "ru": "Выделение соли выпариванием",
+   "en": "Recovering salt by evaporation"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Issiq stakan qanday olinadi?",
+   "ru": "Как берут горячий стакан?",
+   "en": "How do you pick up a hot beaker?"
+  },
+  "options": [
+   {
+    "uz": "Qo‘lqopli qo‘l bilan",
+    "ru": "Рукой в перчатке",
+    "en": "With a gloved hand"
+   },
+   {
+    "uz": "Qisqich bilan",
+    "ru": "Щипцами",
+    "en": "With tongs"
+   },
+   {
+    "uz": "Ho‘l latta bilan",
+    "ru": "Мокрой тряпкой",
+    "en": "With a wet cloth"
+   },
+   {
+    "uz": "Termometr bilan",
+    "ru": "Термометром",
+    "en": "With the thermometer"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Nitril qo‘lqop issiqdan himoya qilmaydi — faqat qisqich.",
+   "ru": "Нитриловые перчатки не защищают от жара — только щипцы.",
+   "en": "Nitrile gloves give no heat protection — use tongs."
+  }
+ },
+ {
+  "key": "chemistry:physical-chemical-changes:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Fizik va kimyoviy hodisalarni farqlash",
+   "ru": "Различение физических и химических явлений",
+   "en": "Physical and chemical changes"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaysi biri kimyoviy hodisa?",
+   "ru": "Какое явление химическое?",
+   "en": "Which is a chemical change?"
+  },
+  "options": [
+   {
+    "uz": "Muzning erishi",
+    "ru": "Таяние льда",
+    "en": "Ice melting"
+   },
+   {
+    "uz": "Suvning qaynashi",
+    "ru": "Кипение воды",
+    "en": "Water boiling"
+   },
+   {
+    "uz": "Temirning zanglashi",
+    "ru": "Ржавление железа",
+    "en": "Iron rusting"
+   },
+   {
+    "uz": "Shishaning sinishi",
+    "ru": "Разбивание стекла",
+    "en": "Glass breaking"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Zanglashda temirdan yangi modda — temir oksidlari hosil bo‘ladi.",
+   "ru": "При ржавлении из железа образуется новое вещество — оксиды железа.",
+   "en": "Rusting forms a new substance from iron — iron oxides."
+  }
+ },
+ {
+  "key": "chemistry:physical-chemical-changes:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Fizik va kimyoviy hodisalarni farqlash",
+   "ru": "Различение физических и химических явлений",
+   "en": "Physical and chemical changes"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Suv qaynaganda qanday modda hosil bo‘ladi?",
+   "ru": "Какое вещество образуется при кипении воды?",
+   "en": "What substance forms when water boils?"
+  },
+  "options": [
+   {
+    "uz": "Vodorod va kislorod",
+    "ru": "Водород и кислород",
+    "en": "Hydrogen and oxygen"
+   },
+   {
+    "uz": "Suv bug‘i (o‘sha H₂O)",
+    "ru": "Водяной пар (та же H₂O)",
+    "en": "Steam (the same H₂O)"
+   },
+   {
+    "uz": "Tuz",
+    "ru": "Соль",
+    "en": "Salt"
+   },
+   {
+    "uz": "Havo",
+    "ru": "Воздух",
+    "en": "Air"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Qaynashda faqat agregat holat o‘zgaradi — bu fizik hodisa.",
+   "ru": "При кипении меняется только агрегатное состояние — это физическое явление.",
+   "en": "Boiling only changes the state — a physical change."
+  }
+ },
+ {
+  "key": "chemistry:physical-chemical-changes:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Fizik va kimyoviy hodisalarni farqlash",
+   "ru": "Различение физических и химических явлений",
+   "en": "Physical and chemical changes"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "CuSO₄ + NaOH tajribasida kimyoviy reaksiya belgisi qaysi?",
+   "ru": "Какой признак реакции в опыте CuSO₄ + NaOH?",
+   "en": "What sign of reaction is seen in the CuSO₄ + NaOH experiment?"
+  },
+  "options": [
+   {
+    "uz": "Cho‘kma tushishi",
+    "ru": "Выпадение осадка",
+    "en": "A precipitate forms"
+   },
+   {
+    "uz": "Hajm kattalashishi",
+    "ru": "Увеличение объёма",
+    "en": "The volume grows"
+   },
+   {
+    "uz": "Hech narsa",
+    "ru": "Ничего",
+    "en": "Nothing"
+   },
+   {
+    "uz": "Probirka sovishi",
+    "ru": "Охлаждение пробирки",
+    "en": "The tube cools"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Erimaydigan yangi modda Cu(OH)₂ cho‘kma sifatida tushadi.",
+   "ru": "Новое нерастворимое вещество Cu(OH)₂ выпадает в осадок.",
+   "en": "The new insoluble substance Cu(OH)₂ comes out as a precipitate."
+  }
+ },
+ {
+  "key": "chemistry:physical-chemical-changes:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Fizik va kimyoviy hodisalarni farqlash",
+   "ru": "Различение физических и химических явлений",
+   "en": "Physical and chemical changes"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Reaksiya tenglamasini tanlang.",
+   "ru": "Выберите уравнение реакции.",
+   "en": "Choose the equation."
+  },
+  "options": [
+   {
+    "uz": "CuSO₄ + NaOH → CuOH + NaSO₄",
+    "ru": "CuSO₄ + NaOH → CuOH + NaSO₄",
+    "en": "CuSO₄ + NaOH → CuOH + NaSO₄"
+   },
+   {
+    "uz": "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄",
+    "ru": "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄",
+    "en": "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄"
+   },
+   {
+    "uz": "CuSO₄ + 2NaOH → Cu + Na₂SO₄ + H₂O",
+    "ru": "CuSO₄ + 2NaOH → Cu + Na₂SO₄ + H₂O",
+    "en": "CuSO₄ + 2NaOH → Cu + Na₂SO₄ + H₂O"
+   },
+   {
+    "uz": "CuSO₄ + H₂O → Cu(OH)₂",
+    "ru": "CuSO₄ + H₂O → Cu(OH)₂",
+    "en": "CuSO₄ + H₂O → Cu(OH)₂"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Mis(II) ikki valentli: unga ikkita OH⁻ kerak, shuning uchun NaOH oldida 2 koeffitsiyent turadi.",
+   "ru": "Медь(II) двухвалентна: ей нужны две группы OH⁻, поэтому перед NaOH стоит коэффициент 2.",
+   "en": "Copper(II) needs two OH⁻ groups, so NaOH has the coefficient 2."
+  }
+ },
+ {
+  "key": "chemistry:reaction-signs:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kimyoviy reaksiya belgilari",
+   "ru": "Признаки химических реакций",
+   "en": "Signs of chemical reactions"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaysi biri kimyoviy reaksiya belgisi emas?",
+   "ru": "Что НЕ является признаком реакции?",
+   "en": "Which is NOT a sign of a chemical reaction?"
+  },
+  "options": [
+   {
+    "uz": "Gaz ajralishi",
+    "ru": "Выделение газа",
+    "en": "A gas given off"
+   },
+   {
+    "uz": "Cho‘kma tushishi",
+    "ru": "Выпадение осадка",
+    "en": "A precipitate"
+   },
+   {
+    "uz": "Idishning boshqa joyga qo‘yilishi",
+    "ru": "Перестановка сосуда",
+    "en": "Moving the vessel"
+   },
+   {
+    "uz": "Rang o‘zgarishi",
+    "ru": "Изменение окраски",
+    "en": "A colour change"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Idishni ko‘chirish moddani o‘zgartirmaydi.",
+   "ru": "Перестановка сосуда не меняет вещество.",
+   "en": "Moving a vessel does not change any substance."
+  }
+ },
+ {
+  "key": "chemistry:reaction-signs:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kimyoviy reaksiya belgilari",
+   "ru": "Признаки химических реакций",
+   "en": "Signs of chemical reactions"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Soda va xlorid kislota reaksiyasida qanday gaz ajraladi?",
+   "ru": "Какой газ выделяется при реакции соды с соляной кислотой?",
+   "en": "Which gas is given off when soda reacts with hydrochloric acid?"
+  },
+  "options": [
+   {
+    "uz": "Vodorod",
+    "ru": "Водород",
+    "en": "Hydrogen"
+   },
+   {
+    "uz": "Kislorod",
+    "ru": "Кислород",
+    "en": "Oxygen"
+   },
+   {
+    "uz": "Karbonat angidrid",
+    "ru": "Углекислый газ",
+    "en": "Carbon dioxide"
+   },
+   {
+    "uz": "Xlor",
+    "ru": "Хлор",
+    "en": "Chlorine"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑.",
+   "ru": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑.",
+   "en": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑."
+  }
+ },
+ {
+  "key": "chemistry:reaction-signs:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kimyoviy reaksiya belgilari",
+   "ru": "Признаки химических реакций",
+   "en": "Signs of chemical reactions"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Cu(OH)₂ cho‘kmasining rangi qanday?",
+   "ru": "Какого цвета осадок Cu(OH)₂?",
+   "en": "What colour is the Cu(OH)₂ precipitate?"
+  },
+  "options": [
+   {
+    "uz": "Oq",
+    "ru": "Белый",
+    "en": "White"
+   },
+   {
+    "uz": "Havorang",
+    "ru": "Голубой",
+    "en": "Pale blue"
+   },
+   {
+    "uz": "Qora",
+    "ru": "Чёрный",
+    "en": "Black"
+   },
+   {
+    "uz": "Sariq",
+    "ru": "Жёлтый",
+    "en": "Yellow"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Mis(II) gidroksid havorang iviqsimon cho‘kma.",
+   "ru": "Гидроксид меди(II) — голубой студенистый осадок.",
+   "en": "Copper(II) hydroxide is a pale blue, jelly-like precipitate."
+  }
+ },
+ {
+  "key": "chemistry:reaction-signs:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kimyoviy reaksiya belgilari",
+   "ru": "Признаки химических реакций",
+   "en": "Signs of chemical reactions"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Fenolftalein NaOH eritmasida qanday rangga kiradi?",
+   "ru": "Какую окраску имеет фенолфталеин в растворе NaOH?",
+   "en": "What colour does phenolphthalein turn in NaOH solution?"
+  },
+  "options": [
+   {
+    "uz": "Malina",
+    "ru": "Малиновую",
+    "en": "Magenta"
+   },
+   {
+    "uz": "Ko‘k",
+    "ru": "Синюю",
+    "en": "Blue"
+   },
+   {
+    "uz": "Rangsiz qoladi",
+    "ru": "Остаётся бесцветным",
+    "en": "It stays colourless"
+   },
+   {
+    "uz": "Yashil",
+    "ru": "Зелёную",
+    "en": "Green"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Ishqoriy muhitda (pH > 8,2) fenolftalein malina rangda.",
+   "ru": "В щелочной среде (pH > 8,2) фенолфталеин малиновый.",
+   "en": "In alkali (pH > 8.2) phenolphthalein is magenta."
+  }
+ },
+ {
+  "key": "chemistry:water-purity:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvning tozaligini tekshirish",
+   "ru": "Проверка чистоты воды",
+   "en": "Testing the purity of water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaysi suv toza modda hisoblanadi?",
+   "ru": "Какая вода является чистым веществом?",
+   "en": "Which water is a pure substance?"
+  },
+  "options": [
+   {
+    "uz": "Daryo suvi",
+    "ru": "Речная вода",
+    "en": "River water"
+   },
+   {
+    "uz": "Vodoprovod suvi",
+    "ru": "Водопроводная вода",
+    "en": "Tap water"
+   },
+   {
+    "uz": "Distillangan suv",
+    "ru": "Дистиллированная вода",
+    "en": "Distilled water"
+   },
+   {
+    "uz": "Dengiz suvi",
+    "ru": "Морская вода",
+    "en": "Sea water"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Distillangan suvda erigan tuzlar deyarli yo‘q.",
+   "ru": "В дистиллированной воде почти нет растворённых солей.",
+   "en": "Distilled water has almost no dissolved salts."
+  }
+ },
+ {
+  "key": "chemistry:water-purity:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvning tozaligini tekshirish",
+   "ru": "Проверка чистоты воды",
+   "en": "Testing the purity of water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Xlorid ionlarini qaysi reaktiv aniqlaydi?",
+   "ru": "Каким реактивом обнаруживают хлорид-ионы?",
+   "en": "Which reagent detects chloride ions?"
+  },
+  "options": [
+   {
+    "uz": "Fenolftalein",
+    "ru": "Фенолфталеин",
+    "en": "Phenolphthalein"
+   },
+   {
+    "uz": "Kumush nitrat",
+    "ru": "Нитрат серебра",
+    "en": "Silver nitrate"
+   },
+   {
+    "uz": "Natriy gidroksid",
+    "ru": "Гидроксид натрия",
+    "en": "Sodium hydroxide"
+   },
+   {
+    "uz": "Suv",
+    "ru": "Вода",
+    "en": "Water"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Ag⁺ + Cl⁻ → AgCl↓ — oq cho‘kma.",
+   "ru": "Ag⁺ + Cl⁻ → AgCl↓ — белый осадок.",
+   "en": "Ag⁺ + Cl⁻ → AgCl↓ — a white precipitate."
+  }
+ },
+ {
+  "key": "chemistry:water-purity:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvning tozaligini tekshirish",
+   "ru": "Проверка чистоты воды",
+   "en": "Testing the purity of water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Nega universal indikator ikkala namunada bir xil rang berdi?",
+   "ru": "Почему универсальный индикатор одинаково окрасил оба образца?",
+   "en": "Why did universal indicator give the same colour in both samples?"
+  },
+  "options": [
+   {
+    "uz": "Indikator buzilgan",
+    "ru": "Индикатор испорчен",
+    "en": "The indicator was spoilt"
+   },
+   {
+    "uz": "NaCl neytral tuz — pH ni o‘zgartirmaydi",
+    "ru": "NaCl — нейтральная соль и не меняет pH",
+    "en": "NaCl is a neutral salt and does not change the pH"
+   },
+   {
+    "uz": "Ikkala suv distillangan",
+    "ru": "Обе воды дистиллированные",
+    "en": "Both are distilled"
+   },
+   {
+    "uz": "Indikator kam tomizildi",
+    "ru": "Мало индикатора",
+    "en": "Too little indicator"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Indikator faqat kislotali yoki ishqoriy muhitni sezadi.",
+   "ru": "Индикатор чувствует только кислую или щелочную среду.",
+   "en": "An indicator only senses acidity or alkalinity."
+  }
+ },
+ {
+  "key": "chemistry:water-purity:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvning tozaligini tekshirish",
+   "ru": "Проверка чистоты воды",
+   "en": "Testing the purity of water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Reaksiya tenglamasini tanlang.",
+   "ru": "Выберите уравнение реакции.",
+   "en": "Choose the equation."
+  },
+  "options": [
+   {
+    "uz": "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+    "ru": "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+    "en": "AgNO₃ + NaCl → AgCl↓ + NaNO₃"
+   },
+   {
+    "uz": "AgNO₃ + NaCl → Ag + Cl₂ + NaNO₃",
+    "ru": "AgNO₃ + NaCl → Ag + Cl₂ + NaNO₃",
+    "en": "AgNO₃ + NaCl → Ag + Cl₂ + NaNO₃"
+   },
+   {
+    "uz": "2AgNO₃ + NaCl → Ag₂Cl + NaNO₃",
+    "ru": "2AgNO₃ + NaCl → Ag₂Cl + NaNO₃",
+    "en": "2AgNO₃ + NaCl → Ag₂Cl + NaNO₃"
+   },
+   {
+    "uz": "AgNO₃ + H₂O → AgOH + HNO₃",
+    "ru": "AgNO₃ + H₂O → AgOH + HNO₃",
+    "en": "AgNO₃ + H₂O → AgOH + HNO₃"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Ionlar o‘rin almashadi: Ag⁺ va Cl⁻ erimaydigan AgCl hosil qiladi.",
+   "ru": "Ионы обмениваются: Ag⁺ и Cl⁻ образуют нерастворимый AgCl.",
+   "en": "The ions swap partners: Ag⁺ and Cl⁻ form insoluble AgCl."
+  }
+ },
+ {
+  "key": "chemistry:water-purity:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvning tozaligini tekshirish",
+   "ru": "Проверка чистоты воды",
+   "en": "Testing the purity of water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "№1 probirka (distillangan suv) nima uchun kerak edi?",
+   "ru": "Зачем нужна пробирка №1 (дистиллированная вода)?",
+   "en": "Why was tube №1 (distilled water) needed?"
+  },
+  "options": [
+   {
+    "uz": "Nazorat namunasi sifatida solishtirish uchun",
+    "ru": "Как контрольный образец для сравнения",
+    "en": "As a control for comparison"
+   },
+   {
+    "uz": "Kumush nitratni suyultirish uchun",
+    "ru": "Чтобы разбавить нитрат серебра",
+    "en": "To dilute the silver nitrate"
+   },
+   {
+    "uz": "Kerak emas edi",
+    "ru": "Она не нужна",
+    "en": "It was not needed"
+   },
+   {
+    "uz": "Tomizgichni yuvish uchun",
+    "ru": "Чтобы мыть пипетку",
+    "en": "To rinse the dropper"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Nazorat namunasi reaktivning o‘zi loyqa bermasligini ko‘rsatadi.",
+   "ru": "Контрольный образец показывает, что сам реактив муть не даёт.",
+   "en": "The control shows that the reagent alone does not make the water cloudy."
+  }
+ },
+ {
+  "key": "chemistry:indicators-basic:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Indikatorlar yordamida kislota va ishqorlarni aniqlash",
+   "ru": "Определение кислот и щелочей с помощью индикаторов",
+   "en": "Telling acids and alkalis apart with indicators"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "pH = 7 qanday muhit?",
+   "ru": "Какая среда при pH = 7?",
+   "en": "What kind of solution has pH 7?"
+  },
+  "options": [
+   {
+    "uz": "Kislotali",
+    "ru": "Кислая",
+    "en": "Acidic"
+   },
+   {
+    "uz": "Neytral",
+    "ru": "Нейтральная",
+    "en": "Neutral"
+   },
+   {
+    "uz": "Ishqoriy",
+    "ru": "Щелочная",
+    "en": "Alkaline"
+   },
+   {
+    "uz": "Bunday pH bo‘lmaydi",
+    "ru": "Такого pH нет",
+    "en": "There is no such pH"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "pH = 7 — neytral muhit (toza suv).",
+   "ru": "pH = 7 — нейтральная среда (чистая вода).",
+   "en": "pH 7 is neutral (pure water)."
+  }
+ },
+ {
+  "key": "chemistry:indicators-basic:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Indikatorlar yordamida kislota va ishqorlarni aniqlash",
+   "ru": "Определение кислот и щелочей с помощью индикаторов",
+   "en": "Telling acids and alkalis apart with indicators"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Universal indikator NaOH eritmasida qanday rangda?",
+   "ru": "Какой цвет у универсального индикатора в растворе NaOH?",
+   "en": "What colour is universal indicator in NaOH solution?"
+  },
+  "options": [
+   {
+    "uz": "Qizil",
+    "ru": "Красный",
+    "en": "Red"
+   },
+   {
+    "uz": "Yashil",
+    "ru": "Зелёный",
+    "en": "Green"
+   },
+   {
+    "uz": "Binafsha",
+    "ru": "Фиолетовый",
+    "en": "Violet"
+   },
+   {
+    "uz": "Sariq",
+    "ru": "Жёлтый",
+    "en": "Yellow"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Kuchli ishqorda (pH 12–14) universal indikator binafsha.",
+   "ru": "В сильной щёлочи (pH 12–14) универсальный индикатор фиолетовый.",
+   "en": "In a strong alkali (pH 12–14) universal indicator is violet."
+  }
+ },
+ {
+  "key": "chemistry:indicators-basic:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Indikatorlar yordamida kislota va ishqorlarni aniqlash",
+   "ru": "Определение кислот и щелочей с помощью индикаторов",
+   "en": "Telling acids and alkalis apart with indicators"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qizil karam sharbati kislotada qanday rangga kiradi?",
+   "ru": "Какой цвет у сока красной капусты в кислоте?",
+   "en": "What colour is red-cabbage juice in acid?"
+  },
+  "options": [
+   {
+    "uz": "Qizil",
+    "ru": "Красный",
+    "en": "Red"
+   },
+   {
+    "uz": "Ko‘k",
+    "ru": "Синий",
+    "en": "Blue"
+   },
+   {
+    "uz": "Sariq",
+    "ru": "Жёлтый",
+    "en": "Yellow"
+   },
+   {
+    "uz": "Rangsiz",
+    "ru": "Бесцветный",
+    "en": "Colourless"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Antotsianlar kislotali muhitda qizil.",
+   "ru": "Антоцианы в кислой среде красные.",
+   "en": "Anthocyanins are red in acid."
+  }
+ },
+ {
+  "key": "chemistry:indicators-basic:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Indikatorlar yordamida kislota va ishqorlarni aniqlash",
+   "ru": "Определение кислот и щелочей с помощью индикаторов",
+   "en": "Telling acids and alkalis apart with indicators"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Nega laboratoriyada kislotani tatib ko‘rib aniqlab bo‘lmaydi?",
+   "ru": "Почему в лаборатории кислоту нельзя определять на вкус?",
+   "en": "Why must you never identify an acid by tasting it?"
+  },
+  "options": [
+   {
+    "uz": "Taʼmi sezilmaydi",
+    "ru": "Вкус не чувствуется",
+    "en": "It has no taste"
+   },
+   {
+    "uz": "U zaharli va o‘yuvchi bo‘lishi mumkin",
+    "ru": "Она может быть ядовитой и едкой",
+    "en": "It may be poisonous and corrosive"
+   },
+   {
+    "uz": "Bu juda sekin",
+    "ru": "Это слишком долго",
+    "en": "It takes too long"
+   },
+   {
+    "uz": "Mumkin",
+    "ru": "Можно",
+    "en": "You may"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Laboratoriya moddalari xavfli — ular faqat indikator bilan aniqlanadi.",
+   "ru": "Лабораторные вещества опасны — их определяют только индикатором.",
+   "en": "Lab chemicals are dangerous — identify them only with indicators."
+  }
+ },
+ {
+  "key": "chemistry:neutralisation-basic:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Neytrallanish reaksiyasi",
+   "ru": "Реакция нейтрализации",
+   "en": "The neutralisation reaction"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Neytrallanishda nima hosil bo‘ladi?",
+   "ru": "Что образуется при нейтрализации?",
+   "en": "What forms in a neutralisation?"
+  },
+  "options": [
+   {
+    "uz": "Gaz va cho‘kma",
+    "ru": "Газ и осадок",
+    "en": "A gas and a precipitate"
+   },
+   {
+    "uz": "Tuz va suv",
+    "ru": "Соль и вода",
+    "en": "A salt and water"
+   },
+   {
+    "uz": "Kislota va ishqor",
+    "ru": "Кислота и щёлочь",
+    "en": "An acid and an alkali"
+   },
+   {
+    "uz": "Faqat suv",
+    "ru": "Только вода",
+    "en": "Only water"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "HCl + NaOH → NaCl + H₂O: tuz va suv.",
+   "ru": "HCl + NaOH → NaCl + H₂O: соль и вода.",
+   "en": "HCl + NaOH → NaCl + H₂O: a salt and water."
+  }
+ },
+ {
+  "key": "chemistry:neutralisation-basic:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Neytrallanish reaksiyasi",
+   "ru": "Реакция нейтрализации",
+   "en": "The neutralisation reaction"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Neytrallanish nuqtasida universal indikator rangi qanday?",
+   "ru": "Какой цвет у универсального индикатора в точке нейтрализации?",
+   "en": "What colour is universal indicator at the neutral point?"
+  },
+  "options": [
+   {
+    "uz": "Qizil",
+    "ru": "Красный",
+    "en": "Red"
+   },
+   {
+    "uz": "Yashil",
+    "ru": "Зелёный",
+    "en": "Green"
+   },
+   {
+    "uz": "Binafsha",
+    "ru": "Фиолетовый",
+    "en": "Violet"
+   },
+   {
+    "uz": "Ko‘k",
+    "ru": "Синий",
+    "en": "Blue"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "pH = 7 da universal indikator yashil.",
+   "ru": "При pH = 7 универсальный индикатор зелёный.",
+   "en": "At pH 7 universal indicator is green."
+  }
+ },
+ {
+  "key": "chemistry:neutralisation-basic:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Neytrallanish reaksiyasi",
+   "ru": "Реакция нейтрализации",
+   "en": "The neutralisation reaction"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "1 ml 0,1 mol/l NaOH uchun 0,1 mol/l HCl dan qancha kerak?",
+   "ru": "Сколько HCl 0,1 моль/л нужно на 1 мл NaOH 0,1 моль/л?",
+   "en": "How much 0.1 mol/L HCl neutralises 1 mL of 0.1 mol/L NaOH?"
+  },
+  "options": [
+   {
+    "uz": "0,5 ml",
+    "ru": "0,5 ml",
+    "en": "0,5 ml"
+   },
+   {
+    "uz": "1 ml",
+    "ru": "1 ml",
+    "en": "1 ml"
+   },
+   {
+    "uz": "2 ml",
+    "ru": "2 ml",
+    "en": "2 ml"
+   },
+   {
+    "uz": "10 ml",
+    "ru": "10 ml",
+    "en": "10 ml"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Reaksiya 1 : 1, konsentratsiyalar teng — hajmlar ham teng: 1 ml (20 tomchi).",
+   "ru": "Реакция 1 : 1, концентрации равны — объёмы тоже: 1 мл (20 капель).",
+   "en": "The reaction is 1 : 1 and the concentrations are equal, so the volumes are too: 1 mL (20 drops)."
+  }
+ },
+ {
+  "key": "chemistry:neutralisation-basic:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Neytrallanish reaksiyasi",
+   "ru": "Реакция нейтрализации",
+   "en": "The neutralisation reaction"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Neytrallanishning ionli mohiyati qaysi?",
+   "ru": "В чём ионная суть нейтрализации?",
+   "en": "What is the ionic essence of neutralisation?"
+  },
+  "options": [
+   {
+    "uz": "H⁺ + OH⁻ → H₂O",
+    "ru": "H⁺ + OH⁻ → H₂O",
+    "en": "H⁺ + OH⁻ → H₂O"
+   },
+   {
+    "uz": "Na⁺ + Cl⁻ → NaCl",
+    "ru": "Na⁺ + Cl⁻ → NaCl",
+    "en": "Na⁺ + Cl⁻ → NaCl"
+   },
+   {
+    "uz": "H₂ + O₂ → H₂O",
+    "ru": "H₂ + O₂ → H₂O",
+    "en": "H₂ + O₂ → H₂O"
+   },
+   {
+    "uz": "NaOH → Na + OH",
+    "ru": "NaOH → Na + OH",
+    "en": "NaOH → Na + OH"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Kislotaning H⁺ va ishqorning OH⁻ ionlari suv molekulasini hosil qiladi.",
+   "ru": "Ионы H⁺ кислоты и OH⁻ щёлочи образуют молекулу воды.",
+   "en": "The H⁺ of the acid and the OH⁻ of the alkali form water."
+  }
+ },
+ {
+  "key": "chemistry:neutralisation-basic:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Neytrallanish reaksiyasi",
+   "ru": "Реакция нейтрализации",
+   "en": "The neutralisation reaction"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Ari chaqqan joy (kislota) nima bilan yuviladi?",
+   "ru": "Чем промывают место укуса пчелы (кислота)?",
+   "en": "What is a bee sting (acidic) washed with?"
+  },
+  "options": [
+   {
+    "uz": "Sirka bilan",
+    "ru": "Уксусом",
+    "en": "Vinegar"
+   },
+   {
+    "uz": "Sovunli suv bilan",
+    "ru": "Мыльной водой",
+    "en": "Soapy water"
+   },
+   {
+    "uz": "Limon sharbati bilan",
+    "ru": "Лимонным соком",
+    "en": "Lemon juice"
+   },
+   {
+    "uz": "Hech narsa bilan",
+    "ru": "Ничем",
+    "en": "Nothing"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Sovunli suv kuchsiz ishqoriy — u kislotani neytrallaydi.",
+   "ru": "Мыльная вода слабощелочная — она нейтрализует кислоту.",
+   "en": "Soapy water is mildly alkaline — it neutralises the acid."
+  }
+ },
+ {
+  "key": "chemistry:safety-and-tools:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya xavfsizligi va asboblar",
+   "ru": "Техника безопасности и оборудование",
+   "en": "Lab safety and equipment"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Tajribani boshlashdan oldin birinchi navbatda nima qilinadi?",
+   "ru": "Что нужно сделать в первую очередь перед началом опыта?",
+   "en": "What must you do first before starting an experiment?"
+  },
+  "options": [
+   {
+    "uz": "Gorelkani yoqish",
+    "ru": "Зажечь горелку",
+    "en": "Light the burner"
+   },
+   {
+    "uz": "Ko‘zoynak, xalat va qo‘lqopni kiyish",
+    "ru": "Надеть очки, халат и перчатки",
+    "en": "Put on goggles, a lab coat and gloves"
+   },
+   {
+    "uz": "Reaktivlarni hidlab ko‘rish",
+    "ru": "Понюхать реактивы",
+    "en": "Smell the reagents"
+   },
+   {
+    "uz": "Idishlarni yuvish",
+    "ru": "Вымыть посуду",
+    "en": "Wash the glassware"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "SHHV tajriba boshlanishidan oldin kiyiladi: sachrash yoki alanga istalgan paytda bo‘lishi mumkin.",
+   "ru": "СИЗ надевают до начала опыта: брызги или пламя возможны в любой момент.",
+   "en": "PPE goes on before the experiment starts: a splash or a flame can happen at any moment."
+  }
+ },
+ {
+  "key": "chemistry:safety-and-tools:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya xavfsizligi va asboblar",
+   "ru": "Техника безопасности и оборудование",
+   "en": "Lab safety and equipment"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Gaz gorelkaning qaysi alangasi eng issiq?",
+   "ru": "Какое пламя газовой горелки самое горячее?",
+   "en": "Which Bunsen burner flame is the hottest?"
+  },
+  "options": [
+   {
+    "uz": "Sariq nurli alanga (havo teshigi yopiq)",
+    "ru": "Жёлтое светящееся (отверстие закрыто)",
+    "en": "Yellow luminous flame (air hole closed)"
+   },
+   {
+    "uz": "Ko‘k alanga (havo teshigi ochiq)",
+    "ru": "Голубое пламя (отверстие открыто)",
+    "en": "Blue flame (air hole open)"
+   },
+   {
+    "uz": "Ikkalasi bir xil",
+    "ru": "Они одинаковые",
+    "en": "Both are the same"
+   },
+   {
+    "uz": "Qizil alanga",
+    "ru": "Красное пламя",
+    "en": "A red flame"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Havo teshigi ochiq bo‘lsa, gaz to‘liq yonadi: ko‘k alanga ≈1500 °C gacha qiziydi, sariq alanga esa ≈1000 °C atrofida va qurum chiqaradi.",
+   "ru": "При открытом отверстии газ сгорает полностью: голубое пламя нагревается до ≈1500 °C, а жёлтое — около 1000 °C и коптит.",
+   "en": "With the air hole open the gas burns completely: the blue flame reaches ≈1500 °C, while the yellow one is about 1000 °C and sooty."
+  }
+ },
+ {
+  "key": "chemistry:safety-and-tools:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya xavfsizligi va asboblar",
+   "ru": "Техника безопасности и оборудование",
+   "en": "Lab safety and equipment"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Gaz gorelkani yoqishning to‘g‘ri tartibi qaysi?",
+   "ru": "Каков правильный порядок зажигания горелки?",
+   "en": "What is the correct order for lighting a Bunsen burner?"
+  },
+  "options": [
+   {
+    "uz": "Havo teshigini yopish → gazni ochish → darhol yoqish",
+    "ru": "Закрыть отверстие → открыть газ → сразу зажечь",
+    "en": "Close the air hole → turn on the gas → light at once"
+   },
+   {
+    "uz": "Gazni ochish → 1 daqiqa kutish → yoqish",
+    "ru": "Открыть газ → подождать 1 минуту → зажечь",
+    "en": "Turn on the gas → wait 1 minute → light"
+   },
+   {
+    "uz": "Havo teshigini to‘liq ochish → gazni ochish → yoqish",
+    "ru": "Полностью открыть отверстие → открыть газ → зажечь",
+    "en": "Open the air hole fully → turn on the gas → light"
+   },
+   {
+    "uz": "Gazni ochish → gorelka ustiga egilib tekshirish → yoqish",
+    "ru": "Открыть газ → наклониться и проверить → зажечь",
+    "en": "Turn on the gas → lean over to check → light"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Havo teshigi yopiq bo‘lsa, gorelka oson yonadi, alanga ko‘rinadi va trubka ichiga “sakrab” o‘tmaydi. Yonmagan gaz uzoq oqsa, portlovchi aralashma hosil bo‘ladi.",
+   "ru": "С закрытым отверстием горелка легко зажигается, пламя видно и не «проскакивает» внутрь трубки. Если газ долго идёт незажжённым, образуется взрывоопасная смесь.",
+   "en": "With the air hole closed the burner lights easily, the flame is visible and cannot strike back down the barrel. Unlit gas flowing for long forms an explosive mixture."
+  }
+ },
+ {
+  "key": "chemistry:safety-and-tools:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya xavfsizligi va asboblar",
+   "ru": "Техника безопасности и оборудование",
+   "en": "Lab safety and equipment"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qizdirilgan stakanni qanday olish kerak?",
+   "ru": "Как нужно брать нагретый стакан?",
+   "en": "How should you pick up a heated beaker?"
+  },
+  "options": [
+   {
+    "uz": "Nitril qo‘lqopdagi qo‘l bilan",
+    "ru": "Рукой в нитриловой перчатке",
+    "en": "With a hand in a nitrile glove"
+   },
+   {
+    "uz": "Qisqich bilan",
+    "ru": "Щипцами",
+    "en": "With tongs"
+   },
+   {
+    "uz": "Ho‘l latta bilan",
+    "ru": "Мокрой тряпкой",
+    "en": "With a wet cloth"
+   },
+   {
+    "uz": "Termometrdan ushlab",
+    "ru": "Держась за термометр",
+    "en": "By holding the thermometer"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Issiq shisha tashqi ko‘rinishidan sovuq shishadan farq qilmaydi, ammo qattiq kuydiradi. Nitril qo‘lqop issiqdan himoya qilmaydi, ho‘l latta esa bug‘ bilan kuydiradi.",
+   "ru": "Горячее стекло выглядит так же, как холодное, но сильно обжигает. Нитриловые перчатки не защищают от жара, а мокрая тряпка обжигает паром.",
+   "en": "Hot glass looks just like cold glass but burns badly. Nitrile gloves do not protect from heat, and a wet cloth scalds you with steam."
+  }
+ },
+ {
+  "key": "chemistry:safety-and-tools:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Laboratoriya xavfsizligi va asboblar",
+   "ru": "Техника безопасности и оборудование",
+   "en": "Lab safety and equipment"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Ko‘zga kimyoviy modda sachrasa, nima qilish kerak?",
+   "ru": "Что делать, если химическое вещество попало в глаз?",
+   "en": "What should you do if a chemical splashes into your eye?"
+  },
+  "options": [
+   {
+    "uz": "Ko‘zni ishqalash",
+    "ru": "Потереть глаз",
+    "en": "Rub the eye"
+   },
+   {
+    "uz": "Kamida 15 daqiqa suv bilan yuvish va o‘qituvchiga aytish",
+    "ru": "Промывать водой не менее 15 минут и сказать учителю",
+    "en": "Rinse with water for at least 15 minutes and tell the teacher"
+   },
+   {
+    "uz": "Hech narsa qilmaslik — o‘zi o‘tib ketadi",
+    "ru": "Ничего не делать — само пройдёт",
+    "en": "Do nothing — it will pass"
+   },
+   {
+    "uz": "Ko‘zni yopib, ishni davom ettirish",
+    "ru": "Закрыть глаз и продолжить работу",
+    "en": "Close the eye and carry on working"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Ko‘p miqdordagi toza suv moddani yuvib, suyultiradi. Ishqalash zararni kuchaytiradi; o‘qituvchi birinchi yordam ko‘rsatadi.",
+   "ru": "Большое количество чистой воды смывает и разбавляет вещество. Трение усиливает повреждение; учитель окажет первую помощь.",
+   "en": "Plenty of clean water washes the chemical away and dilutes it. Rubbing makes the damage worse; the teacher will give first aid."
+  }
+ },
+ {
+  "key": "chemistry:heating-water:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvni isitish",
+   "ru": "Нагревание воды",
+   "en": "Heating water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Normal bosimda suv necha gradusda qaynaydi?",
+   "ru": "При какой температуре кипит вода при нормальном давлении?",
+   "en": "At what temperature does water boil at normal pressure?"
+  },
+  "options": [
+   {
+    "uz": "50 °C",
+    "ru": "50 °C",
+    "en": "50 °C"
+   },
+   {
+    "uz": "90 °C",
+    "ru": "90 °C",
+    "en": "90 °C"
+   },
+   {
+    "uz": "100 °C",
+    "ru": "100 °C",
+    "en": "100 °C"
+   },
+   {
+    "uz": "120 °C",
+    "ru": "120 °C",
+    "en": "120 °C"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Normal atmosfera bosimida (101,3 kPa) suv 100 °C da qaynaydi. Bosim pasaysa (tog‘da), qaynash harorati ham pasayadi.",
+   "ru": "При нормальном атмосферном давлении (101,3 кПа) вода кипит при 100 °C. При пониженном давлении (в горах) температура кипения ниже.",
+   "en": "At normal atmospheric pressure (101.3 kPa) water boils at 100 °C. At lower pressure (in the mountains) the boiling point is lower."
+  }
+ },
+ {
+  "key": "chemistry:heating-water:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvni isitish",
+   "ru": "Нагревание воды",
+   "en": "Heating water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Suv qaynayotganda gorelka yonib tursa ham harorat nega oshmaydi?",
+   "ru": "Почему при кипении температура не растёт, хотя горелка горит?",
+   "en": "Why does the temperature not rise while water boils, even though the burner is on?"
+  },
+  "options": [
+   {
+    "uz": "Termometr buzilgan",
+    "ru": "Термометр сломан",
+    "en": "The thermometer is broken"
+   },
+   {
+    "uz": "Issiqlik suvni bug‘ga aylantirishga sarflanadi",
+    "ru": "Теплота тратится на превращение воды в пар",
+    "en": "The heat is used to turn water into vapour"
+   },
+   {
+    "uz": "Alanga sovib qoladi",
+    "ru": "Пламя остывает",
+    "en": "The flame cools down"
+   },
+   {
+    "uz": "Suv issiqlikni o‘tkazmaydi",
+    "ru": "Вода не проводит тепло",
+    "en": "Water does not conduct heat"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Qaynash paytida har bir gramm suvni bug‘ga aylantirish uchun 2260 J kerak — alanga bergan barcha issiqlik shunga ketadi.",
+   "ru": "При кипении на превращение каждого грамма воды в пар нужно 2260 Дж — на это уходит вся теплота пламени.",
+   "en": "While boiling, each gram of water needs 2260 J to become vapour — all the heat from the flame goes into that."
+  }
+ },
+ {
+  "key": "chemistry:heating-water:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvni isitish",
+   "ru": "Нагревание воды",
+   "en": "Heating water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Suv haroratini termometr bilan qanday to‘g‘ri o‘lchash kerak?",
+   "ru": "Как правильно измерять температуру воды термометром?",
+   "en": "How do you measure the temperature of water correctly?"
+  },
+  "options": [
+   {
+    "uz": "Kolbachasini suvga botirib, idish tagiga tekkizmasdan",
+    "ru": "Опустить шарик в воду, не касаясь дна",
+    "en": "Put the bulb in the water without touching the bottom"
+   },
+   {
+    "uz": "Termometrni stakan tagiga tirab qo‘yib",
+    "ru": "Упереть термометр в дно стакана",
+    "en": "Rest the thermometer on the bottom of the beaker"
+   },
+   {
+    "uz": "Termometr bilan suvni aralashtirib",
+    "ru": "Перемешивать воду термометром",
+    "en": "Stir the water with the thermometer"
+   },
+   {
+    "uz": "Termometrni bug‘ ustida ushlab",
+    "ru": "Держать термометр над паром",
+    "en": "Hold the thermometer above the steam"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Idish tagi alanga tomonidan qiziydi va suvdan issiqroq bo‘ladi. Kolbacha suv ichida bo‘lsa, termometr aynan suv haroratini ko‘rsatadi.",
+   "ru": "Дно сосуда нагревается пламенем и горячее воды. Если шарик находится в воде, термометр показывает именно температуру воды.",
+   "en": "The bottom of the vessel is heated by the flame and is hotter than the water. With the bulb in the water, the thermometer shows the water temperature."
+  }
+ },
+ {
+  "key": "chemistry:heating-water:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvni isitish",
+   "ru": "Нагревание воды",
+   "en": "Heating water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "100 g suvni 20 °C dan 30 °C gacha isitish uchun qancha issiqlik kerak? (c = 4,18 J/(g·°C))",
+   "ru": "Сколько теплоты нужно, чтобы нагреть 100 г воды от 20 °C до 30 °C? (c = 4,18 Дж/(г·°C))",
+   "en": "How much heat is needed to warm 100 g of water from 20 °C to 30 °C? (c = 4.18 J/(g·°C))"
+  },
+  "options": [
+   {
+    "uz": "41,8 J",
+    "ru": "41,8 Дж",
+    "en": "41.8 J"
+   },
+   {
+    "uz": "418 J",
+    "ru": "418 Дж",
+    "en": "418 J"
+   },
+   {
+    "uz": "4180 J",
+    "ru": "4180 Дж",
+    "en": "4180 J"
+   },
+   {
+    "uz": "41 800 J",
+    "ru": "41 800 Дж",
+    "en": "41,800 J"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Q = m · c · Δt = 100 g × 4,18 J/(g·°C) × 10 °C = 4180 J.",
+   "ru": "Q = m · c · Δt = 100 г × 4,18 Дж/(г·°C) × 10 °C = 4180 Дж.",
+   "en": "Q = m · c · Δt = 100 g × 4.18 J/(g·°C) × 10 °C = 4180 J."
+  }
+ },
+ {
+  "key": "chemistry:heating-water:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suvni isitish",
+   "ru": "Нагревание воды",
+   "en": "Heating water"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Qaynab turgan suvli stakanni qanday olib qo‘yish kerak?",
+   "ru": "Как правильно снять стакан с кипящей водой?",
+   "en": "How should you remove a beaker of boiling water?"
+  },
+  "options": [
+   {
+    "uz": "Qo‘lqopdagi qo‘l bilan tezda",
+    "ru": "Быстро, рукой в перчатке",
+    "en": "Quickly, with a gloved hand"
+   },
+   {
+    "uz": "Gorelkani o‘chirib, qisqich bilan",
+    "ru": "Погасить горелку и взять щипцами",
+    "en": "Turn off the burner and use tongs"
+   },
+   {
+    "uz": "Ho‘l latta bilan",
+    "ru": "Мокрой тряпкой",
+    "en": "With a wet cloth"
+   },
+   {
+    "uz": "Stakanni sim to‘r ustida surib",
+    "ru": "Сдвинуть стакан по сетке",
+    "en": "Slide the beaker along the gauze"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Avval issiqlik manbaini o‘chiring, keyin issiq idishni qisqich bilan oling. Nitril qo‘lqop issiqdan himoya qilmaydi, ho‘l latta esa bug‘ bilan kuydiradi.",
+   "ru": "Сначала выключите источник тепла, затем возьмите горячий сосуд щипцами. Нитриловые перчатки не защищают от жара, а мокрая тряпка обжигает паром.",
+   "en": "First turn off the heat source, then take the hot vessel with tongs. Nitrile gloves do not protect from heat, and a wet cloth scalds with steam."
+  }
+ },
+ {
+  "key": "chemistry:indicators:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislota va ishqorlarni indikatorlar bilan aniqlash",
+   "ru": "Определение кислот и щелочей индикаторами",
+   "en": "Identifying acids and alkalis with indicators"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Fenolftalein ishqoriy eritmada qanday rangga kiradi?",
+   "ru": "Какую окраску имеет фенолфталеин в щелочном растворе?",
+   "en": "What colour is phenolphthalein in an alkaline solution?"
+  },
+  "options": [
+   {
+    "uz": "Rangsiz",
+    "ru": "Бесцветный",
+    "en": "Colourless"
+   },
+   {
+    "uz": "Pushti-malina",
+    "ru": "Малиновый",
+    "en": "Pink to magenta"
+   },
+   {
+    "uz": "Ko‘k",
+    "ru": "Синий",
+    "en": "Blue"
+   },
+   {
+    "uz": "Sariq",
+    "ru": "Жёлтый",
+    "en": "Yellow"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Fenolftalein pH > 8,2 bo‘lganda pushti-malina rangga kiradi; kislotali va neytral muhitda rangsiz.",
+   "ru": "Фенолфталеин становится малиновым при pH > 8,2; в кислой и нейтральной среде он бесцветен.",
+   "en": "Phenolphthalein turns pink to magenta at pH > 8.2; in acidic and neutral solutions it is colourless."
+  }
+ },
+ {
+  "key": "chemistry:indicators:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislota va ishqorlarni indikatorlar bilan aniqlash",
+   "ru": "Определение кислот и щелочей индикаторами",
+   "en": "Identifying acids and alkalis with indicators"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Lakmus kislotada qanday rangda bo‘ladi?",
+   "ru": "Какого цвета лакмус в кислоте?",
+   "en": "What colour is litmus in acid?"
+  },
+  "options": [
+   {
+    "uz": "Qizil",
+    "ru": "Красный",
+    "en": "Red"
+   },
+   {
+    "uz": "Ko‘k",
+    "ru": "Синий",
+    "en": "Blue"
+   },
+   {
+    "uz": "Binafsha",
+    "ru": "Фиолетовый",
+    "en": "Purple"
+   },
+   {
+    "uz": "Yashil",
+    "ru": "Зелёный",
+    "en": "Green"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Lakmus kislotada qizil, neytral muhitda binafsha, ishqorda ko‘k bo‘ladi.",
+   "ru": "Лакмус в кислоте красный, в нейтральной среде фиолетовый, в щёлочи синий.",
+   "en": "Litmus is red in acid, purple in neutral solution and blue in alkali."
+  }
+ },
+ {
+  "key": "chemistry:indicators:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislota va ishqorlarni indikatorlar bilan aniqlash",
+   "ru": "Определение кислот и щелочей индикаторами",
+   "en": "Identifying acids and alkalis with indicators"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Neytrallanish reaksiyasining to‘g‘ri tenglamasini tanlang.",
+   "ru": "Выберите правильное уравнение реакции нейтрализации.",
+   "en": "Choose the correct equation for the neutralisation."
+  },
+  "options": [
+   {
+    "uz": "HCl + NaOH → NaCl + H₂O",
+    "ru": "HCl + NaOH → NaCl + H₂O",
+    "en": "HCl + NaOH → NaCl + H₂O"
+   },
+   {
+    "uz": "HCl + NaOH → NaClO + H₂",
+    "ru": "HCl + NaOH → NaClO + H₂",
+    "en": "HCl + NaOH → NaClO + H₂"
+   },
+   {
+    "uz": "2HCl + NaOH → NaCl₂ + H₂O",
+    "ru": "2HCl + NaOH → NaCl₂ + H₂O",
+    "en": "2HCl + NaOH → NaCl₂ + H₂O"
+   },
+   {
+    "uz": "HCl + H₂O → NaOH + Cl₂",
+    "ru": "HCl + H₂O → NaOH + Cl₂",
+    "en": "HCl + H₂O → NaOH + Cl₂"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Kislota va ishqordan tuz (NaCl) va suv hosil bo‘ladi; tenglamada har bir element atomlari soni teng.",
+   "ru": "Из кислоты и щёлочи образуются соль (NaCl) и вода; число атомов каждого элемента в обеих частях равно.",
+   "en": "An acid and an alkali give a salt (NaCl) and water; the number of atoms of each element is the same on both sides."
+  }
+ },
+ {
+  "key": "chemistry:indicators:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislota va ishqorlarni indikatorlar bilan aniqlash",
+   "ru": "Определение кислот и щелочей индикаторами",
+   "en": "Identifying acids and alkalis with indicators"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Fenolftalein qo‘shilgan eritma rangsiz qoldi. Qaysi xulosa to‘g‘ri?",
+   "ru": "Раствор с фенолфталеином остался бесцветным. Какой вывод верен?",
+   "en": "A solution with phenolphthalein stayed colourless. Which conclusion is correct?"
+  },
+  "options": [
+   {
+    "uz": "Eritma albatta kislota",
+    "ru": "Раствор точно кислота",
+    "en": "It is definitely an acid"
+   },
+   {
+    "uz": "Eritma kislotali yoki neytral (pH < 8,2)",
+    "ru": "Среда кислая или нейтральная (pH < 8,2)",
+    "en": "It is acidic or neutral (pH < 8.2)"
+   },
+   {
+    "uz": "Eritma albatta ishqor",
+    "ru": "Раствор точно щёлочь",
+    "en": "It is definitely an alkali"
+   },
+   {
+    "uz": "Eritmada hech qanday modda yo‘q",
+    "ru": "В растворе нет никаких веществ",
+    "en": "There is nothing dissolved in it"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Fenolftalein faqat pH > 8,2 da rangli. Kislotani suvdan farqlash uchun lakmus yoki universal indikator kerak.",
+   "ru": "Фенолфталеин окрашен только при pH > 8,2. Чтобы отличить кислоту от воды, нужен лакмус или универсальный индикатор.",
+   "en": "Phenolphthalein is coloured only at pH > 8.2. To tell an acid from water you need litmus or universal indicator."
+  }
+ },
+ {
+  "key": "chemistry:indicators:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislota va ishqorlarni indikatorlar bilan aniqlash",
+   "ru": "Определение кислот и щелочей индикаторами",
+   "en": "Identifying acids and alkalis with indicators"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "2 ml 0,1 mol/l NaOH ni to‘liq neytrallash uchun 0,1 mol/l HCl dan qancha kerak?",
+   "ru": "Сколько HCl 0,1 моль/л нужно, чтобы нейтрализовать 2 мл NaOH 0,1 моль/л?",
+   "en": "How much 0.1 mol/L HCl is needed to neutralise 2 mL of 0.1 mol/L NaOH?"
+  },
+  "options": [
+   {
+    "uz": "1 ml",
+    "ru": "1 мл",
+    "en": "1 mL"
+   },
+   {
+    "uz": "2 ml",
+    "ru": "2 мл",
+    "en": "2 mL"
+   },
+   {
+    "uz": "4 ml",
+    "ru": "4 мл",
+    "en": "4 mL"
+   },
+   {
+    "uz": "20 ml",
+    "ru": "20 мл",
+    "en": "20 mL"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Reaksiya 1 : 1 nisbatda boradi: n(NaOH) = 0,002 l × 0,1 mol/l = 0,0002 mol. Shuncha HCl kerak — bu 2 ml (40 tomchi).",
+   "ru": "Реакция идёт в соотношении 1 : 1: n(NaOH) = 0,002 л × 0,1 моль/л = 0,0002 моль. Столько же нужно HCl — это 2 мл (40 капель).",
+   "en": "The reaction is 1 : 1: n(NaOH) = 0.002 L × 0.1 mol/L = 0.0002 mol. The same amount of HCl is needed — that is 2 mL (40 drops)."
+  }
+ },
+ {
+  "key": "chemistry:precipitation:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Cho‘kma hosil bo‘lishi: mis(II) gidroksid",
+   "ru": "Образование осадка: гидроксид меди(II)",
+   "en": "Forming a precipitate: copper(II) hydroxide"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "CuSO₄ eritmasiga NaOH qo‘shilganda qanday cho‘kma hosil bo‘ladi?",
+   "ru": "Какой осадок образуется при добавлении NaOH к раствору CuSO₄?",
+   "en": "What precipitate forms when NaOH is added to CuSO₄ solution?"
+  },
+  "options": [
+   {
+    "uz": "Oq NaCl",
+    "ru": "Белый NaCl",
+    "en": "White NaCl"
+   },
+   {
+    "uz": "Havorang Cu(OH)₂",
+    "ru": "Голубой Cu(OH)₂",
+    "en": "Pale blue Cu(OH)₂"
+   },
+   {
+    "uz": "Qora CuO",
+    "ru": "Чёрный CuO",
+    "en": "Black CuO"
+   },
+   {
+    "uz": "Ko‘k CuSO₄",
+    "ru": "Синий CuSO₄",
+    "en": "Blue CuSO₄"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Cu²⁺ va OH⁻ ionlari erimaydigan havorang mis(II) gidroksid hosil qiladi. Qora CuO faqat qizdirilganda hosil bo‘ladi.",
+   "ru": "Ионы Cu²⁺ и OH⁻ образуют нерастворимый голубой гидроксид меди(II). Чёрный CuO получается только при нагревании.",
+   "en": "Cu²⁺ and OH⁻ ions form insoluble pale blue copper(II) hydroxide. Black CuO forms only on heating."
+  }
+ },
+ {
+  "key": "chemistry:precipitation:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Cho‘kma hosil bo‘lishi: mis(II) gidroksid",
+   "ru": "Образование осадка: гидроксид меди(II)",
+   "en": "Forming a precipitate: copper(II) hydroxide"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Koeffitsiyentni tanlang: CuSO₄ + ?NaOH → Cu(OH)₂↓ + Na₂SO₄",
+   "ru": "Выберите коэффициент: CuSO₄ + ?NaOH → Cu(OH)₂↓ + Na₂SO₄",
+   "en": "Choose the coefficient: CuSO₄ + ?NaOH → Cu(OH)₂↓ + Na₂SO₄"
+  },
+  "options": [
+   {
+    "uz": "1",
+    "ru": "1",
+    "en": "1"
+   },
+   {
+    "uz": "2",
+    "ru": "2",
+    "en": "2"
+   },
+   {
+    "uz": "3",
+    "ru": "3",
+    "en": "3"
+   },
+   {
+    "uz": "4",
+    "ru": "4",
+    "en": "4"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Cu(OH)₂ da 2 ta OH guruhi, Na₂SO₄ da 2 ta Na atomi bor — demak 2NaOH kerak.",
+   "ru": "В Cu(OH)₂ две группы OH, в Na₂SO₄ два атома Na — значит, нужно 2NaOH.",
+   "en": "Cu(OH)₂ has two OH groups and Na₂SO₄ has two Na atoms — so 2NaOH is needed."
+  }
+ },
+ {
+  "key": "chemistry:precipitation:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Cho‘kma hosil bo‘lishi: mis(II) gidroksid",
+   "ru": "Образование осадка: гидроксид меди(II)",
+   "en": "Forming a precipitate: copper(II) hydroxide"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Havorang cho‘kma qizdirilganda nega qorayadi?",
+   "ru": "Почему голубой осадок чернеет при нагревании?",
+   "en": "Why does the pale blue precipitate turn black on heating?"
+  },
+  "options": [
+   {
+    "uz": "Probirka shishasi kuyadi",
+    "ru": "Обгорает стекло пробирки",
+    "en": "The glass of the tube gets burnt"
+   },
+   {
+    "uz": "Cu(OH)₂ parchalanib, qora CuO hosil bo‘ladi",
+    "ru": "Cu(OH)₂ разлагается с образованием чёрного CuO",
+    "en": "Cu(OH)₂ decomposes into black CuO"
+   },
+   {
+    "uz": "Alangadan qurum tushadi",
+    "ru": "Из пламени попадает сажа",
+    "en": "Soot from the flame gets in"
+   },
+   {
+    "uz": "Mis metall holatga o‘tadi",
+    "ru": "Медь превращается в металл",
+    "en": "The copper turns into metal"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Mis(II) gidroksid beqaror: ≈80 °C dan yuqorida Cu(OH)₂ → CuO + H₂O reaksiyasi boradi, CuO qora rangda.",
+   "ru": "Гидроксид меди(II) неустойчив: выше ≈80 °C идёт реакция Cu(OH)₂ → CuO + H₂O, а CuO чёрный.",
+   "en": "Copper(II) hydroxide is unstable: above about 80 °C it reacts as Cu(OH)₂ → CuO + H₂O, and CuO is black."
+  }
+ },
+ {
+  "key": "chemistry:precipitation:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Cho‘kma hosil bo‘lishi: mis(II) gidroksid",
+   "ru": "Образование осадка: гидроксид меди(II)",
+   "en": "Forming a precipitate: copper(II) hydroxide"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Probirkani qizdirishda qaysi qoida to‘g‘ri?",
+   "ru": "Какое правило нагревания пробирки верное?",
+   "en": "Which rule for heating a test tube is correct?"
+  },
+  "options": [
+   {
+    "uz": "Og‘zini o‘zingizga qarating — yaxshi ko‘rinadi",
+    "ru": "Направить отверстие на себя — так лучше видно",
+    "en": "Point the mouth at yourself to see better"
+   },
+   {
+    "uz": "Probirkani to‘la quyib qizdiring",
+    "ru": "Наполнить пробирку доверху и нагревать",
+    "en": "Fill the tube to the top and heat it"
+   },
+   {
+    "uz": "Og‘zini odamlardan uzoqqa qaratib, qisqichda bir tekis qizdiring",
+    "ru": "Отверстие от людей, держать щипцами, греть равномерно",
+    "en": "Mouth away from people, hold with tongs, heat evenly"
+   },
+   {
+    "uz": "Probirkani qo‘lda ushlab qizdiring",
+    "ru": "Держать пробирку рукой",
+    "en": "Hold the tube in your hand"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Qizigan suyuqlik to‘satdan otilib chiqishi mumkin, shuning uchun og‘zini odamlardan uzoqqa qaratamiz, qisqich ishlatamiz va bir tekis qizdiramiz.",
+   "ru": "Нагретая жидкость может внезапно выброситься, поэтому отверстие направляют от людей, используют щипцы и греют равномерно.",
+   "en": "Hot liquid can suddenly shoot out, so the mouth points away from people, tongs are used and the tube is heated evenly."
+  }
+ },
+ {
+  "key": "chemistry:precipitation:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Cho‘kma hosil bo‘lishi: mis(II) gidroksid",
+   "ru": "Образование осадка: гидроксид меди(II)",
+   "en": "Forming a precipitate: copper(II) hydroxide"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Reaksiyadan keyin eritmada qaysi ionlar qoladi?",
+   "ru": "Какие ионы остаются в растворе после реакции?",
+   "en": "Which ions stay in solution after the reaction?"
+  },
+  "options": [
+   {
+    "uz": "Cu²⁺ va OH⁻",
+    "ru": "Cu²⁺ и OH⁻",
+    "en": "Cu²⁺ and OH⁻"
+   },
+   {
+    "uz": "Na⁺ va SO₄²⁻",
+    "ru": "Na⁺ и SO₄²⁻",
+    "en": "Na⁺ and SO₄²⁻"
+   },
+   {
+    "uz": "Cu²⁺ va SO₄²⁻",
+    "ru": "Cu²⁺ и SO₄²⁻",
+    "en": "Cu²⁺ and SO₄²⁻"
+   },
+   {
+    "uz": "Hech qanday ion qolmaydi",
+    "ru": "Никаких ионов не остаётся",
+    "en": "No ions remain"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Cu²⁺ va OH⁻ cho‘kmaga o‘tdi; Na⁺ va SO₄²⁻ ionlari eritmada natriy sulfat sifatida qoladi.",
+   "ru": "Cu²⁺ и OH⁻ ушли в осадок; ионы Na⁺ и SO₄²⁻ остаются в растворе в виде сульфата натрия.",
+   "en": "Cu²⁺ and OH⁻ went into the precipitate; Na⁺ and SO₄²⁻ stay dissolved as sodium sulfate."
+  }
+ },
+ {
+  "key": "chemistry:water-synthesis:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suv hosil bo‘lishi: vodorodning yonishi",
+   "ru": "Образование воды: горение водорода",
+   "en": "Making water: burning hydrogen"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "Vodorod kislorodda yonganda qanday modda hosil bo‘ladi?",
+   "ru": "Какое вещество образуется при горении водорода в кислороде?",
+   "en": "What substance forms when hydrogen burns in oxygen?"
+  },
+  "options": [
+   {
+    "uz": "Suv",
+    "ru": "Вода",
+    "en": "Water"
+   },
+   {
+    "uz": "Karbonat angidrid",
+    "ru": "Углекислый газ",
+    "en": "Carbon dioxide"
+   },
+   {
+    "uz": "Vodorod peroksid",
+    "ru": "Пероксид водорода",
+    "en": "Hydrogen peroxide"
+   },
+   {
+    "uz": "Ozon",
+    "ru": "Озон",
+    "en": "Ozone"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "2H₂ + O₂ → 2H₂O: vodorod kislorod bilan birikib, faqat suv hosil qiladi. Uglerod yo‘q — demak CO₂ ham hosil bo‘lmaydi.",
+   "ru": "2H₂ + O₂ → 2H₂O: водород соединяется с кислородом и образует только воду. Углерода нет — значит, CO₂ не образуется.",
+   "en": "2H₂ + O₂ → 2H₂O: hydrogen combines with oxygen to form only water. There is no carbon, so no CO₂ can form."
+  }
+ },
+ {
+  "key": "chemistry:water-synthesis:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suv hosil bo‘lishi: vodorodning yonishi",
+   "ru": "Образование воды: горение водорода",
+   "en": "Making water: burning hydrogen"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "Qaldiroq gazda vodorod va kislorod hajmlari nisbati qanday?",
+   "ru": "Каково соотношение объёмов водорода и кислорода в гремучем газе?",
+   "en": "What is the volume ratio of hydrogen to oxygen in oxyhydrogen?"
+  },
+  "options": [
+   {
+    "uz": "1 : 1",
+    "ru": "1 : 1",
+    "en": "1 : 1"
+   },
+   {
+    "uz": "2 : 1",
+    "ru": "2 : 1",
+    "en": "2 : 1"
+   },
+   {
+    "uz": "1 : 2",
+    "ru": "1 : 2",
+    "en": "1 : 2"
+   },
+   {
+    "uz": "3 : 1",
+    "ru": "3 : 1",
+    "en": "3 : 1"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Tenglamada 2H₂ ga 1O₂ to‘g‘ri keladi; Avogadro qonuniga ko‘ra hajmlar ham 2 : 1 nisbatda.",
+   "ru": "В уравнении на 2H₂ приходится 1O₂; по закону Авогадро объёмы относятся так же — 2 : 1.",
+   "en": "The equation has 2H₂ for every 1O₂; by Avogadro’s law the volumes are in the same 2 : 1 ratio."
+  }
+ },
+ {
+  "key": "chemistry:water-synthesis:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suv hosil bo‘lishi: vodorodning yonishi",
+   "ru": "Образование воды: горение водорода",
+   "en": "Making water: burning hydrogen"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "Nega qaldiroq gazni faqat kichik probirkada yondirish mumkin?",
+   "ru": "Почему гремучий газ можно поджигать только в маленькой пробирке?",
+   "en": "Why may oxyhydrogen be ignited only in a small test tube?"
+  },
+  "options": [
+   {
+    "uz": "Katta idishda reaksiya bormaydi",
+    "ru": "В большом сосуде реакция не идёт",
+    "en": "The reaction does not happen in a large vessel"
+   },
+   {
+    "uz": "Katta hajmda portlash kuchli bo‘lib, idishni parchalaydi",
+    "ru": "В большом объёме взрыв сильный и разрушает сосуд",
+    "en": "A large volume explodes violently and shatters the vessel"
+   },
+   {
+    "uz": "Kichik probirkada suv ko‘proq hosil bo‘ladi",
+    "ru": "В маленькой пробирке образуется больше воды",
+    "en": "A small tube makes more water"
+   },
+   {
+    "uz": "Kislorod katta idishda yonmaydi",
+    "ru": "Кислород не горит в большом сосуде",
+    "en": "Oxygen does not burn in a large vessel"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Ajraladigan issiqlik gaz miqdoriga mutanosib. Kolba yoki shishada portlash shishani parchalab, odamlarni jarohatlashi mumkin.",
+   "ru": "Выделяющаяся теплота пропорциональна количеству газа. В колбе или бутылке взрыв может разорвать стекло и ранить людей.",
+   "en": "The heat released is proportional to the amount of gas. In a flask or bottle the explosion can shatter the glass and injure people."
+  }
+ },
+ {
+  "key": "chemistry:water-synthesis:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suv hosil bo‘lishi: vodorodning yonishi",
+   "ru": "Образование воды: горение водорода",
+   "en": "Making water: burning hydrogen"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "Yondirishdan keyin probirka devorlarida nima paydo bo‘ladi?",
+   "ru": "Что появляется на стенках пробирки после поджигания?",
+   "en": "What appears on the walls of the tube after ignition?"
+  },
+  "options": [
+   {
+    "uz": "Qurum",
+    "ru": "Сажа",
+    "en": "Soot"
+   },
+   {
+    "uz": "Suv tomchilari",
+    "ru": "Капли воды",
+    "en": "Droplets of water"
+   },
+   {
+    "uz": "Oq kukun",
+    "ru": "Белый порошок",
+    "en": "A white powder"
+   },
+   {
+    "uz": "Hech narsa",
+    "ru": "Ничего",
+    "en": "Nothing"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Reaksiyada hosil bo‘lgan suv bug‘i sovuq shisha devorda kondensatsiyalanib, mayda tomchilarga aylanadi.",
+   "ru": "Образовавшийся водяной пар конденсируется на холодном стекле в мелкие капли.",
+   "en": "The water vapour formed condenses on the cold glass as tiny droplets."
+  }
+ },
+ {
+  "key": "chemistry:water-synthesis:q5",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Suv hosil bo‘lishi: vodorodning yonishi",
+   "ru": "Образование воды: горение водорода",
+   "en": "Making water: burning hydrogen"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "25 ml probirkadagi qaldiroq gazdan taxminan qancha suv hosil bo‘ladi?",
+   "ru": "Сколько примерно воды получится из гремучего газа в пробирке на 25 мл?",
+   "en": "Roughly how much water forms from the oxyhydrogen in a 25 mL tube?"
+  },
+  "options": [
+   {
+    "uz": "≈0,012 g",
+    "ru": "≈0,012 г",
+    "en": "≈0.012 g"
+   },
+   {
+    "uz": "≈1,2 g",
+    "ru": "≈1,2 г",
+    "en": "≈1.2 g"
+   },
+   {
+    "uz": "≈12 g",
+    "ru": "≈12 г",
+    "en": "≈12 g"
+   },
+   {
+    "uz": "≈25 g",
+    "ru": "≈25 г",
+    "en": "≈25 g"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "16,7 ml H₂ ≈ 0,00069 mol → shuncha mol suv: 0,00069 × 18 ≈ 0,012 g. Gaz hajmi katta, lekin modda miqdori juda oz.",
+   "ru": "16,7 мл H₂ ≈ 0,00069 моль → столько же моль воды: 0,00069 × 18 ≈ 0,012 г. Объём газа большой, но количество вещества очень мало.",
+   "en": "16.7 mL of H₂ ≈ 0.00069 mol → the same number of moles of water: 0.00069 × 18 ≈ 0.012 g. The gas volume is large but the amount of substance is tiny."
+  }
+ },
+ {
+  "key": "chemistry:table-salt:salt-filter",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Sho‘r suvdan osh tuzi olish",
+   "ru": "Получение соли из рассола",
+   "en": "Recovering salt from brine"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Ikkinchi filtrda nima qoladi?",
+   "ru": "Что останется на втором фильтре?",
+   "en": "What remains on the second filter?"
+  },
+  "options": [
+   {
+    "uz": "Qum",
+    "ru": "Песок",
+    "en": "Sand"
+   },
+   {
+    "uz": "Tuz kristallari",
+    "ru": "Кристаллы соли",
+    "en": "Salt crystals"
+   },
+   {
+    "uz": "Ona eritma",
+    "ru": "Маточный раствор",
+    "en": "Mother liquor"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Sovigan aralashmani ikkinchi, toza filtrli kolba og‘ziga olib borib quying. Ona eritma pastga oqadi, NaCl kristallari filtr qog‘ozida qoladi.",
+   "ru": "Перелейте остывшую смесь в колбу со вторым чистым фильтром. Маточный раствор стекает, кристаллы NaCl остаются на бумаге.",
+   "en": "Pour the cooled mixture into the flask fitted with a fresh filter. The mother liquor drains into the flask and the NaCl crystals remain on the paper."
+  }
+ },
+ {
+  "key": "chemistry:beet-sugar:filtrate",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Lavlagidan shakar olish",
+   "ru": "Получение сахара из свёклы",
+   "en": "Extracting beet sugar"
+  },
+  "level": "basic",
+  "text": {
+   "uz": "Birinchi filtrlashda saxaroza qayerda qoladi?",
+   "ru": "Где сахароза после первого фильтрования?",
+   "en": "Where is the sucrose after the first filtration?"
+  },
+  "options": [
+   {
+    "uz": "Tolada",
+    "ru": "В волокнах",
+    "en": "In the fibres"
+   },
+   {
+    "uz": "Filtratda",
+    "ru": "В фильтрате",
+    "en": "In the filtrate"
+   },
+   {
+    "uz": "Bug‘da",
+    "ru": "В паре",
+    "en": "In the vapour"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Gorelkani o‘chiring. Qisqich yordamida lavlagili stakanni olib, tiniq sharbat yig‘iladigan bo‘sh stakan voronkasiga kamida 5 ml quying. Qog‘ozda tola, filtratda esa erigan saxaroza qoladi.",
+   "ru": "Выключите горелку. Щипцами возьмите стакан и перелейте не менее 5 мл в воронку пустого стакана. Бумага задерживает волокна, сахароза проходит с соком.",
+   "en": "Turn off the burner. Use tongs to lift the beet beaker and pour at least 5 mL through the empty beaker’s funnel. Fibre stays on the paper and dissolved sugar passes through."
+  }
+ },
+ {
+  "key": "chemistry:potassium-sulfate:review",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kaliy sulfatni qayta kristallash",
+   "ru": "Перекристаллизация сульфата калия",
+   "en": "Recrystallising potassium sulfate"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Nega eritma sovitiladi?",
+   "ru": "Зачем охлаждают раствор?",
+   "en": "Why cool the solution?"
+  },
+  "options": [
+   {
+    "uz": "Eruvchanlik kamayadi",
+    "ru": "Растворимость снижается",
+    "en": "Solubility decreases"
+   },
+   {
+    "uz": "Tuz bug‘lanadi",
+    "ru": "Соль испаряется",
+    "en": "Salt evaporates"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Soviganda erigan tuzning bir qismi kristallanadi.",
+   "ru": "При охлаждении часть соли кристаллизуется.",
+   "en": "Some dissolved salt crystallises as the solution cools."
+  }
+ },
+ {
+  "key": "chemistry:rubber:review",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kauchukdan rezina olish",
+   "ru": "Получение резины из каучука",
+   "en": "Making rubber from latex"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Vulkanizatsiyada nima o‘zgaradi?",
+   "ru": "Что меняется при вулканизации?",
+   "en": "What changes during curing?"
+  },
+  "options": [
+   {
+    "uz": "Suv shakarga aylanadi",
+    "ru": "Вода превращается в сахар",
+    "en": "Water turns into sugar"
+   },
+   {
+    "uz": "Zanjirlar o‘zaro bog‘lanadi",
+    "ru": "Цепи сшиваются",
+    "en": "Polymer chains crosslink"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Ko‘ndalang bog‘lar rezinaga shaklini tiklashga yordam beradi.",
+   "ru": "Поперечные связи помогают резине восстановить форму.",
+   "en": "Crosslinks help rubber recover its shape."
+  }
+ },
+ {
+  "key": "chemistry:starch-paste:review",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kraxmaldan yelim tayyorlash",
+   "ru": "Приготовление крахмального клейстера",
+   "en": "Making starch paste"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Nega avval sovuq suv ishlatiladi?",
+   "ru": "Зачем начинать с холодной воды?",
+   "en": "Why start with cold water?"
+  },
+  "options": [
+   {
+    "uz": "Donachalarni bir tekis tarqatish uchun",
+    "ru": "Чтобы равномерно распределить зёрна",
+    "en": "To disperse the granules evenly"
+   },
+   {
+    "uz": "Suvni tez bug‘latish uchun",
+    "ru": "Чтобы быстрее испарить воду",
+    "en": "To evaporate the water faster"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Bir tekis suspenziya isitilganda tugunlar kamroq hosil bo‘ladi.",
+   "ru": "Равномерная суспензия уменьшает образование комков.",
+   "en": "An even suspension reduces lump formation during heating."
+  }
+ },
+ {
+  "key": "chemistry:oxygen-preparation:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislorod olish va uning xossalari bilan tanishish",
+   "ru": "Получение кислорода и изучение его свойств",
+   "en": "Making oxygen and studying its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Vodorod peroksid parchalanganda qanday gaz ajraladi?",
+   "ru": "Какой газ выделяется при разложении пероксида водорода?",
+   "en": "Which gas is given off when hydrogen peroxide breaks down?"
+  },
+  "options": [
+   {
+    "uz": "Vodorod",
+    "ru": "Водород",
+    "en": "Hydrogen"
+   },
+   {
+    "uz": "Kislorod",
+    "ru": "Кислород",
+    "en": "Oxygen"
+   },
+   {
+    "uz": "Karbonat angidrid",
+    "ru": "Углекислый газ",
+    "en": "Carbon dioxide"
+   },
+   {
+    "uz": "Azot",
+    "ru": "Азот",
+    "en": "Nitrogen"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "2H₂O₂ → 2H₂O + O₂↑",
+   "ru": "2H₂O₂ → 2H₂O + O₂↑",
+   "en": "2H₂O₂ → 2H₂O + O₂↑"
+  }
+ },
+ {
+  "key": "chemistry:oxygen-preparation:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislorod olish va uning xossalari bilan tanishish",
+   "ru": "Получение кислорода и изучение его свойств",
+   "en": "Making oxygen and studying its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Bu tajribada MnO₂ qanday vazifani bajaradi?",
+   "ru": "Какую роль играет MnO₂ в этом опыте?",
+   "en": "What does MnO₂ do in this experiment?"
+  },
+  "options": [
+   {
+    "uz": "Reaksiyada sarflanadi",
+    "ru": "Расходуется в реакции",
+    "en": "It is used up in the reaction"
+   },
+   {
+    "uz": "Katalizator — reaksiyani tezlashtiradi",
+    "ru": "Катализатор — ускоряет реакцию",
+    "en": "A catalyst — it speeds the reaction up"
+   },
+   {
+    "uz": "Eritmani bo‘yaydi",
+    "ru": "Окрашивает раствор",
+    "en": "It colours the solution"
+   },
+   {
+    "uz": "Kislorodni yutadi",
+    "ru": "Поглощает кислород",
+    "en": "It absorbs oxygen"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Katalizator reaksiyani tezlashtiradi va o‘zi o‘zgarmay qoladi.",
+   "ru": "Катализатор ускоряет реакцию и остаётся неизменным.",
+   "en": "A catalyst speeds the reaction up and stays unchanged."
+  }
+ },
+ {
+  "key": "chemistry:oxygen-preparation:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislorod olish va uning xossalari bilan tanishish",
+   "ru": "Получение кислорода и изучение его свойств",
+   "en": "Making oxygen and studying its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Kislorodni qanday aniqlash mumkin?",
+   "ru": "Как распознать кислород?",
+   "en": "How can you identify oxygen?"
+  },
+  "options": [
+   {
+    "uz": "Yonayotgan cho‘p unda yorqin yonadi",
+    "ru": "Лучина в нём ярко вспыхивает",
+    "en": "A splint flares up brightly in it"
+   },
+   {
+    "uz": "U hidli",
+    "ru": "По запаху",
+    "en": "By its smell"
+   },
+   {
+    "uz": "U ko‘k rangda",
+    "ru": "По синему цвету",
+    "en": "By its blue colour"
+   },
+   {
+    "uz": "Cho‘p unda o‘chadi",
+    "ru": "Лучина в нём гаснет",
+    "en": "A splint goes out in it"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Kislorod yonishni quvvatlaydi — cho‘p unda shiddatli yonadi.",
+   "ru": "Кислород поддерживает горение — лучина в нём горит ярко.",
+   "en": "Oxygen supports burning — a splint burns fiercely in it."
+  }
+ },
+ {
+  "key": "chemistry:oxygen-preparation:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Kislorod olish va uning xossalari bilan tanishish",
+   "ru": "Получение кислорода и изучение его свойств",
+   "en": "Making oxygen and studying its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Havoda kislorod qancha?",
+   "ru": "Сколько кислорода в воздухе?",
+   "en": "How much of the air is oxygen?"
+  },
+  "options": [
+   {
+    "uz": "≈ 1 %",
+    "ru": "≈ 1 %",
+    "en": "≈ 1 %"
+   },
+   {
+    "uz": "≈ 21 %",
+    "ru": "≈ 21 %",
+    "en": "≈ 21 %"
+   },
+   {
+    "uz": "≈ 50 %",
+    "ru": "≈ 50 %",
+    "en": "≈ 50 %"
+   },
+   {
+    "uz": "≈ 78 %",
+    "ru": "≈ 78 %",
+    "en": "≈ 78 %"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Havoning ≈78 % i azot, ≈21 % i kislorod.",
+   "ru": "Воздух — это ≈78 % азота и ≈21 % кислорода.",
+   "en": "Air is about 78% nitrogen and 21% oxygen."
+  }
+ },
+ {
+  "key": "chemistry:hydrogen-preparation:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Vodorodning olinishi va uning xossalarini sinash",
+   "ru": "Получение водорода и проверка его свойств",
+   "en": "Making hydrogen and testing its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Rux xlorid kislota bilan reaksiyaga kirganda qanday gaz ajraladi?",
+   "ru": "Какой газ выделяется при реакции цинка с соляной кислотой?",
+   "en": "Which gas is given off when zinc reacts with hydrochloric acid?"
+  },
+  "options": [
+   {
+    "uz": "Kislorod",
+    "ru": "Кислород",
+    "en": "Oxygen"
+   },
+   {
+    "uz": "Vodorod",
+    "ru": "Водород",
+    "en": "Hydrogen"
+   },
+   {
+    "uz": "Xlor",
+    "ru": "Хлор",
+    "en": "Chlorine"
+   },
+   {
+    "uz": "Karbonat angidrid",
+    "ru": "Углекислый газ",
+    "en": "Carbon dioxide"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "Zn + 2HCl → ZnCl₂ + H₂↑",
+   "ru": "Zn + 2HCl → ZnCl₂ + H₂↑",
+   "en": "Zn + 2HCl → ZnCl₂ + H₂↑"
+  }
+ },
+ {
+  "key": "chemistry:hydrogen-preparation:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Vodorodning olinishi va uning xossalarini sinash",
+   "ru": "Получение водорода и проверка его свойств",
+   "en": "Making hydrogen and testing its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Bo‘g‘iq “paq” ovozi nimani bildiradi?",
+   "ru": "Что означает глухой хлопок?",
+   "en": "What does a soft “pop” mean?"
+  },
+  "options": [
+   {
+    "uz": "Vodorod toza",
+    "ru": "Водород чистый",
+    "en": "The hydrogen is pure"
+   },
+   {
+    "uz": "Vodorodda havo ko‘p",
+    "ru": "В водороде много воздуха",
+    "en": "The hydrogen has a lot of air in it"
+   },
+   {
+    "uz": "Probirkada kislorod",
+    "ru": "В пробирке кислород",
+    "en": "The tube holds oxygen"
+   },
+   {
+    "uz": "Reaksiya tugamagan",
+    "ru": "Реакция не закончилась",
+    "en": "The reaction has not finished"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Qattiq “vizillagan” ovoz esa vodorod havo bilan aralashganini bildiradi.",
+   "ru": "А резкий «лающий» звук говорит о примеси воздуха.",
+   "en": "A sharp, barking bang means the hydrogen is mixed with air."
+  }
+ },
+ {
+  "key": "chemistry:hydrogen-preparation:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Vodorodning olinishi va uning xossalarini sinash",
+   "ru": "Получение водорода и проверка его свойств",
+   "en": "Making hydrogen and testing its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Vodorod yonganda nima hosil bo‘ladi?",
+   "ru": "Что образуется при горении водорода?",
+   "en": "What forms when hydrogen burns?"
+  },
+  "options": [
+   {
+    "uz": "Suv",
+    "ru": "Вода",
+    "en": "Water"
+   },
+   {
+    "uz": "Karbonat angidrid",
+    "ru": "Углекислый газ",
+    "en": "Carbon dioxide"
+   },
+   {
+    "uz": "Kislorod",
+    "ru": "Кислород",
+    "en": "Oxygen"
+   },
+   {
+    "uz": "Tuz",
+    "ru": "Соль",
+    "en": "A salt"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "2H₂ + O₂ → 2H₂O",
+   "ru": "2H₂ + O₂ → 2H₂O",
+   "en": "2H₂ + O₂ → 2H₂O"
+  }
+ },
+ {
+  "key": "chemistry:hydrogen-preparation:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Vodorodning olinishi va uning xossalarini sinash",
+   "ru": "Получение водорода и проверка его свойств",
+   "en": "Making hydrogen and testing its properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Nega vodorod olinayotganda yaqinda alanga bo‘lmasligi kerak?",
+   "ru": "Почему рядом с получением водорода не должно быть огня?",
+   "en": "Why must there be no flame near where hydrogen is being made?"
+  },
+  "options": [
+   {
+    "uz": "Vodorod havo bilan portlovchi aralashma hosil qiladi",
+    "ru": "Водород с воздухом образует взрывчатую смесь",
+    "en": "Hydrogen forms an explosive mixture with air"
+   },
+   {
+    "uz": "Alanga ruxni eritadi",
+    "ru": "Пламя расплавит цинк",
+    "en": "The flame would melt the zinc"
+   },
+   {
+    "uz": "Kislota bug‘lanib ketadi",
+    "ru": "Кислота испарится",
+    "en": "The acid would evaporate"
+   },
+   {
+    "uz": "Vodorod rangini o‘zgartiradi",
+    "ru": "Водород изменит цвет",
+    "en": "The hydrogen would change colour"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Havoda 4 % dan 75 % gacha vodorod bo‘lsa, aralashma portlaydi.",
+   "ru": "Смесь с воздухом при 4–75 % водорода взрывоопасна.",
+   "en": "Hydrogen in air at 4–75% is explosive."
+  }
+ },
+ {
+  "key": "chemistry:oxides:q1",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Oksidlarning olinishi va xossalari",
+   "ru": "Получение и свойства оксидов",
+   "en": "Making oxides and their properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Oksid nima?",
+   "ru": "Что такое оксид?",
+   "en": "What is an oxide?"
+  },
+  "options": [
+   {
+    "uz": "Biri kislorod bo‘lgan ikki elementdan iborat murakkab modda",
+    "ru": "Сложное вещество из двух элементов, один из которых кислород",
+    "en": "A compound of two elements, one of them oxygen"
+   },
+   {
+    "uz": "Har qanday kislota",
+    "ru": "Любая кислота",
+    "en": "Any acid"
+   },
+   {
+    "uz": "Kislorodli gaz aralashmasi",
+    "ru": "Смесь газов с кислородом",
+    "en": "A gas mixture with oxygen"
+   },
+   {
+    "uz": "Faqat metallar",
+    "ru": "Только металлы",
+    "en": "Metals only"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "Masalan, CuO, MgO, CO₂, H₂O.",
+   "ru": "Например, CuO, MgO, CO₂, H₂O.",
+   "en": "For example CuO, MgO, CO₂, H₂O."
+  }
+ },
+ {
+  "key": "chemistry:oxides:q2",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Oksidlarning olinishi va xossalari",
+   "ru": "Получение и свойства оксидов",
+   "en": "Making oxides and their properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Mis havoda qizdirilganda qanday rangga kiradi?",
+   "ru": "Каким становится цвет меди при нагревании на воздухе?",
+   "en": "What colour does copper turn when heated in air?"
+  },
+  "options": [
+   {
+    "uz": "Oq",
+    "ru": "Белым",
+    "en": "White"
+   },
+   {
+    "uz": "Qora",
+    "ru": "Чёрным",
+    "en": "Black"
+   },
+   {
+    "uz": "Yashil",
+    "ru": "Зелёным",
+    "en": "Green"
+   },
+   {
+    "uz": "O‘zgarmaydi",
+    "ru": "Не меняется",
+    "en": "It does not change"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "2Cu + O₂ → 2CuO",
+   "ru": "2Cu + O₂ → 2CuO",
+   "en": "2Cu + O₂ → 2CuO"
+  }
+ },
+ {
+  "key": "chemistry:oxides:q3",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Oksidlarning olinishi va xossalari",
+   "ru": "Получение и свойства оксидов",
+   "en": "Making oxides and their properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "CuO xlorid kislota bilan reaksiyaga kirganda nima hosil bo‘ladi?",
+   "ru": "Что образуется при реакции CuO с соляной кислотой?",
+   "en": "What forms when CuO reacts with hydrochloric acid?"
+  },
+  "options": [
+   {
+    "uz": "Tuz va suv",
+    "ru": "Соль и вода",
+    "en": "A salt and water"
+   },
+   {
+    "uz": "Vodorod",
+    "ru": "Водород",
+    "en": "Hydrogen"
+   },
+   {
+    "uz": "Kislorod",
+    "ru": "Кислород",
+    "en": "Oxygen"
+   },
+   {
+    "uz": "Hech narsa",
+    "ru": "Ничего",
+    "en": "Nothing"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "CuO + 2HCl → CuCl₂ + H₂O",
+   "ru": "CuO + 2HCl → CuCl₂ + H₂O",
+   "en": "CuO + 2HCl → CuCl₂ + H₂O"
+  }
+ },
+ {
+  "key": "chemistry:oxides:q4",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Oksidlarning olinishi va xossalari",
+   "ru": "Получение и свойства оксидов",
+   "en": "Making oxides and their properties"
+  },
+  "level": "intermediate",
+  "text": {
+   "uz": "Qaysi oksid kislotali oksid?",
+   "ru": "Какой оксид кислотный?",
+   "en": "Which oxide is acidic?"
+  },
+  "options": [
+   {
+    "uz": "CuO",
+    "ru": "CuO",
+    "en": "CuO"
+   },
+   {
+    "uz": "MgO",
+    "ru": "MgO",
+    "en": "MgO"
+   },
+   {
+    "uz": "CO₂",
+    "ru": "CO₂",
+    "en": "CO₂"
+   },
+   {
+    "uz": "Na₂O",
+    "ru": "Na₂O",
+    "en": "Na₂O"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "Metallmaslar oksidlari (CO₂, SO₂) odatda kislotali.",
+   "ru": "Оксиды неметаллов (CO₂, SO₂) обычно кислотные.",
+   "en": "Non-metal oxides (CO₂, SO₂) are usually acidic."
+  }
+ },
+ {
+  "key": "chemistry:practical-test:tubeA",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Amaliy sinov: nomaʼlum eritmalarni aniqlash",
+   "ru": "Практический зачёт: определение неизвестных растворов",
+   "en": "Practical test: identifying unknown solutions"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "A probirkada qaysi modda bor?",
+   "ru": "Что в пробирке A?",
+   "en": "What is in tube A?"
+  },
+  "options": [
+   {
+    "uz": "HCl",
+    "ru": "HCl",
+    "en": "HCl"
+   },
+   {
+    "uz": "NaOH",
+    "ru": "NaOH",
+    "en": "NaOH"
+   },
+   {
+    "uz": "NaCl",
+    "ru": "NaCl",
+    "en": "NaCl"
+   },
+   {
+    "uz": "Na₂CO₃",
+    "ru": "Na₂CO₃",
+    "en": "Na₂CO₃"
+   }
+  ],
+  "correct": 1,
+  "explanation": {
+   "uz": "A: indikator binafsha (ishqor), CuSO₄ bilan havorang cho‘kma, kislota bilan gaz yo‘q — NaOH.",
+   "ru": "A: индикатор фиолетовый (щёлочь), с CuSO₄ голубой осадок, с кислотой газа нет — NaOH.",
+   "en": "A: indicator violet (alkali), pale blue precipitate with CuSO₄, no gas with acid — NaOH."
+  }
+ },
+ {
+  "key": "chemistry:practical-test:tubeB",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Amaliy sinov: nomaʼlum eritmalarni aniqlash",
+   "ru": "Практический зачёт: определение неизвестных растворов",
+   "en": "Practical test: identifying unknown solutions"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "B probirkada qaysi modda bor?",
+   "ru": "Что в пробирке B?",
+   "en": "What is in tube B?"
+  },
+  "options": [
+   {
+    "uz": "HCl",
+    "ru": "HCl",
+    "en": "HCl"
+   },
+   {
+    "uz": "NaOH",
+    "ru": "NaOH",
+    "en": "NaOH"
+   },
+   {
+    "uz": "NaCl",
+    "ru": "NaCl",
+    "en": "NaCl"
+   },
+   {
+    "uz": "Na₂CO₃",
+    "ru": "Na₂CO₃",
+    "en": "Na₂CO₃"
+   }
+  ],
+  "correct": 2,
+  "explanation": {
+   "uz": "B: indikator yashil — yagona neytral eritma, NaCl.",
+   "ru": "B: индикатор зелёный — единственный нейтральный раствор, NaCl.",
+   "en": "B: indicator green — the only neutral solution, NaCl."
+  }
+ },
+ {
+  "key": "chemistry:practical-test:tubeC",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Amaliy sinov: nomaʼlum eritmalarni aniqlash",
+   "ru": "Практический зачёт: определение неизвестных растворов",
+   "en": "Practical test: identifying unknown solutions"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "C probirkada qaysi modda bor?",
+   "ru": "Что в пробирке C?",
+   "en": "What is in tube C?"
+  },
+  "options": [
+   {
+    "uz": "HCl",
+    "ru": "HCl",
+    "en": "HCl"
+   },
+   {
+    "uz": "NaOH",
+    "ru": "NaOH",
+    "en": "NaOH"
+   },
+   {
+    "uz": "NaCl",
+    "ru": "NaCl",
+    "en": "NaCl"
+   },
+   {
+    "uz": "Na₂CO₃",
+    "ru": "Na₂CO₃",
+    "en": "Na₂CO₃"
+   }
+  ],
+  "correct": 3,
+  "explanation": {
+   "uz": "C: ishqoriy muhit va kislota bilan CO₂ ajraladi — Na₂CO₃.",
+   "ru": "C: щелочная среда, с кислотой выделяется CO₂ — Na₂CO₃.",
+   "en": "C: alkaline, and gives off CO₂ with acid — Na₂CO₃."
+  }
+ },
+ {
+  "key": "chemistry:practical-test:tubeD",
+  "subject": "chemistry",
+  "topic": {
+   "uz": "Amaliy sinov: nomaʼlum eritmalarni aniqlash",
+   "ru": "Практический зачёт: определение неизвестных растворов",
+   "en": "Practical test: identifying unknown solutions"
+  },
+  "level": "advanced",
+  "text": {
+   "uz": "D probirkada qaysi modda bor?",
+   "ru": "Что в пробирке D?",
+   "en": "What is in tube D?"
+  },
+  "options": [
+   {
+    "uz": "HCl",
+    "ru": "HCl",
+    "en": "HCl"
+   },
+   {
+    "uz": "NaOH",
+    "ru": "NaOH",
+    "en": "NaOH"
+   },
+   {
+    "uz": "NaCl",
+    "ru": "NaCl",
+    "en": "NaCl"
+   },
+   {
+    "uz": "Na₂CO₃",
+    "ru": "Na₂CO₃",
+    "en": "Na₂CO₃"
+   }
+  ],
+  "correct": 0,
+  "explanation": {
+   "uz": "D: indikator qizil — kislota, HCl.",
+   "ru": "D: индикатор красный — кислота, HCl.",
+   "en": "D: indicator red — an acid, HCl."
+  }
+ }
+]
