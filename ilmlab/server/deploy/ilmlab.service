@@ -1,0 +1,27 @@
+# /etc/systemd/system/ilmlab.service
+[Unit]
+Description=IlmLab server (API + app, multi-center)
+After=network.target
+
+[Service]
+Type=simple
+User=ilmlab
+WorkingDirectory=/opt/ilmlab/ilmlab/server
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=ILMLAB_BASE_DOMAIN=ilmlab.uz
+Environment=ILMLAB_DB=/var/lib/ilmlab/ilmlab.db
+# First start only: the super admin is created from these if none exists. Remove after the first start.
+EnvironmentFile=-/etc/ilmlab/first-admin.env
+ExecStart=/usr/bin/node src/index.ts
+Restart=always
+RestartSec=3
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ilmlab
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

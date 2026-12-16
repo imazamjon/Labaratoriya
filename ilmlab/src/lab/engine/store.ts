@@ -3,6 +3,7 @@
  * Actions are small transactions (Work) so only changed items get new identities.
  */
 import { create } from 'zustand'
+import { reportQuiz } from '../../account/sync'
 import type { AnchorName, EquipmentKind, Lesson, PPE, Point, SubstanceId } from '../../contracts/types'
 import { equipment } from '../equipment/registry'
 import { sound } from '../../anim'
@@ -599,6 +600,7 @@ export const useLab = create<LabStore>()((rawSet, get) => {
     const patch: Partial<LabState> = { quizAnswers }
     const right = q.filter(x => quizAnswers[x.id] === x.correct).length
     if (q.every(x => quizAnswers[x.id] !== undefined)) {
+      reportQuiz(s.lesson.id, right, q.length) // signed-in student → server (no-op otherwise)
       if (right >= Math.ceil(q.length * 0.8)) {
         patch.quizPassed = true
         sound.play('success')

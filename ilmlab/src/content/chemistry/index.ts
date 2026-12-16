@@ -33,11 +33,20 @@ export const introLessons: Lesson[] = [
   physicalChemicalChanges, reactionSigns, waterPurity, indicatorsBasic, neutralisationBasic,
 ]
 
+/**
+ * Feature flag: the subjects users can open. Biology and human anatomy are switched off for now — they stay
+ * on the dashboard as locked "coming soon" cards and their routes redirect home; their content, pages and
+ * strings stay in the repo. To reopen one, add its id here (e.g. 'biology'); its `available` below, the
+ * dashboard and the routes in App.tsx all follow this set. (Math has no labs yet, so it stays locked.)
+ */
+export const ENABLED_SUBJECTS: ReadonlySet<SubjectDef['id']> = new Set<SubjectDef['id']>(['chemistry', 'physics'])
+export const isSubjectEnabled = (id: SubjectDef['id']): boolean => ENABLED_SUBJECTS.has(id)
+
 export const subjects: SubjectDef[] = [
   { id: 'chemistry', available: true, name: { uz: 'Kimyo', ru: 'Химия', en: 'Chemistry' }, tagline: { uz: 'Moddalar va reaksiyalar', ru: 'Вещества и реакции', en: 'Substances and reactions' } },
   { id: 'physics', available: true, name: { uz: 'Fizika', ru: 'Физика', en: 'Physics' }, tagline: { uz: 'Kuch, energiya, harakat', ru: 'Сила, энергия, движение', en: 'Force, energy, motion' } },
-  { id: 'biology', available: true, name: { uz: 'Biologiya', ru: 'Биология', en: 'Biology' }, tagline: { uz: '7-sinf · Hayot va hujayra', ru: '7 класс · Жизнь и клетка', en: 'Grade 7 · Life and the cell' } },
-  { id: 'anatomy', available: true, name: { uz: 'Odam anatomiyasi', ru: 'Анатомия человека', en: 'Human anatomy' }, tagline: { uz: '8-sinf · Odam va uning salomatligi', ru: '8 класс · Человек и его здоровье', en: 'Grade 8 · The human body and health' } },
+  { id: 'biology', available: isSubjectEnabled('biology'), name: { uz: 'Biologiya', ru: 'Биология', en: 'Biology' }, tagline: { uz: '7-sinf · Hayot va hujayra', ru: '7 класс · Жизнь и клетка', en: 'Grade 7 · Life and the cell' } },
+  { id: 'anatomy', available: isSubjectEnabled('anatomy'), name: { uz: 'Odam anatomiyasi', ru: 'Анатомия человека', en: 'Human anatomy' }, tagline: { uz: '8-sinf · Odam va uning salomatligi', ru: '8 класс · Человек и его здоровье', en: 'Grade 8 · The human body and health' } },
   { id: 'math', available: false, name: { uz: 'Matematika', ru: 'Математика', en: 'Mathematics' }, tagline: { uz: 'Son, shakl, mantiq', ru: 'Число, форма, логика', en: 'Number, shape, logic' } },
 ]
 

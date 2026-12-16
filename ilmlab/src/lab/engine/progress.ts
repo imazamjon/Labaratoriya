@@ -3,6 +3,7 @@
  * Read by the design pages (Dashboard / SubjectPage). Never throws.
  */
 import type { LessonId } from '../../contracts/types'
+import { reportProgress } from '../../account/sync'
 
 export const PROGRESS_KEY = 'zehnup-progress'
 
@@ -31,5 +32,6 @@ export function saveProgress(id: LessonId, stepIndex: number, total: number, don
       updatedAt: Date.now(),
     }
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(all))
+    reportProgress(id, all[id]!) // signed-in student → server (no-op otherwise)
   } catch { /* storage unavailable (private mode) */ }
 }

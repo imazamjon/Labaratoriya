@@ -1,0 +1,20 @@
+{
+  "name": "ilmlab-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "IlmLab multi-tenant API: super admin → centers on subdomains → teachers → classes → students.",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "engines": { "node": ">=22.18" },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "hono": "^4.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  }
+}
