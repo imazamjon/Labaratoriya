@@ -5,14 +5,20 @@ import { writeFileSync } from 'node:fs'
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
-  const { lessons } = await vite.ssrLoadModule('/src/content/chemistry/index.ts')
+  const { lessons, gradeOf, isDemo } = await vite.ssrLoadModule('/src/content/chemistry/index.ts')
   const out = []
-  for (const l of [...lessons].sort((a, b) => a.order - b.order)) {
+  // topic = "8-sinf · <lesson title>" (or "Tajriba · …") so teachers can pick questions by grade
+  const prefix = l => isDemo(l)
+    ? { uz: 'Tajriba', ru: 'Опыт', en: 'Demo' }
+    : { uz: `${gradeOf(l)}-sinf`, ru: `${gradeOf(l)} класс`, en: `Grade ${gradeOf(l)}` }
+  const rank = l => (isDemo(l) ? 100 : gradeOf(l)) * 1000 + l.order
+  for (const l of [...lessons].sort((a, b) => rank(a) - rank(b))) {
+    const p = prefix(l)
     for (const q of l.quiz ?? []) {
       out.push({
         key: `chemistry:${l.id}:${q.id}`,
         subject: 'chemistry',
-        topic: l.title,
+        topic: { uz: `${p.uz} · ${l.title.uz}`, ru: `${p.ru} · ${l.title.ru}`, en: `${p.en} · ${l.title.en}` },
         level: l.level,
         text: q.question,
         options: q.options,

@@ -4,26 +4,31 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ClipboardCheck, Download, KeyRound, Trash2, UserPlus } from 'lucide-react'
 import { api, type ClassDetail, type Credentials, type RemoteProgress } from '../../account/api'
-import { lessons } from '../../content/chemistry'
-import { physicsLabs, physicsProgressId } from '../../content/physics'
-import type { LocalizedText } from '../../contracts/types'
+import { GRADES, demos, lessonsOfGrade } from '../../content/chemistry'
+import { physicsLabsOfGrade, physicsProgressId } from '../../content/physics'
+import type { Grade, LocalizedText } from '../../contracts/types'
 import { useT, useTr } from '../../i18n'
 import { AppHeader, Badge, Button, Card, PageOrnaments, Segmented, buttonClass, cn, focusRing } from '../../ui'
 import { CredentialSheet, ErrorNote, useErrorText, useFormatDate } from './shared'
 
 type Subject = 'chemistry' | 'physics'
+type Section = Grade | 'demos'
 interface Column { key: string; n: number; title: LocalizedText }
 
-const COLUMNS: Record<Subject, Column[]> = {
-  chemistry: [...lessons].sort((a, b) => a.order - b.order).map((l, i) => ({ key: l.id, n: i + 1, title: l.title })),
-  physics: [...physicsLabs].sort((a, b) => (a.group === b.group ? a.order - b.order : a.group === 'grade7' ? -1 : 1))
-    .map((l, i) => ({ key: physicsProgressId(l.id), n: i + 1, title: l.title })),
+/** Lesson columns of one subject and grade (or the chemistry demos). */
+function columnsOf(subject: Subject, section: Section): Column[] {
+  if (subject === 'physics') {
+    return section === 'demos' ? [] : physicsLabsOfGrade(section).map((l, i) => ({ key: physicsProgressId(l.id), n: i + 1, title: l.title }))
+  }
+  const list = section === 'demos' ? demos() : lessonsOfGrade(section)
+  return list.map((l, i) => ({ key: l.id, n: i + 1, title: l.title }))
 }
 
-function quizPct(p: Record<string, RemoteProgress>, cols: Column[]) {
+/** Average % of the quizzes (prefix '') or of the homework (prefix 'hw:') over the columns. */
+function quizPct(p: Record<string, RemoteProgress>, cols: Column[], prefix = '') {
   let right = 0, total = 0
   for (const c of cols) {
-    const e = p[c.key]
+    const e = p[prefix + c.key]
     if (e?.quizTotal) { right += e.quizRight ?? 0; total += e.quizTotal }
   }
   return total ? Math.round((right / total) * 100) : null
@@ -38,6 +43,7 @@ export default function ClassPage() {
   const { classId } = useParams()
   const [data, setData] = useState<ClassDetail | null>(null)
   const [subject, setSubject] = useState<Subject>('chemistry')
+  const [section, setSection] = useState<Section>(7)
   const [adding, setAdding] = useState(false)
   const [names, setNames] = useState('')
   const [busy, setBusy] = useState(false)
@@ -47,11 +53,12 @@ export default function ClassPage() {
   const load = () => api<ClassDetail>(`/classes/${classId}`).then(setData)
   useEffect(() => { void load().catch(e => setError(errorText(e))) }, [classId])
 
-  const cols = COLUMNS[subject]
+  const cols = useMemo(() => columnsOf(subject, subject === 'physics' && section === 'demos' ? 7 : section), [subject, section])
   const rows = useMemo(() => (data?.students ?? []).map(s => ({
     ...s,
     done: cols.filter(c => s.progress[c.key]?.done).length,
     quiz: quizPct(s.progress, cols),
+    hw: quizPct(s.progress, cols, 'hw:'),
   })), [data, cols])
 
   async function addStudents() {
@@ -79,16 +86,18 @@ export default function ClassPage() {
 
   function exportCsv() {
     if (!data) return
-    const head = [t('cls.student'), t('acc.login.login'), ...cols.map(c => `${c.n}. ${tr(c.title)}`), t('cls.done'), `${t('cls.quiz')} %`, t('cls.seen')]
+    const head = [t('cls.student'), t('acc.login.login'), ...cols.map(c => `${c.n}. ${tr(c.title)}`), t('cls.done'), `${t('cls.quiz')} %`, `${t('grade.homework')} %`, t('cls.seen')]
     const body = rows.map(s => [
       s.name, s.login,
       ...cols.map(c => {
         const p = s.progress[c.key]
         if (!p) return ''
         const quiz = p.quizTotal ? ` (${p.quizRight}/${p.quizTotal})` : ''
-        return p.done ? `✓${quiz}` : `${p.stepIndex}/${p.total}`
+        const h = s.progress[`hw:${c.key}`]
+        const hw = h?.quizTotal ? ` [${t('grade.homework')} ${h.quizRight}/${h.quizTotal}]` : ''
+        return (p.done ? `✓${quiz}` : `${p.stepIndex}/${p.total}`) + hw
       }),
-      `${s.done}/${cols.length}`, s.quiz ?? '', s.lastSeen ?? '',
+      `${s.done}/${cols.length}`, s.quiz ?? '', s.hw ?? '', s.lastSeen ?? '',
     ])
     const csv = [head, ...body].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n')
     const blob = new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' })
@@ -155,6 +164,15 @@ export default function ClassPage() {
             onChange={setSubject}
             items={[{ id: 'chemistry', label: t('acc.subject.chemistry') }, { id: 'physics', label: t('acc.subject.physics') }]}
           />
+          <Segmented<string>
+            label={t('grade.pick')}
+            value={String(subject === 'physics' && section === 'demos' ? 7 : section)}
+            onChange={v => setSection(v === 'demos' ? 'demos' : (Number(v) as Grade))}
+            items={[
+              ...GRADES.map(g => ({ id: String(g), label: t('grade.n', { n: g }) })),
+              ...(subject === 'chemistry' ? [{ id: 'demos', label: t('demo.title') }] : []),
+            ]}
+          />
           <div className="flex flex-wrap items-center gap-3 text-xs text-ink-soft">
             <Legend className="bg-ok text-white" label={t('cls.legend.done')} />
             <Legend className="bg-warn-soft ring-1 ring-warn/30" label={t('cls.legend.progress')} />
@@ -172,6 +190,7 @@ export default function ClassPage() {
                     <th className="sticky left-0 z-10 bg-surface-2 px-3 py-3 text-left uppercase tracking-[0.08em]">{t('cls.student')}</th>
                     <th className="px-2 py-3 text-left uppercase tracking-[0.08em]">{t('cls.done')}</th>
                     <th className="px-2 py-3 text-left uppercase tracking-[0.08em]">{t('cls.quiz')}</th>
+                    <th className="px-2 py-3 text-left uppercase tracking-[0.08em]">{t('hw.tab')}</th>
                     {cols.map(c => <th key={c.key} title={tr(c.title)} className="w-[26px] px-px py-3 text-center font-mono text-[10px] font-semibold">{c.n}</th>)}
                     <th className="px-3 py-3 text-left uppercase tracking-[0.08em]">{t('cls.seen')}</th>
                     <th className="px-3 py-3" />
@@ -186,7 +205,8 @@ export default function ClassPage() {
                       </td>
                       <td className="px-2 py-2.5"><Badge tone={s.done === cols.length ? 'ok' : 'neutral'}>{s.done}/{cols.length}</Badge></td>
                       <td className="px-2 py-2.5 font-bold text-ink">{s.quiz === null ? '—' : `${s.quiz}%`}</td>
-                      {cols.map(c => <Cell key={c.key} p={s.progress[c.key]} title={`${c.n}. ${tr(c.title)}`} />)}
+                      <td className="px-2 py-2.5 font-bold text-ink">{s.hw === null ? '—' : `${s.hw}%`}</td>
+                      {cols.map(c => <Cell key={c.key} p={s.progress[c.key]} hw={s.progress[`hw:${c.key}`]} title={`${c.n}. ${tr(c.title)}`} hwLabel={t('grade.homework')} />)}
                       <td className="whitespace-nowrap px-3 py-2.5 text-xs text-ink-soft">{s.lastSeen ? fmt(s.lastSeen, true) : t('adm.never')}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex justify-end gap-1">
@@ -206,16 +226,18 @@ export default function ClassPage() {
   )
 }
 
-function Cell({ p, title }: { p?: RemoteProgress; title: string }) {
+function Cell({ p, hw, title, hwLabel }: { p?: RemoteProgress; hw?: RemoteProgress; title: string; hwLabel: string }) {
   const pct = p?.quizTotal ? Math.round(((p.quizRight ?? 0) / p.quizTotal) * 100) : null
-  const label = p?.done ? `${title} — ✓${pct !== null ? ` ${pct}%` : ''}` : p ? `${title} — ${p.stepIndex}/${p.total}` : title
+  const hwText = hw?.quizTotal ? ` · ${hwLabel} ${hw.quizRight ?? 0}/${hw.quizTotal}` : ''
+  const label = (p?.done ? `${title} — ✓${pct !== null ? ` ${pct}%` : ''}` : p ? `${title} — ${p.stepIndex}/${p.total}` : title) + hwText
   return (
     <td className="px-px py-2.5 text-center">
       <span
         title={label}
         aria-label={label}
         className={cn(
-          'mx-auto flex size-6 items-center justify-center rounded-[5px] text-[9px] font-bold',
+          'relative mx-auto flex size-6 items-center justify-center rounded-[5px] text-[9px] font-bold',
+          hw?.quizTotal && 'after:absolute after:-right-0.5 after:-top-0.5 after:size-2 after:rounded-full after:bg-brand after:ring-1 after:ring-surface',
           p?.done ? 'bg-ok text-white' : p && p.stepIndex > 0 ? 'bg-warn-soft text-warn ring-1 ring-warn/30' : 'bg-chip text-ink-faint ring-1 ring-line',
         )}
       >

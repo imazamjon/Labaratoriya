@@ -5,7 +5,7 @@
  * 'extra' = additional labs (pendulum, spring, buoyancy, free fall).
  * Physics is self-contained: content here, page in pages/Physics*.tsx, stage art in physics/sims.tsx.
  */
-import type { LocalizedText } from '../../contracts/types'
+import type { FormulaNote, Grade, HomeworkTask, LocalizedText } from '../../contracts/types'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
 export type PhysicsGroup = 'grade7' | 'extra'
@@ -125,6 +125,12 @@ export interface PhysicsLab {
   id: string
   sim: PhysicsSimId
   group: PhysicsGroup
+  /** School grade (subject page → grade → labs). Without it: 'grade7' labs → 7, extras → EXTRA_GRADE. */
+  grade?: Grade
+  /** Key formulas with what each letter means (theory tab). */
+  formulas?: FormulaNote[]
+  /** Homework, 3–6 auto-checked tasks (shared HomeworkTask type with chemistry). */
+  homework?: HomeworkTask[]
   /** Topic number in the 7th-grade textbook (grade7 labs only). */
   topic?: number
   /** Textbook "amaliy mashg‘ulot" (practical) rather than a "laboratoriya ishi". */
@@ -803,6 +809,12 @@ const extraLabs: PhysicsLab[] = [
 ]
 
 export const physicsLabs: PhysicsLab[] = [...grade7Labs, ...extraLabs]
+
+/** Grade of the older extra labs (free fall and the pendulum are 9th-grade mechanics). */
+const EXTRA_GRADE: Record<string, Grade> = { pendulum: 9, freefall: 9, spring: 7, archimedes: 7 }
+export const physicsGradeOf = (lab: PhysicsLab): Grade => lab.grade ?? (lab.group === 'grade7' ? 7 : EXTRA_GRADE[lab.id] ?? 7)
+export const physicsLabsOfGrade = (g: Grade): PhysicsLab[] =>
+  physicsLabs.filter(l => physicsGradeOf(l) === g).sort((a, b) => (a.group === b.group ? a.order - b.order : a.group === 'grade7' ? -1 : 1))
 
 /** Progress ids are prefixed so they never collide with chemistry lesson ids. */
 export const physicsProgressId = (labId: string) => `physics-${labId}`

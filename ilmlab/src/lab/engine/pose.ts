@@ -6,13 +6,23 @@
  * Pure geometry: used by the store (dragTo), physics (pour flow) and the Stage (rotation, stream).
  */
 import type { EquipmentKind, Point } from '../../contracts/types'
-import { anchorLocal, anchorWorld, burnerMouth, HEATERS, isDescendant, LIQUID_HOLDERS, localWorld, SAMPLE_VESSELS } from './geometry'
+import { anchorLocal, anchorWorld, burnerMouth, def, HEATERS, isDescendant, LIQUID_HOLDERS, localWorld, SAMPLE_VESSELS } from './geometry'
 import { isGasBurner } from './burners'
 import type { LabItem } from './types'
 
 export const POUR_TOOLS: EquipmentKind[] = ['reagentBottle', 'washBottle', 'beaker', 'erlenmeyer', 'testTube']
 /** pour flow while tilted, mL per real second */
 export const POUR_ML_S: Partial<Record<EquipmentKind, number>> = { reagentBottle: 0.25, washBottle: 3 }
+
+/**
+ * Pouring needs intent (user report: a beaker carried past another open vessel tipped over and emptied itself):
+ * the carried vessel must be lifted above the target's mouth and held still there for POUR_DWELL_MS before it tips.
+ * Open vessels (no spout) also need their rim right above the mouth; bottles keep the wider "magnet" window.
+ */
+export const POUR_DWELL_MS = 350
+/** Pointer may wander this far (stage units) during the dwell. */
+export const POUR_DWELL_SLOP = 14
+const OPEN_VESSELS: EquipmentKind[] = ['beaker', 'erlenmeyer', 'testTube']
 
 export function tiltDeg(kind: EquipmentKind): number {
   return kind === 'washBottle' ? 100 : 110
@@ -88,9 +98,14 @@ export function spoutWorld(it: LabItem, dir: number): Point | null {
 
 export interface PourFind { target: string; dir: 1 | -1; dx: number; dy: number }
 
-/** Vessel to pour into from a carried bottle: the tilted spout is near and above its mouth. */
-export function findPour(items: Record<string, LabItem>, it: LabItem): PourFind | null {
+/**
+ * Vessel to pour into from a carried bottle or vessel: the tilted spout is near and above its mouth.
+ * `keep` = the vessel it is already pouring into: that one keeps the wide window (no flicker while pouring).
+ */
+export function findPour(items: Record<string, LabItem>, it: LabItem, keep?: string): PourFind | null {
   if (!POUR_TOOLS.includes(it.kind)) return null
+  const open = OPEN_VESSELS.includes(it.kind)
+  const bottom = it.y + def(it.kind).size.h // base of the carried item, upright
   let best: PourFind | null = null
   let bestD = 80
   for (const dir of [1, -1] as const) {
@@ -103,7 +118,14 @@ export function findPour(items: Record<string, LabItem>, it: LabItem): PourFind 
       if (!m) continue
       const ddx = m.x - sp.x
       const ddy = m.y - sp.y // > 0: mouth below the spout
-      if (ddy < -50 || ddy > 170) continue
+      if (v.id === keep) {
+        if (ddy < -50 || ddy > 170) continue
+      } else {
+        // a new pour starts only when the carried item is lifted above the target's mouth…
+        if (bottom > m.y + 8) continue
+        // …and, for a beaker / flask / tube, with its rim right above the mouth
+        if (open ? ddy < 0 || ddy > 140 || Math.abs(ddx) > 34 : ddy < -50 || ddy > 170) continue
+      }
       const d = Math.abs(ddx) + Math.max(0, -ddy) * 0.6
       if (d < bestD) { bestD = d; best = { target: v.id, dir, dx: ddx, dy: ddy < 16 ? ddy - 16 : 0 } }
     }

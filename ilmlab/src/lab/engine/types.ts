@@ -43,6 +43,8 @@ export interface ItemFlags {
   reagent?: SubstanceId
   /** bottle / wash bottle carried in pouring pose (tilted towards dir) over `target` */
   pour?: { target: string; dir: 1 | -1 }
+  /** carried pourer held over a target, waiting POUR_DWELL_MS before it tips (x/y = pointer when armed) */
+  pourArm?: { target: string; dir: 1 | -1; since: number; x: number; y: number }
 }
 
 /** Fast-changing physical state used for visuals (not chemistry). */

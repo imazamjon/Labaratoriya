@@ -2,11 +2,11 @@
  * Engine fallbacks used ONLY while src/content/chemistry is still a stub (or misses an entry).
  * Real data comes from the content agent; these keep the lab runnable and are never shown when content exists.
  */
-import type { ReactionDef, SubstanceDef, SubstanceId } from '../../contracts/types'
+import type { CoreSubstanceId, ReactionDef, SubstanceDef, SubstanceId } from '../../contracts/types'
 
 const t = (uz: string, ru: string, en: string) => ({ uz, ru, en })
 
-export const FALLBACK_SUBSTANCES: Record<SubstanceId, SubstanceDef> = {
+export const FALLBACK_SUBSTANCES: Partial<Record<SubstanceId, SubstanceDef>> & Record<CoreSubstanceId, SubstanceDef> = {
   potassiumSulfate: {id:'potassiumSulfate', formula:'K₂SO₄', name:{uz:'Kaliy sulfat',ru:'Сульфат калия',en:'Potassium sulfate'},state:'aqueous', molarMass:174.26,color:'rgba(210,231,244,0.3)',hazards:[],description:{uz:'Issiq suvda yaxshiroq eriydigan tuz.',ru:'Соль лучше растворяется в горячей воде.',en:'A salt that is more soluble in hot water.'}},
   sucrose: { id:'sucrose',formula:'C₁₂H₂₂O₁₁',name:{uz:'Saxaroza',ru:'Сахароза',en:'Sucrose'}, state:'aqueous',molarMass:342.3,color:'rgba(234,201,143,0.35)',hazards:[],description:{uz:'Lavlagi sharbatidagi erigan shakar.',ru:'Растворённый сахар свекольного сока.',en:'Dissolved sugar in beet juice.'} },
   water: { id: 'water', formula: 'H₂O', name: t('Suv', 'Вода', 'Water'), state: 'liquid', molarMass: 18.015, density: 1, color: 'rgba(200,225,240,0.25)', hazards: [], description: t('Distillangan suv.', 'Дистиллированная вода.', 'Distilled water.') },

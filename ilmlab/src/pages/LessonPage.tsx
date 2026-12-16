@@ -1,7 +1,7 @@
 // Coder agent owns this page: header (back, lesson title, language) + <LabBench/>.
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Volume2, VolumeX } from 'lucide-react'
-import { lessons } from '../content/chemistry'
+import { gradeOf, isDemo, lessons } from '../content/chemistry'
 import LabBench from '../lab/LabBench'
 import { useLab } from '../lab/engine/store'
 import { useWideLayout } from '../lab/useWide'
@@ -39,7 +39,9 @@ export default function LessonPage() {
     )
   }
 
-  const title = `${t('lab.lessonN', { n: lesson.order })} · ${tr(lesson.title, lang)}`
+  const caption = isDemo(lesson) ? t('demo.n', { n: lesson.order }) : `${t('grade.n', { n: gradeOf(lesson) })} · ${t('lab.lessonN', { n: lesson.order })}`
+  const title = `${caption} · ${tr(lesson.title, lang)}`
+  const back = isDemo(lesson) ? '/chemistry/tajribalar' : `/chemistry/sinf/${gradeOf(lesson)}`
   return (
     <div className={wide ? 'flex h-dvh flex-col overflow-hidden' : 'flex min-h-dvh flex-col'}>
       <AppHeader
@@ -47,7 +49,7 @@ export default function LessonPage() {
         width="max-w-none"
         breadcrumb={(
           <div className="flex min-w-0 items-center gap-2">
-            <Link to="/chemistry" aria-label={t('nav.back')} className={cn('grid size-8 shrink-0 place-items-center rounded-[8px] text-ink-soft hover:bg-ink/[0.06] hover:text-ink', focusRing)}>
+            <Link to={back} aria-label={t('nav.back')} className={cn('grid size-8 shrink-0 place-items-center rounded-[8px] text-ink-soft hover:bg-ink/[0.06] hover:text-ink', focusRing)}>
               <ArrowLeft aria-hidden="true" className="size-4" />
             </Link>
             <h1 className="m-0 min-w-0 truncate font-display text-[15px] font-bold text-ink sm:text-base">{title}</h1>

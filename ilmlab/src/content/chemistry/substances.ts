@@ -13,7 +13,7 @@
  * - indicatorColors: colour of the indicator in solution by pH (first band with pH ≤ upToPH).
  *   Indicators are intense dyes — show the band colour fully as soon as ≥ 1 drop is present.
  */
-import type { SubstanceDef, SubstanceId } from '../../contracts/types'
+import type { CoreSubstanceId, SubstanceDef } from '../../contracts/types'
 
 /** Colour of water and of every colourless solution. */
 export const WATER_COLOR = 'rgba(200,225,240,0.25)'
@@ -22,7 +22,7 @@ const NO_COLOR = 'rgba(255,255,255,0)'
 /** Molar volume of an ideal gas at 22 °C, 101.3 kPa (mL/mol). */
 export const MOLAR_VOLUME_ML = 24220
 
-export const substances: Record<SubstanceId, SubstanceDef> = {
+export const substances: Record<CoreSubstanceId, SubstanceDef> = {
   potassiumSulfate: {id:'potassiumSulfate', formula:'K₂SO₄', name:{uz:'Kaliy sulfat',ru:'Сульфат калия',en:'Potassium sulfate'},state:'aqueous', molarMass:174.26,color:'rgba(210,231,244,0.3)',hazards:[],description:{uz:'Issiq suvda yaxshiroq eriydigan tuz.',ru:'Соль лучше растворяется в горячей воде.',en:'A salt that is more soluble in hot water.'}},
   sucrose: { id:'sucrose',formula:'C₁₂H₂₂O₁₁',name:{uz:'Saxaroza',ru:'Сахароза',en:'Sucrose'}, state:'aqueous',molarMass:342.3,color:'rgba(234,201,143,0.35)',hazards:[],description:{uz:'Lavlagi sharbatidagi erigan shakar.',ru:'Растворённый сахар свекольного сока.',en:'Dissolved sugar in beet juice.'} },
   water: {
