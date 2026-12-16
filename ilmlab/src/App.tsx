@@ -93,8 +93,11 @@ function LabRoutes({ staff, student = false }: { staff: boolean; student?: boole
               {student && <Route path="/testlar/:testId" element={<ExamPage />} />}
               <Route path="/" element={<Dashboard />} />
               <Route path="/chemistry" element={<SubjectPage />} />
+              <Route path="/chemistry/sinf/:grade" element={<SubjectPage />} />
+              <Route path="/chemistry/tajribalar" element={<SubjectPage view="demos" />} />
               <Route path="/chemistry/:lessonId" element={<LessonPage />} />
               <Route path="/physics" element={<PhysicsSubjectPage />} />
+              <Route path="/physics/sinf/:grade" element={<PhysicsSubjectPage />} />
               <Route path="/physics/:labId" element={<PhysicsLabPage />} />
               {/* Locked subjects (not in ENABLED_SUBJECTS, content/chemistry) send old links back home. */}
               {isSubjectEnabled('biology') ? (

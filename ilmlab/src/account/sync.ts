@@ -54,6 +54,13 @@ export function reportProgress(key: string, p: { done: boolean; stepIndex: numbe
   schedule()
 }
 
+/** Homework checked: right answers of the scored tasks. Saved as progress key `hw:<key>` (the server keeps the best). */
+export function reportHomework(key: string, right: number, total: number) {
+  if (!enabled) return
+  queue[`hw:${key}`] = { done: true, stepIndex: total, total, quizRight: right, quizTotal: total }
+  schedule(300)
+}
+
 /** Chemistry quiz finished: right answers out of all questions (first attempt counts on the server as the best). */
 export function reportQuiz(key: string, right: number, total: number) {
   if (!enabled) return

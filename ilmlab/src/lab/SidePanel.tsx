@@ -3,9 +3,10 @@
  * hint & observation, reagent shelf, PPE slot, lab journal; bottom bar with primary action, reset, time speed.
  */
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
-import { BookOpen, CheckCircle2, FlaskConical, Lightbulb, ListChecks, Pause, Play, Redo2, RotateCcw, ShieldCheck, Eye, NotebookPen, Undo2 } from 'lucide-react'
+import { BookOpen, BookOpenCheck, CheckCircle2, FlaskConical, Lightbulb, ListChecks, Pause, Play, Redo2, RotateCcw, ShieldCheck, Eye, NotebookPen, Undo2 } from 'lucide-react'
 import type { Lesson, PPE } from '../contracts/types'
-import { lessons } from '../content/chemistry'
+import { gradeOf, isDemo, siblingsOf } from '../content/chemistry'
+import { FormulaList, HomeworkPanel, useHomeworkRecord } from '../components/Homework'
 import { tr, useLang, useT } from '../i18n'
 import {
   Badge, Button, ButtonLink, cn, ProgressBar, ReagentButton, SectionTitle, Segmented, StepItem, StepList, TabPanel, Tabs,
@@ -20,7 +21,7 @@ import { ExamScore } from './ExamScore'
 import { FlameLevel } from './FlameLevel'
 import { isGasBurner } from './engine/burners'
 
-type Tab = 'experiment' | 'theory' | 'quiz'
+type Tab = 'experiment' | 'theory' | 'quiz' | 'homework'
 const ID_BASE = 'lab-tabs'
 
 /** Renders **bold** segments. */
@@ -36,6 +37,8 @@ export default function SidePanel({ lesson }: { lesson: Lesson }) {
   const stepIndex = useLab(s => s.stepIndex)
   // jump to the quiz tab when the active step needs it
   const needsQuiz = lesson.steps[stepIndex]?.goal.type === 'quizPassed'
+  const hw = useHomeworkRecord(lesson.id)
+  const hasHw = !!lesson.homework?.length
   return (
     <div className="flex h-full min-h-0 flex-col bg-surface">
       <Tabs<Tab>
@@ -52,12 +55,22 @@ export default function SidePanel({ lesson }: { lesson: Lesson }) {
             id: 'quiz', label: t('lab.tab.quiz'), icon: <ListChecks aria-hidden="true" />,
             badge: quizPassed ? <CheckCircle2 aria-hidden="true" className="text-ok" /> : needsQuiz ? <span className="size-2 rounded-full bg-warn" /> : undefined,
           },
+          ...(hasHw ? [{
+            id: 'homework' as const, label: t('hw.tab'), icon: <BookOpenCheck aria-hidden="true" />,
+            badge: hw?.checked ? <CheckCircle2 aria-hidden="true" className="text-ok" /> : undefined,
+          }] : []),
         ]}
       />
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
-        <TabPanel idBase={ID_BASE} id="experiment" value={tab}><ExperimentTab lesson={lesson} onQuiz={() => setTab('quiz')} /></TabPanel>
+        <TabPanel idBase={ID_BASE} id="experiment" value={tab}><ExperimentTab lesson={lesson} onQuiz={() => setTab('quiz')} onHomework={hasHw ? () => setTab('homework') : undefined} /></TabPanel>
         <TabPanel idBase={ID_BASE} id="theory" value={tab}><TheoryTab lesson={lesson} /></TabPanel>
         <TabPanel idBase={ID_BASE} id="quiz" value={tab}><QuizTab lesson={lesson} /></TabPanel>
+        {hasHw && (
+          <TabPanel idBase={ID_BASE} id="homework" value={tab}>
+            <SectionTitle icon={<BookOpenCheck aria-hidden="true" />}>{t('hw.title')}</SectionTitle>
+            <HomeworkPanel id={lesson.id} tasks={lesson.homework} className="mt-3" />
+          </TabPanel>
+        )}
       </div>
       <BottomBar />
     </div>
@@ -66,7 +79,7 @@ export default function SidePanel({ lesson }: { lesson: Lesson }) {
 
 // ───────────────────────── Experiment ─────────────────────────
 
-function ExperimentTab({ lesson, onQuiz }: { lesson: Lesson; onQuiz: () => void }) {
+function ExperimentTab({ lesson, onQuiz, onHomework }: { lesson: Lesson; onQuiz: () => void; onHomework?: () => void }) {
   const t = useT()
   const trL = useTrL()
   const stepIndex = useLab(s => s.stepIndex)
@@ -99,7 +112,7 @@ function ExperimentTab({ lesson, onQuiz }: { lesson: Lesson; onQuiz: () => void 
 
       {!ppeOk && <PpeSlot />}
 
-      {completed && <CompletionCard lesson={lesson} />}
+      {completed && <CompletionCard lesson={lesson} onHomework={onHomework} />}
 
       {obs?.observation && (
         <div className="rounded-[12px] border border-ok/25 bg-ok/[0.07] p-3" role="status" aria-live="polite">
@@ -157,9 +170,10 @@ function useTrL() {
   return (x: Parameters<typeof tr>[0]) => tr(x, lang)
 }
 
-function CompletionCard({ lesson }: { lesson: Lesson }) {
+function CompletionCard({ lesson, onHomework }: { lesson: Lesson; onHomework?: () => void }) {
   const t = useT()
-  const next = [...lessons].sort((a, b) => a.order - b.order).find(l => l.order > lesson.order)
+  const next = siblingsOf(lesson).find(l => l.order > lesson.order)
+  const back = isDemo(lesson) ? '/chemistry/tajribalar' : `/chemistry/sinf/${gradeOf(lesson)}`
   return (
     <div className="rounded-card border border-ok/30 bg-ok/[0.08] p-4">
       <p className="m-0 flex items-center gap-2 font-display text-base font-bold text-ok">
@@ -168,8 +182,9 @@ function CompletionCard({ lesson }: { lesson: Lesson }) {
       {lesson.exam && <div className="mt-2"><ExamScore lesson={lesson} /></div>}
       <p className="mb-3 mt-1 text-[13px] leading-snug text-ink">{t('lab.done.text')}</p>
       <div className="flex flex-wrap gap-2">
-        <ButtonLink to="/chemistry" size="sm" variant="secondary">{t('lab.done.back')}</ButtonLink>
-        {next && <ButtonLink to={`/chemistry/${next.id}`} size="sm">{t('lab.done.next')}</ButtonLink>}
+        {onHomework && <Button size="sm" icon={<BookOpenCheck aria-hidden="true" />} onClick={onHomework}>{t('hw.title')}</Button>}
+        <ButtonLink to={back} size="sm" variant="secondary">{t('lab.done.back')}</ButtonLink>
+        {next && <ButtonLink to={`/chemistry/${next.id}`} size="sm" variant={onHomework ? 'secondary' : 'primary'}>{t('lab.done.next')}</ButtonLink>}
       </div>
     </div>
   )
@@ -321,6 +336,7 @@ function TheoryTab({ lesson }: { lesson: Lesson }) {
           </ul>
         </section>
       )}
+      <FormulaList items={lesson.formulas} />
     </div>
   )
 }

@@ -2,9 +2,12 @@
  * Content agent owns src/content/*. Data follows src/contracts/types.ts exactly.
  * Human-readable TZ for every lesson: docs/content/*.md
  */
-import type { Lesson, ReactionDef, SubjectDef, SubstanceDef, SubstanceId } from '../../contracts/types'
+import type { Grade, Lesson, ReactionDef, SubjectDef, SubstanceDef, SubstanceId } from '../../contracts/types'
 import { substances as substanceMap } from './substances'
 import { reactions as reactionList } from './reactions'
+import { grade8Lessons, grade8Reactions, grade8Substances } from './grade8'
+import { grade9Lessons, grade9Reactions, grade9Substances } from './grade9'
+import { demoLessons, demoReactions, demoSubstances } from './demos'
 import { safetyAndTools } from './lessons/safety-and-tools'
 import { heatingWater } from './lessons/heating-water'
 import { indicators } from './lessons/indicators'
@@ -51,15 +54,29 @@ export const subjects: SubjectDef[] = [
 ]
 
 /** Every SubstanceId has a definition (Record, not Partial). */
-export const substances: Record<SubstanceId, SubstanceDef> = substanceMap
-export const reactions: ReactionDef[] = reactionList
+export const substances: Record<SubstanceId, SubstanceDef> = { ...substanceMap, ...grade8Substances, ...grade9Substances, ...demoSubstances }
+export const reactions: ReactionDef[] = [...reactionList, ...grade8Reactions, ...grade9Reactions, ...demoReactions]
 /** Ordered by `order`: intro labs 1–10, the earlier lessons 11–20, the grade-7 textbook practicals 21–23
  *  (oxygen, hydrogen, oxides), the graded practical test last (24). */
-export const lessons: Lesson[] = [
+const grade7Lessons: Lesson[] = [
   ...introLessons,
   safetyAndTools, heatingWater, indicators, precipitation, waterSynthesis, ...preparationLessons,
   oxygenPreparation, hydrogenPreparation, oxides,
   practicalTest,
-].sort((a, b) => a.order - b.order)
+]
+
+/** All chemistry lessons: grade 7, 8, 9 labs and the demos. Use the helpers below to list one grade. */
+export const lessons: Lesson[] = [...grade7Lessons, ...grade8Lessons, ...grade9Lessons, ...demoLessons]
+
+export const GRADES: Grade[] = [7, 8, 9]
+export const gradeOf = (l: Lesson): Grade => l.grade ?? 7
+export const isDemo = (l: Lesson): boolean => l.track === 'demo'
+/** Labs of one grade, ordered. */
+export const lessonsOfGrade = (g: Grade): Lesson[] =>
+  lessons.filter(l => !isDemo(l) && gradeOf(l) === g).sort((a, b) => a.order - b.order)
+/** The "Qiziqarli tajribalar" demos, ordered. */
+export const demos = (): Lesson[] => lessons.filter(isDemo).sort((a, b) => a.order - b.order)
+/** Lessons in the same list as `l` (its grade, or the demos), ordered. */
+export const siblingsOf = (l: Lesson): Lesson[] => (isDemo(l) ? demos() : lessonsOfGrade(gradeOf(l)))
 
 export { WATER_COLOR, MOLAR_VOLUME_ML } from './substances'

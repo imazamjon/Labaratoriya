@@ -13,7 +13,7 @@ import {
   HAND_TOOLS, isDescendant, isVessel, PPE_KINDS, restY, SAMPLE_VESSELS, setView, SNAP_DIST, STAGE_W, view,
 } from './geometry'
 import { stopLoops, tick as runTick } from './physics'
-import { clampRot, dropperAlign, findHeldPour, findPour, igniterAimDeg, POUR_TOOLS, ROTATABLE } from './pose'
+import { clampRot, dropperAlign, findHeldPour, findPour, igniterAimDeg, POUR_DWELL_MS, POUR_DWELL_SLOP, POUR_TOOLS, ROTATABLE } from './pose'
 import { autoIgniteAtBurner, igniterMissHint, releaseTongs, useItem, type UseOpts } from './tools'
 import { isGasBurner } from './burners'
 import { gateLesson, isSafetyOff, ppeComplete } from './ppe'
@@ -335,9 +335,11 @@ export const useLab = create<LabStore>()((rawSet, get) => {
   },
 
   tick(dt) {
-    const w = new Work(get())
+    const s0 = get()
+    const w = new Work(s0)
     ticking = true
     try {
+      if (s0.dragId) armPour(w, s0.dragId)
       runTick(w, dt)
       w.commit(set)
     } finally {
@@ -443,15 +445,24 @@ export const useLab = create<LabStore>()((rawSet, get) => {
     if (m.kind === 'igniter' && m.flags.straight && igniterAimDeg(w.items, m) === 0) m.flags.straight = undefined
     // hand poses: bottles tilt over a vessel (spout pulled above its mouth), dropper tip aligned over the mouth
     if (POUR_TOOLS.includes(m.kind)) {
-      const f = findPour(w.items, m)
-      if (f) {
+      const cur = m.flags.pour
+      const f = findPour(w.items, m, cur?.target)
+      if (f && cur && f.target === cur.target) {
+        // already pouring: follow the mouth
         m.x += f.dx
         m.y += f.dy
-        if (m.flags.pour?.target !== f.target || m.flags.pour.dir !== f.dir) {
-          if (!m.flags.pour && liquidMl(m.contents) > 0.05) sound.play('pour', { volume: 0.45 })
-          m.flags.pour = { target: f.target, dir: f.dir }
+        if (cur.dir !== f.dir) m.flags.pour = { target: f.target, dir: f.dir }
+      } else if (f) {
+        // over a new target: tip only after holding still (tick → armPour), never while just passing by
+        if (cur) m.flags.pour = undefined
+        const arm = m.flags.pourArm
+        if (!arm || arm.target !== f.target || Math.hypot(arm.x - x, arm.y - y) > POUR_DWELL_SLOP) {
+          m.flags.pourArm = { target: f.target, dir: f.dir, since: Date.now(), x, y }
         }
-      } else if (m.flags.pour) m.flags.pour = undefined
+      } else {
+        if (cur) m.flags.pour = undefined
+        if (m.flags.pourArm) m.flags.pourArm = undefined
+      }
     } else if (m.kind === 'dropper' || m.kind === 'syringe') {
       const a = dropperAlign(w.items, m)
       if (a) m.x += a.dx
@@ -477,6 +488,7 @@ export const useLab = create<LabStore>()((rawSet, get) => {
     const m = w.mut(id)
     if (m.flags.heldBy === 'hand') m.flags.heldBy = undefined
     if (m.flags.pour) m.flags.pour = undefined // the hand puts the bottle down upright
+    if (m.flags.pourArm) m.flags.pourArm = undefined
     const kind = m.kind
     const size = def(kind).size
 
@@ -747,6 +759,22 @@ export function rotationTarget(s: LabState): string | null {
 /** Stage wheel contract: true → the wheel turns the selected tool (tongs); false → the wheel zooms the stage. */
 export function wheelRotatesSelection(s: LabState): boolean {
   return rotationTarget(s) !== null
+}
+
+/** A carried pourer held still over the same target for POUR_DWELL_MS tips over and starts pouring. */
+function armPour(w: Work, id: string): void {
+  const it = w.items[id]
+  const arm = it?.flags.pourArm
+  if (!it || !arm || it.flags.pour || Date.now() - arm.since < POUR_DWELL_MS) return
+  const f = findPour(w.items, it)
+  const m = w.mut(id)
+  m.flags.pourArm = undefined
+  if (!f || f.target !== arm.target) return
+  m.x += f.dx
+  m.y += f.dy
+  m.flags.pour = { target: f.target, dir: f.dir }
+  if (liquidMl(m.contents) > 0.05) sound.play('pour', { volume: 0.45 })
+  w.relayout(id)
 }
 
 /** A vessel held by turned tongs pours into the vessel under its mouth once tipped past HELD_POUR_DEG. */
