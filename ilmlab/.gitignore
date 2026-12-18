@@ -1,2 +1,4 @@
 .vercel
 .env*
+# maxfiy ma'lumot (VPS manzili, kalit yo'li): git'ga qo'shilmaydi
+HANDOFF-front-office.md
