@@ -151,7 +151,7 @@ export const sulfateIon: Lesson = {
       title: t('Noma’lum namunani sinang', 'Испытайте неизвестный образец', 'Test the unknown sample'),
       instruction: t('BaCl₂ tomizgichini to‘ldiring va 4-probirkadagi noma’lum eritmaga 2 tomchi tomizing.', 'Наберите BaCl₂ в пипетку и добавьте 2 капли в 4-ю пробирку с неизвестным раствором.', 'Fill the BaCl₂ dropper and add 2 drops to the unknown solution in tube 4.'),
       safety: [t('Noma’lum eritmani tatib ko‘rmang; to‘kilgan eritmani darhol artib oling.', 'Не пробуйте неизвестный раствор; пролитый раствор сразу вытрите.', 'Do not taste the unknown solution; wipe up any spill at once.')],
-      hint: t('Eritma rangiga qarang: ko‘k rang qolsa, unda Cu²⁺ ionlari bor, cho‘kma esa sulfatdan.', 'Посмотрите на цвет: если синева сохранилась, в растворе есть Cu²⁺, а осадок образуют сульфат-ионы.', 'Look at the colour: if it stays blue, the solution contains Cu²⁺, and the precipitate comes from sulfate ions.'),
+      hint: t('Eritma rangiga qarang: ko‘k rang Cu²⁺ ionlari borligini, oq cho‘kma esa sulfat borligini ko‘rsatadi.', 'Посмотрите на цвет: если синева сохранилась, в растворе есть Cu²⁺, а осадок образуют сульфат-ионы.', 'Look at the colour: if it stays blue, the solution contains Cu²⁺, and the precipitate comes from sulfate ions.'),
       observation: t(
         'Ko‘k eritmada oq cho‘kma hosil bo‘ldi: u mis(II) sulfat ekan. Cu²⁺ ionlari ko‘k rangni beradi, SO₄²⁻ esa BaSO₄ cho‘kmasini hosil qildi.',
         'В синем растворе выпал белый осадок: это оказался сульфат меди(II). Ионы Cu²⁺ дают синий цвет, а SO₄²⁻ образовал осадок BaSO₄.',

@@ -18,7 +18,7 @@ export const neutralisationBasic: Lesson = {
     'Add acid to an alkali drop by drop and find the neutral point from the colour of universal indicator.',
   ),
   goals: [
-    t('Neytrallanish reaksiyasini taʼriflash', 'Давать определение реакции нейтрализации', 'Define neutralisation'),
+    t('Neytrallanish reaksiyasini ta’riflash', 'Давать определение реакции нейтрализации', 'Define neutralisation'),
     t('Neytrallanish nuqtasini indikator bilan aniqlash', 'Определять точку нейтрализации индикатором', 'Find the neutral point with an indicator'),
     t('Reaksiya tenglamasini yozish', 'Записывать уравнение реакции', 'Write the equation'),
   ],
@@ -26,7 +26,7 @@ export const neutralisationBasic: Lesson = {
   level: 'basic',
   theory: [
     t(
-      '**Neytrallanish** — kislota va ishqor o‘zaro taʼsirlashib tuz va suv hosil qiladigan reaksiya: HCl + NaOH → NaCl + H₂O. Mohiyati: H⁺ + OH⁻ → H₂O. Natijada kislota ham, ishqor ham o‘z xossalarini yo‘qotadi.',
+      '**Neytrallanish** — kislota va ishqor o‘zaro ta’sirlashib tuz va suv hosil qiladigan reaksiya: HCl + NaOH → NaCl + H₂O. Mohiyati: H⁺ + OH⁻ → H₂O. Natijada kislota ham, ishqor ham o‘z xossalarini yo‘qotadi.',
       '**Нейтрализация** — реакция кислоты со щёлочью с образованием соли и воды: HCl + NaOH → NaCl + H₂O. Суть: H⁺ + OH⁻ → H₂O. В итоге и кислота, и щёлочь теряют свои свойства.',
       '**Neutralisation** is the reaction of an acid with an alkali that forms a salt and water: HCl + NaOH → NaCl + H₂O. In essence: H⁺ + OH⁻ → H₂O. Both the acid and the alkali lose their properties.',
     ),

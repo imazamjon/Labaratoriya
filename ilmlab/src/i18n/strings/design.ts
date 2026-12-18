@@ -1,7 +1,7 @@
 import type { LocalizedText } from '../../contracts/types'
 
 // Area: design (owner: designer). UI-kit labels, Dashboard, Subject page.
-// Uzbek: o‘ g‘ use U+2018, the glottal stop uses U+02BC (taʼlim).
+// Uzbek: o‘ g‘ use U+2018, the glottal stop uses U+02BC (ta’lim).
 export default {
   // ── UI kit ──
   'ui.breadcrumb': { uz: 'Sahifa yo‘li', ru: 'Навигационная цепочка', en: 'Breadcrumb' },
@@ -46,7 +46,7 @@ export default {
   'dash.locked': { uz: 'Hali yopiq', ru: 'Пока закрыто', en: 'Not yet available' },
   'dash.footer': { uz: 'IlmLab.uz — fanni tajriba orqali o‘rganing.', ru: 'IlmLab.uz — изучайте науку на опыте.', en: 'IlmLab.uz — learn science by doing.' },
   'dash.footer.private': {
-    uz: 'Barcha maʼlumotlar faqat qurilmangizda saqlanadi.',
+    uz: 'Barcha ma’lumotlar faqat qurilmangizda saqlanadi.',
     ru: 'Все данные хранятся только на вашем устройстве.',
     en: 'All data stays on your device.',
   },

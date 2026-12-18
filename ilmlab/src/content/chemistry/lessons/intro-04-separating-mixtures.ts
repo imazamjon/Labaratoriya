@@ -31,7 +31,7 @@ export const separatingMixtures: Lesson = {
       '**Pure substance and mixture.** A pure substance is made of identical particles and has constant properties (distilled water). A mixture contains two or more substances, each keeping its own properties (muddy water, salty water, air).',
     ),
     t(
-      '**Tindirish** — erimaydigan og‘ir zarrachalarning (qum, loy) og‘irlik kuchi taʼsirida idish tubiga cho‘kishi. **Dekantatsiya** — cho‘kma ustidagi tiniq suyuqlikni cho‘kmani chayqatmasdan ehtiyotlik bilan boshqa idishga quyib olish.',
+      '**Tindirish** — erimaydigan og‘ir zarrachalarning (qum, loy) og‘irlik kuchi ta’sirida idish tubiga cho‘kishi. **Dekantatsiya** — cho‘kma ustidagi tiniq suyuqlikni cho‘kmani chayqatmasdan ehtiyotlik bilan boshqa idishga quyib olish.',
       '**Отстаивание** — оседание тяжёлых нерастворимых частиц (песок, глина) на дно под действием силы тяжести. **Декантация** — осторожное сливание прозрачной жидкости с осадка, не взмучивая его.',
       '**Settling** is when heavy insoluble particles (sand, clay) sink to the bottom under gravity. **Decanting** is carefully pouring the clear liquid off the sediment without stirring it up.',
     ),
@@ -80,7 +80,7 @@ export const separatingMixtures: Lesson = {
       instruction: t('Stakanni qimirlatmang va qum cho‘kishini kuting (model vaqti bo‘yicha 30 soniya).', 'Не трогайте стакан и подождите, пока песок осядет (30 секунд модельного времени).', 'Do not move the beaker; wait for the sand to settle (30 seconds of simulation time).'),
       safety: [t('Albatta tindirilayotgan idishni stol chetidan uzoqroq qo‘ying.', 'Обязательно ставьте отстаивающийся сосуд подальше от края стола.', 'Always keep a settling vessel away from the edge of the bench.')],
       hint: t('Kutishni tezlashtirish uchun vaqt tezligini ×5 qiling.', 'Чтобы не ждать долго, включите скорость ×5.', 'Switch the time speed to ×5 to wait less.'),
-      observation: t('Qum tubga cho‘kdi, ustidagi suv tiniqlashdi. Og‘ir zarrachalar og‘irlik kuchi taʼsirida cho‘kadi.', 'Песок осел на дно, вода над ним просветлела. Тяжёлые частицы оседают под действием силы тяжести.', 'The sand has sunk to the bottom and the water above is clear. Heavy particles settle under gravity.'),
+      observation: t('Qum tubga cho‘kdi, ustidagi suv tiniqlashdi. Og‘ir zarrachalar og‘irlik kuchi ta’sirida cho‘kadi.', 'Песок осел на дно, вода над ним просветлела. Тяжёлые частицы оседают под действием силы тяжести.', 'The sand has sunk to the bottom and the water above is clear. Heavy particles settle under gravity.'),
       goal: { type: 'settle', seconds: 30 },
     }),
     step({

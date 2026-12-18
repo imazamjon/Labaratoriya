@@ -42,7 +42,7 @@ export default {
   'pt.phase.solid': { uz: 'Qattiq', ru: 'Твёрдое', en: 'Solid' },
   'pt.phase.liquid': { uz: 'Suyuq', ru: 'Жидкое', en: 'Liquid' },
   'pt.phase.gas': { uz: 'Gaz', ru: 'Газ', en: 'Gas' },
-  'pt.phase.unknown': { uz: 'Nomaʼlum', ru: 'Неизвестно', en: 'Unknown' },
+  'pt.phase.unknown': { uz: 'Noma’lum', ru: 'Неизвестно', en: 'Unknown' },
   'pt.prev': { uz: 'Oldingi element', ru: 'Предыдущий элемент', en: 'Previous element' },
   'pt.next': { uz: 'Keyingi element', ru: 'Следующий элемент', en: 'Next element' },
   'pt.atomModel': { uz: '{name} atomining qavatlar modeli', ru: 'Модель электронных слоёв атома: {name}', en: 'Shell model of the {name} atom' },

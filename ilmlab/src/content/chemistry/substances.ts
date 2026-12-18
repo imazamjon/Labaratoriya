@@ -161,7 +161,7 @@ export const substances: Record<CoreSubstanceId, SubstanceDef> = {
     color: 'rgba(70,140,220,0.45)', // ≈0.1 mol/L
     hazards: ['toxic', 'irritant'],
     description: {
-      uz: 'Ko‘k eritma beradigan tuz (ko‘k rang — Cu²⁺ ionlari rangi). Yutilsa zararli, ko‘z va terini taʼsirlaydi.',
+      uz: 'Ko‘k eritma beradigan tuz (ko‘k rang — Cu²⁺ ionlari rangi). Yutilsa zararli, ko‘z va terini ta’sirlaydi.',
       ru: 'Соль, дающая голубой раствор (цвет ионов Cu²⁺). Вредна при проглатывании, раздражает глаза и кожу.',
       en: 'A salt that gives a blue solution (the colour of Cu²⁺ ions). Harmful if swallowed; irritates eyes and skin.',
     },

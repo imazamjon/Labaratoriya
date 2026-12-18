@@ -149,7 +149,7 @@ export const reactions: ReactionDef[] = [
     conditions: { inSolution: true },
     deltaH_kJ: -2,
     summary: {
-      uz: 'Kislota soda bilan taʼsirlashadi: karbonat parchalanadi va CO₂ gazi ajraladi (pufakchalar).',
+      uz: 'Kislota soda bilan ta’sirlashadi: karbonat parchalanadi va CO₂ gazi ajraladi (pufakchalar).',
       ru: 'Кислота реагирует с содой: карбонат разлагается, выделяется газ CO₂ (пузырьки).',
       en: 'The acid reacts with soda: the carbonate breaks down and CO₂ gas is released (bubbles).',
     },

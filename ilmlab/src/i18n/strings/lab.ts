@@ -109,7 +109,7 @@ export default {
   'lab.hz.corrosive': { uz: 'O‘yuvchi', ru: 'Едкое', en: 'Corrosive' },
   'lab.hz.toxic': { uz: 'Zaharli', ru: 'Токсично', en: 'Toxic' },
   'lab.hz.oxidizer': { uz: 'Oksidlovchi', ru: 'Окислитель', en: 'Oxidiser' },
-  'lab.hz.irritant': { uz: 'Taʼsirlovchi', ru: 'Раздражающее', en: 'Irritant' },
+  'lab.hz.irritant': { uz: 'Ta’sirlovchi', ru: 'Раздражающее', en: 'Irritant' },
   'lab.hz.hot': { uz: 'Issiq', ru: 'Горячее', en: 'Hot' },
 
   // ── item actions ──
@@ -145,7 +145,7 @@ export default {
   'lab.act.lampOut': { uz: 'Qalpoq bilan o‘chirish', ru: 'Погасить колпачком', en: 'Cap to put out' },
   'lab.act.wear': { uz: 'Kiyish', ru: 'Надеть', en: 'Put on' },
   'lab.act.takeOff': { uz: 'Yechish', ru: 'Снять', en: 'Take off' },
-  'lab.act.inspect': { uz: 'Maʼlumot', ru: 'Сведения', en: 'Info' },
+  'lab.act.inspect': { uz: 'Ma’lumot', ru: 'Сведения', en: 'Info' },
 
   // ── journal / toasts (engine keys, prefixed with 'lab.') ──
   'lab.warn.hot': { uz: 'Issiq ({t} °C)! Qisqich bilan oling.', ru: 'Горячо ({t} °C)! Возьмите щипцами.', en: 'Hot ({t} °C)! Use the tongs.' },

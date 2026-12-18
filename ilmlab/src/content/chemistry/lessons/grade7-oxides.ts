@@ -136,7 +136,7 @@ export const oxides: Lesson = {
     hwChoice('hw1', t('Mis oksidlanganda massasi ortadi. Nega?', 'Почему масса меди при окислении увеличивается?', 'Why does the mass of copper increase when it oxidises?'),
       [
         t('Misga tuz qo‘shiladi', 'К меди добавляется соль', 'Salt is added to the copper'),
-        t('Mis havodagi kislorod bilan birikib, kislorod oksid tarkibiga kiradi', 'Медь соединяется с кислородом воздуха, и кислород входит в состав оксида', 'Copper combines with oxygen from the air, and the oxygen becomes part of the oxide'),
+        t('Mis havodagi kislorod bilan birikib, oksid tarkibiga kiradi', 'Медь соединяется с кислородом воздуха, и кислород входит в состав оксида', 'Copper combines with oxygen from the air, and the oxygen becomes part of the oxide'),
         t('Probirka namlanadi', 'Пробирка становится влажной', 'The tube becomes damp'),
         t('Massa o‘zgarmaydi, faqat rang o‘zgaradi', 'Масса не меняется, меняется только цвет', 'The mass does not change, only the colour does'),
       ], 1,

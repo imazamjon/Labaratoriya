@@ -101,7 +101,7 @@ export const halideIons: Lesson = {
       id: 'bromide',
       title: t('Bromidni aniqlang', 'Обнаружьте бромид', 'Test for bromide'),
       instruction: t('Tomizgichni yana AgNO₃ bilan to‘ldiring va 2-probirkadagi KBr ga 2 tomchi tomizing.', 'Снова наберите AgNO₃ в пипетку и добавьте 2 капли в 2-ю пробирку с KBr.', 'Refill the dropper with AgNO₃ and add 2 drops to the KBr in tube 2.'),
-      safety: [t('Bromidlar zaharli emas, lekin ularni tatib ko‘rmang; AgNO₃ teriga tegsa, yuving.', 'Бромиды не ядовиты в этих количествах, но не пробуйте их; при попадании AgNO₃ на кожу промойте.', 'Bromides are not toxic at these amounts, but do not taste them; rinse any AgNO₃ off your skin.')],
+      safety: [t('Reaktivlarni tatib ko‘rmang; AgNO₃ teriga tegsa, darhol yuving.', 'Бромиды не ядовиты в этих количествах, но не пробуйте их; при попадании AgNO₃ на кожу промойте.', 'Bromides are not toxic at these amounts, but do not taste them; rinse any AgNO₃ off your skin.')],
       hint: t('Probirka og‘zidagi tomchilarni kuzating: cho‘kma tomchi tushgan joyda paydo bo‘ladi.', 'Следите за каплями: осадок появляется там, куда упала капля.', 'Watch the drops: the precipitate appears where each drop lands.'),
       observation: t(
         'Och sariq, ivib turgan cho‘kma AgBr hosil bo‘ldi: Ag⁺ + Br⁻ → AgBr↓. U xlorid cho‘kmasiga qaraganda sariqroq.',
@@ -150,7 +150,7 @@ export const halideIons: Lesson = {
   homework: [
     hwChoice('hw1', t('Qaysi reaktiv galogenid ionlariga sifat reaksiyasi hisoblanadi?', 'Какой реактив является качественным на галогенид-ионы?', 'Which reagent is the qualitative test for halide ions?'),
       [same('AgNO₃'), same('NaOH'), same('HCl'), same('KSCN')], 0,
-      t('Kumush nitrat galogenidlar bilan rangli cho‘kmalar beradi. NaOH va HCl bu ionlar bilan cho‘kma bermaydi, KSCN esa Fe³⁺ uchun reaktiv.', 'Нитрат серебра даёт с галогенидами окрашенные осадки. NaOH и HCl с этими ионами осадка не дают, а KSCN — реактив на Fe³⁺.', 'Silver nitrate gives coloured precipitates with halides. NaOH and HCl give no precipitate with these ions, and KSCN is a reagent for Fe³⁺.')),
+      t('Kumush nitrat galogenid ionlari bilan cho‘kma beradi. NaOH va HCl bu ionlar bilan cho‘kma bermaydi, KSCN esa Fe³⁺ uchun reaktiv.', 'Нитрат серебра даёт с галогенидами окрашенные осадки. NaOH и HCl с этими ионами осадка не дают, а KSCN — реактив на Fe³⁺.', 'Silver nitrate gives coloured precipitates with halides. NaOH and HCl give no precipitate with these ions, and KSCN is a reagent for Fe³⁺.')),
     hwChoice('hw2', t('AgBr cho‘kmasining rangi qanday?', 'Какого цвета осадок AgBr?', 'What is the colour of the AgBr precipitate?'),
       [t('Oq', 'Белый', 'White'), t('Och sariq', 'Бледно-жёлтый', 'Pale yellow'), t('Yashil', 'Зелёный', 'Green'), t('Qora', 'Чёрный', 'Black')], 1,
       t('AgBr — och sariq cho‘kma. Oq rang AgCl ga, sariq rang AgI ga xos.', 'AgBr — бледно-жёлтый осадок. Белый цвет характерен для AgCl, жёлтый — для AgI.', 'AgBr is a pale yellow precipitate. White is typical of AgCl, yellow of AgI.')),

@@ -61,9 +61,9 @@ export const physicalProperties: Lesson = {
     step({
       id: 'inspect',
       title: t('Moddalarni ko‘zdan kechiring', 'Осмотрите вещества', 'Look at the substances'),
-      instruction: t('Reagent shishalari va suvli stakan ustida kursorni ushlab, moddalarning holati va rangini o‘qing.', 'Наведите курсор на склянки и стакан с водой и прочитайте состояние и цвет веществ.', 'Hover over the reagent bottles and the beaker of water and read the state and colour of each substance.'),
+      instruction: t('Reaktiv shishalari va suvli stakan ustida kursorni ushlab, moddalarning holati va rangini o‘qing.', 'Наведите курсор на склянки и стакан с водой и прочитайте состояние и цвет веществ.', 'Hover over the reagent bottles and the beaker of water and read the state and colour of each substance.'),
       safety: [t('Albatta har bir shisha yorlig‘ini o‘qing.', 'Обязательно читайте этикетку каждой склянки.', 'Always read the label of every bottle.')],
-      hint: t('Maʼlumot oynasida modda formulasi, holati va xavf belgilari ko‘rsatiladi.', 'В карточке указаны формула, состояние и знаки опасности.', 'The card shows the formula, state and hazard signs.'),
+      hint: t('Ma’lumot oynasida modda formulasi, holati va xavf belgilari ko‘rsatiladi.', 'В карточке указаны формула, состояние и знаки опасности.', 'The card shows the formula, state and hazard signs.'),
       observation: t('Uchala modda suyuq holatda (eritma va suv). CuSO₄ eritmasi ko‘k, NaCl eritmasi va suv rangsiz.', 'Все три вещества жидкие (растворы и вода). Раствор CuSO₄ синий, раствор NaCl и вода бесцветные.', 'All three are liquids (solutions and water). CuSO₄ solution is blue; NaCl solution and water are colourless.'),
       goal: { type: 'inspect', kinds: ['reagentBottle', 'beaker'] },
     }),
@@ -88,7 +88,7 @@ export const physicalProperties: Lesson = {
     step({
       id: 'dilute',
       title: t('Eritmani suyultiring', 'Разбавьте раствор', 'Dilute the solution'),
-      instruction: t('Yuvgich bilan 1-probirkaga suv qo‘shing, umumiy hajm ≈16 ml bo‘lguncha, va rangni kuzating.', 'Добавляйте воду из промывалки в пробирку 1 до общего объёма ≈16 мл и следите за цветом.', 'Add water from the wash bottle to tube 1 until it holds ≈16 mL and watch the colour.'),
+      instruction: t('Yuvgich bilan 1-probirkaga suv qo‘shing, umumiy hajm ≈16 ml bo‘lguncha rangni kuzating.', 'Добавляйте воду из промывалки в пробирку 1 до общего объёма ≈16 мл и следите за цветом.', 'Add water from the wash bottle to tube 1 until it holds ≈16 mL and watch the colour.'),
       safety: [t('Probirkani og‘zigacha to‘ldirmang — ko‘pi bilan 20 ml.', 'Не наполняйте пробирку доверху — максимум 20 мл.', 'Do not fill the tube to the brim — 20 mL at most.')],
       hint: t('Yuvgichni probirka ustida bir necha marta bosing (har safar ≈2 ml).', 'Нажмите на промывалку над пробиркой несколько раз (≈2 мл за раз).', 'Click the wash bottle over the tube several times (≈2 mL each).'),
       observation: t('Rang ancha ochardi, lekin ko‘kligicha qoldi: CuSO₄ o‘zgarmadi, faqat konsentratsiyasi kamaydi. Bu fizik hodisa.', 'Окраска заметно побледнела, но осталась синей: CuSO₄ не изменился, уменьшилась только концентрация. Это физическое явление.', 'The colour became much paler but stayed blue: the CuSO₄ did not change, only its concentration fell. This is a physical change.'),
@@ -108,7 +108,7 @@ export const physicalProperties: Lesson = {
   quiz: [
     q('q1', t('Qaysi biri fizik xossa emas?', 'Что из этого не физическое свойство?', 'Which is NOT a physical property?'),
       [t('Rang', 'Цвет', 'Colour'), t('Qaynash harorati', 'Температура кипения', 'Boiling point'), t('Yonish qobiliyati', 'Способность гореть', 'Ability to burn'), t('Zichlik', 'Плотность', 'Density')],
-      2, t('Yonish — moddaning boshqa moddalarga aylanishi, yaʼni kimyoviy xossa.', 'Горение — превращение вещества в другие вещества, то есть химическое свойство.', 'Burning turns a substance into other substances — it is a chemical property.')),
+      2, t('Yonish — moddaning boshqa moddalarga aylanishi, ya’ni kimyoviy xossa.', 'Горение — превращение вещества в другие вещества, то есть химическое свойство.', 'Burning turns a substance into other substances — it is a chemical property.')),
     q('q2', t('CuSO₄ eritmasi suyultirilganda nima o‘zgaradi?', 'Что меняется при разбавлении раствора CuSO₄?', 'What changes when CuSO₄ solution is diluted?'),
       [t('Modda boshqa moddaga aylanadi', 'Вещество превращается в другое', 'It becomes another substance'), t('Faqat konsentratsiya va rang jadalligi', 'Только концентрация и яркость цвета', 'Only the concentration and colour strength'), t('Cho‘kma tushadi', 'Выпадает осадок', 'A precipitate forms'), t('Gaz ajraladi', 'Выделяется газ', 'A gas is given off')],
       1, t('Suyultirishda yangi modda hosil bo‘lmaydi — bu fizik jarayon.', 'При разбавлении новое вещество не образуется — это физический процесс.', 'Dilution makes no new substance — it is a physical process.')),

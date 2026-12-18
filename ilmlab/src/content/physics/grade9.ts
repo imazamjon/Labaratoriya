@@ -12,6 +12,8 @@ export const INCLINE_L = 1
 /** Constant pulling force of the cart (lab "newton-second"), N; the cart runs CART_S = 1 m. */
 export const CART_F = 1
 export const CART_S = 1
+/** Acceleration of the ball on the ramp (lab "uniform-acceleration"); the same as BALL_ACCEL of the chute sim, m/s². */
+const RAMP_A = 0.6
 /** Collision lab: the moving cart (mass m₁, speed v₁) hits the cart at rest. */
 export const COLLISION_M1 = 0.4
 export const COLLISION_V1 = 1
@@ -137,7 +139,7 @@ export const grade9Labs: PhysicsLab[] = [
         'Почему при малом угле наклона брусок не скользит?',
         'Why does the block stay at rest when the incline angle is small?',
       ), L(
-        'Og‘irlikning qiyalik bo‘ylab tashkil etuvchisi mg·sin α ishqalanish kuchidan kichik bo‘lsa, ya’ni tg α ≤ μ bo‘lsa, brusok tinch turadi. Burchak ortib tg α μ dan katta bo‘lgach, sirpanish boshlanadi.',
+        'Og‘irlikning qiyalik bo‘ylab tashkil etuvchisi mg·sin α ishqalanish kuchidan kichik bo‘lsa, ya’ni tg α ≤ μ bo‘lsa, brusok tinch turadi. Burchak ortib, tg α μ dan katta bo‘lgach, sirpanish boshlanadi.',
         'Если составляющая силы тяжести вдоль плоскости mg·sin α не превышает максимальной силы трения (tg α ≤ μ), брусок остаётся в покое. Когда tg α становится больше μ, начинается скольжение.',
         'If the component of gravity along the plane, mg·sin α, does not exceed the maximum friction force (tan α ≤ μ), the block stays at rest. Once tan α exceeds μ, it starts to slide.',
       )),
@@ -501,5 +503,122 @@ export const grade9Labs: PhysicsLab[] = [
         'The spring’s restoring force is proportional to the stretch (F = −kx), so the acceleration is proportional to the displacement and the period does not depend on the amplitude. This holds for small swings.',
       )),
     ],
+  },
+  {
+    id: 'uniform-acceleration',
+    sim: 'chute',
+    group: 'extra',
+    grade: 9,
+    order: 9,
+    title: L('Tekis tezlanuvchan harakatda tezlanish', 'Ускорение при равноускоренном движении', 'Acceleration in uniformly accelerated motion'),
+    summary: L(
+      'Sharcha qiya novdan dumalab tushadi. Turli masofalarda uning harakat vaqtini o‘lchab, tezlanishni hisoblang.',
+      'Шарик скатывается по наклонному желобу. Измерьте время движения на разных расстояниях и вычислите ускорение.',
+      'A ball rolls down an inclined trough. Measure its travel time over different distances and calculate the acceleration.',
+    ),
+    task: L(
+      'Sharcha kamida 3 xil masofani bosib o‘tgan vaqtini o‘lchang va tezlanishni a = 2s / t² formula bilan hisoblang.',
+      'Измерьте время движения шарика на хотя бы 3 разных расстояниях и вычислите ускорение по формуле a = 2s / t².',
+      'Measure the travel time of the ball over at least 3 different distances and calculate the acceleration with a = 2s / t².',
+    ),
+    goals: [
+      L('Tekis tezlanuvchan harakat qonuniyatini tajribada tekshirish', 'Проверить закономерность равноускоренного движения на опыте', 'Check the law of uniformly accelerated motion by experiment'),
+      L('Tezlanishni yo‘l va vaqt orqali topish', 'Находить ускорение по пути и времени', 'Find the acceleration from distance and time'),
+    ],
+    theory: [
+      L(
+        '**Tekis tezlanuvchan harakat** — tezlik teng vaqt oraliqlarida bir xil miqdorga o‘zgaradi: a = const. Tinch holatdan boshlangan jism uchun yo‘l **s = a·t² / 2**.',
+        '**Равноускоренное движение** — скорость за равные промежутки времени меняется на одну и ту же величину: a = const. Для тела, начавшего движение из состояния покоя, путь **s = a·t² / 2**.',
+        '**Uniformly accelerated motion**: the speed changes by the same amount in equal time intervals, a = const. For a body starting from rest, the distance is **s = a·t² / 2**.',
+      ),
+      L(
+        'Undan tezlanish **a = 2s / t²** orqali topiladi. Tajribada turli masofalarda hisoblangan tezlanish bir xil chiqadi: tezlanish yo‘lga bog‘liq emas.',
+        'Отсюда ускорение **a = 2s / t²**. В опыте ускорение, вычисленное на разных расстояниях, получается одинаковым: оно не зависит от пути.',
+        'From this the acceleration is **a = 2s / t²**. In the experiment the acceleration calculated at different distances comes out the same: it does not depend on the distance.',
+      ),
+    ],
+    formula: 'a = 2s / t²',
+    formulas: [
+      fx('s = a·t² / 2', L(
+        's — yo‘l (m), a — tezlanish (m/s²), t — vaqt (s). Tinch holatdan boshlangan jism uchun.',
+        's — путь (м), a — ускорение (м/с²), t — время (с). Для тела, начавшего движение из покоя.',
+        's — distance (m), a — acceleration (m/s²), t — time (s). For a body starting from rest.',
+      )),
+      fx('v = a·t', L(
+        'v — tezlik (m/s). Tezlanish 0,6 m/s² bo‘lsa, 2 s dan keyin v = 1,2 m/s.',
+        'v — скорость (м/с). При ускорении 0,6 м/с² через 2 с v = 1,2 м/с.',
+        'v — speed (m/s). With a = 0.6 m/s², after 2 s, v = 1.2 m/s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Tinch holatdan boshlangan jism uchun yo‘l va vaqt orasida qanday bog‘lanish bor?',
+        'Какая связь между путём и временем для тела, начавшего движение из покоя?',
+        'What is the relation between distance and time for a body starting from rest?',
+      ), [
+        L('s ~ t (to‘g‘ri proporsional)', 's ~ t (прямо пропорционально)', 's ~ t (directly proportional)'),
+        L('s ~ t² (vaqt kvadratiga proporsional)', 's ~ t² (пропорционально квадрату времени)', 's ~ t² (proportional to the square of time)'),
+        L('s ~ 1/t (teskari proporsional)', 's ~ 1/t (обратно пропорционально)', 's ~ 1/t (inversely proportional)'),
+        L('s o‘zgarmas', 's постоянен', 's is constant'),
+      ], 1, L(
+        's = a·t²/2, shuning uchun yo‘l vaqt kvadratiga proporsional.',
+        's = a·t²/2, поэтому путь пропорционален квадрату времени.',
+        's = a·t²/2, so the distance is proportional to the square of time.',
+      )),
+      hwNum('hw2', L(
+        'Sharcha tinch holatdan 1,2 m masofani 2 s da bosib o‘tdi. Tezlanishini toping (m/s²).',
+        'Шарик из покоя прошёл 1,2 м за 2 с. Найдите ускорение (м/с²).',
+        'The ball started from rest and covered 1.2 m in 2 s. Find its acceleration (m/s²).',
+      ), 0.6, 'm/s²', 0.01, L(
+        'a = 2s / t² = 2 · 1,2 / 2² = 2,4 / 4 = 0,6 m/s².',
+        'a = 2s / t² = 2 · 1,2 / 2² = 2,4 / 4 = 0,6 м/с².',
+        'a = 2s / t² = 2 · 1.2 / 2² = 2.4 / 4 = 0.6 m/s².',
+      )),
+      hwNum('hw3', L(
+        'Tezlanish 0,6 m/s² bo‘lsa, 3 s dan keyin tezlik necha m/s?',
+        'При ускорении 0,6 м/с² какая скорость будет через 3 с (м/с)?',
+        'With an acceleration of 0.6 m/s², what is the speed after 3 s (m/s)?',
+      ), 1.8, 'm/s', 0.01, L(
+        'v = a·t = 0,6 · 3 = 1,8 m/s.',
+        'v = a·t = 0,6 · 3 = 1,8 м/с.',
+        'v = a·t = 0.6 · 3 = 1.8 m/s.',
+      )),
+      hwNum('hw4', L(
+        'Tezlanish 0,6 m/s² bo‘lsa, sharcha tinch holatdan 1,5 m yo‘lni necha sekundda bosib o‘tadi?',
+        'При ускорении 0,6 м/с² за сколько секунд шарик из покоя пройдёт 1,5 м?',
+        'With an acceleration of 0.6 m/s², how many seconds does the ball starting from rest take to cover 1.5 m?',
+      ), 2.24, 's', 0.02, L(
+        't = √(2s / a) = √(2 · 1,5 / 0,6) = √5 ≈ 2,24 s.',
+        't = √(2s / a) = √(2 · 1,5 / 0,6) = √5 ≈ 2,24 с.',
+        't = √(2s / a) = √(2 · 1.5 / 0.6) = √5 ≈ 2.24 s.',
+      )),
+      hwOpen('hw5', L(
+        'Nega turli masofalarda hisoblangan tezlanish bir xil chiqadi?',
+        'Почему ускорение, вычисленное на разных расстояниях, получается одинаковым?',
+        'Why does the acceleration come out the same for different distances?',
+      ), L(
+        'Sharcha tekis tezlanuvchan harakat qiladi: a = const. Shuning uchun masofa qanday bo‘lishidan qat’i nazar a = 2s / t² bir xil qiymat beradi.',
+        'Шарик движется равноускоренно: a = const. Поэтому при любом расстоянии формула a = 2s / t² даёт одно и то же значение.',
+        'The ball moves with uniform acceleration: a = const. So for any distance, a = 2s / t² gives the same value.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Masofa (to‘siqgacha)', 'Расстояние (до упора)', 'Distance (to the stopper)'), symbol: 's', unit: U.m, min: 0.2, max: 1.2, step: 0.2, initial: 0.4, digits: 1 },
+    columns: [
+      { key: 's', symbol: 's', unit: U.m, digits: 1 },
+      { key: 't', symbol: 't', unit: U.s, digits: 2 },
+      { key: 'a', symbol: 'a', unit: L('m/s²', 'м/с²', 'm/s²'), digits: 2 },
+    ],
+    measure: s => {
+      const t = Math.sqrt((2 * s) / RAMP_A)
+      return { s, t, a: (2 * s) / (t * t) }
+    },
+    conclusion: L(
+      'Turli masofalarda hisoblangan tezlanish bir xil chiqdi: sharcha tekis tezlanuvchan harakat qiladi, yo‘l va vaqt orasida s = a·t²/2 bog‘lanish bor.',
+      'На разных расстояниях ускорение получилось одинаковым: шарик движется равноускоренно, между путём и временем есть связь s = a·t²/2.',
+      'The acceleration came out the same at all distances: the ball moves with uniform acceleration, and distance and time are related by s = a·t²/2.',
+    ),
+    minRows: 3,
   },
 ]

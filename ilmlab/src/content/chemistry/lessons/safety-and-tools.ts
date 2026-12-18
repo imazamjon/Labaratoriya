@@ -26,12 +26,12 @@ export const safetyAndTools: Lesson = {
   level: 'basic',
   theory: [
     {
-      uz: '**Laboratoriya qoidalari.** Laboratoriyada ovqatlanish, ichish va moddalarni tatib ko‘rish qatʼiyan man etiladi. Uzun sochni yig‘ib bog‘lang, sumkalarni stoldan olib qo‘ying. Tajribani faqat o‘qituvchi ruxsati bilan va ko‘rsatmani oxirigacha o‘qib boshlang.',
+      uz: '**Laboratoriya qoidalari.** Laboratoriyada ovqatlanish, ichish va moddalarni tatib ko‘rish qat’iyan man etiladi. Uzun sochni yig‘ib bog‘lang, sumkalarni stoldan olib qo‘ying. Tajribani faqat o‘qituvchi ruxsati bilan va ko‘rsatmani oxirigacha o‘qib boshlang.',
       ru: '**Правила лаборатории.** В лаборатории запрещено есть, пить и пробовать вещества на вкус. Длинные волосы соберите, сумки уберите со стола. Начинайте опыт только с разрешения учителя, прочитав инструкцию до конца.',
       en: '**Lab rules.** Never eat, drink or taste anything in the lab. Tie back long hair and keep bags off the bench. Start an experiment only with your teacher’s permission and after reading the instructions to the end.',
     },
     {
-      uz: '**Shaxsiy himoya vositalari (SHHV).** Himoya ko‘zoynagi ko‘zni sachrashdan, laboratoriya xalati kiyim va terini, qo‘lqop esa qo‘lni kimyoviy moddalardan saqlaydi. Oddiy nitril qo‘lqop issiqdan himoya qilmaydi — issiq idishni faqat qisqich bilan oling.',
+      uz: '**Shaxsiy himoya vositalari (SHHV).** Himoya ko‘zoynagi ko‘zni sachrashdan, laboratoriya xalati esa kiyim va terini, qo‘lqop esa qo‘lni kimyoviy moddalardan saqlaydi. Oddiy nitril qo‘lqop issiqdan himoya qilmaydi — issiq idishni faqat qisqich bilan oling.',
       ru: '**Средства индивидуальной защиты (СИЗ).** Защитные очки берегут глаза от брызг, лабораторный халат — одежду и кожу, перчатки — руки от химических веществ. Обычные нитриловые перчатки не защищают от жара — горячую посуду берите только щипцами.',
       en: '**Personal protective equipment (PPE).** Safety goggles protect the eyes from splashes, a lab coat protects clothes and skin, and gloves protect hands from chemicals. Ordinary nitrile gloves do not protect from heat — pick up hot glassware only with tongs.',
     },
@@ -96,7 +96,7 @@ export const safetyAndTools: Lesson = {
       id: 'inspect-main',
       title: { uz: 'Asosiy asboblar bilan tanishing', ru: 'Познакомьтесь с основным оборудованием', en: 'Get to know the main tools' },
       instruction: {
-        uz: 'Gaz gorelka, o‘t oldirgich, uchoyoq, kimyoviy stakan, termometr va qisqich ustida kursorni ushlab turing va maʼlumot oynasini o‘qing.',
+        uz: 'Gaz gorelka, o‘t oldirgich, uchoyoq, kimyoviy stakan, termometr va qisqich ustida kursorni ushlab turing va ma’lumot oynasini o‘qing.',
         ru: 'Наведите курсор на газовую горелку, пьезозажигалку, треножник, химический стакан, термометр и щипцы и прочитайте карточку каждого.',
         en: 'Hover over the Bunsen burner, igniter, tripod, beaker, thermometer and tongs and read the inspector card for each.',
       },
@@ -148,7 +148,7 @@ export const safetyAndTools: Lesson = {
         en: 'Drag the beaker of water onto the wire gauze on the tripod.',
       },
       safety: [
-        { uz: 'Hech qachon bo‘sh shisha idishni qizdirmang — shuning uchun stakanda suv bor.', ru: 'Никогда не нагревайте пустую стеклянную посуду — поэтому в стакане есть вода.', en: 'Never heat empty glassware — that is why the beaker contains water.' },
+        { uz: 'Bo‘sh shisha idishni hech qachon qizdirmang — stakanda suv bo‘lishi kerak.', ru: 'Никогда не нагревайте пустую стеклянную посуду — поэтому в стакане есть вода.', en: 'Never heat empty glassware — that is why the beaker contains water.' },
         { uz: 'Albatta idishni sim to‘rning o‘rtasiga qo‘ying, aks holda u ag‘darilishi mumkin.', ru: 'Обязательно ставьте сосуд в центр сетки, иначе он может опрокинуться.', en: 'Always put the vessel in the centre of the gauze, otherwise it may tip over.' },
       ],
       hint: {

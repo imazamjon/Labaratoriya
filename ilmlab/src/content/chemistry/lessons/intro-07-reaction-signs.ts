@@ -60,7 +60,7 @@ export const reactionSigns: Lesson = {
     step({
       id: 'inspect',
       title: t('Reaktivlarni ko‘zdan kechiring', 'Осмотрите реактивы', 'Look at the reagents'),
-      instruction: t('Probirkalar va reagent shishalari ustida kursorni ushlab, ularning tarkibini o‘qing.', 'Наведите курсор на пробирки и склянки и прочитайте их состав.', 'Hover over the tubes and the reagent bottles and read what they contain.'),
+      instruction: t('Probirkalar va reaktiv shishalari ustida kursorni ushlab, ularning tarkibini o‘qing.', 'Наведите курсор на пробирки и склянки и прочитайте их состав.', 'Hover over the tubes and the reagent bottles and read what they contain.'),
       safety: [t('HCl va NaOH o‘yuvchi — teriga tegsa, ko‘p suv bilan yuving.', 'HCl и NaOH едкие — при попадании на кожу промойте большим количеством воды.', 'HCl and NaOH are corrosive — rinse skin with plenty of water if splashed.')],
       hint: t('Har bir tomizgich o‘z shishasining yonida turibdi.', 'Каждая пипетка лежит рядом со своей склянкой.', 'Each dropper lies next to its own bottle.'),
       observation: t('1-probirkada NaOH, 2-da CuSO₄ (ko‘k), 3-da xlorid kislota. Reaktivlar: fenolftalein, NaOH va soda eritmalari.', 'В 1-й пробирке NaOH, во 2-й CuSO₄ (синий), в 3-й соляная кислота. Реактивы: фенолфталеин, NaOH и раствор соды.', 'Tube 1 holds NaOH, tube 2 CuSO₄ (blue), tube 3 hydrochloric acid. Reagents: phenolphthalein, NaOH and soda solution.'),

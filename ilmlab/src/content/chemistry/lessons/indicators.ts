@@ -42,7 +42,7 @@ export const indicators: Lesson = {
       en: '**Indicators** are substances that change colour depending on the solution. **Litmus** is red in acid, purple in neutral solution and blue in alkali. **Phenolphthalein** is colourless in acidic and neutral solutions and pink to magenta in alkaline ones (pH > 8.2).',
     },
     {
-      uz: '**Neytrallanish** — kislota va ishqor o‘zaro taʼsirlashib tuz va suv hosil qilishi: HCl + NaOH → NaCl + H₂O. Asl mohiyati: H⁺ + OH⁻ → H₂O. Teng konsentratsiyali eritmalarning teng hajmlari bir-birini to‘liq neytrallaydi: 2 ml 0,1 mol/l NaOH ga 2 ml (40 tomchi) 0,1 mol/l HCl kerak.',
+      uz: '**Neytrallanish** — kislota va ishqor o‘zaro ta’sirlashib tuz va suv hosil qilishi: HCl + NaOH → NaCl + H₂O. Asl mohiyati: H⁺ + OH⁻ → H₂O. Teng konsentratsiyali eritmalarning teng hajmlari bir-birini to‘liq neytrallaydi: 2 ml 0,1 mol/l NaOH ga 2 ml (40 tomchi) 0,1 mol/l HCl kerak.',
       ru: '**Нейтрализация** — взаимодействие кислоты и щёлочи с образованием соли и воды: HCl + NaOH → NaCl + H₂O. Суть процесса: H⁺ + OH⁻ → H₂O. Равные объёмы растворов одинаковой концентрации полностью нейтрализуют друг друга: на 2 мл NaOH 0,1 моль/л нужно 2 мл (40 капель) HCl 0,1 моль/л.',
       en: '**Neutralisation** is the reaction of an acid with an alkali to form a salt and water: HCl + NaOH → NaCl + H₂O. In essence: H⁺ + OH⁻ → H₂O. Equal volumes of solutions of equal concentration neutralise each other completely: 2 mL of 0.1 mol/L NaOH needs 2 mL (40 drops) of 0.1 mol/L HCl.',
     },
@@ -101,7 +101,7 @@ export const indicators: Lesson = {
       id: 'inspect',
       title: { uz: 'Eritmalarni ko‘zdan kechiring', ru: 'Осмотрите растворы', en: 'Look at the solutions' },
       instruction: {
-        uz: 'Probirkalar va reagent shishalari ustida kursorni ushlab, ularning tarkibini o‘qing. Hamma eritmalar rangsiz ekaniga eʼtibor bering.',
+        uz: 'Probirkalar va reaktiv shishalari ustida kursorni ushlab, ularning tarkibini o‘qing. Hamma eritmalar rangsiz ekaniga e’tibor bering.',
         ru: 'Наведите курсор на пробирки и склянки с реактивами и прочитайте их содержимое. Обратите внимание: все растворы бесцветны.',
         en: 'Hover over the test tubes and reagent bottles and read their contents. Notice that all the solutions are colourless.',
       },

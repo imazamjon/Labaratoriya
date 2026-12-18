@@ -84,9 +84,9 @@ export const permanganatePeroxide: Lesson = {
       'From the equation: 2 mol KMnO₄ give 3 mol O₂. So 0.0002 mol KMnO₄ gives 0.0003 mol O₂.',
     )),
     fx('V(O₂) = n(O₂) · Vₘ', t(
-      'V — gaz hajmi (l), Vₘ = 24 l/mol (xona sharoitida). 0,0003 · 24 = 0,0072 l = 7,2 ml.',
-      'V — объём газа (л), Vₘ = 24 л/моль (комнатные условия). 0,0003 · 24 = 0,0072 л = 7,2 мл.',
-      'V — gas volume (L), Vₘ = 24 L/mol (room conditions). 0.0003 · 24 = 0.0072 L = 7.2 mL.',
+      'V — gaz hajmi (l), Vₘ = 24,2 l/mol (22 °C da). 0,0003 · 24,2 = 0,00726 l ≈ 7,3 ml.',
+      'V — объём газа (л), Vₘ = 24,2 л/моль (при 22 °C). 0,0003 · 24,2 = 0,00726 л ≈ 7,3 мл.',
+      'V — gas volume (L), Vₘ = 24.2 L/mol (at 22 °C). 0.0003 · 24.2 = 0.00726 L ≈ 7.3 mL.',
     )),
   ],
   homework: [
@@ -96,9 +96,9 @@ export const permanganatePeroxide: Lesson = {
     hwNumber('hw2', t('2 mol KMnO₄ bilan reaksiyada necha mol O₂ hosil bo‘ladi?', 'Сколько моль O₂ образуется из 2 моль KMnO₄?', 'How many moles of O₂ form from 2 mol of KMnO₄?'),
       3, 'mol', 0.01,
       t('n(O₂) = 3/2 · 2 = 3 mol.', 'n(O₂) = 3/2 · 2 = 3 моль.', 'n(O₂) = 3/2 · 2 = 3 mol.')),
-    hwNumber('hw3', t('2 ml 0,1 M KMnO₄ eritmasi to‘liq reaksiyaga kirishsa, necha ml O₂ ajraladi? (xona sharoitida Vₘ = 24 l/mol)', 'Сколько мл O₂ выделится при полной реакции 2 мл раствора KMnO₄ с c = 0,1 моль/л? (Vₘ = 24 л/моль)', 'How many mL of O₂ are released when 2 mL of 0.1 M KMnO₄ react completely? (Vₘ = 24 L/mol)'),
-      7.2, 'ml', 0.1,
-      t('n(KMnO₄) = 0,1 · 0,002 = 0,0002 mol; n(O₂) = 3/2 · 0,0002 = 0,0003 mol; V = 0,0003 · 24 l = 0,0072 l = 7,2 ml.', 'n(KMnO₄) = 0,1 · 0,002 = 0,0002 моль; n(O₂) = 3/2 · 0,0002 = 0,0003 моль; V = 0,0003 · 24 л = 0,0072 л = 7,2 мл.', 'n(KMnO₄) = 0.1 · 0.002 = 0.0002 mol; n(O₂) = 3/2 · 0.0002 = 0.0003 mol; V = 0.0003 · 24 L = 0.0072 L = 7.2 mL.')),
+    hwNumber('hw3', t('2 ml 0,1 M KMnO₄ eritmasi to‘liq reaksiyaga kirishsa, necha ml O₂ ajraladi? (22 °C da Vₘ = 24,2 l/mol)', 'Сколько мл O₂ выделится при полной реакции 2 мл раствора KMnO₄ с c = 0,1 моль/л? (Vₘ = 24,2 л/моль)', 'How many mL of O₂ are released when 2 mL of 0.1 M KMnO₄ react completely? (Vₘ = 24.2 L/mol)'),
+      7.3, 'ml', 0.1,
+      t('n(KMnO₄) = 0,1 · 0,002 = 0,0002 mol; n(O₂) = 3/2 · 0,0002 = 0,0003 mol; V = 0,0003 · 24,2 l = 0,00726 l ≈ 7,3 ml.', 'n(KMnO₄) = 0,1 · 0,002 = 0,0002 моль; n(O₂) = 3/2 · 0,0002 = 0,0003 моль; V = 0,0003 · 24,2 л = 0,00726 л ≈ 7,3 мл.', 'n(KMnO₄) = 0.1 · 0.002 = 0.0002 mol; n(O₂) = 3/2 · 0.0002 = 0.0003 mol; V = 0.0003 · 24.2 L = 0.00726 L ≈ 7.3 mL.')),
     hwOpen('hw4', t('Tajriba oxirida probirkada qo‘ng‘ir cho‘kma qoldi. Bu qanday modda, u qanday hosil bo‘lgan va uni qanday tekshirish mumkin?', 'В конце опыта в пробирке остался бурый осадок. Что это за вещество, как он образовался и как его можно проверить?', 'At the end of the experiment a brown precipitate remains in the tube. What is this substance, how did it form and how could you check it?'),
       t(
         'Bu marganes(IV) oksid, MnO₂. U KMnO₄ dagi Mn(+7) ning H₂O₂ ta’sirida Mn(+4) gacha qaytarilishi natijasida hosil bo‘ladi. MnO₂ suvda erimaydi, shuning uchun uni filtrlab ajratish mumkin. Katalitik ta’sirini tekshirish uchun probirkaga yana H₂O₂ quyilsa, pufakchalar hosil bo‘ladi.',

@@ -967,7 +967,7 @@ const grade7Labs: PhysicsLab[] = [
     ],
     measure: r => ({ R: r, I: RHEOSTAT_U / r, IR: RHEOSTAT_U }),
     conclusion: L(
-      'Qarshilik necha marta oshsa, tok kuchi shuncha marta kamayadi; I·R ko‘paytmasi esa doim 6 V ga — manba kuchlanishiga teng. 51-ish natijasi bilan birga bu Om qonunini beradi: I = U / R.',
+      'Qarshilik necha marta oshsa, tok kuchi shuncha marta kamayadi; I·R ko‘paytmasi esa doim 6 V ga — manba kuchlanishiga teng. Bu natijalar Om qonunini beradi: I = U / R.',
       'Во сколько раз растёт сопротивление, во столько раз уменьшается сила тока; произведение I·R всегда равно 6 В — напряжению источника. Вместе с работой 51 это даёт закон Ома: I = U / R.',
       'As the resistance grows, the current falls by the same factor, and I·R always equals 6 V — the supply voltage. Together with lab 51 this gives Ohm’s law: I = U / R.',
     ),
@@ -1055,7 +1055,7 @@ const grade7Labs: PhysicsLab[] = [
         'Each ray makes 35° with the normal, so the angle between the rays is 2 · 35° = 70°.',
       )),
       hwNum('hw4', L(
-        'Nur ko‘zguga normal bo‘yicha 15° tushish burchagi bilan tushdi. Qaytgan nur bilan ko‘zgu sirti orasidagi burchak necha grad?',
+        'Nur ko‘zguga 15° tushish burchagi bilan tushdi. Qaytgan nur bilan ko‘zgu sirti orasidagi burchak necha grad?',
         'Луч падает на зеркало под углом 15° к перпендикуляру. Какой угол образует отражённый луч с поверхностью зеркала (°)?',
         'A ray hits the mirror at 15° to the normal. What angle does the reflected ray make with the mirror surface (°)?',
       ), 75, '°', 0.5, L(
@@ -1118,7 +1118,7 @@ const extraLabs: PhysicsLab[] = [
         'A **simple pendulum** is a small heavy bob on a long light string. The time of one full swing is the **period (T)**.',
       ),
       L(
-        'Kichik og‘ishlarda davr faqat ip uzunligi va erkin tushish tezlanishiga bog‘liq. Yuk massasi davrga taʼsir qilmaydi.',
+        'Kichik og‘ishlarda davr faqat ip uzunligi va erkin tushish tezlanishiga bog‘liq. Yuk massasi davrga ta’sir qilmaydi.',
         'При малых отклонениях период зависит только от длины нити и ускорения свободного падения. Масса груза на период не влияет.',
         'For small swings the period depends only on the length and on g. The mass of the bob does not matter.',
       ),
@@ -1349,7 +1349,7 @@ const extraLabs: PhysicsLab[] = [
     ],
     theory: [
       L(
-        'Suyuqlikka botirilgan jismga yuqoriga yo‘nalgan **itaruvchi (Arximed) kuchi** taʼsir qiladi. Shuning uchun suvda jism yengilroq tuyuladi.',
+        'Suyuqlikka botirilgan jismga yuqoriga yo‘nalgan **itaruvchi (Arximed) kuchi** ta’sir qiladi. Shuning uchun suvda jism yengilroq tuyuladi.',
         'На тело в жидкости действует направленная вверх **выталкивающая (архимедова) сила**. Поэтому в воде тело кажется легче.',
         'A body in a liquid feels an upward **buoyant force**. That is why things seem lighter in water.',
       ),
@@ -1441,7 +1441,7 @@ const extraLabs: PhysicsLab[] = [
       return { V: v, Pair, Pwater: Pair - Fa, Fa }
     },
     conclusion: L(
-      'Jism hajmi necha marta oshsa, Arximed kuchi ham shuncha marta oshadi. 100 sm³ hajmli jismga suvda taxminan 0,98 N itaruvchi kuch taʼsir qiladi.',
+      'Jism hajmi necha marta oshsa, Arximed kuchi ham shuncha marta oshadi. 100 sm³ hajmli jismga suvda taxminan 0,98 N itaruvchi kuch ta’sir qiladi.',
       'Во сколько раз растёт объём тела, во столько же растёт сила Архимеда. На тело объёмом 100 см³ в воде действует около 0,98 Н.',
       'The buoyant force grows in proportion to the volume. A 100 cm³ body in water feels about 0.98 N.',
     ),

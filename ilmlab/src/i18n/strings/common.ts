@@ -79,7 +79,7 @@ export default {
   'hazard.corrosive': { uz: 'O‘yuvchi', ru: 'Едкое', en: 'Corrosive' },
   'hazard.toxic': { uz: 'Zaharli', ru: 'Токсично', en: 'Toxic' },
   'hazard.oxidizer': { uz: 'Oksidlovchi', ru: 'Окислитель', en: 'Oxidiser' },
-  'hazard.irritant': { uz: 'Taʼsirlovchi', ru: 'Раздражающее', en: 'Irritant' },
+  'hazard.irritant': { uz: 'Ta’sirlovchi', ru: 'Раздражающее', en: 'Irritant' },
   'hazard.hot': { uz: 'Issiq', ru: 'Горячее', en: 'Hot' },
 
   // ── units (docs/style-guide.md §7) — use with formatNumber(): `${formatNumber(lang, v)} ${t('unit.ml')}` ──

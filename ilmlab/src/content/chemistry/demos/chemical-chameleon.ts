@@ -47,9 +47,9 @@ export const chameleonReactions: ReactionDef[] = [
     ),
     effects: ['colorChange', 'precipitate', 'gas'],
     observation: t(
-      'Yashil rang sekin so‘ndi, eritma dibida qo‘ng‘ir MnO₂ cho‘kmasi to‘plandi va kislorod pufakchalari chiqdi.',
-      'Зелёный цвет медленно гаснет, на дне собирается бурый осадок MnO₂, выделяются пузырьки кислорода.',
-      'The green colour slowly fades, a brown MnO₂ precipitate collects at the bottom and oxygen bubbles are released.',
+      'Yashil rang sekin so‘ndi, eritma dibida qo‘ng‘ir MnO₂ cho‘kmasi to‘plandi.',
+      'Зелёный цвет медленно гаснет, на дне собирается бурый осадок MnO₂.',
+      'The green colour slowly fades, a brown MnO₂ precipitate collects at the bottom.',
     ),
     explanation: t(
       'Manganat-ion (Mn +6) suvda MnO₂ (Mn +4) ga qaytariladi, suvdagi kislorod (−2) esa O₂ (0) ga oksidlanadi. Ishqoriylik kamaygani va suv ko‘paygani sari bu jarayon tezlashadi; natijada rang yashildan qo‘ng‘ir-qoraga o‘tadi.',
@@ -164,7 +164,7 @@ export const chemicalChameleon: Lesson = {
       instruction: t('40 soniya kuzating: yashil rang asta-sekin so‘nadi, probirka tubida qo‘ng‘ir cho‘kma to‘planadi.', 'Наблюдайте 40 секунд: зелёный цвет постепенно гаснет, на дне пробирки собирается бурый осадок.', 'Watch for 40 seconds: the green colour gradually fades and a brown precipitate collects at the bottom of the tube.'),
       safety: [t('Probirkani qizdirmang va og‘zini yuzingizga qaratmang.', 'Не нагревайте пробирку и не направляйте её отверстие на лицо.', 'Do not heat the tube and do not point its mouth at your face.')],
       hint: t('Probirkani kursor bilan tanlab, rangini oldingi holat bilan solishtiring.', 'Выделите пробирку курсором и сравните её окраску с предыдущей.', 'Select the tube with the cursor and compare its colour with the earlier state.'),
-      observation: t('Yashil rang so‘ndi, eritmada qo‘ng‘ir MnO₂ cho‘kmasi paydo bo‘ldi va kislorod pufakchalari chiqdi.', 'Зелёный цвет погас, в растворе появился бурый осадок MnO₂ и выделились пузырьки кислорода.', 'The green colour has faded, a brown MnO₂ precipitate has formed in the solution and oxygen bubbles are released.'),
+      observation: t('Yashil rang so‘ndi, eritmada qo‘ng‘ir MnO₂ cho‘kmasi paydo bo‘ldi.', 'Зелёный цвет погас, в растворе появился бурый осадок MnO₂ .', 'The green colour has faded, a brown MnO₂ precipitate has formed in the solution.'),
       goal: { type: 'settle', seconds: 40 },
     }),
     quizStep(t('Ajoyib! Siz rang o‘zgarishlarini ketma-ketlikda kuzatdingiz va marganesning oksidlanish darajasini tushundingiz.', 'Отлично! Вы проследили смену цветов по стадиям и поняли, как меняется степень окисления марганца.', 'Great! You followed the colour changes stage by stage and understood how the oxidation state of manganese changes.')),

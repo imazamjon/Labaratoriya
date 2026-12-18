@@ -25,12 +25,12 @@ export const introEquipment: Lesson = {
   level: 'basic',
   theory: [
     t(
-      '**Kimyo xonasi qoidalari.** Laboratoriyada ovqatlanish, ichish va moddalarni tatib ko‘rish qatʼiyan man etiladi. Tajribani faqat o‘qituvchi ruxsati bilan, ko‘rsatmani oxirigacha o‘qib boshlang. Har bir idish yorlig‘ini o‘qing — yorliqsiz idishdagi moddani ishlatmang.',
+      '**Kimyo xonasi qoidalari.** Laboratoriyada ovqatlanish, ichish va moddalarni tatib ko‘rish qat’iyan man etiladi. Tajribani faqat o‘qituvchi ruxsati bilan, ko‘rsatmani oxirigacha o‘qib boshlang. Har bir idish yorlig‘ini o‘qing — yorliqsiz idishdagi moddani ishlatmang.',
       '**Правила кабинета химии.** В лаборатории запрещено есть, пить и пробовать вещества на вкус. Начинайте опыт только с разрешения учителя, прочитав инструкцию до конца. Читайте этикетку каждого сосуда — не используйте вещество без этикетки.',
       '**Chemistry room rules.** Never eat, drink or taste anything in the lab. Start an experiment only with your teacher’s permission and after reading the instructions to the end. Read the label on every container — never use a substance without a label.',
     ),
     t(
-      '**Shaxsiy himoya vositalari (SHHV):** himoya ko‘zoynagi ko‘zni sachrashdan, xalat kiyim va terini, qo‘lqop qo‘lni saqlaydi. Ular har bir tajribadan oldin kiyiladi va tajriba tugaguncha yechilmaydi.',
+      '**Shaxsiy himoya vositalari (SHHV):** himoya ko‘zoynagi ko‘zni sachrashdan, xalat esa kiyim va terini, qo‘lqop qo‘lni saqlaydi. Ular har bir tajribadan oldin kiyiladi va tajriba tugaguncha yechilmaydi.',
       '**Средства индивидуальной защиты (СИЗ):** защитные очки берегут глаза от брызг, халат — одежду и кожу, перчатки — руки. Их надевают перед каждым опытом и не снимают до его конца.',
       '**Personal protective equipment (PPE):** goggles protect the eyes from splashes, the lab coat protects clothes and skin, gloves protect the hands. Put them on before every experiment and keep them on until it ends.',
     ),
@@ -65,12 +65,12 @@ export const introEquipment: Lesson = {
       id: 'inspect-glass',
       title: t('Idishlar bilan tanishing', 'Познакомьтесь с посудой', 'Meet the glassware'),
       instruction: t(
-        'Probirka, probirka tagligi, kimyoviy stakan va konussimon kolba ustida kursorni ushlab turing va maʼlumotni o‘qing.',
+        'Probirka, probirka tagligi, kimyoviy stakan va konussimon kolba ustida kursorni ushlab turing va ma’lumotni o‘qing.',
         'Наведите курсор на пробирку, штатив для пробирок, химический стакан и коническую колбу и прочитайте карточки.',
         'Hover over the test tube, the test-tube rack, the beaker and the conical flask and read their cards.',
       ),
       safety: [t('Albatta shisha idishni ikki qo‘llab, ehtiyot bilan ushlang.', 'Обязательно держите стеклянную посуду осторожно.', 'Always handle glassware gently.')],
-      hint: t('Kursorni buyum ustida bir soniya ushlab turing yoki uni bosing — maʼlumot oynasi ochiladi.', 'Задержите курсор на предмете или нажмите на него — откроется карточка.', 'Rest the pointer on an item or click it — its card opens.'),
+      hint: t('Kursorni buyum ustida bir soniya ushlab turing yoki uni bosing — ma’lumot oynasi ochiladi.', 'Задержите курсор на предмете или нажмите на него — откроется карточка.', 'Rest the pointer on an item or click it — its card opens.'),
       observation: t(
         'Probirka — kichik tajribalar uchun, stakan va kolba — kattaroq hajmlar uchun. Kolbaning tor bo‘yni chayqatganda suyuqlik sachrashini kamaytiradi.',
         'Пробирка — для маленьких опытов, стакан и колба — для больших объёмов. Узкое горло колбы уменьшает разбрызгивание при перемешивании.',
@@ -143,7 +143,7 @@ export const introEquipment: Lesson = {
   ],
   formulas: [
     fx('V = N · V₁', t(
-      'V — suyuqlik hajmi (ml), N — tomchilar soni, V₁ — bitta tomchining hajmi (≈ 0,05 ml, yaʼni 1 ml ≈ 20 tomchi).',
+      'V — suyuqlik hajmi (ml), N — tomchilar soni, V₁ — bitta tomchining hajmi (≈ 0,05 ml, ya’ni 1 ml ≈ 20 tomchi).',
       'V — объём жидкости (мл), N — число капель, V₁ — объём одной капли (≈ 0,05 мл, т. е. 1 мл ≈ 20 капель).',
       'V — volume of liquid (mL), N — number of drops, V₁ — volume of one drop (≈ 0.05 mL, i.e. 1 mL ≈ 20 drops).',
     )),
@@ -164,14 +164,14 @@ export const introEquipment: Lesson = {
       1, t('Qisqich issiq idishni ushlash uchun mo‘ljallangan. Oddiy qo‘lqop issiqdan himoya qilmaydi.', 'Щипцы предназначены для горячей посуды. Обычные перчатки от жара не защищают.', 'Tongs are made for hot glassware. Ordinary gloves do not protect you from heat.')),
     hwChoice('hw2', t('Stolda yorliqsiz shisha idish turibdi. Nima qilasiz?', 'На столе стоит склянка без этикетки. Что вы сделаете?', 'There is a bottle without a label on the bench. What do you do?'),
       [t('Hidlab, qanday modda ekanini aniqlayman', 'Понюхаю, чтобы узнать вещество', 'Smell it to find out what it is'), t('Ozgina tatib ko‘raman', 'Чуть-чуть попробую на вкус', 'Taste a tiny bit'), t('Ishlatmayman va o‘qituvchiga aytaman', 'Не буду его использовать и скажу учителю', 'Leave it unused and tell the teacher'), t('Rakovinaga to‘kib tashlayman', 'Вылью в раковину', 'Pour it down the sink')],
-      2, t('Yorliqsiz idishdagi modda nomaʼlum va xavfli bo‘lishi mumkin. Uni ishlatmang va to‘kmang — o‘qituvchiga xabar bering.', 'Вещество без этикетки неизвестно и может быть опасным. Не используйте и не выливайте его — сообщите учителю.', 'A substance without a label is unknown and may be dangerous. Do not use it or pour it away — tell the teacher.')),
+      2, t('Yorliqsiz idishdagi modda noma’lum va xavfli bo‘lishi mumkin. Uni ishlatmang va to‘kmang — o‘qituvchiga xabar bering.', 'Вещество без этикетки неизвестно и может быть опасным. Не используйте и не выливайте его — сообщите учителю.', 'A substance without a label is unknown and may be dangerous. Do not use it or pour it away — tell the teacher.')),
     hwNumber('hw3', t('Tomizgichning bitta tomchisi ≈ 0,05 ml. 3 ml suv necha tomchi bo‘ladi?', 'Одна капля из пипетки ≈ 0,05 мл. Сколько капель в 3 мл воды?', 'One drop from a dropper is ≈ 0.05 mL. How many drops are there in 3 mL of water?'),
       60, null, 0, t('N = V / V₁ = 3 / 0,05 = 60 tomchi.', 'N = V / V₁ = 3 / 0,05 = 60 капель.', 'N = V / V₁ = 3 / 0.05 = 60 drops.')),
     hwNumber('hw4', t('Probirkaning sig‘imi 18 ml. Unga ko‘pi bilan necha millilitr suyuqlik quyish mumkin?', 'Вместимость пробирки 18 мл. Сколько миллилитров жидкости можно налить в неё самое большее?', 'A test tube holds 18 mL. What is the most liquid you may pour into it?'),
       6, 'ml', 0.1, t('V ≤ V₀ / 3 = 18 / 3 = 6 ml. Ko‘proq quyilsa, chayqatganda yoki isitganda suyuqlik sachraydi.', 'V ≤ V₀ / 3 = 18 / 3 = 6 мл. Если налить больше, жидкость выплеснется при встряхивании или нагревании.', 'V ≤ V₀ / 3 = 18 / 3 = 6 mL. A fuller tube splashes when shaken or heated.')),
     hwOpen('hw5', t('Himoya ko‘zoynagi, xalat va qo‘lqop har biri nimadan himoya qiladi? Nega ularni tajriba tugaguncha yechmaslik kerak?', 'От чего защищают защитные очки, халат и перчатки? Почему их нельзя снимать до конца опыта?', 'What do goggles, a lab coat and gloves each protect you from? Why must they stay on until the experiment is over?'),
       t(
-        'Ko‘zoynak ko‘zni sachragan suyuqlik va shisha parchalaridan, xalat kiyim va terini, qo‘lqop qo‘lni kimyoviy moddalardan himoya qiladi. Sachrash yoki idishning sinishi tajribaning istalgan paytida — hatto oxirida, idishlarni yig‘ishtirayotganda ham — sodir bo‘lishi mumkin. Shuning uchun himoya vositalari ish tugaguncha yechilmaydi.',
+        'Ko‘zoynak ko‘zni sachragan suyuqlik va shisha parchalaridan, xalat esa kiyim va terini, qo‘lqop qo‘lni kimyoviy moddalardan himoya qiladi. Sachrash yoki idishning sinishi tajribaning istalgan paytida — hatto oxirida, idishlarni yig‘ishtirayotganda ham — sodir bo‘lishi mumkin. Shuning uchun himoya vositalari ish tugaguncha yechilmaydi.',
         'Очки защищают глаза от брызг и осколков стекла, халат — одежду и кожу, перчатки — руки от химических веществ. Брызги или разбитая посуда возможны в любой момент опыта — даже в конце, когда убирают посуду. Поэтому средства защиты не снимают до окончания работы.',
         'Goggles protect the eyes from splashes and broken glass, the lab coat protects clothes and skin, and gloves protect the hands from chemicals. A splash or broken glass can happen at any moment — even at the end while you tidy up. That is why protective equipment stays on until the work is finished.',
       )),

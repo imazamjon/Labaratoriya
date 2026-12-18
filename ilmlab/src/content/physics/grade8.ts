@@ -17,6 +17,9 @@ export const JOULE_R = 4
 export const JOULE_T = 300
 export const JOULE_M = 0.1
 export const JOULE_T0 = 20
+/** Power lab ("power"): supply voltage and bulb resistance, V and Ω (the lamp circuit of the lamp labs). */
+const POWER_U = CIRCUIT_U
+const POWER_R = 4
 
 const DEG = Math.PI / 180
 
@@ -617,5 +620,122 @@ export const grade8Labs: PhysicsLab[] = [
         '4 times. The current I = U / R also doubles, and since Q = I²·R·t depends on the square of the current, it grows by 2² = 4 times.',
       )),
     ],
+  },
+  {
+    id: 'power',
+    sim: 'lamp',
+    group: 'extra',
+    grade: 8,
+    order: 6,
+    title: L('Elektr tokining quvvati', 'Мощность электрического тока', 'Power of an electric current'),
+    summary: L(
+      'Lampochka zanjiriga reostatni ketma-ket ulang, turli qarshiliklarda tok kuchini o‘lchang va lampaning quvvatini hisoblang.',
+      'Включите реостат последовательно с лампочкой, измерьте силу тока при разных сопротивлениях и вычислите мощность лампы.',
+      'Connect a rheostat in series with the bulb, measure the current at different resistances and calculate the bulb’s power.',
+    ),
+    task: L(
+      'Reostatning kamida 3 xil qarshiligida tok kuchini o‘lchang va lampaning quvvatini P = I²·R formula bilan hisoblang.',
+      'Измерьте силу тока хотя бы при 3 сопротивлениях реостата и вычислите мощность лампы по формуле P = I²·R.',
+      'Measure the current at 3 or more rheostat resistances and calculate the bulb’s power with P = I²·R.',
+    ),
+    goals: [
+      L('Elektr tokining quvvati tushunchasini o‘rganish', 'Изучить понятие мощности электрического тока', 'Learn the concept of electric power'),
+      L('Quvvatni tok kuchi va qarshilik orqali hisoblash', 'Вычислять мощность через силу тока и сопротивление', 'Calculate power from current and resistance'),
+    ],
+    theory: [
+      L(
+        '**Quvvat** — tok bajargan ishning vaqtga nisbati: P = A / t. Iste’molchi uchun **P = U · I**. Om qonunidan U = I·R bo‘lgani uchun **P = I²·R** ham to‘g‘ri. Quvvat vattda (W) o‘lchanadi.',
+        '**Мощность** — отношение работы тока ко времени: P = A / t. Для потребителя **P = U · I**. Так как U = I·R, справедливо и **P = I²·R**. Мощность измеряется в ваттах (Вт).',
+        '**Power** is the work of the current divided by time: P = A / t. For a load, **P = U · I**. Since U = I·R, **P = I²·R** also holds. Power is measured in watts (W).',
+      ),
+      L(
+        'Lampaning qarshiligi 4 Om, manba kuchlanishi 6 V. Reostat qarshiligi oshsa, tok kamayadi va lampa quvvati tok kvadratiga mutanosib ravishda kamayadi — lampa xiraydi.',
+        'Сопротивление лампы 4 Ом, напряжение источника 6 В. С ростом сопротивления реостата ток уменьшается, и мощность лампы падает пропорционально квадрату тока — лампа тускнеет.',
+        'The bulb is 4 Ω and the supply is 6 V. As the rheostat resistance grows, the current falls and the bulb’s power drops in proportion to the square of the current — the bulb dims.',
+      ),
+    ],
+    formula: 'P = I²·R',
+    formulas: [
+      fx('P = U · I', L(
+        'Quvvat — kuchlanish va tok kuchining ko‘paytmasi. Lampaning kuchlanishi U = I·Rₗ, shuning uchun P = I·(I·Rₗ) = I²·Rₗ.',
+        'Мощность — произведение напряжения на силу тока. Напряжение лампы U = I·Rₗ, поэтому P = I·(I·Rₗ) = I²·Rₗ.',
+        'Power is the product of voltage and current. The bulb’s voltage is U = I·Rₗ, so P = I·(I·Rₗ) = I²·Rₗ.',
+      )),
+      fx('P = I²·R', L(
+        'Lampa uchun Rₗ = 4 Ω. Tok 0,5 A bo‘lsa, P = 0,5² · 4 = 1 W.',
+        'Для лампы Rₗ = 4 Ом. При токе 0,5 А P = 0,5² · 4 = 1 Вт.',
+        'For the bulb Rₗ = 4 Ω. At a current of 0.5 A, P = 0.5² · 4 = 1 W.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Elektr tokining quvvati qaysi birlikda o‘lchanadi?',
+        'В каких единицах измеряется мощность электрического тока?',
+        'What unit is electric power measured in?',
+      ), [
+        L('Om (Ω)', 'Ом (Ω)', 'Ohm (Ω)'),
+        L('Volt (V)', 'Вольт (В)', 'Volt (V)'),
+        L('Vatt (W)', 'Ватт (Вт)', 'Watt (W)'),
+        L('Amper (A)', 'Ампер (А)', 'Ampere (A)'),
+      ], 2, L(
+        'Quvvat birligi — vatt (W). 1 W = 1 J/s.',
+        'Единица мощности — ватт (Вт). 1 Вт = 1 Дж/с.',
+        'The unit of power is the watt (W). 1 W = 1 J/s.',
+      )),
+      hwNum('hw2', L(
+        'Lampaning qarshiligi 4 Ω, zanjirdagi tok kuchi 1,5 A. Lampaning quvvati necha vatt?',
+        'Сопротивление лампы 4 Ом, сила тока в цепи 1,5 А. Какова мощность лампы (Вт)?',
+        'The bulb is 4 Ω and the current is 1.5 A. What is the bulb’s power (W)?',
+      ), 9, 'W', 0.01, L(
+        'P = I²·R = 1,5² · 4 = 2,25 · 4 = 9 W.',
+        'P = I²·R = 1,5² · 4 = 2,25 · 4 = 9 Вт.',
+        'P = I²·R = 1.5² · 4 = 2.25 · 4 = 9 W.',
+      )),
+      hwNum('hw3', L(
+        'Reostat 8 Ω, manba kuchlanishi 6 V, lampa 4 Ω. Lampaning quvvati necha vatt?',
+        'Реостат 8 Ом, напряжение источника 6 В, лампа 4 Ом. Какова мощность лампы (Вт)?',
+        'The rheostat is 8 Ω, the supply is 6 V and the bulb is 4 Ω. What is the bulb’s power (W)?',
+      ), 1, 'W', 0.01, L(
+        'R = 4 + 8 = 12 Ω; I = 6 / 12 = 0,5 A; P = 0,5² · 4 = 1 W.',
+        'R = 4 + 8 = 12 Ом; I = 6 / 12 = 0,5 А; P = 0,5² · 4 = 1 Вт.',
+        'R = 4 + 8 = 12 Ω; I = 6 / 12 = 0.5 A; P = 0.5² · 4 = 1 W.',
+      )),
+      hwNum('hw4', L(
+        'Reostat 20 Ω, manba kuchlanishi 6 V, lampa 4 Ω. Lampaning quvvati necha vatt?',
+        'Реостат 20 Ом, напряжение источника 6 В, лампа 4 Ом. Какова мощность лампы (Вт)?',
+        'The rheostat is 20 Ω, the supply is 6 V and the bulb is 4 Ω. What is the bulb’s power (W)?',
+      ), 0.25, 'W', 0.01, L(
+        'R = 4 + 20 = 24 Ω; I = 6 / 24 = 0,25 A; P = 0,25² · 4 = 0,25 W.',
+        'R = 4 + 20 = 24 Ом; I = 6 / 24 = 0,25 А; P = 0,25² · 4 = 0,25 Вт.',
+        'R = 4 + 20 = 24 Ω; I = 6 / 24 = 0.25 A; P = 0.25² · 4 = 0.25 W.',
+      )),
+      hwOpen('hw5', L(
+        'Nega reostat qarshiligi oshganda lampaning quvvati kamayadi? Formula orqali tushuntiring.',
+        'Почему при увеличении сопротивления реостата мощность лампы уменьшается? Объясните по формуле.',
+        'Why does the bulb’s power fall when the rheostat resistance is increased? Explain using the formula.',
+      ), L(
+        'P = I²·Rₗ. Rₗ o‘zgarmaydi, lekin reostat qarshiligi oshganda umumiy qarshilik ortadi va tok kamayadi. Quvvat tok kvadratiga bog‘liq, shuning uchun u tezroq kamayadi.',
+        'P = I²·Rₗ. Rₗ не меняется, но с ростом сопротивления реостата общее сопротивление растёт и ток уменьшается. Мощность зависит от квадрата тока, поэтому она падает быстрее.',
+        'P = I²·Rₗ. Rₗ stays the same, but as the rheostat resistance grows, the total resistance rises and the current falls. Power depends on the square of the current, so it drops faster.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Reostat qarshiligi', 'Сопротивление реостата', 'Rheostat resistance'), symbol: 'Rᵣ', unit: U.Ohm, min: 0, max: 20, step: 4, initial: 8, digits: 0 },
+    columns: [
+      { key: 'Rr', symbol: 'Rᵣ', unit: U.Ohm, digits: 0 },
+      { key: 'I', symbol: 'I', unit: U.A, digits: 2 },
+      { key: 'P', symbol: 'P', unit: L('W', 'Вт', 'W'), digits: 2 },
+    ],
+    measure: r => {
+      const I = POWER_U / (POWER_R + r)
+      return { Rr: r, I, P: I * I * POWER_R }
+    },
+    conclusion: L(
+      'Reostat qarshiligi oshgan sari tok kamayadi, lampa quvvati esa tok kvadratiga mutanosib ravishda kamayadi. Quvvat P = I²·R formula bilan hisoblanadi.',
+      'С ростом сопротивления реостата ток уменьшается, а мощность лампы падает пропорционально квадрату тока. Мощность вычисляется по формуле P = I²·R.',
+      'As the rheostat resistance grows, the current falls and the bulb’s power drops in proportion to the square of the current. Power is calculated with P = I²·R.',
+    ),
+    minRows: 3,
   },
 ]

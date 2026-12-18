@@ -39,7 +39,7 @@ export const precipitation: Lesson = {
       en: 'Copper(II) sulfate solution is blue because of its Cu²⁺ ions. When NaOH is added, Cu²⁺ and OH⁻ ions join into insoluble pale blue **copper(II) hydroxide**: CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄. The Na⁺ and SO₄²⁻ ions stay in solution.',
     },
     {
-      uz: '**Miqdorlar.** Probirkada 2 ml 0,1 mol/l CuSO₄, yaʼni 0,2 mmol Cu²⁺ bor. Uni to‘liq cho‘ktirish uchun 0,4 mmol NaOH kerak — bu 1 mol/l eritmadan 0,4 ml (8 tomchi). Biz 10 tomchi qo‘shamiz: ozgina ortiqcha ishqor barcha misni cho‘ktiradi.',
+      uz: '**Miqdorlar.** Probirkada 2 ml 0,1 mol/l CuSO₄, ya’ni 0,2 mmol Cu²⁺ bor. Uni to‘liq cho‘ktirish uchun 0,4 mmol NaOH kerak — bu 1 mol/l eritmadan 0,4 ml (8 tomchi). Biz 10 tomchi qo‘shamiz: ozgina ortiqcha ishqor barcha misni cho‘ktiradi.',
       ru: '**Количества.** В пробирке 2 мл CuSO₄ 0,1 моль/л, то есть 0,2 ммоль Cu²⁺. Для полного осаждения нужно 0,4 ммоль NaOH — это 0,4 мл (8 капель) раствора 1 моль/л. Мы добавим 10 капель: небольшой избыток щёлочи осадит всю медь.',
       en: '**Amounts.** The tube holds 2 mL of 0.1 mol/L CuSO₄, that is 0.2 mmol of Cu²⁺. Precipitating it all needs 0.4 mmol of NaOH — 0.4 mL (8 drops) of a 1 mol/L solution. We add 10 drops: a small excess of alkali precipitates all the copper.',
     },
@@ -152,7 +152,7 @@ export const precipitation: Lesson = {
         { uz: 'Ortiqcha ishqor qo‘shmang — 10 tomchi yetarli; ishqor chiqindisi ham xavfli.', ru: 'Не добавляйте лишнюю щёлочь — 10 капель достаточно; отходы щёлочи тоже опасны.', en: 'Do not add extra alkali — 10 drops are enough; alkaline waste is hazardous too.' },
       ],
       hint: {
-        uz: 'Maʼlumot oynasida probirkaga qo‘shilgan NaOH miqdorini kuzating.',
+        uz: 'Ma’lumot oynasida probirkaga qo‘shilgan NaOH miqdorini kuzating.',
         ru: 'Следите в карточке пробирки за количеством добавленного NaOH.',
         en: 'Watch the amount of NaOH added in the test tube’s inspector card.',
       },

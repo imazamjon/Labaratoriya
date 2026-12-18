@@ -42,7 +42,7 @@ export const waterSynthesis: Lesson = {
       en: '**Why 2 : 1?** The equation needs 2 molecules of H₂ for every 1 molecule of O₂. Under the same conditions gas volumes are in the same ratio as their amounts in moles (Avogadro’s law). So the tube is filled two thirds with hydrogen and one third with oxygen.',
     },
     {
-      uz: '**Qancha suv hosil bo‘ladi?** 25 ml probirkada ≈16,7 ml H₂ bor; 22 °C da bu 16,7 / 24 200 ≈ 0,00069 mol. Shuncha mol suv hosil bo‘ladi: 0,00069 × 18 ≈ 0,012 g, yaʼni atigi ≈0,012 ml — devorlardagi mayda tomchilar. Ammo issiqlik bir lahzada ajraladi (≈0,17 kJ), shuning uchun “paq” qattiq eshitiladi.',
+      uz: '**Qancha suv hosil bo‘ladi?** 25 ml probirkada ≈16,7 ml H₂ bor; 22 °C da bu 16,7 / 24 200 ≈ 0,00069 mol. Shuncha mol suv hosil bo‘ladi: 0,00069 × 18 ≈ 0,012 g, ya’ni atigi ≈0,012 ml — devorlardagi mayda tomchilar. Ammo issiqlik bir lahzada ajraladi (≈0,17 kJ), shuning uchun “paq” qattiq eshitiladi.',
       ru: '**Сколько получится воды?** В пробирке на 25 мл ≈16,7 мл H₂; при 22 °C это 16,7 / 24 200 ≈ 0,00069 моль. Столько же моль воды и образуется: 0,00069 × 18 ≈ 0,012 г, то есть всего ≈0,012 мл — мелкие капли на стенках. Но теплота выделяется мгновенно (≈0,17 кДж), поэтому хлопок громкий.',
       en: '**How much water forms?** A 25 mL tube holds about 16.7 mL of H₂; at 22 °C that is 16.7 / 24,200 ≈ 0.00069 mol. The same number of moles of water forms: 0.00069 × 18 ≈ 0.012 g, only about 0.012 mL — tiny droplets on the walls. But the heat is released in an instant (≈0.17 kJ), so the pop is loud.',
     },
@@ -86,7 +86,7 @@ export const waterSynthesis: Lesson = {
         en: 'Drag the coat and goggles onto the PPE slot in the side panel.',
       },
       observation: {
-        uz: 'Siz himoyalandingiz. Bu darsdagi tajriba portlash bilan boradi — barcha qoidalarga qatʼiy amal qiling.',
+        uz: 'Siz himoyalandingiz. Bu darsdagi tajriba portlash bilan boradi — barcha qoidalarga qat’iy amal qiling.',
         ru: 'Вы защищены. Опыт на этом уроке идёт со взрывом — строго соблюдайте все правила.',
         en: 'You are protected. Today’s experiment involves an explosion — follow every rule strictly.',
       },
@@ -96,7 +96,7 @@ export const waterSynthesis: Lesson = {
       id: 'inspect',
       title: { uz: 'Ballonlar bilan tanishing', ru: 'Познакомьтесь с баллонами', en: 'Get to know the cylinders' },
       instruction: {
-        uz: 'Vodorod ballon, kislorod ballon va cho‘p ustida kursorni ushlab, maʼlumotni o‘qing.',
+        uz: 'Vodorod ballon, kislorod ballon va cho‘p ustida kursorni ushlab, ma’lumotni o‘qing.',
         ru: 'Наведите курсор на баллон с водородом, баллон с кислородом и лучину и прочитайте карточки.',
         en: 'Hover over the hydrogen cylinder, the oxygen cylinder and the splint and read their cards.',
       },
@@ -133,7 +133,7 @@ export const waterSynthesis: Lesson = {
         en: 'Click the valve wheel — the gas starts to flow. Hover over the tube to watch the volume of H₂.',
       },
       observation: {
-        uz: 'Probirkada ≈17 ml vodorod. Gaz ko‘rinmaydi — uning miqdorini faqat maʼlumot oynasida ko‘rish mumkin.',
+        uz: 'Probirkada ≈17 ml vodorod. Gaz ko‘rinmaydi — uning miqdorini faqat ma’lumot oynasida ko‘rish mumkin.',
         ru: 'В пробирке ≈17 мл водорода. Газ не виден — его количество можно узнать только по карточке.',
         en: 'The tube holds about 17 mL of hydrogen. The gas is invisible — you can see its amount only in the inspector card.',
       },
@@ -246,14 +246,14 @@ export const waterSynthesis: Lesson = {
         { uz: 'Probirka biroz isigan — uni qisqichdan chiqarmasdan taglikka qo‘ying.', ru: 'Пробирка немного нагрелась — поставьте её в штатив, не вынимая из щипцов.', en: 'The tube has warmed a little — put it in the rack without taking it out of the tongs.' },
       ],
       hint: {
-        uz: 'Maʼlumot oynasida H₂O qatorini toping.',
+        uz: 'Ma’lumot oynasida H₂O qatorini toping.',
         ru: 'Найдите строку H₂O в карточке пробирки.',
         en: 'Find the H₂O line in the inspector card.',
       },
       observation: {
-        uz: 'Suv ≈0,012 g (≈0,012 ml) — devorlardagi mayda tomchilar. Gaz hajmi katta bo‘lsa ham, suv juda oz: 1 mol gaz ≈24 l, 1 mol suv esa atigi 18 ml.',
-        ru: 'Воды ≈0,012 г (≈0,012 мл) — мелкие капли на стенках. Хотя объём газа большой, воды очень мало: 1 моль газа ≈24 л, а 1 моль воды — всего 18 мл.',
-        en: 'There is about 0.012 g (≈0.012 mL) of water — tiny droplets on the walls. The gas volume was large but the water is tiny: 1 mol of gas is ≈24 L, while 1 mol of water is only 18 mL.',
+        uz: 'Suv ≈0,012 g (≈0,012 ml) — devorlardagi mayda tomchilar. Gaz hajmi katta bo‘lsa ham, suv juda oz: 1 mol gaz ≈24,2 l, 1 mol suv esa atigi 18 ml.',
+        ru: 'Воды ≈0,012 г (≈0,012 мл) — мелкие капли на стенках. Хотя объём газа большой, воды очень мало: 1 моль газа ≈24,2 л, а 1 моль воды — всего 18 мл.',
+        en: 'There is about 0.012 g (≈0.012 mL) of water — tiny droplets on the walls. The gas volume was large but the water is tiny: 1 mol of gas is ≈24.2 L, while 1 mol of water is only 18 mL.',
       },
       goal: { type: 'inspect', kinds: ['testTube'] },
     },

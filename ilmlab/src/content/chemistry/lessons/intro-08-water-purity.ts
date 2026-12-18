@@ -88,7 +88,7 @@ export const waterPurity: Lesson = {
       instruction: t('Universal indikatordan ikkala probirkaga 2 tomchidan tomizing.', 'Добавьте по 2 капли универсального индикатора в обе пробирки.', 'Add 2 drops of universal indicator to each tube.'),
       safety: [t('Universal indikator spirtli — alangadan uzoqda saqlang.', 'Универсальный индикатор спиртовой — держите вдали от огня.', 'Universal indicator contains alcohol — keep it away from flames.')],
       hint: t('Tomizgichni indikator shishasida to‘ldiring, keyin probirkalar ustida bosing.', 'Наберите индикатор пипеткой, затем нажимайте над пробирками.', 'Fill the dropper at the indicator bottle, then click over the tubes.'),
-      observation: t('Ikkalasi ham yashil — pH ≈7, muhit neytral. Indikator osh tuzini sezmaydi: kerakli tekshiruv boshqa.', 'Обе зелёные — pH ≈7, среда нейтральная. Индикатор не замечает поваренную соль: нужна другая проба.', 'Both are green — pH ≈7, neutral. The indicator cannot detect table salt: another test is needed.'),
+      observation: t('Ikkalasi ham yashil — pH ≈7, muhit neytral. Indikator osh tuzini sezmaydi, shuning uchun boshqa tekshiruv kerak.', 'Обе зелёные — pH ≈7, среда нейтральная. Индикатор не замечает поваренную соль: нужна другая проба.', 'Both are green — pH ≈7, neutral. The indicator cannot detect table salt: another test is needed.'),
       goal: { type: 'add', substance: 'universal-indicator', to: 'testTube', minDrops: 2, target: 'tube2' },
     }),
     step({

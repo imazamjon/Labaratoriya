@@ -21,7 +21,7 @@ function uiStep(tube: 'A' | 'B' | 'C' | 'D') {
     id: `ui-${tube}`,
     title: t(`${tube} probirka: indikator`, `Пробирка ${tube}: индикатор`, `Tube ${tube}: indicator`),
     instruction: t(`${tube} probirkaga 1–2 tomchi universal indikator tomizing.`, `Добавьте 1–2 капли универсального индикатора в пробирку ${tube}.`, `Add 1–2 drops of universal indicator to tube ${tube}.`),
-    safety: [t('Nomaʼlum eritmalarni o‘yuvchi deb hisoblang.', 'Считайте неизвестные растворы едкими.', 'Treat unknown solutions as corrosive.')],
+    safety: [t('Noma’lum eritmalarni o‘yuvchi deb hisoblang.', 'Считайте неизвестные растворы едкими.', 'Treat unknown solutions as corrosive.')],
     observation: neutral,
     goal: { type: 'add', substance: 'universal-indicator', to: 'testTube', minDrops: 1, target: `tube${tube}` },
   })
@@ -31,7 +31,7 @@ export const practicalTest: Lesson = {
   id: 'practical-test',
   order: 24,
   grade: 7,
-  title: t('Amaliy sinov: nomaʼlum eritmalarni aniqlash', 'Практический зачёт: определение неизвестных растворов', 'Practical test: identifying unknown solutions'),
+  title: t('Amaliy sinov: noma’lum eritmalarni aniqlash', 'Практический зачёт: определение неизвестных растворов', 'Practical test: identifying unknown solutions'),
   summary: t(
     'SINOV. To‘rtta yorliqsiz probirkada HCl, NaOH, NaCl va Na₂CO₃ bor. Indikator va reaksiyalar yordamida har birini aniqlang. 100 balldan baholanadi, xavfsizlik xatolari uchun ball ayiriladi.',
     'ЗАЧЁТ. В четырёх пробирках без этикеток — HCl, NaOH, NaCl и Na₂CO₃. Определите каждый раствор индикатором и реакциями. Оценка из 100 баллов, за нарушения безопасности баллы снимаются.',
@@ -51,7 +51,7 @@ export const practicalTest: Lesson = {
       '**Test rules.** This practical is graded. Each correctly identified solution earns 25 points (100 in total). Each safety warning (working without PPE, corrosives without gloves, hot glass by hand, etc.) costs 10 points. The pass mark is 60. Only your first set of answers counts.',
     ),
     t(
-      '**Yordamchi maʼlumot.** Universal indikator: qizil — kislota, yashil — neytral, ko‘k-binafsha — ishqoriy muhit. Karbonatlar kislota bilan CO₂ gazini ajratadi. Mis(II) tuzlari ishqor bilan havorang Cu(OH)₂ cho‘kmasini, soda bilan esa ko‘kimtir-yashil cho‘kmani beradi.',
+      '**Yordamchi ma’lumot.** Universal indikator: qizil — kislota, yashil — neytral, ko‘k-binafsha — ishqoriy muhit. Karbonatlar kislota bilan CO₂ gazini ajratadi. Mis(II) tuzlari ishqor bilan havorang Cu(OH)₂ cho‘kmasini, soda bilan esa ko‘kimtir-yashil cho‘kmani beradi.',
       '**Справка.** Универсальный индикатор: красный — кислая, зелёный — нейтральная, сине-фиолетовый — щелочная среда. Карбонаты с кислотой выделяют газ CO₂. Соли меди(II) со щёлочью дают голубой осадок Cu(OH)₂, а с содой — голубовато-зелёный осадок.',
       '**Reference.** Universal indicator: red — acidic, green — neutral, blue to violet — alkaline. Carbonates give off CO₂ gas with acids. Copper(II) salts give a pale blue Cu(OH)₂ precipitate with alkalis and a blue-green precipitate with soda.',
     ),

@@ -33,7 +33,7 @@ export default {
   'lab.rx.show': { uz: 'Reaksiyani ko‘rsatish', ru: 'Показать реакцию', en: 'Show reaction' },
   'lab.rx.hide': { uz: 'Yig‘ish', ru: 'Свернуть', en: 'Collapse' },
   // dev test mode (Ctrl+Shift+R): sample reaction for layout checks
-  'lab.rx.devSummary': { uz: 'Kuchsiz asos va kuchli kislota o‘zaro taʼsirlashib suv va osh tuzi hosil qiladi (issiqlik ajraladi).', ru: 'Сильное основание и сильная кислота реагируют, образуя воду и поваренную соль (выделяется тепло).', en: 'A strong base and a strong acid react to form water and table salt (heat is released).' },
+  'lab.rx.devSummary': { uz: 'Kuchsiz asos va kuchli kislota o‘zaro ta’sirlashib suv va osh tuzi hosil qiladi (issiqlik ajraladi).', ru: 'Сильное основание и сильная кислота реагируют, образуя воду и поваренную соль (выделяется тепло).', en: 'A strong base and a strong acid react to form water and table salt (heat is released).' },
   'lab.rx.devOn': { uz: 'Test rejimi: reaksiya paneli yoqildi', ru: 'Тестовый режим: панель реакции включена', en: 'Test mode: reaction panel on' },
   'lab.rx.devOff': { uz: 'Test rejimi: reaksiya paneli o‘chirildi', ru: 'Тестовый режим: панель реакции выключена', en: 'Test mode: reaction panel off' },
 } satisfies Record<string, LocalizedText>

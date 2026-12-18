@@ -20,7 +20,7 @@ export default {
   'anim.steam': { uz: 'Bug‘', ru: 'Пар', en: 'Steam' },
   'anim.steam.desc': { uz: 'Idish og‘zidan yuqoriga ko‘tarilib, tarqalib ketadigan shaffof bug‘.', ru: 'Полупрозрачные клубы пара поднимаются от горлышка и рассеиваются.', en: 'Translucent wisps rise from the mouth and dissipate.' },
   'anim.condensation': { uz: 'Kondensatsiya', ru: 'Конденсация', en: 'Condensation' },
-  'anim.condensation.desc': { uz: 'Shisha devoridagi mayda tomchilar; baʼzilari pastga sirg‘alib, boshqalari bilan qo‘shiladi.', ru: 'Мелкие капли на стенке; некоторые сползают вниз и сливаются.', en: 'Tiny droplets on the wall; some slide down and merge.' },
+  'anim.condensation.desc': { uz: 'Shisha devoridagi mayda tomchilar; ba’zilari pastga sirg‘alib, boshqalari bilan qo‘shiladi.', ru: 'Мелкие капли на стенке; некоторые сползают вниз и сливаются.', en: 'Tiny droplets on the wall; some slide down and merge.' },
   'anim.precipitate': { uz: 'Cho‘kma', ru: 'Осадок', en: 'Precipitate' },
   'anim.precipitate.desc': { uz: 'Loyqalik (muallaq zarralar) va tubga cho‘kkan qatlam.', ru: 'Муть (взвешенные частицы) и осевший слой на дне.', en: 'Cloudiness (suspended particles) and a settled layer.' },
   'anim.liquidSurface': { uz: 'Suyuqlik yuzasi', ru: 'Поверхность жидкости', en: 'Liquid surface' },

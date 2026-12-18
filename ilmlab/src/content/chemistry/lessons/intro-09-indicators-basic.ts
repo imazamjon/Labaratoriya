@@ -121,7 +121,7 @@ export const indicatorsBasic: Lesson = {
       [t('Qizil', 'Красный', 'Red'), t('Ko‘k', 'Синий', 'Blue'), t('Sariq', 'Жёлтый', 'Yellow'), t('Rangsiz', 'Бесцветный', 'Colourless')],
       0, t('Antotsianlar kislotali muhitda qizil.', 'Антоцианы в кислой среде красные.', 'Anthocyanins are red in acid.')),
     q('q4', t('Nega laboratoriyada kislotani tatib ko‘rib aniqlab bo‘lmaydi?', 'Почему в лаборатории кислоту нельзя определять на вкус?', 'Why must you never identify an acid by tasting it?'),
-      [t('Taʼmi sezilmaydi', 'Вкус не чувствуется', 'It has no taste'), t('U zaharli va o‘yuvchi bo‘lishi mumkin', 'Она может быть ядовитой и едкой', 'It may be poisonous and corrosive'), t('Bu juda sekin', 'Это слишком долго', 'It takes too long'), t('Mumkin', 'Можно', 'You may')],
+      [t('Ta’mi sezilmaydi', 'Вкус не чувствуется', 'It has no taste'), t('U zaharli va o‘yuvchi bo‘lishi mumkin', 'Она может быть ядовитой и едкой', 'It may be poisonous and corrosive'), t('Bu juda sekin', 'Это слишком долго', 'It takes too long'), t('Mumkin', 'Можно', 'You may')],
       1, t('Laboratoriya moddalari xavfli — ular faqat indikator bilan aniqlanadi.', 'Лабораторные вещества опасны — их определяют только индикатором.', 'Lab chemicals are dangerous — identify them only with indicators.')),
   ],
   formulas: [

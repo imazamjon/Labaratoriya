@@ -17,7 +17,7 @@ export const physicalChemicalChanges: Lesson = {
     'Boil water (a physical change) and add alkali to copper(II) sulfate (a chemical change) to see the difference.',
   ),
   goals: [
-    t('Fizik va kimyoviy hodisalarni taʼriflash', 'Давать определения физических и химических явлений', 'Define physical and chemical changes'),
+    t('Fizik va kimyoviy hodisalarni ta’riflash', 'Давать определения физических и химических явлений', 'Define physical and chemical changes'),
     t('Hodisa turini kuzatish asosida aniqlash', 'Определять вид явления по наблюдениям', 'Classify a change from observations'),
     t('Probirkani alangada xavfsiz qizdirish', 'Безопасно нагревать пробирку в пламени', 'Heat a test tube in a flame safely'),
   ],
