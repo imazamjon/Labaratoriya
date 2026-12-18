@@ -203,7 +203,7 @@ export function ManagersTab() {
         <Field label={t('pnl.phone')} type="tel" placeholder="+998" value={f.phone} onChange={e => setF(p => ({ ...p, phone: e.target.value }))} />
         <Button type="submit" icon={<Plus aria-hidden="true" />}>{t('pnl.add')}</Button>
       </form>
-      {sheet && <CredentialSheet title={t('pnl.tab.managers')} items={sheet} onClose={() => setSheet(null)} />}
+      {sheet && <CredentialSheet title={t('pnl.tab.managers')} items={sheet} staff onClose={() => setSheet(null)} />}
       <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>
       {list && list.length === 0 && <p className="m-0 mt-6 text-center text-sm text-ink-soft">{t('pnl.noManagers')}</p>}
       <ul className="m-0 mt-4 grid list-none gap-2 p-0">

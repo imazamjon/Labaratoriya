@@ -198,6 +198,9 @@ export default {
   'cls.addHint': { uz: 'Har qatorga bitta o‘quvchi: ism familiya', ru: 'По одному ученику в строке: имя и фамилия', en: 'One student per line: first and last name' },
   'cls.create': { uz: 'Login va parol yaratish', ru: 'Создать логины и пароли', en: 'Create logins and passwords' },
   'cls.sheet': { uz: 'Kirish varaqasi', ru: 'Листок для входа', en: 'Sign-in sheet' },
+  'cls.denied': { uz: 'Bu sinf sahifasi sizga ochiq emas', ru: 'Эта страница класса вам недоступна', en: 'This class page is not open to you' },
+  'cls.deniedLead': { uz: 'Sinf natijalarini direktor va sinf o‘qituvchisi ko‘radi. O‘quvchilarni “O‘quvchilar” bo‘limida boshqaring.', ru: 'Результаты класса видят директор и учитель класса. Учениками управляйте в разделе «Ученики».', en: 'The director and the class teacher see class results. Manage students in the “Students” section.' },
+  'cls.sheetLeadStaff': { uz: 'Chop eting va xodimlarga topshiring. Parollar faqat hozir ko‘rinadi.', ru: 'Распечатайте и передайте сотрудникам. Пароли видны только сейчас.', en: 'Print it and hand it to the staff. Passwords are shown only now.' },
   'cls.sheetLead': {
     uz: 'Chop eting va qirqib o‘quvchilarga tarqating. Parollar faqat hozir ko‘rinadi.',
     ru: 'Распечатайте, разрежьте и раздайте ученикам. Пароли видны только сейчас.',

@@ -128,7 +128,7 @@ export default function PanelPage() {
         {director && (
           <TabPanel idBase="pnl" id="teachers" value={tab} className="mt-5">
             <NewTeacherForm onCreate={body => run(async () => { const c = await api<Credentials>('/org/teachers', { body }); setSheet([c]) })} />
-            {sheet && <CredentialSheet title={t('pnl.tab.teachers')} items={sheet} onClose={() => setSheet(null)} />}
+            {sheet && <CredentialSheet title={t('pnl.tab.teachers')} items={sheet} staff onClose={() => setSheet(null)} />}
             {teachers.length === 0 && <p className="m-0 mt-6 text-center text-sm text-ink-soft">{t('pnl.noTeachers')}</p>}
             <ul className="m-0 mt-4 grid list-none gap-2 p-0">
               {teachers.map(tc => (

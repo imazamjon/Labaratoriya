@@ -109,7 +109,7 @@ export function CopyButton({ text }: { text: string }) {
 }
 
 /** Printable cards with login + password, one per person. Only this block is printed. */
-export function CredentialSheet({ title, items, onClose }: { title: string; items: Credentials[]; onClose: () => void }) {
+export function CredentialSheet({ title, items, onClose, staff }: { title: string; items: Credentials[]; onClose: () => void; /** teachers / managers: "hand it to the staff" */ staff?: boolean }) {
   const t = useT()
   const site = location.host
   return (
@@ -123,7 +123,7 @@ export function CredentialSheet({ title, items, onClose }: { title: string; item
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="m-0 text-lg font-extrabold text-ink">{t('cls.sheet')} · {title}</h3>
-          <p className="mb-0 mt-1 text-sm text-ink-soft">{t('cls.sheetLead')}</p>
+          <p className="mb-0 mt-1 text-sm text-ink-soft">{t(staff ? 'cls.sheetLeadStaff' : 'cls.sheetLead')}</p>
         </div>
         <div className="cred-actions flex gap-2">
           <Button size="sm" icon={<Printer aria-hidden="true" />} onClick={() => window.print()}>{t('cls.print')}</Button>

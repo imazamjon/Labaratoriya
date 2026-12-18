@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ClipboardCheck, Download, KeyRound, Trash2, UserPlus } from 'lucide-react'
-import { api, type ClassDetail, type Credentials, type RemoteProgress } from '../../account/api'
+import { ApiError, api, type ClassDetail, type Credentials, type RemoteProgress } from '../../account/api'
 import { GRADES, demos, lessonsOfGrade } from '../../content/chemistry'
 import { physicsLabsOfGrade, physicsProgressId } from '../../content/physics'
 import type { Grade, LocalizedText } from '../../contracts/types'
@@ -50,8 +50,14 @@ export default function ClassPage() {
   const [sheet, setSheet] = useState<Credentials[] | null>(null)
   const [error, setError] = useState('')
 
+  const [denied, setDenied] = useState(false)
   const load = () => api<ClassDetail>(`/classes/${classId}`).then(setData)
-  useEffect(() => { void load().catch(e => setError(errorText(e))) }, [classId])
+  useEffect(() => {
+    void load().catch(e => {
+      if (e instanceof ApiError && (e.status === 403 || e.status === 404)) setDenied(true)
+      else setError(errorText(e))
+    })
+  }, [classId])
 
   const cols = useMemo(() => columnsOf(subject, subject === 'physics' && section === 'demos' ? 7 : section), [subject, section])
   const rows = useMemo(() => (data?.students ?? []).map(s => ({
@@ -106,6 +112,20 @@ export default function ClassPage() {
     a.download = `${data.class.name} — ${subject === 'chemistry' ? 'kimyo' : 'fizika'}.csv`
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  }
+
+  if (denied) {
+    return (
+      <div className="relative isolate min-h-full bg-canvas">
+        <PageOrnaments />
+        <AppHeader crumbs={[{ label: t('cls.back'), to: '/panel' }]} />
+        <main className="mx-auto max-w-xl px-4 pb-16 pt-16 text-center sm:px-6">
+          <h1 className="m-0 text-2xl font-extrabold text-ink">{t('cls.denied')}</h1>
+          <p className="mb-6 mt-2 text-sm text-ink-soft">{t('cls.deniedLead')}</p>
+          <Link to="/panel" className={buttonClass('secondary', 'md')}>{t('cls.back')}</Link>
+        </main>
+      </div>
+    )
   }
 
   return (

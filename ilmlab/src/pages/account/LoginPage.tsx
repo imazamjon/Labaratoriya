@@ -26,7 +26,10 @@ export default function LoginPage() {
     try {
       const u = await login(name.trim(), password)
       // Director and teachers start on their panel; students start in the lab.
-      navigate(u.role === 'org_admin' || u.role === 'manager' || u.role === 'teacher' ? '/panel' : '/', { replace: true })
+      const to = u.role === 'org_admin' || u.role === 'manager' || u.role === 'teacher' ? '/panel' : '/'
+      navigate(to, { replace: true })
+      // The routes for the signed-in role mount on the next render; set the hash too so the panel route is the one they see.
+      if (to !== '/') setTimeout(() => { if (window.location.hash !== `#${to}`) window.location.replace(`#${to}`) }, 0)
     } catch (err) {
       setError(errorText(err))
       setBusy(false)
