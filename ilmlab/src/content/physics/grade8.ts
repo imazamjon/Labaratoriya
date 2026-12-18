@@ -1,0 +1,621 @@
+/**
+ * Grade 8 physics labs: optics (refraction, lens), electric circuits (series, parallel) and heat of the current.
+ * Stage art for these sims lives in physics/sims.tsx; apparatus lists in index.ts (LAB_PARTS).
+ */
+import type { PhysicsLab } from './index'
+import { C_WATER, F as fx, L, U, hwChoice, hwNum, hwOpen } from './shared'
+
+/** Refractive index of the glass block (lab "refraction"). */
+export const GLASS_N = 1.5
+/** Focal length of the converging lens (lab "lens"), cm. */
+export const LENS_F = 10
+/** Circuit labs: supply voltage and the fixed resistor R₁ (series and parallel labs), V and Ω. */
+export const CIRCUIT_U = 6
+export const CIRCUIT_R1 = 4
+/** Joule–Lenz lab: heating coil resistance (Ω), time (s), mass of water (kg), start temperature (°C). */
+export const JOULE_R = 4
+export const JOULE_T = 300
+export const JOULE_M = 0.1
+export const JOULE_T0 = 20
+
+const DEG = Math.PI / 180
+
+export const grade8Labs: PhysicsLab[] = [
+  {
+    id: 'refraction',
+    sim: 'refraction',
+    group: 'extra',
+    grade: 8,
+    order: 1,
+    title: L('Shishada yorug‘likning sinishini o‘rganish', 'Изучение преломления света в стекле', 'Studying the refraction of light in glass'),
+    summary: L(
+      'Shisha brusok ustida yorug‘lik nurini turli burchak ostida yo‘naltiring va transportir bilan sinish burchagini o‘lchang.',
+      'Направьте луч света на стеклянный брусок под разными углами и измерьте по транспортиру угол преломления.',
+      'Shine a light ray at a glass block at different angles and measure the refraction angle with a protractor.',
+    ),
+    task: L(
+      'Kamida 3 xil tushish burchagida sinish burchagini o‘lchang va sin α / sin β nisbatini hisoblang.',
+      'Измерьте угол преломления хотя бы при 3 углах падения и вычислите отношение sin α / sin β.',
+      'Measure the refraction angle for at least 3 angles of incidence and work out sin α / sin β.',
+    ),
+    goals: [
+      L('Yorug‘likning havodan shishaga o‘tishda sinishini kuzatish', 'Наблюдать преломление света при переходе из воздуха в стекло', 'Observe refraction when light passes from air into glass'),
+      L('Sinish qonunini tajribada tekshirish', 'Проверить закон преломления на опыте', 'Check the law of refraction by experiment'),
+    ],
+    theory: [
+      L(
+        'Yorug‘lik bir muhitdan boshqasiga o‘tganda chegarada **sinadi**: tarqalish yo‘nalishi o‘zgaradi. Havodan zichroq shishaga o‘tganda nur **normalga yaqinlashadi**: sinish burchagi β tushish burchagi α dan kichik bo‘ladi.',
+        'При переходе света из одной среды в другую на границе он **преломляется** — меняет направление. При переходе из воздуха в более плотное стекло луч **приближается к нормали**: угол преломления β меньше угла падения α.',
+        'When light passes from one medium into another, it is **refracted** at the boundary and changes direction. Going from air into denser glass, the ray **bends towards the normal**: the refraction angle β is smaller than the angle of incidence α.',
+      ),
+      L(
+        '**Snellius qonuni:** sin α / sin β = n, bu yerda n — shishaning sinish ko‘rsatkichi. Shisha uchun n ≈ 1,5. Tushish burchagi ortsa, sinish burchagi ham ortadi, lekin har doim kichikroq bo‘ladi.',
+        '**Закон Снеллиуса:** sin α / sin β = n, где n — показатель преломления стекла. Для стекла n ≈ 1,5. С ростом угла падения растёт и угол преломления, но он всегда меньше.',
+        '**Snell’s law:** sin α / sin β = n, where n is the refractive index of the glass. For glass n ≈ 1.5. As the angle of incidence grows, the refraction angle grows too, but it is always smaller.',
+      ),
+    ],
+    formula: 'sin α / sin β = n',
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Tushish burchagi', 'Угол падения', 'Angle of incidence'), symbol: 'α', unit: U.deg, min: 10, max: 70, step: 10, initial: 30, digits: 0 },
+    columns: [
+      { key: 'a', symbol: 'α', unit: U.deg, digits: 0 },
+      { key: 'b', symbol: 'β', unit: U.deg, digits: 1 },
+      { key: 'n', symbol: 'n', unit: U.none, digits: 2 },
+    ],
+    measure: a => {
+      const b = Math.asin(Math.sin(a * DEG) / GLASS_N) / DEG
+      return { a, b, n: Math.sin(a * DEG) / Math.sin(b * DEG) }
+    },
+    conclusion: L(
+      'Har bir tajribada sin α / sin β nisbati ≈ 1,5 chiqdi — bu shishaning sinish ko‘rsatkichi n. Nur normalga yaqinlashib sindi: β < α.',
+      'Во всех опытах отношение sin α / sin β оказалось ≈ 1,5 — это показатель преломления стекла n. Луч преломился к нормали: β < α.',
+      'In every trial sin α / sin β came out ≈ 1.5 — the refractive index n of the glass. The ray bent towards the normal: β < α.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('sin α / sin β = n', L(
+        'α — tushish burchagi, β — sinish burchagi (ikkalasi ham normal bilan o‘lchanadi), n — sinish ko‘rsatkichi. Shisha uchun n = 1,5: α = 45° bo‘lsa, β ≈ 28,1°.',
+        'α — угол падения, β — угол преломления (оба отсчитываются от перпендикуляра), n — показатель преломления. Для стекла n = 1,5: при α = 45° β ≈ 28,1°.',
+        'α — angle of incidence, β — angle of refraction (both measured from the normal), n — refractive index. For glass n = 1.5: with α = 45°, β ≈ 28.1°.',
+      )),
+      fx('n = c / v', L(
+        'c — yorug‘likning vakuumdagi tezligi (3 · 10⁸ m/s), v — uning muhitdagi tezligi. Shishada v = 3 · 10⁸ / 1,5 = 2 · 10⁸ m/s.',
+        'c — скорость света в вакууме (3 · 10⁸ м/с), v — её скорость в среде. В стекле v = 3 · 10⁸ / 1,5 = 2 · 10⁸ м/с.',
+        'c — speed of light in vacuum (3 · 10⁸ m/s), v — its speed in the medium. In glass v = 3 · 10⁸ / 1.5 = 2 · 10⁸ m/s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Yorug‘lik havodan shishaga o‘tganda nur qaysi tomonga og‘adi?',
+        'В какую сторону отклоняется луч при переходе из воздуха в стекло?',
+        'Which way does a light ray bend when it passes from air into glass?',
+      ), [
+        L('Normaldan uzoqlashadi', 'Отклоняется от нормали', 'Away from the normal'),
+        L('Normalga yaqinlashadi', 'Приближается к нормали', 'Towards the normal'),
+        L('Sinmasdan to‘g‘ri davom etadi', 'Идёт прямо, не преломляясь', 'Continues straight without bending'),
+        L('Chegaraga parallel ketadi', 'Идёт параллельно границе', 'Runs parallel to the boundary'),
+      ], 1,
+        L(
+          'Shisha havodan zichroq muhit: sinish burchagi β < α, nur normalga yaqinlashadi.',
+          'Стекло — более плотная среда, угол преломления β < α: луч приближается к нормали.',
+          'Glass is a denser medium, so the refraction angle β < α and the ray moves towards the normal.',
+        )),
+      hwNum('hw2', L(
+        'Yorug‘lik shishaga α = 45° burchak ostida tushdi (n = 1,5). Sinish burchagi β necha grad?',
+        'Свет падает на стекло под углом α = 45° (n = 1,5). Чему равен угол преломления β (°)?',
+        'Light hits the glass at α = 45° (n = 1.5). What is the refraction angle β (°)?',
+      ), 28.13, '°', 0.05, L(
+        'sin β = sin 45° / 1,5 = 0,7071 / 1,5 = 0,4714 → β ≈ 28,13°.',
+        'sin β = sin 45° / 1,5 = 0,7071 / 1,5 = 0,4714 → β ≈ 28,13°.',
+        'sin β = sin 45° / 1.5 = 0.7071 / 1.5 = 0.4714 → β ≈ 28.13°.',
+      )),
+      hwNum('hw3', L(
+        'Sinish burchagi β = 20°, shisha n = 1,5. Tushish burchagi α necha grad?',
+        'Угол преломления β = 20°, стекло n = 1,5. Чему равен угол падения α (°)?',
+        'The refraction angle is β = 20° and the glass has n = 1.5. What is the angle of incidence α (°)?',
+      ), 30.87, '°', 0.05, L(
+        'sin α = n · sin β = 1,5 · 0,3420 = 0,5130 → α ≈ 30,87°.',
+        'sin α = n · sin β = 1,5 · 0,3420 = 0,5130 → α ≈ 30,87°.',
+        'sin α = n · sin β = 1.5 · 0.3420 = 0.5130 → α ≈ 30.87°.',
+      )),
+      hwNum('hw4', L(
+        'Shisha ichida yorug‘lik tezligi necha 10⁸ m/s? (vakuumda c = 3 · 10⁸ m/s, n = 1,5)',
+        'Какова скорость света в стекле (·10⁸ м/с)? (в вакууме c = 3 · 10⁸ м/с, n = 1,5)',
+        'What is the speed of light in glass (·10⁸ m/s)? (c = 3 · 10⁸ m/s in vacuum, n = 1.5)',
+      ), 2, '·10⁸ m/s', 0.01, L(
+        'v = c / n = 3 · 10⁸ / 1,5 = 2 · 10⁸ m/s.',
+        'v = c / n = 3 · 10⁸ / 1,5 = 2 · 10⁸ м/с.',
+        'v = c / n = 3 · 10⁸ / 1.5 = 2 · 10⁸ m/s.',
+      )),
+      hwOpen('hw5', L(
+        'Nega yorug‘lik normal bo‘ylab tushsa, sinmaydi?',
+        'Почему свет, падающий по нормали, не преломляется?',
+        'Why does light that falls along the normal not bend?',
+      ), L(
+        'Nur normal bo‘ylab tushsa, α = 0°, sin α = 0 va β ham 0° bo‘ladi: nur yo‘nalishini o‘zgartirmaydi. Sinish faqat nur chegaraga qiya tushganda ro‘y beradi.',
+        'Если луч падает по нормали, α = 0°, sin α = 0 и β = 0°: направление луча не меняется. Преломление происходит только при наклонном падении.',
+        'If the ray falls along the normal, α = 0°, sin α = 0 and β = 0°: the direction does not change. Refraction happens only when the ray hits the boundary obliquely.',
+      )),
+    ],
+  },
+  {
+    id: 'lens',
+    sim: 'lens',
+    group: 'extra',
+    grade: 8,
+    order: 2,
+    title: L('Yig‘uvchi linzaning fokus masofasini aniqlash', 'Определение фокусного расстояния собирающей линзы', 'Finding the focal length of a converging lens'),
+    summary: L(
+      'Yoritilgan predmetni linza oldiga qo‘ying va ekranni tasvir aniq bo‘lguncha suring. Predmet masofasini o‘zgartirib, fokus masofasini hisoblang.',
+      'Поставьте светящийся предмет перед линзой и двигайте экран до резкого изображения. Меняя расстояние до предмета, вычислите фокусное расстояние.',
+      'Place a lit object in front of the lens and move the screen until the image is sharp. Change the object distance and work out the focal length.',
+    ),
+    task: L(
+      'Kamida 3 xil predmet masofasida ekranda aniq tasvir toping va F = d · f / (d + f) ni hisoblang.',
+      'Найдите резкое изображение на экране хотя бы при 3 расстояниях до предмета и вычислите F = d · f / (d + f).',
+      'Find a sharp image on the screen for at least 3 object distances and work out F = d · f / (d + f).',
+    ),
+    goals: [
+      L('Linza orqali tasvir hosil bo‘lishini kuzatish', 'Наблюдать получение изображения с помощью линзы', 'Observe how a lens forms an image'),
+      L('Linzaning fokus masofasini tajribada aniqlash', 'Определить фокусное расстояние линзы на опыте', 'Find the lens’s focal length by experiment'),
+    ],
+    theory: [
+      L(
+        '**Yig‘uvchi linza** o‘rtasida qalinroq. Unga parallel nurlar bitta nuqtaga — **fokusga** yig‘iladi. **Fokus masofasi F** — linza optik markazidan fokusgacha bo‘lgan masofa.',
+        '**Собирающая линза** в середине толще. Параллельные лучи собираются в одной точке — **фокусе**. **Фокусное расстояние F** — расстояние от оптического центра линзы до фокуса.',
+        '**A converging lens** is thicker in the middle. Parallel rays gather at one point — the **focus**. The **focal length F** is the distance from the lens’s optical centre to the focus.',
+      ),
+      L(
+        'Predmet linzadan **d** masofada tursa, ekranda **f** masofada aniq tasvir hosil bo‘ladi. Agar d > F bo‘lsa, tasvir haqiqiy va teskari bo‘ladi. Chiziqli kattalashtirish **Γ = f / d**.',
+        'Если предмет находится на расстоянии **d**, то чёткое изображение получается на расстоянии **f**. При d > F изображение действительное и перевёрнутое. Линейное увеличение **Γ = f / d**.',
+        'If the object is at distance **d**, a sharp image forms at distance **f**. For d > F the image is real and inverted. The linear magnification is **Γ = f / d**.',
+      ),
+    ],
+    formula: '1/F = 1/d + 1/f',
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Predmetgacha masofa', 'Расстояние до предмета', 'Distance to the object'), symbol: 'd', unit: U.cm, min: 15, max: 40, step: 5, initial: 25, digits: 0 },
+    columns: [
+      { key: 'd', symbol: 'd', unit: U.cm, digits: 0 },
+      { key: 'f', symbol: 'f', unit: U.cm, digits: 1 },
+      { key: 'G', symbol: 'Γ', unit: U.none, digits: 2 },
+      { key: 'F', symbol: 'F', unit: U.cm, digits: 1 },
+    ],
+    measure: d => {
+      const f = (LENS_F * d) / (d - LENS_F)
+      return { d, f, G: f / d, F: (d * f) / (d + f) }
+    },
+    conclusion: L(
+      'Predmet linzaga yaqinlashgani sari tasvir linzadan uzoqlashib, kattalashadi (Γ ortadi). Har bir tajribada F = d · f / (d + f) ≈ 10 sm — bu linzaning fokus masofasi.',
+      'По мере приближения предмета к линзе изображение удаляется от неё и увеличивается (Γ растёт). Во всех опытах F = d · f / (d + f) ≈ 10 см — фокусное расстояние линзы.',
+      'As the object moves closer to the lens, the image moves away and grows (Γ increases). In every trial F = d · f / (d + f) ≈ 10 cm — the focal length of the lens.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('1/F = 1/d + 1/f', L(
+        'F — fokus masofa, d — predmetgacha masofa, f — tasvirgacha masofa (hammasi sm). d = 25 sm, f ≈ 16,7 sm bo‘lsa, F = 10 sm.',
+        'F — фокусное расстояние, d — расстояние до предмета, f — расстояние до изображения (всё в см). При d = 25 см и f ≈ 16,7 см F = 10 см.',
+        'F — focal length, d — distance to the object, f — distance to the image (all in cm). With d = 25 cm and f ≈ 16.7 cm, F = 10 cm.',
+      )),
+      fx('Γ = f / d', L(
+        'Γ — chiziqli kattalashtirish: tasvir balandligi predmet balandligidan necha marta farq qilishini ko‘rsatadi. d = 25 sm, f ≈ 16,7 sm bo‘lsa, Γ ≈ 0,67 (tasvir kichraygan, teskari).',
+        'Γ — линейное увеличение: во сколько раз высота изображения отличается от высоты предмета. При d = 25 см и f ≈ 16,7 см Γ ≈ 0,67 (изображение уменьшено и перевёрнуто).',
+        'Γ — linear magnification: how many times the image height differs from the object height. With d = 25 cm and f ≈ 16.7 cm, Γ ≈ 0.67 (the image is smaller and inverted).',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Yig‘uvchi linza predmetni F dan uzoqroqqa (d > F) qo‘yganda qanday tasvir beradi?',
+        'Какое изображение даёт собирающая линза, если предмет стоит дальше фокуса (d > F)?',
+        'What image does a converging lens give when the object is beyond the focus (d > F)?',
+      ), [
+        L('Kattalashgan, to‘g‘ri va xayoliy', 'Увеличенное, прямое и мнимое', 'Enlarged, upright and virtual'),
+        L('Haqiqiy va teskari (ekranda olish mumkin)', 'Действительное и перевёрнутое (его можно получить на экране)', 'Real and inverted (it can be caught on a screen)'),
+        L('Hech qanday tasvir hosil bo‘lmaydi', 'Изображение не образуется', 'No image forms'),
+        L('Predmet bilan bir xil o‘lchamli, o‘zgarmagan', 'Такого же размера, без изменений', 'The same size as the object, unchanged'),
+      ], 1,
+        L(
+          'Predmet F dan uzoqda bo‘lsa, linza ekranda haqiqiy va teskari tasvir beradi. Xayoliy tasvir predmet F dan yaqin bo‘lganda hosil bo‘ladi.',
+          'Если предмет дальше F, линза даёт на экране действительное и перевёрнутое изображение. Мнимое получается, когда предмет ближе F.',
+          'When the object is beyond F, the lens gives a real, inverted image on a screen. A virtual image appears when the object is closer than F.',
+        )),
+      hwNum('hw2', L(
+        'Fokus masofa F = 10 sm. Predmet linzadan d = 20 sm masofada. Tasvir qayerda hosil bo‘ladi (sm)?',
+        'Фокусное расстояние F = 10 см. Предмет находится на расстоянии d = 20 см от линзы. На каком расстоянии получится изображение (см)?',
+        'The focal length is F = 10 cm and the object is d = 20 cm from the lens. How far from the lens is the image (cm)?',
+      ), 20, 'cm', 0.1, L(
+        '1/f = 1/F − 1/d = 1/10 − 1/20 = 1/20 → f = 20 sm.',
+        '1/f = 1/F − 1/d = 1/10 − 1/20 = 1/20 → f = 20 см.',
+        '1/f = 1/F − 1/d = 1/10 − 1/20 = 1/20 → f = 20 cm.',
+      )),
+      hwNum('hw3', L(
+        'Predmet d = 30 sm, tasvir f = 15 sm. Linzaning fokus masofasi necha sm?',
+        'Предмет d = 30 см, изображение f = 15 см. Чему равно фокусное расстояние линзы (см)?',
+        'The object is d = 30 cm and the image f = 15 cm away. What is the lens’s focal length (cm)?',
+      ), 10, 'cm', 0.05, L(
+        'F = d · f / (d + f) = 30 · 15 / 45 = 10 sm.',
+        'F = d · f / (d + f) = 30 · 15 / 45 = 10 см.',
+        'F = d · f / (d + f) = 30 · 15 / 45 = 10 cm.',
+      )),
+      hwNum('hw4', L(
+        'Predmet balandligi 4 sm, linzadan d = 30 sm masofada, F = 10 sm. Tasvir balandligi necha sm?',
+        'Высота предмета 4 см, он стоит на расстоянии d = 30 см от линзы, F = 10 см. Какова высота изображения (см)?',
+        'The object is 4 cm tall and stands d = 30 cm from a lens with F = 10 cm. What is the image height (cm)?',
+      ), 2, 'cm', 0.05, L(
+        'f = 15 sm → Γ = f / d = 15 / 30 = 0,5 → h′ = 0,5 · 4 = 2 sm (tasvir teskari).',
+        'f = 15 см → Γ = f / d = 15 / 30 = 0,5 → h′ = 0,5 · 4 = 2 см (изображение перевёрнуто).',
+        'f = 15 cm → Γ = f / d = 15 / 30 = 0.5 → h′ = 0.5 · 4 = 2 cm (the image is inverted).',
+      )),
+      hwOpen('hw5', L(
+        'Nega fokus masofani bir necha predmet masofasida o‘lchab, o‘rtacha qiymatini olish foydali?',
+        'Почему полезно измерить фокусное расстояние при нескольких расстояниях до предмета и взять среднее?',
+        'Why is it useful to measure the focal length at several object distances and take the average?',
+      ), L(
+        'Har bir o‘lchashda xatolik bo‘ladi. Bir necha o‘lchashdan olingan F qiymatlarining o‘rtachasi aniqroq natija beradi va tajriba ishonchliligini oshiradi.',
+        'В каждом измерении есть погрешность. Среднее из нескольких значений F даёт более точный результат и повышает надёжность опыта.',
+        'Every measurement carries some error. The average of several F values is more accurate and makes the experiment more reliable.',
+      )),
+    ],
+  },
+  {
+    id: 'series-resistors',
+    sim: 'series',
+    group: 'extra',
+    grade: 8,
+    order: 3,
+    title: L('Rezistorlarni ketma-ket ulash', 'Последовательное соединение резисторов', 'Resistors connected in series'),
+    summary: L(
+      'Zanjirga ikkinchi rezistorni ketma-ket ulang, uning qarshiligini o‘zgartiring va tok hamda kuchlanishni o‘lchang.',
+      'Включите второй резистор последовательно, меняйте его сопротивление и измеряйте ток и напряжение.',
+      'Connect a second resistor in series, change its resistance and measure the current and the voltage.',
+    ),
+    task: L(
+      'Kamida 3 xil R₂ qiymatida tokni va R₂ dagi kuchlanishni o‘lchang, umumiy qarshilikni hisoblang.',
+      'Измерьте ток и напряжение на R₂ хотя бы при 3 значениях R₂ и вычислите общее сопротивление.',
+      'Measure the current and the voltage across R₂ for at least 3 values of R₂ and work out the total resistance.',
+    ),
+    goals: [
+      L('Ketma-ket ulangan rezistorlarda tok va kuchlanishni o‘rganish', 'Изучить ток и напряжение в последовательной цепи', 'Study current and voltage in a series circuit'),
+      L('Umumiy qarshilikni hisoblash', 'Вычислять общее сопротивление', 'Work out the total resistance'),
+    ],
+    theory: [
+      L(
+        '**Ketma-ket ulanish** — rezistorlar bir-birining ketidan, bitta yo‘l bo‘ylab ulanadi. Butun zanjirda tok bir xil: **I = I₁ = I₂**.',
+        '**Последовательное соединение** — резисторы включены один за другим в один путь тока. Ток во всей цепи одинаков: **I = I₁ = I₂**.',
+        '**Series connection** — resistors are joined one after another on a single path. The current is the same everywhere: **I = I₁ = I₂**.',
+      ),
+      L(
+        'Kuchlanish qismlarga bo‘linadi: **U = U₁ + U₂**. Qarshiliklar qo‘shiladi: **R = R₁ + R₂**. Manba kuchlanishi 6 V, R₁ = 4 Ω.',
+        'Напряжение делится между участками: **U = U₁ + U₂**. Сопротивления складываются: **R = R₁ + R₂**. Напряжение источника 6 В, R₁ = 4 Ом.',
+        'The voltage is shared between the parts: **U = U₁ + U₂**. The resistances add up: **R = R₁ + R₂**. The source voltage is 6 V, R₁ = 4 Ω.',
+      ),
+    ],
+    formula: 'R = R₁ + R₂',
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Ikkinchi rezistor R₂', 'Второй резистор R₂', 'Second resistor R₂'), symbol: 'R₂', unit: U.Ohm, min: 2, max: 12, step: 2, initial: 4, digits: 0 },
+    columns: [
+      { key: 'R2', symbol: 'R₂', unit: U.Ohm, digits: 0 },
+      { key: 'R', symbol: 'R', unit: U.Ohm, digits: 0 },
+      { key: 'I', symbol: 'I', unit: U.A, digits: 2 },
+      { key: 'U2', symbol: 'U₂', unit: U.V, digits: 2 },
+    ],
+    measure: r2 => {
+      const R = CIRCUIT_R1 + r2
+      const I = CIRCUIT_U / R
+      return { R2: r2, R, I, U2: I * r2 }
+    },
+    conclusion: L(
+      'Ketma-ket zanjirda tok hamma joyda bir xil. R₂ ortgan sari umumiy qarshilik ortadi, tok kamayadi va R₂ dagi kuchlanish ortadi. Kuchlanishlar yig‘indisi U₁ + U₂ = 6 V manbaga teng.',
+      'В последовательной цепи ток везде одинаков. С ростом R₂ общее сопротивление растёт, ток уменьшается, а напряжение на R₂ растёт. Сумма напряжений U₁ + U₂ равна напряжению источника 6 В.',
+      'In a series circuit the current is the same everywhere. As R₂ grows, the total resistance grows, the current falls and the voltage across R₂ rises. The voltages add up: U₁ + U₂ equals the 6 V source.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('R = R₁ + R₂', L(
+        'R — umumiy (ekvivalent) qarshilik, R₁ va R₂ — rezistorlar qarshiliklari. R₁ = 4 Ω va R₂ = 8 Ω bo‘lsa, R = 12 Ω.',
+        'R — общее сопротивление участка, R₁ и R₂ — сопротивления резисторов. При R₁ = 4 Ом и R₂ = 8 Ом R = 12 Ом.',
+        'R — total (equivalent) resistance, R₁ and R₂ — the resistors. With R₁ = 4 Ω and R₂ = 8 Ω, R = 12 Ω.',
+      )),
+      fx('U = U₁ + U₂', L(
+        'U — manba kuchlanishi (6 V), U₁ va U₂ — rezistorlardagi kuchlanishlar. I = 0,5 A bo‘lganda: U₁ = 2 V, U₂ = 4 V, yig‘indisi 6 V.',
+        'U — напряжение источника (6 В), U₁ и U₂ — напряжения на резисторах. При I = 0,5 А: U₁ = 2 В, U₂ = 4 В, сумма 6 В.',
+        'U — source voltage (6 V), U₁ and U₂ — the voltages across the resistors. With I = 0.5 A: U₁ = 2 V, U₂ = 4 V, sum 6 V.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Ketma-ket ulangan zanjirda tok haqida qaysi gap to‘g‘ri?',
+        'Какое утверждение о токе в последовательной цепи верно?',
+        'Which statement about the current in a series circuit is correct?',
+      ), [
+        L('Har bir rezistorda tok har xil bo‘ladi', 'В каждом резисторе ток свой', 'Each resistor carries a different current'),
+        L('Tok hamma qismlarda bir xil', 'Ток во всех участках одинаков', 'The current is the same in all parts'),
+        L('Tok katta qarshilikda ko‘proq bo‘ladi', 'Больше ток идёт через большее сопротивление', 'More current flows through the larger resistance'),
+        L('Tok manbadan keyin yo‘qoladi', 'Ток исчезает после источника', 'The current disappears after the source'),
+      ], 1,
+        L(
+          'Ketma-ket ulanishda zanjir bitta yo‘l: tok bir xil. Kuchlanish esa qarshiliklar nisbatida taqsimlanadi.',
+          'При последовательном соединении цепь — один путь: ток одинаков. Напряжение делится пропорционально сопротивлениям.',
+          'In a series connection the circuit is a single path, so the current is the same. The voltage is shared in proportion to the resistances.',
+        )),
+      hwNum('hw2', L(
+        'R₁ = 4 Ω va R₂ = 8 Ω ketma-ket ulangan. Umumiy qarshilik necha ohm?',
+        'R₁ = 4 Ом и R₂ = 8 Ом соединены последовательно. Чему равно общее сопротивление (Ом)?',
+        'R₁ = 4 Ω and R₂ = 8 Ω are connected in series. What is the total resistance (Ω)?',
+      ), 12, 'Ω', 0.1, L(
+        'R = R₁ + R₂ = 4 + 8 = 12 Ω.',
+        'R = R₁ + R₂ = 4 + 8 = 12 Ом.',
+        'R = R₁ + R₂ = 4 + 8 = 12 Ω.',
+      )),
+      hwNum('hw3', L(
+        'Manba kuchlanishi 6 V, R₁ = 4 Ω, R₂ = 8 Ω ketma-ket. Zanjirdagi tok necha amper?',
+        'Напряжение источника 6 В, R₁ = 4 Ом, R₂ = 8 Ом последовательно. Чему равен ток в цепи (А)?',
+        'The source voltage is 6 V, with R₁ = 4 Ω and R₂ = 8 Ω in series. What is the current (A)?',
+      ), 0.5, 'A', 0.01, L(
+        'I = U / R = 6 / 12 = 0,5 A.',
+        'I = U / R = 6 / 12 = 0,5 А.',
+        'I = U / R = 6 / 12 = 0.5 A.',
+      )),
+      hwNum('hw4', L(
+        'Shu zanjirda R₂ dagi kuchlanish necha volt?',
+        'Каково напряжение на R₂ в этой цепи (В)?',
+        'What is the voltage across R₂ in this circuit (V)?',
+      ), 4, 'V', 0.05, L(
+        'U₂ = I · R₂ = 0,5 · 8 = 4 V. Tekshirish: U₁ = 0,5 · 4 = 2 V, 2 + 4 = 6 V.',
+        'U₂ = I · R₂ = 0,5 · 8 = 4 В. Проверка: U₁ = 0,5 · 4 = 2 В, 2 + 4 = 6 В.',
+        'U₂ = I · R₂ = 0.5 · 8 = 4 V. Check: U₁ = 0.5 · 4 = 2 V, 2 + 4 = 6 V.',
+      )),
+      hwOpen('hw5', L(
+        'Nega ketma-ket ulangan zanjirda bitta rezistor uzilsa, boshqalari ham ishlamay qoladi?',
+        'Почему при последовательном соединении обрыв одного резистора останавливает все остальные?',
+        'Why does a break in one resistor stop all the others in a series circuit?',
+      ), L(
+        'Ketma-ket zanjir bitta yopiq yo‘l. Bir qism uzilsa, tok to‘xtaydi va barcha rezistorlarda, shu jumladan lampochkalarda ham tok bo‘lmaydi.',
+        'Последовательная цепь — один замкнутый путь. Если одна часть разрывается, ток прекращается во всех элементах, в том числе в лампочках.',
+        'A series circuit is one closed path. If one part breaks, the current stops everywhere, including in every bulb.',
+      )),
+    ],
+  },
+  {
+    id: 'parallel-resistors',
+    sim: 'parallel',
+    group: 'extra',
+    grade: 8,
+    order: 4,
+    title: L('Rezistorlarni parallel ulash', 'Параллельное соединение резисторов', 'Resistors connected in parallel'),
+    summary: L(
+      'Ikkinchi rezistorni birinchisiga parallel ulang, uning qarshiligini o‘zgartiring va tarmoqlardagi toklarni o‘lchang.',
+      'Подключите второй резистор параллельно первому, меняйте его сопротивление и измеряйте токи в ветвях.',
+      'Connect a second resistor in parallel with the first, change its resistance and measure the currents in the branches.',
+    ),
+    task: L(
+      'Kamida 3 xil R₂ qiymatida umumiy tok va R₂ dagi tokni o‘lchang, tarmoq toklari yig‘indisini tekshiring.',
+      'Измерьте общий ток и ток через R₂ хотя бы при 3 значениях R₂ и проверьте, что токи ветвей в сумме дают общий.',
+      'Measure the total current and the current through R₂ for at least 3 values of R₂ and check that the branch currents add up to the total.',
+    ),
+    goals: [
+      L('Parallel ulangan rezistorlarda tok taqsimotini o‘rganish', 'Изучить распределение тока в параллельной цепи', 'Study how the current divides in a parallel circuit'),
+      L('Umumiy qarshilikni 1/R = 1/R₁ + 1/R₂ bo‘yicha hisoblash', 'Вычислять общее сопротивление по формуле 1/R = 1/R₁ + 1/R₂', 'Work out the total resistance from 1/R = 1/R₁ + 1/R₂'),
+    ],
+    theory: [
+      L(
+        '**Parallel ulanish** — rezistorlarning boshlari va oxirlari umumiy tugunlarga ulanadi. Har bir tarmoqqa manba kuchlanishi to‘liq tushadi: **U = U₁ = U₂**.',
+        '**Параллельное соединение** — начала и концы резисторов присоединены к общим узлам. На каждую ветвь полностью приходится напряжение источника: **U = U₁ = U₂**.',
+        '**Parallel connection** — the ends of the resistors are joined to common nodes. Each branch gets the full source voltage: **U = U₁ = U₂**.',
+      ),
+      L(
+        'Tok tarmoqlarga bo‘linadi: **I = I₁ + I₂**. Umumiy qarshilik kamayadi: **1/R = 1/R₁ + 1/R₂**. R₁ = R₂ = 4 Ω bo‘lsa, R = 2 Ω.',
+        'Ток делится между ветвями: **I = I₁ + I₂**. Общее сопротивление уменьшается: **1/R = 1/R₁ + 1/R₂**. При R₁ = R₂ = 4 Ом получаем R = 2 Ом.',
+        'The current divides between the branches: **I = I₁ + I₂**. The total resistance drops: **1/R = 1/R₁ + 1/R₂**. For R₁ = R₂ = 4 Ω we get R = 2 Ω.',
+      ),
+    ],
+    formula: '1/R = 1/R₁ + 1/R₂',
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Ikkinchi rezistor R₂', 'Второй резистор R₂', 'Second resistor R₂'), symbol: 'R₂', unit: U.Ohm, min: 2, max: 12, step: 2, initial: 4, digits: 0 },
+    columns: [
+      { key: 'R2', symbol: 'R₂', unit: U.Ohm, digits: 0 },
+      { key: 'R', symbol: 'R', unit: U.Ohm, digits: 2 },
+      { key: 'I2', symbol: 'I₂', unit: U.A, digits: 2 },
+      { key: 'I', symbol: 'I', unit: U.A, digits: 2 },
+    ],
+    measure: r2 => {
+      const R = (CIRCUIT_R1 * r2) / (CIRCUIT_R1 + r2)
+      const I2 = CIRCUIT_U / r2
+      return { R2: r2, R, I2, I: CIRCUIT_U / R }
+    },
+    conclusion: L(
+      'Parallel ulanganda kuchlanish hamma tarmoqda 6 V. Umumiy tok tarmoq toklari yig‘indisiga teng: I = I₁ + I₂. R₂ ortsa, I₂ kamayadi va umumiy qarshilik ortadi.',
+      'При параллельном соединении напряжение во всех ветвях 6 В. Общий ток равен сумме токов ветвей: I = I₁ + I₂. С ростом R₂ ток I₂ уменьшается, а общее сопротивление растёт.',
+      'In a parallel connection the voltage is 6 V in every branch. The total current equals the sum of the branch currents: I = I₁ + I₂. As R₂ grows, I₂ falls and the total resistance rises.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('1/R = 1/R₁ + 1/R₂', L(
+        'R — umumiy qarshilik (parallel ulanishda). R₁ = 4 Ω, R₂ = 4 Ω bo‘lsa: 1/R = 1/4 + 1/4 = 1/2, R = 2 Ω.',
+        'R — общее сопротивление при параллельном соединении. При R₁ = 4 Ом и R₂ = 4 Ом: 1/R = 1/4 + 1/4 = 1/2, R = 2 Ом.',
+        'R — total resistance for a parallel connection. For R₁ = 4 Ω and R₂ = 4 Ω: 1/R = 1/4 + 1/4 = 1/2, so R = 2 Ω.',
+      )),
+      fx('I = I₁ + I₂', L(
+        'I — umumiy tok, I₁ va I₂ — tarmoq toklari. U = 6 V bo‘lganda: I₁ = 1,5 A, I₂ = 0,5 A (R₂ = 12 Ω), I = 2 A.',
+        'I — общий ток, I₁ и I₂ — токи в ветвях. При U = 6 В: I₁ = 1,5 А, I₂ = 0,5 А (R₂ = 12 Ом), I = 2 А.',
+        'I — total current, I₁ and I₂ — branch currents. With U = 6 V: I₁ = 1.5 A, I₂ = 0.5 A (R₂ = 12 Ω), I = 2 A.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Parallel ulangan zanjirda kuchlanish haqida qaysi gap to‘g‘ri?',
+        'Какое утверждение о напряжении в параллельной цепи верно?',
+        'Which statement about the voltage in a parallel circuit is correct?',
+      ), [
+        L('Kuchlanish tarmoqlar orasida bo‘linadi: U = U₁ + U₂', 'Напряжение делится между ветвями: U = U₁ + U₂', 'The voltage is split between the branches: U = U₁ + U₂'),
+        L('Faqat bitta tarmoqda kuchlanish bor', 'Напряжение есть только в одной ветви', 'Only one branch has a voltage'),
+        L('Har bir tarmoqda manba kuchlanishi to‘liq bo‘ladi: U = U₁ = U₂', 'В каждой ветви полное напряжение источника: U = U₁ = U₂', 'Each branch has the full source voltage: U = U₁ = U₂'),
+        L('Tarmoqlarda kuchlanish nolga teng', 'Напряжение в ветвях равно нулю', 'The voltage in the branches is zero'),
+      ], 2,
+        L(
+          'Parallel ulanishda har bir tarmoq ikki tugun orasiga ulangan, shuning uchun kuchlanish hammasida manbanikiga teng.',
+          'При параллельном соединении каждая ветвь подключена между двумя общими узлами, поэтому напряжение в каждой равно напряжению источника.',
+          'In a parallel connection each branch is connected between the same two nodes, so every branch has the source voltage.',
+        )),
+      hwNum('hw2', L(
+        'R₁ = 4 Ω va R₂ = 4 Ω parallel ulangan. Umumiy qarshilik necha ohm?',
+        'R₁ = 4 Ом и R₂ = 4 Ом соединены параллельно. Чему равно общее сопротивление (Ом)?',
+        'R₁ = 4 Ω and R₂ = 4 Ω are connected in parallel. What is the total resistance (Ω)?',
+      ), 2, 'Ω', 0.01, L(
+        '1/R = 1/4 + 1/4 = 1/2 → R = 2 Ω.',
+        '1/R = 1/4 + 1/4 = 1/2 → R = 2 Ом.',
+        '1/R = 1/4 + 1/4 = 1/2 → R = 2 Ω.',
+      )),
+      hwNum('hw3', L(
+        'U = 6 V, R₁ = 4 Ω, R₂ = 12 Ω parallel. Umumiy tok necha amper?',
+        'U = 6 В, R₁ = 4 Ом, R₂ = 12 Ом параллельно. Чему равен общий ток (А)?',
+        'U = 6 V, R₁ = 4 Ω and R₂ = 12 Ω in parallel. What is the total current (A)?',
+      ), 2, 'A', 0.01, L(
+        'I₁ = U / R₁ = 1,5 A; I₂ = U / R₂ = 0,5 A; I = I₁ + I₂ = 2 A.',
+        'I₁ = U / R₁ = 1,5 А; I₂ = U / R₂ = 0,5 А; I = I₁ + I₂ = 2 А.',
+        'I₁ = U / R₁ = 1.5 A; I₂ = U / R₂ = 0.5 A; I = I₁ + I₂ = 2 A.',
+      )),
+      hwNum('hw4', L(
+        'U = 6 V, R₂ = 6 Ω. R₂ dagi tok necha amper?',
+        'U = 6 В, R₂ = 6 Ом. Чему равен ток через R₂ (А)?',
+        'U = 6 V, R₂ = 6 Ω. What is the current through R₂ (A)?',
+      ), 1, 'A', 0.01, L(
+        'I₂ = U / R₂ = 6 / 6 = 1 A.',
+        'I₂ = U / R₂ = 6 / 6 = 1 А.',
+        'I₂ = U / R₂ = 6 / 6 = 1 A.',
+      )),
+      hwOpen('hw5', L(
+        'Nega parallel ulanganda bitta tarmoq uzilsa, boshqa tarmoqlar ishlashda davom etadi?',
+        'Почему при параллельном соединении обрыв одной ветви не выключает остальные?',
+        'Why do the other branches keep working when one branch of a parallel circuit breaks?',
+      ), L(
+        'Har bir tarmoq manbaga alohida ulangan. Bitta tarmoq uzilsa, tok faqat o‘sha yerda to‘xtaydi, boshqa tarmoqlarda manba kuchlanishi o‘zgarmaydi va ular ishlaydi.',
+        'Каждая ветвь подключена к источнику отдельно. При обрыве одной ветви ток прекращается только в ней, а в остальных напряжение источника сохраняется и они работают.',
+        'Each branch is connected to the source separately. If one branch breaks, the current stops only there; the other branches still have the source voltage and keep working.',
+      )),
+    ],
+  },
+  {
+    id: 'joule-heating',
+    sim: 'joule',
+    group: 'extra',
+    grade: 8,
+    order: 5,
+    title: L('Tok ishi: issiqlik ajralishi (Joul–Lens qonuni)', 'Тепло тока: выделение теплоты (закон Джоуля–Ленца)', 'Heat from the current: the Joule–Lenz law'),
+    summary: L(
+      'Suvli stakandagi isitish spiralini tokka ulang, kuchlanishni o‘zgartiring va 5 minutdan keyin suvning isishini o‘lchang.',
+      'Подключите нагревательную спираль в стакане с водой, меняйте напряжение и через 5 минут измеряйте нагрев воды.',
+      'Connect the heating coil in a beaker of water, change the voltage and measure how much the water warms after 5 minutes.',
+    ),
+    task: L(
+      'Kamida 3 xil kuchlanishda isish ΔT va issiqlik miqdori Q ni hisoblang, Q ning U ga bog‘liqligini toping.',
+      'Измерьте нагрев ΔT и количество теплоты Q хотя бы при 3 напряжениях и найдите зависимость Q от U.',
+      'Measure the heating ΔT and the heat Q for at least 3 voltages and find how Q depends on U.',
+    ),
+    goals: [
+      L('Tok o‘tganda ajraladigan issiqlikni o‘rganish', 'Изучить тепло, выделяющееся при прохождении тока', 'Study the heat released when a current flows'),
+      L('Joul–Lens qonunini tajribada tekshirish', 'Проверить закон Джоуля–Ленца на опыте', 'Check the Joule–Lenz law by experiment'),
+    ],
+    theory: [
+      L(
+        'Tok o‘tadigan o‘tkazgich qiziydi. Ajralgan issiqlik **Q = I² · R · t** formula bilan hisoblanadi (**Joul–Lens qonuni**). R va t o‘zgarmas bo‘lsa, Q tok kuchining kvadratiga proporsional.',
+        'Проводник с током нагревается. Выделившееся тепло вычисляют по формуле **Q = I² · R · t** (**закон Джоуля–Ленца**). При постоянных R и t теплота пропорциональна квадрату тока.',
+        'A conductor carrying a current heats up. The heat released is **Q = I² · R · t** (the **Joule–Lenz law**). For fixed R and t, Q is proportional to the square of the current.',
+      ),
+      L(
+        'Suv isiydi: **Q = c · m · Δt**, suv uchun c = 4200 J/(kg·°C). Isitish spirali R = 4 Ω, 5 min = 300 s. Kuchlanish 6 V bo‘lsa, Q = 2700 J.',
+        'Вода нагревается: **Q = c · m · Δt**, для воды c = 4200 Дж/(кг·°C). Спираль R = 4 Ом, 5 мин = 300 с. При напряжении 6 В Q = 2700 Дж.',
+        'The water warms: **Q = c · m · Δt**, with c = 4200 J/(kg·°C) for water. The coil is R = 4 Ω and 5 min = 300 s. At 6 V, Q = 2700 J.',
+      ),
+    ],
+    formula: 'Q = I² · R · t',
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Kuchlanish', 'Напряжение', 'Voltage'), symbol: 'U', unit: U.V, min: 2, max: 12, step: 2, initial: 6, digits: 0 },
+    columns: [
+      { key: 'U', symbol: 'U', unit: U.V, digits: 0 },
+      { key: 'I', symbol: 'I', unit: U.A, digits: 2 },
+      { key: 'Q', symbol: 'Q', unit: U.kJ, digits: 2 },
+      { key: 'dT', symbol: 'ΔT', unit: U.C, digits: 1 },
+    ],
+    measure: u => {
+      const I = u / JOULE_R
+      const Q = I * I * JOULE_R * JOULE_T
+      return { U: u, I, Q: Q / 1000, dT: Q / (C_WATER * JOULE_M) }
+    },
+    conclusion: L(
+      'Kuchlanish 2 marta ortganda tok ham 2 marta ortadi, ajralgan issiqlik esa 4 marta: Q = I²·R·t. Suv harorati ham shunga mos ortadi.',
+      'Когда напряжение растёт вдвое, ток тоже растёт вдвое, а выделившееся тепло — в 4 раза: Q = I²·R·t. Температура воды растёт соответственно.',
+      'When the voltage doubles, the current doubles too, and the heat released grows 4 times: Q = I²·R·t. The water temperature rises accordingly.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('Q = I² · R · t', L(
+        'Q — issiqlik miqdori (J), I — tok kuchi (A), R — qarshilik (Ω), t — vaqt (s). Masalan, I = 2 A, R = 4 Ω, t = 300 s bo‘lsa, Q = 4 800 J.',
+        'Q — количество теплоты (Дж), I — сила тока (А), R — сопротивление (Ом), t — время (с). Например, I = 2 А, R = 4 Ом, t = 300 с: Q = 4 800 Дж.',
+        'Q — heat (J), I — current (A), R — resistance (Ω), t — time (s). For example, I = 2 A, R = 4 Ω, t = 300 s gives Q = 4 800 J.',
+      )),
+      fx('Q = c · m · Δt', L(
+        'Suvning isishi: c = 4200 J/(kg·°C), m — suv massasi (kg), Δt — temperatura ortishi (°C). 4 800 J bilan 0,1 kg suv Δt = 4800 / (4200 · 0,1) ≈ 11,4 °C isiydi.',
+        'Нагрев воды: c = 4200 Дж/(кг·°C), m — масса воды (кг), Δt — рост температуры (°C). Для 4800 Дж и 0,1 кг воды Δt = 4800 / (4200 · 0,1) ≈ 11,4 °C.',
+        'Heating the water: c = 4200 J/(kg·°C), m — mass of water (kg), Δt — temperature rise (°C). For 4 800 J and 0.1 kg of water, Δt = 4800 / (4200 · 0.1) ≈ 11.4 °C.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Joul–Lens qonuniga ko‘ra, o‘tkazgichda ajraladigan issiqlik nimaga bog‘liq?',
+        'От чего зависит теплота, выделяющаяся в проводнике по закону Джоуля–Ленца?',
+        'What does the heat released in a conductor depend on, according to the Joule–Lenz law?',
+      ), [
+        L('Faqat kuchlanishga', 'Только от напряжения', 'Only on the voltage'),
+        L('Tok kuchining kvadratiga, qarshilikka va vaqtga', 'От квадрата тока, сопротивления и времени', 'On the square of the current, the resistance and the time'),
+        L('Tok kuchiga, qarshilikka teskari proporsional', 'Обратно пропорционально току и сопротивлению', 'Inversely proportional to the current and the resistance'),
+        L('Faqat o‘tkazgich uzunligiga', 'Только от длины проводника', 'Only on the length of the conductor'),
+      ], 1,
+        L(
+          'Q = I²·R·t: issiqlik tok kuchining kvadratiga, qarshilikka va vaqtga to‘g‘ri proporsional.',
+          'Q = I²·R·t: теплота прямо пропорциональна квадрату тока, сопротивлению и времени.',
+          'Q = I²·R·t: the heat is directly proportional to the square of the current, the resistance and the time.',
+        )),
+      hwNum('hw2', L(
+        'Kuchlanish U = 8 V, spiral R = 4 Ω. Tok kuchi necha amper?',
+        'Напряжение U = 8 В, спираль R = 4 Ом. Чему равен ток (А)?',
+        'The voltage is U = 8 V and the coil is R = 4 Ω. What is the current (A)?',
+      ), 2, 'A', 0.01, L(
+        'I = U / R = 8 / 4 = 2 A.',
+        'I = U / R = 8 / 4 = 2 А.',
+        'I = U / R = 8 / 4 = 2 A.',
+      )),
+      hwNum('hw3', L(
+        'Spiral R = 4 Ω, tok 2 A. 5 min (300 s) da ajralgan issiqlik necha kJ?',
+        'Спираль R = 4 Ом, ток 2 А. Сколько кДж теплоты выделится за 5 мин (300 с)?',
+        'The coil is R = 4 Ω and the current is 2 A. How many kJ of heat are released in 5 min (300 s)?',
+      ), 4.8, 'kJ', 0.05, L(
+        'Q = I² · R · t = 2² · 4 · 300 = 4 800 J = 4,8 kJ.',
+        'Q = I² · R · t = 2² · 4 · 300 = 4 800 Дж = 4,8 кДж.',
+        'Q = I² · R · t = 2² · 4 · 300 = 4 800 J = 4.8 kJ.',
+      )),
+      hwNum('hw4', L(
+        '100 g suv 4,8 kJ issiqlik oldi. Suv necha °C ga isiydi? (c = 4200 J/(kg·°C))',
+        '100 г воды получили 4,8 кДж теплоты. На сколько °C нагрелась вода? (c = 4200 Дж/(кг·°C))',
+        '100 g of water received 4.8 kJ of heat. By how many °C did the water warm? (c = 4200 J/(kg·°C))',
+      ), 11.4, '°C', 0.05, L(
+        'Δt = Q / (c · m) = 4800 / (4200 · 0,1) ≈ 11,4 °C.',
+        'Δt = Q / (c · m) = 4800 / (4200 · 0,1) ≈ 11,4 °C.',
+        'Δt = Q / (c · m) = 4800 / (4200 · 0.1) ≈ 11.4 °C.',
+      )),
+      hwOpen('hw5', L(
+        'Kuchlanish 2 marta oshirildi. Ajralgan issiqlik necha marta ortadi? Nega?',
+        'Напряжение увеличили в 2 раза. Во сколько раз вырастет выделившаяся теплота? Почему?',
+        'The voltage is doubled. How many times does the heat released increase? Why?',
+      ), L(
+        '4 marta. Tok kuchi I = U / R ham 2 marta ortadi, Q = I²·R·t esa tok kvadratiga bog‘liq, shuning uchun 2² = 4 marta ortadi.',
+        'В 4 раза. Ток I = U / R тоже растёт вдвое, а Q = I²·R·t зависит от квадрата тока, поэтому растёт в 2² = 4 раза.',
+        '4 times. The current I = U / R also doubles, and since Q = I²·R·t depends on the square of the current, it grows by 2² = 4 times.',
+      )),
+    ],
+  },
+]

@@ -5,7 +5,7 @@ import type { PPE } from '../contracts/types'
 import { liquidMl } from './engine/chemistry'
 import { anchorWorld, vesselNearPoint } from './engine/geometry'
 import { useLab } from './engine/store'
-import { outletAtTip, pourTarget } from './engine/tools'
+import { outletAtTip } from './engine/tools'
 import { levelPercent } from './engine/burners'
 import { igniterAimDeg } from './engine/pose'
 import type { LabItem, LabState } from './engine/types'
@@ -66,7 +66,8 @@ export function itemActions(s: LabState, it: LabItem | undefined): ItemAction[] 
     case 'washBottle':
       return [{ key: 'lab.act.squirt', run: use() }]
     case 'reagentBottle':
-      return pourTarget(s.items, it) ? [{ key: 'lab.act.pour', run: use() }] : []
+      // no pour button: a carried bottle held over a vessel pours by itself (see armPour in store.ts)
+      return []
     case 'tongs':
       // desktop only: rotation is the mouse wheel / Q·E keys (no on-screen turn buttons)
       return it.flags.holding ? [{ key: 'lab.act.release', run: use() }] : []

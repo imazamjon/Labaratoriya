@@ -3,11 +3,12 @@
  * gas (Na₂CO₃ dropped into an excess of 1 M HCl → CO₂). One dropper per reagent. TZ: docs/content/intro-07-reaction-signs.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 export const reactionSigns: Lesson = {
   id: 'reaction-signs',
   order: 7,
+  grade: 7,
   title: t('Kimyoviy reaksiya belgilari', 'Признаки химических реакций', 'Signs of chemical reactions'),
   summary: t(
     'Uchta tajribada reaksiya belgilarini kuzatasiz: rang o‘zgarishi, cho‘kma tushishi va gaz ajralishi.',
@@ -107,5 +108,40 @@ export const reactionSigns: Lesson = {
     q('q4', t('Fenolftalein NaOH eritmasida qanday rangga kiradi?', 'Какую окраску имеет фенолфталеин в растворе NaOH?', 'What colour does phenolphthalein turn in NaOH solution?'),
       [t('Malina', 'Малиновую', 'Magenta'), t('Ko‘k', 'Синюю', 'Blue'), t('Rangsiz qoladi', 'Остаётся бесцветным', 'It stays colourless'), t('Yashil', 'Зелёную', 'Green')],
       0, t('Ishqoriy muhitda (pH > 8,2) fenolftalein malina rangda.', 'В щелочной среде (pH > 8,2) фенолфталеин малиновый.', 'In alkali (pH > 8.2) phenolphthalein is magenta.')),
+  ],
+  formulas: [
+    fx('m(reagentlar) = m(mahsulotlar)', t(
+      'Massaning saqlanish qonuni: reaksiyaga kirgan moddalar massasi hosil bo‘lgan moddalar massasiga teng. Ochiq idishda gaz uchib ketgani uchun idish yengillashadi.',
+      'Закон сохранения массы: масса веществ, вступивших в реакцию, равна массе образовавшихся веществ. В открытом сосуде газ улетает, поэтому сосуд становится легче.',
+      'Law of conservation of mass: the mass of the reacting substances equals the mass of the products. In an open vessel the gas escapes, so the vessel gets lighter.',
+    )),
+    fx('Mr(CO₂) = 12 + 2 · 16 = 44', t(
+      'Karbonat angidridning nisbiy molekulyar massasi: Ar(C) = 12, Ar(O) = 16. CO₂ havodan og‘ir gaz (havo uchun o‘rtacha 29).',
+      'Относительная молекулярная масса углекислого газа: Ar(C) = 12, Ar(O) = 16. CO₂ тяжелее воздуха (у воздуха в среднем 29).',
+      'Relative molecular mass of carbon dioxide: Ar(C) = 12, Ar(O) = 16. CO₂ is heavier than air (29 on average for air).',
+    )),
+    fx('n = m / M', t(
+      'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol). Na₂CO₃ + 2HCl tenglamasi bo‘yicha 1 mol sodadan 1 mol CO₂ ajraladi.',
+      'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль). По уравнению Na₂CO₃ + 2HCl из 1 моль соды выделяется 1 моль CO₂.',
+      'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol). By the equation Na₂CO₃ + 2HCl, 1 mol of soda gives off 1 mol of CO₂.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Gugurt yonganda kimyoviy reaksiyaning qaysi belgilari kuzatiladi?', 'Какие признаки химической реакции наблюдаются при горении спички?', 'Which signs of a chemical reaction can you see when a match burns?'),
+      [t('Faqat rang o‘zgarishi', 'Только изменение окраски', 'Only a colour change'), t('Issiqlik va yorug‘lik chiqishi', 'Выделение теплоты и света', 'Heat and light given out'), t('Cho‘kma tushishi', 'Выпадение осадка', 'A precipitate forming'), t('Hech qanday belgi yo‘q', 'Никаких признаков нет', 'No signs at all')],
+      1, t('Yonish — issiqlik va yorug‘lik ajraladigan reaksiya; bundan tashqari tutun va hid paydo bo‘ladi.', 'Горение — реакция с выделением теплоты и света; кроме того, появляются дым и запах.', 'Burning is a reaction that gives out heat and light; smoke and a smell also appear.')),
+    hwChoice('hw2', t('Tenglamada HCl oldiga qaysi koeffitsiyent qo‘yiladi: Na₂CO₃ + ?HCl → 2NaCl + H₂O + CO₂↑', 'Какой коэффициент ставится перед HCl: Na₂CO₃ + ?HCl → 2NaCl + H₂O + CO₂↑', 'Which coefficient goes in front of HCl: Na₂CO₃ + ?HCl → 2NaCl + H₂O + CO₂↑'),
+      [same('1'), same('2'), same('3'), same('4')],
+      1, t('O‘ng tomonda 2 ta Cl atomi (2NaCl) va 2 ta H atomi (H₂O) bor, demak chap tomonda 2HCl bo‘lishi kerak.', 'Справа 2 атома Cl (2NaCl) и 2 атома H (H₂O), значит, слева должно быть 2HCl.', 'The right side has 2 Cl atoms (2NaCl) and 2 H atoms (H₂O), so the left side needs 2HCl.')),
+    hwNumber('hw3', t('Soda Na₂CO₃ ning nisbiy molekulyar massasini hisoblang (Ar: Na = 23, C = 12, O = 16).', 'Вычислите относительную молекулярную массу соды Na₂CO₃ (Ar: Na = 23, C = 12, O = 16).', 'Calculate the relative molecular mass of soda, Na₂CO₃ (Ar: Na = 23, C = 12, O = 16).'),
+      106, null, 0.5, same('Mr(Na₂CO₃) = 2 · 23 + 12 + 3 · 16 = 46 + 12 + 48 = 106')),
+    hwNumber('hw4', t('10,6 g soda Na₂CO₃ yetarli miqdordagi xlorid kislota bilan to‘liq reaksiyaga kirdi. Necha gramm CO₂ ajraladi?', '10,6 г соды Na₂CO₃ полностью прореагировали с достаточным количеством соляной кислоты. Сколько граммов CO₂ выделится?', '10.6 g of soda, Na₂CO₃, reacted completely with enough hydrochloric acid. How many grams of CO₂ are given off?'),
+      4.4, 'g', 0.05, t('n(Na₂CO₃) = 10,6 / 106 = 0,1 mol; n(CO₂) = n(Na₂CO₃) = 0,1 mol; m(CO₂) = 0,1 · 44 = 4,4 g.', 'n(Na₂CO₃) = 10,6 / 106 = 0,1 моль; n(CO₂) = n(Na₂CO₃) = 0,1 моль; m(CO₂) = 0,1 · 44 = 4,4 г.', 'n(Na₂CO₃) = 10.6 / 106 = 0.1 mol; n(CO₂) = n(Na₂CO₃) = 0.1 mol; m(CO₂) = 0.1 · 44 = 4.4 g.')),
+    hwOpen('hw5', t('Tarozida turgan ochiq stakanda soda va kislota reaksiyaga kirganda tarozi kamroq massani ko‘rsatadi. Bu massaning saqlanish qonuniga zidmi? Tushuntiring.', 'Когда сода реагирует с кислотой в открытом стакане на весах, весы показывают меньшую массу. Противоречит ли это закону сохранения массы? Объясните.', 'When soda reacts with acid in an open beaker on a balance, the reading goes down. Does this break the law of conservation of mass? Explain.'),
+      t(
+        'Zid emas. Reaksiyada CO₂ gazi hosil bo‘ladi va ochiq stakandan havoga uchib ketadi, shuning uchun tarozi uni “ko‘rmaydi”. Agar reaksiya yopiq idishda (masalan, og‘ziga shar kiydirilgan kolbada) o‘tkazilsa, massa o‘zgarmaydi: reagentlar massasi mahsulotlar massasiga teng.',
+        'Не противоречит. В реакции образуется газ CO₂, который улетает из открытого стакана в воздух, поэтому весы его «не видят». Если провести реакцию в закрытом сосуде (например, в колбе с надетым на горлышко шариком), масса не изменится: масса реагентов равна массе продуктов.',
+        'No, it does not. The reaction makes CO₂ gas, which escapes from the open beaker into the air, so the balance no longer “sees” it. If the reaction is done in a closed vessel (for example a flask with a balloon over its neck), the mass does not change: the mass of the reactants equals the mass of the products.',
+      )),
   ],
 }

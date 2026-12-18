@@ -4,6 +4,10 @@
  */
 import type { Lesson, ReactionDef, SubstanceDef } from '../../../contracts/types'
 import type { DemoSubstanceId } from '../../../contracts/demos'
+import { dissolveReactions, permanganateDiffusion } from './permanganate-diffusion'
+import { peroxideReactions, permanganatePeroxide } from './permanganate-peroxide'
+import { chameleonReactions, chemicalChameleon } from './chemical-chameleon'
+import { redCabbage } from './red-cabbage'
 
 const t = (uz: string, ru: string, en: string) => ({ uz, ru, en })
 
@@ -37,6 +41,6 @@ export const demoSubstances: Record<DemoSubstanceId, SubstanceDef> = {
     description: t('Kuchli ishqor, rangsiz eritma.', 'Сильная щёлочь, бесцветный раствор.', 'A strong alkali, colourless solution.'),
   },
 }
-export const demoReactions: ReactionDef[] = []
+export const demoReactions: ReactionDef[] = [...dissolveReactions, ...peroxideReactions, ...chameleonReactions]
 /** Every lesson here must have track: 'demo'; order = 1..n inside the demos. */
-export const demoLessons: Lesson[] = []
+export const demoLessons: Lesson[] = [permanganateDiffusion, permanganatePeroxide, chemicalChameleon, redCabbage]

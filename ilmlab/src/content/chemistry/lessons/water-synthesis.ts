@@ -10,6 +10,7 @@ import type { Lesson } from '../../../contracts/types'
 export const waterSynthesis: Lesson = {
   id: 'water-synthesis',
   order: 15,
+  grade: 7,
   title: { uz: 'Suv hosil bo‘lishi: vodorodning yonishi', ru: 'Образование воды: горение водорода', en: 'Making water: burning hydrogen' },
   summary: {
     uz: 'Probirkani vodorod va kislorod aralashmasi (2 : 1) bilan to‘ldirib, yonayotgan cho‘p bilan yondirasiz: “paq” ovozi chiqadi va suv tomchilari hosil bo‘ladi.',
@@ -383,6 +384,120 @@ export const waterSynthesis: Lesson = {
         uz: '16,7 ml H₂ ≈ 0,00069 mol → shuncha mol suv: 0,00069 × 18 ≈ 0,012 g. Gaz hajmi katta, lekin modda miqdori juda oz.',
         ru: '16,7 мл H₂ ≈ 0,00069 моль → столько же моль воды: 0,00069 × 18 ≈ 0,012 г. Объём газа большой, но количество вещества очень мало.',
         en: '16.7 mL of H₂ ≈ 0.00069 mol → the same number of moles of water: 0.00069 × 18 ≈ 0.012 g. The gas volume is large but the amount of substance is tiny.',
+      },
+    },
+  ],
+  formulas: [
+    {
+      formula: 'n = V / Vm',
+      meaning: {
+        uz: 'n — modda miqdori (mol), V — gaz hajmi (l), Vm — molyar hajm: 22 °C da Vm ≈ 24,2 l/mol. Masalan, 16,7 ml H₂ (0,0167 l): n = 0,0167 / 24,2 ≈ 0,00069 mol.',
+        ru: 'n — количество вещества (моль), V — объём газа (л), Vm — молярный объём: при 22 °C Vm ≈ 24,2 л/моль. Например, 16,7 мл H₂ (0,0167 л): n = 0,0167 / 24,2 ≈ 0,00069 моль.',
+        en: 'n — amount of substance (mol), V — gas volume (L), Vm — molar volume: at 22 °C Vm ≈ 24.2 L/mol. For example, 16.7 mL of H₂ (0.0167 L): n = 0.0167 / 24.2 ≈ 0.00069 mol.',
+      },
+    },
+    {
+      formula: 'V(H₂) = 2 · V(O₂)',
+      meaning: {
+        uz: 'Qaldiroq gazda vodorod hajmi kislorod hajmidan 2 marta katta (2 : 1 nisbat). 25 ml probirkada: V(O₂) = 25 / 3 ≈ 8,3 ml, V(H₂) ≈ 16,7 ml.',
+        ru: 'В гремучем газе объём водорода в 2 раза больше объёма кислорода (2 : 1). В пробирке на 25 мл: V(O₂) = 25 / 3 ≈ 8,3 мл, V(H₂) ≈ 16,7 мл.',
+        en: 'In oxyhydrogen the volume of hydrogen is twice the volume of oxygen (2 : 1). In a 25 mL tube: V(O₂) = 25 / 3 ≈ 8.3 mL, V(H₂) ≈ 16.7 mL.',
+      },
+    },
+    {
+      formula: 'm(H₂O) = n · M',
+      meaning: {
+        uz: 'm — massa (g), n — modda miqdori (mol), M(H₂O) = 2 · 1 + 16 = 18 g/mol. 0,00069 mol suv ≈ 0,00069 · 18 ≈ 0,012 g.',
+        ru: 'm — масса (г), n — количество вещества (моль), M(H₂O) = 2 · 1 + 16 = 18 г/моль. 0,00069 моль воды ≈ 0,00069 · 18 ≈ 0,012 г.',
+        en: 'm — mass (g), n — amount of substance (mol), M(H₂O) = 2 · 1 + 16 = 18 g/mol. 0.00069 mol of water ≈ 0.00069 · 18 ≈ 0.012 g.',
+      },
+    },
+  ],
+  homework: [
+    {
+      id: 'hw1',
+      kind: 'choice',
+      question: {
+        uz: 'Probirkada 2 ml H₂ va 2 ml O₂ bor. Yonishdan keyin qaysi gaz ortib qoladi?',
+        ru: 'В пробирке 2 мл H₂ и 2 мл O₂. Какой газ останется после реакции?',
+        en: 'A tube holds 2 mL of H₂ and 2 mL of O₂. Which gas is left over after burning?',
+      },
+      options: [
+        { uz: 'H₂ ortib qoladi', ru: 'Останется H₂', en: 'H₂ is left over' },
+        { uz: 'O₂ 1 ml ortib qoladi', ru: 'Останется 1 мл O₂', en: '1 mL of O₂ is left over' },
+        { uz: 'Hech qanday gaz qolmaydi', ru: 'Ни один газ не останется', en: 'No gas is left over' },
+        { uz: 'Ikkala gaz ham 2 ml qoladi', ru: 'Останется по 2 мл каждого газа', en: '2 mL of each gas is left over' },
+      ],
+      correct: 1,
+      explanation: {
+        uz: '2H₂ + O₂ → 2H₂O: 2 ml H₂ uchun 1 ml O₂ kerak. 2 − 1 = 1 ml O₂ ortib qoladi.',
+        ru: '2H₂ + O₂ → 2H₂O: на 2 мл H₂ нужно 1 мл O₂. 2 − 1 = 1 мл O₂ останется.',
+        en: '2H₂ + O₂ → 2H₂O: 2 mL of H₂ needs 1 mL of O₂. 2 − 1 = 1 mL of O₂ is left over.',
+      },
+    },
+    {
+      id: 'hw2',
+      kind: 'number',
+      question: {
+        uz: '25 ml probirkada 2/3 qism H₂, 1/3 qism O₂ bo‘lsa, kislorodning hajmi necha ml?',
+        ru: 'В пробирке на 25 мл 2/3 объёма занимает H₂, 1/3 — O₂. Каков объём кислорода в мл?',
+        en: 'A 25 mL tube holds 2/3 H₂ and 1/3 O₂. What is the volume of oxygen in mL?',
+      },
+      answer: 8.3,
+      tolerance: 0.1,
+      unit: 'ml',
+      explanation: {
+        uz: 'V(O₂) = 25 / 3 ≈ 8,3 ml; V(H₂) = 25 − 8,3 ≈ 16,7 ml.',
+        ru: 'V(O₂) = 25 / 3 ≈ 8,3 мл; V(H₂) = 25 − 8,3 ≈ 16,7 мл.',
+        en: 'V(O₂) = 25 / 3 ≈ 8.3 mL; V(H₂) = 25 − 8.3 ≈ 16.7 mL.',
+      },
+    },
+    {
+      id: 'hw3',
+      kind: 'number',
+      question: {
+        uz: '0,00069 mol vodorod (22 °C) to‘liq yonsa, necha gramm suv hosil bo‘ladi? (M(H₂O) = 18 g/mol)',
+        ru: 'Если сгорит 0,00069 моль водорода (22 °C), сколько граммов воды образуется? (M(H₂O) = 18 г/моль)',
+        en: 'If 0.00069 mol of hydrogen (22 °C) burns completely, how many grams of water form? (M(H₂O) = 18 g/mol)',
+      },
+      answer: 0.012,
+      tolerance: 0.001,
+      unit: 'g',
+      explanation: {
+        uz: 'n(H₂O) = n(H₂) = 0,00069 mol; m = n · M = 0,00069 · 18 ≈ 0,012 g.',
+        ru: 'n(H₂O) = n(H₂) = 0,00069 моль; m = n · M = 0,00069 · 18 ≈ 0,012 г.',
+        en: 'n(H₂O) = n(H₂) = 0.00069 mol; m = n · M = 0.00069 · 18 ≈ 0.012 g.',
+      },
+    },
+    {
+      id: 'hw4',
+      kind: 'number',
+      question: {
+        uz: '9 g suv hosil qilish uchun necha gramm vodorod kerak? (2H₂ + O₂ → 2H₂O, Ar(H) = 1, Ar(O) = 16)',
+        ru: 'Сколько граммов водорода нужно, чтобы получить 9 г воды? (2H₂ + O₂ → 2H₂O, Ar(H) = 1, Ar(O) = 16)',
+        en: 'How many grams of hydrogen are needed to make 9 g of water? (2H₂ + O₂ → 2H₂O, Ar(H) = 1, Ar(O) = 16)',
+      },
+      answer: 1,
+      tolerance: 0.01,
+      unit: 'g',
+      explanation: {
+        uz: 'n(H₂O) = 9 / 18 = 0,5 mol; n(H₂) = n(H₂O) = 0,5 mol; m(H₂) = 0,5 · 2 = 1 g.',
+        ru: 'n(H₂O) = 9 / 18 = 0,5 моль; n(H₂) = n(H₂O) = 0,5 моль; m(H₂) = 0,5 · 2 = 1 г.',
+        en: 'n(H₂O) = 9 / 18 = 0.5 mol; n(H₂) = n(H₂O) = 0.5 mol; m(H₂) = 0.5 · 2 = 1 g.',
+      },
+    },
+    {
+      id: 'hw5',
+      kind: 'open',
+      question: {
+        uz: 'Nega qaldiroq gaz bilan faqat kichik probirkada ishlanadi? Probirka devoridagi tomchilar nima va nega ularning miqdori kam?',
+        ru: 'Почему с гремучим газом работают только в маленькой пробирке? Что такое капли на стенках пробирки и почему их мало?',
+        en: 'Why is oxyhydrogen handled only in a small test tube? What are the droplets on the tube walls, and why are there so few?',
+      },
+      sample: {
+        uz: 'Katta hajmda qaldiroq gaz portlasa, issiqlik va bosim idishni parchalab, odamni jarohatlashi mumkin. Kichik probirkada portlash kuchsizroq, ko‘zoynak esa ko‘zni himoya qiladi. Devordagi tomchilar — hosil bo‘lgan suv bug‘ining kondensatsiyasi. Ularning miqdori kam, chunki yonadigan gaz miqdori kam: 0,00069 mol suv ≈ 0,012 g.',
+        ru: 'Если гремучий газ взрывается в большом объёме, теплота и давление могут разрушить сосуд и ранить людей. В маленькой пробирке взрыв слабее, а очки защищают глаза. Капли на стенках — конденсат образовавшегося водяного пара. Их мало, потому что газа мало: 0,00069 моль воды ≈ 0,012 г.',
+        en: 'If oxyhydrogen explodes in a large volume, the heat and pressure can shatter the vessel and injure people. In a small test tube the explosion is weaker, and goggles protect the eyes. The droplets on the walls are condensed water vapour. There are few of them because there is little gas: 0.00069 mol of water ≈ 0.012 g.',
       },
     },
   ],

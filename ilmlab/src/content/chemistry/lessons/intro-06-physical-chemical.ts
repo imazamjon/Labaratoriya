@@ -4,11 +4,12 @@
  * Test tube in a Bunsen flame ≈40 W (yellow ≈19 W) → 3 mL reaches 100 °C in ≈0,5–1 min. TZ: docs/content/intro-06-physical-chemical.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 export const physicalChemicalChanges: Lesson = {
   id: 'physical-chemical-changes',
   order: 6,
+  grade: 7,
   title: t('Fizik va kimyoviy hodisalarni farqlash', 'Различение физических и химических явлений', 'Physical and chemical changes'),
   summary: t(
     'Suvni qaynatib (fizik hodisa) va mis(II) sulfatga ishqor qo‘shib (kimyoviy hodisa) ularning farqini ko‘rasiz.',
@@ -115,5 +116,40 @@ export const physicalChemicalChanges: Lesson = {
     q('q4', t('Reaksiya tenglamasini tanlang.', 'Выберите уравнение реакции.', 'Choose the equation.'),
       [same('CuSO₄ + NaOH → CuOH + NaSO₄'), same('CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄'), same('CuSO₄ + 2NaOH → Cu + Na₂SO₄ + H₂O'), same('CuSO₄ + H₂O → Cu(OH)₂')],
       1, t('Mis(II) ikki valentli: unga ikkita OH⁻ kerak, shuning uchun NaOH oldida 2 koeffitsiyent turadi.', 'Медь(II) двухвалентна: ей нужны две группы OH⁻, поэтому перед NaOH стоит коэффициент 2.', 'Copper(II) needs two OH⁻ groups, so NaOH has the coefficient 2.')),
+  ],
+  formulas: [
+    fx('Mr = Σ Ar', t(
+      'Mr — nisbiy molekulyar massa: formuladagi barcha atomlarning nisbiy atom massalari (Ar) yig‘indisi. Masalan, Mr(H₂O) = 2 · 1 + 16 = 18 — muz, suv va bug‘da bir xil.',
+      'Mr — относительная молекулярная масса: сумма относительных атомных масс (Ar) всех атомов формулы. Например, Mr(H₂O) = 2 · 1 + 16 = 18 — одинаково для льда, воды и пара.',
+      'Mr — relative molecular mass: the sum of the relative atomic masses (Ar) of all atoms in the formula. For example, Mr(H₂O) = 2 · 1 + 16 = 18 — the same for ice, water and steam.',
+    )),
+    fx('Mr(CuSO₄) = 64 + 32 + 4 · 16 = 160', t(
+      'Ar(Cu) = 64, Ar(S) = 32, Ar(O) = 16. Formuladagi indeks (₄) atom massasi necha marta qo‘shilishini ko‘rsatadi.',
+      'Ar(Cu) = 64, Ar(S) = 32, Ar(O) = 16. Индекс в формуле (₄) показывает, сколько раз складывают массу атома.',
+      'Ar(Cu) = 64, Ar(S) = 32, Ar(O) = 16. The subscript in the formula (₄) shows how many times an atom’s mass is added.',
+    )),
+    fx('n = m / M', t(
+      'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol); M son jihatidan Mr ga teng. Tenglamadagi koeffitsiyentlar moddalarning mol nisbatini ko‘rsatadi.',
+      'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль); M численно равна Mr. Коэффициенты уравнения показывают отношение количеств веществ в молях.',
+      'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol), numerically equal to Mr. The coefficients in an equation give the ratio of the substances in moles.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Quyidagilardan qaysi biri fizik hodisa?', 'Какое из явлений физическое?', 'Which of these is a physical change?'),
+      [t('Qog‘ozning yonishi', 'Горение бумаги', 'Paper burning'), t('Temirning zanglashi', 'Ржавление железа', 'Iron rusting'), t('Muzning erishi', 'Таяние льда', 'Ice melting'), t('Sutning achishi', 'Скисание молока', 'Milk going sour')],
+      2, t('Muz eriganda faqat agregat holat o‘zgaradi — u o‘sha suv (H₂O). Qolganlarida yangi moddalar hosil bo‘ladi.', 'При таянии льда меняется только агрегатное состояние — это та же вода (H₂O). В остальных случаях образуются новые вещества.', 'When ice melts only the state changes — it is still water (H₂O). In the others new substances are formed.')),
+    hwChoice('hw2', t('CuSO₄ + 2NaOH reaksiyasidan keyin cho‘kma ustidagi eritmada qaysi yangi modda qoladi?', 'Какое новое вещество остаётся в растворе над осадком после реакции CuSO₄ + 2NaOH?', 'After the reaction CuSO₄ + 2NaOH, which new substance stays in the solution above the precipitate?'),
+      [same('Cu(OH)₂'), same('Na₂SO₄'), same('CuO'), same('H₂')],
+      1, t('Cu(OH)₂ erimaydi va cho‘kmaga tushadi, natriy sulfat Na₂SO₄ esa suvda eriydi va eritmada qoladi: CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.', 'Cu(OH)₂ нерастворим и выпадает в осадок, а сульфат натрия Na₂SO₄ растворим и остаётся в растворе: CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.', 'Cu(OH)₂ is insoluble and settles out, while sodium sulfate Na₂SO₄ dissolves and stays in solution: CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.')),
+    hwNumber('hw3', t('Mis(II) gidroksid Cu(OH)₂ ning nisbiy molekulyar massasini hisoblang (Ar: Cu = 64, O = 16, H = 1).', 'Вычислите относительную молекулярную массу гидроксида меди(II) Cu(OH)₂ (Ar: Cu = 64, O = 16, H = 1).', 'Calculate the relative molecular mass of copper(II) hydroxide, Cu(OH)₂ (Ar: Cu = 64, O = 16, H = 1).'),
+      98, null, 0.5, same('Mr(Cu(OH)₂) = 64 + 2 · (16 + 1) = 64 + 34 = 98')),
+    hwNumber('hw4', t('16 g CuSO₄ yetarli miqdordagi NaOH bilan to‘liq reaksiyaga kirdi. Necha gramm Cu(OH)₂ cho‘kmasi hosil bo‘ladi? (M(CuSO₄) = 160 g/mol, M(Cu(OH)₂) = 98 g/mol)', '16 г CuSO₄ полностью прореагировали с достаточным количеством NaOH. Сколько граммов осадка Cu(OH)₂ образуется? (M(CuSO₄) = 160 г/моль, M(Cu(OH)₂) = 98 г/моль)', '16 g of CuSO₄ reacted completely with enough NaOH. How many grams of Cu(OH)₂ precipitate form? (M(CuSO₄) = 160 g/mol, M(Cu(OH)₂) = 98 g/mol)'),
+      9.8, 'g', 0.1, t('n(CuSO₄) = 16 / 160 = 0,1 mol; tenglama bo‘yicha n(Cu(OH)₂) = n(CuSO₄) = 0,1 mol; m = 0,1 · 98 = 9,8 g.', 'n(CuSO₄) = 16 / 160 = 0,1 моль; по уравнению n(Cu(OH)₂) = n(CuSO₄) = 0,1 моль; m = 0,1 · 98 = 9,8 г.', 'n(CuSO₄) = 16 / 160 = 0.1 mol; by the equation n(Cu(OH)₂) = n(CuSO₄) = 0.1 mol; m = 0.1 · 98 = 9.8 g.')),
+    hwOpen('hw5', t('Tajribada probirkaning sovuq devorida suv tomchilari paydo bo‘ldi, CuSO₄ eritmasida esa havorang cho‘kma tushdi. Nega birinchisi fizik, ikkinchisi kimyoviy hodisa?', 'В опыте на холодной стенке пробирки появились капли воды, а в растворе CuSO₄ выпал голубой осадок. Почему первое — физическое, а второе — химическое явление?', 'In the experiment water drops appeared on the cold wall of the tube, and a pale blue precipitate formed in the CuSO₄ solution. Why is the first a physical change and the second a chemical one?'),
+      t(
+        'Qaynaganda suv bug‘ga, sovuq devorda esa yana suvga aylandi — modda o‘sha (H₂O), faqat agregat holati o‘zgardi, yangi modda hosil bo‘lmadi. CuSO₄ ga NaOH qo‘shilganda yangi xossali modda — suvda erimaydigan havorang Cu(OH)₂ hosil bo‘ldi. Yangi modda hosil bo‘lishi kimyoviy hodisaning asosiy belgisi.',
+        'При кипении вода превратилась в пар, а на холодной стенке снова в воду — вещество то же (H₂O), изменилось только агрегатное состояние, нового вещества не образовалось. При добавлении NaOH к CuSO₄ образовалось новое вещество с новыми свойствами — нерастворимый голубой Cu(OH)₂. Образование нового вещества — главный признак химического явления.',
+        'On boiling, water turned into steam and back into water on the cold wall — it is the same substance (H₂O), only its state changed, and nothing new formed. When NaOH was added to CuSO₄, a new substance with new properties formed — insoluble pale blue Cu(OH)₂. A new substance is the key sign of a chemical change.',
+      )),
   ],
 }

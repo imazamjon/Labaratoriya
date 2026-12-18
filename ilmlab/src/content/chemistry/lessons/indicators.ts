@@ -10,6 +10,7 @@ import type { Lesson } from '../../../contracts/types'
 export const indicators: Lesson = {
   id: 'indicators',
   order: 13,
+  grade: 7,
   title: { uz: 'Kislota va ishqorlarni indikatorlar bilan aniqlash', ru: 'Определение кислот и щелочей индикаторами', en: 'Identifying acids and alkalis with indicators' },
   summary: {
     uz: 'Lakmus va fenolftalein yordamida kislota, ishqor va suvni farqlaysiz, so‘ng ishqorni kislota bilan tomchilab neytrallaysiz.',
@@ -362,6 +363,123 @@ export const indicators: Lesson = {
         uz: 'Reaksiya 1 : 1 nisbatda boradi: n(NaOH) = 0,002 l × 0,1 mol/l = 0,0002 mol. Shuncha HCl kerak — bu 2 ml (40 tomchi).',
         ru: 'Реакция идёт в соотношении 1 : 1: n(NaOH) = 0,002 л × 0,1 моль/л = 0,0002 моль. Столько же нужно HCl — это 2 мл (40 капель).',
         en: 'The reaction is 1 : 1: n(NaOH) = 0.002 L × 0.1 mol/L = 0.0002 mol. The same amount of HCl is needed — that is 2 mL (40 drops).',
+      },
+    },
+  ],
+  formulas: [
+    {
+      formula: 'n = c · V',
+      meaning: {
+        uz: 'n — modda miqdori (mol), c — molyar konsentratsiya (mol/l), V — eritma hajmi (l). Masalan, 2 ml (0,002 l) 0,1 mol/l NaOH: n = 0,1 · 0,002 = 0,0002 mol.',
+        ru: 'n — количество вещества (моль), c — молярная концентрация (моль/л), V — объём раствора (л). Например, 2 мл (0,002 л) NaOH 0,1 моль/л: n = 0,1 · 0,002 = 0,0002 моль.',
+        en: 'n — amount of substance (mol), c — molar concentration (mol/L), V — volume of solution (L). For example, 2 mL (0.002 L) of 0.1 mol/L NaOH: n = 0.1 · 0.002 = 0.0002 mol.',
+      },
+    },
+    {
+      formula: 'pH = −lg[H⁺]',
+      meaning: {
+        uz: 'pH — muhit kislotaliligining ko‘rsatkichi, [H⁺] — vodorod ionlari konsentratsiyasi (mol/l). Kuchli kislota 0,1 mol/l HCl uchun [H⁺] = 0,1, demak pH = −lg 0,1 = 1.',
+        ru: 'pH — показатель кислотности среды, [H⁺] — концентрация ионов водорода (моль/л). Для сильной кислоты HCl 0,1 моль/л [H⁺] = 0,1, значит pH = −lg 0,1 = 1.',
+        en: 'pH — acidity of the solution, [H⁺] — concentration of hydrogen ions (mol/L). For HCl at 0.1 mol/L, [H⁺] = 0.1, so pH = −lg 0.1 = 1.',
+      },
+    },
+    {
+      formula: 'n(HCl) = n(NaOH)',
+      meaning: {
+        uz: 'Neytrallanish reaksiyasi 1 : 1 nisbatda boradi (HCl + NaOH → NaCl + H₂O), shuning uchun kislota va ishqorning mol soni teng bo‘lishi kerak.',
+        ru: 'Реакция нейтрализации идёт в соотношении 1 : 1 (HCl + NaOH → NaCl + H₂O), поэтому количества вещества кислоты и щёлочи должны быть равны.',
+        en: 'The neutralisation reaction runs 1 : 1 (HCl + NaOH → NaCl + H₂O), so the amounts of acid and alkali in moles must be equal.',
+      },
+    },
+  ],
+  homework: [
+    {
+      id: 'hw1',
+      kind: 'choice',
+      question: {
+        uz: 'Noma’lum rangsiz eritmaga lakmus tomizildi va u qizil rangga kirdi. Bu qanday eritma?',
+        ru: 'В бесцветный неизвестный раствор добавили лакмус, и он покраснел. Что это за раствор?',
+        en: 'Litmus was added to an unknown colourless solution and it turned red. What is the solution?',
+      },
+      options: [
+        { uz: 'Ishqor (NaOH)', ru: 'Щёлочь (NaOH)', en: 'An alkali (NaOH)' },
+        { uz: 'Neytral suv', ru: 'Нейтральная вода', en: 'Neutral water' },
+        { uz: 'Kislota (HCl)', ru: 'Кислота (HCl)', en: 'An acid (HCl)' },
+        { uz: 'Osh tuzi eritmasi', ru: 'Раствор поваренной соли', en: 'Salt solution' },
+      ],
+      correct: 2,
+      explanation: {
+        uz: 'Lakmus kislotali muhitda qizil bo‘ladi. Ishqorda ko‘k, neytral suvda esa binafsha rangda qoladi.',
+        ru: 'Лакмус в кислой среде красный. В щёлочи он синий, в нейтральной воде остаётся фиолетовым.',
+        en: 'Litmus is red in an acid. It is blue in alkali, and stays purple in neutral water.',
+      },
+    },
+    {
+      id: 'hw2',
+      kind: 'choice',
+      question: {
+        uz: 'Neytrallanishning qisqa ionli tenglamasi qaysi?',
+        ru: 'Какое сокращённое ионное уравнение нейтрализации?',
+        en: 'Which is the short ionic equation of neutralisation?',
+      },
+      options: [
+        { uz: 'Na⁺ + Cl⁻ → NaCl', ru: 'Na⁺ + Cl⁻ → NaCl', en: 'Na⁺ + Cl⁻ → NaCl' },
+        { uz: 'H⁺ + OH⁻ → H₂O', ru: 'H⁺ + OH⁻ → H₂O', en: 'H⁺ + OH⁻ → H₂O' },
+        { uz: 'H⁺ + Cl⁻ → HCl', ru: 'H⁺ + Cl⁻ → HCl', en: 'H⁺ + Cl⁻ → HCl' },
+        { uz: 'H₂O → H⁺ + OH⁻', ru: 'H₂O → H⁺ + OH⁻', en: 'H₂O → H⁺ + OH⁻' },
+      ],
+      correct: 1,
+      explanation: {
+        uz: 'Neytrallanishda kislotadagi H⁺ va ishqordagi OH⁻ birikib suv (H₂O) hosil qiladi. Na⁺ va Cl⁻ ionlari reaksiyada o‘zgarmaydi, eritmada qoladi.',
+        ru: 'В нейтрализации ионы H⁺ кислоты и OH⁻ щёлочи образуют воду H₂O. Ионы Na⁺ и Cl⁻ в реакции не меняются — остаются в растворе.',
+        en: 'In neutralisation the H⁺ ions of the acid and the OH⁻ ions of the alkali combine to form water, H₂O. The Na⁺ and Cl⁻ ions do not change; they stay in solution.',
+      },
+    },
+    {
+      id: 'hw3',
+      kind: 'number',
+      question: {
+        uz: 'Eritmada HCl konsentratsiyasi 0,01 mol/l. Uning pH ini toping.',
+        ru: 'Концентрация HCl в растворе 0,01 моль/л. Найдите pH раствора.',
+        en: 'The concentration of HCl in a solution is 0.01 mol/L. Find its pH.',
+      },
+      answer: 2,
+      tolerance: 0.05,
+      explanation: {
+        uz: '[H⁺] = 0,01 mol/l; pH = −lg 0,01 = 2.',
+        ru: '[H⁺] = 0,01 моль/л; pH = −lg 0,01 = 2.',
+        en: '[H⁺] = 0.01 mol/L; pH = −lg 0.01 = 2.',
+      },
+    },
+    {
+      id: 'hw4',
+      kind: 'number',
+      question: {
+        uz: '5 ml 0,2 mol/l NaOH ni to‘liq neytrallash uchun 0,1 mol/l HCl dan necha ml kerak?',
+        ru: 'Сколько мл HCl 0,1 моль/л нужно, чтобы полностью нейтрализовать 5 мл NaOH 0,2 моль/л?',
+        en: 'How many mL of 0.1 mol/L HCl are needed to neutralise 5 mL of 0.2 mol/L NaOH completely?',
+      },
+      answer: 10,
+      tolerance: 0.5,
+      unit: 'ml',
+      explanation: {
+        uz: 'n(NaOH) = 0,2 · 0,005 = 0,001 mol; n(HCl) = n(NaOH) = 0,001 mol; V(HCl) = n / c = 0,001 / 0,1 = 0,01 l = 10 ml.',
+        ru: 'n(NaOH) = 0,2 · 0,005 = 0,001 моль; n(HCl) = n(NaOH) = 0,001 моль; V(HCl) = n / c = 0,001 / 0,1 = 0,01 л = 10 мл.',
+        en: 'n(NaOH) = 0.2 · 0.005 = 0.001 mol; n(HCl) = n(NaOH) = 0.001 mol; V(HCl) = n / c = 0.001 / 0.1 = 0.01 l = 10 ml.',
+      },
+    },
+    {
+      id: 'hw5',
+      kind: 'open',
+      question: {
+        uz: 'Nega neytrallash oxirida kislotani bittadan tomchilab qo‘shish kerak? Fenolftalein rangi qanday o‘zgaradi va nima uchun?',
+        ru: 'Почему в конце нейтрализации кислоту нужно добавлять по одной капле? Как меняется окраска фенолфталеина и почему?',
+        en: 'Why should acid be added one drop at a time near the end of neutralisation? How does the colour of phenolphthalein change, and why?',
+      },
+      sample: {
+        uz: 'Neytrallash nuqtasi yaqinida pH keskin o‘zgaradi: bitta tomchi ham qolgan ishqorni neytrallashi mumkin. Fenolftalein malina rangdan rangsizga o‘tadi, chunki ishqor qolmaydi va pH 8,2 dan past bo‘ladi. Bittadan tomchilasak, rang o‘tishini aniq ushlab qolamiz va kislotaning ortig‘ini qo‘shib yubormaymiz.',
+        ru: 'Вблизи точки нейтрализации pH резко меняется: одна капля может нейтрализовать остаток щёлочи. Фенолфталеин меняет малиновую окраску на бесцветную, когда щёлочи не остаётся и pH падает ниже 8,2. Добавляя по одной капле, мы точно поймаем момент перехода и не добавим лишнюю кислоту.',
+        en: 'Near the neutral point the pH changes sharply: a single drop can neutralise the rest of the alkali. Phenolphthalein goes from magenta to colourless when no alkali is left and the pH drops below 8.2. Adding one drop at a time lets us catch the change exactly, without adding excess acid.',
       },
     },
   ],

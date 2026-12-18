@@ -22,6 +22,10 @@ export const POUR_ML_S: Partial<Record<EquipmentKind, number>> = { reagentBottle
 export const POUR_DWELL_MS = 350
 /** Pointer may wander this far (stage units) during the dwell. */
 export const POUR_DWELL_SLOP = 14
+/** How high above the target's mouth an open vessel's spout may hang and still pour (stage units). Dwell keeps passing-by safe. */
+export const POUR_REACH_OPEN = 300
+/** Sideways slack for an open vessel's spout over the mouth. Straight above, the lip sits ~60 px off centre, so this must cover that. */
+export const POUR_REACH_X_OPEN = 75
 const OPEN_VESSELS: EquipmentKind[] = ['beaker', 'erlenmeyer', 'testTube']
 
 export function tiltDeg(kind: EquipmentKind): number {
@@ -118,13 +122,15 @@ export function findPour(items: Record<string, LabItem>, it: LabItem, keep?: str
       if (!m) continue
       const ddx = m.x - sp.x
       const ddy = m.y - sp.y // > 0: mouth below the spout
+      // every pourer (bottle, washBottle, beaker…) may hang its spout this high above the mouth
+      const maxDy = POUR_REACH_OPEN
       if (v.id === keep) {
-        if (ddy < -50 || ddy > 170) continue
+        if (ddy < -50 || ddy > maxDy) continue
       } else {
         // a new pour starts only when the carried item is lifted above the target's mouth…
-        if (bottom > m.y + 8) continue
-        // …and, for a beaker / flask / tube, with its rim right above the mouth
-        if (open ? ddy < 0 || ddy > 140 || Math.abs(ddx) > 34 : ddy < -50 || ddy > 170) continue
+        if (bottom > m.y + 8 || ddy > maxDy) continue
+        // …and, for a beaker / flask / tube, its spout is over the mouth (it may hang high above, as when pouring from a height)
+        if (open ? ddy < 0 || Math.abs(ddx) > POUR_REACH_X_OPEN : ddy < -50) continue
       }
       const d = Math.abs(ddx) + Math.max(0, -ddy) * 0.6
       if (d < bestD) { bestD = d; best = { target: v.id, dir, dx: ddx, dy: ddy < 16 ? ddy - 16 : 0 } }

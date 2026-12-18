@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import {
   Anchor, Battery, Beaker, Box, CheckCircle2, CircleDot, Construction, Cylinder, Droplets, Gauge, Hand, Lock, Minus, MoveDiagonal2,
-  DraftingCompass, Flame, Flashlight, Lightbulb, Thermometer,
+  Aperture, DraftingCompass, Flame, Flashlight, Lightbulb, Thermometer, Truck,
   RectangleHorizontal, Ruler, Scale, SlidersHorizontal, Spline, Timer, ToggleLeft, Weight, Zap,
   Apple, Armchair, Bean, Beef, Bird, Bone, Brain, Bug, Calculator, Carrot, Droplet, Ear, Egg, Eye, Fish, Flower2, Heart, HeartPulse,
   Layers, Leaf, Microscope, Milk, Nut, Pipette, Rabbit, Scissors, Sheet, Shell, Snail, Sprout, Sun, Table2, TestTube, TreeDeciduous,
@@ -20,7 +20,7 @@ const ICONS: Record<PartIcon, LucideIcon> = {
   stand: Construction, ball: CircleDot, stopwatch: Timer, battery: Battery, meter: Gauge, resistor: Zap, rheostat: SlidersHorizontal,
   key: ToggleLeft, scale: Scale, cylinder: Cylinder, water: Droplets, body: Box, spring: Spline, weight: Weight, ruler: Ruler,
   chute: MoveDiagonal2, stopper: RectangleHorizontal, platform: Minus, beaker: Beaker, dynamometer: Anchor,
-  thermometer: Thermometer, hotwater: Flame, lamp: Lightbulb, mirror: RectangleHorizontal, laser: Flashlight, protractor: DraftingCompass,
+  thermometer: Thermometer, hotwater: Flame, lamp: Lightbulb, mirror: RectangleHorizontal, laser: Flashlight, protractor: DraftingCompass, lens: Aperture, cart: Truck,
   microscope: Microscope, slide: RectangleHorizontal, pipette: Pipette, testtube: TestTube, leaf: Leaf, plant: Sprout, tree: TreeDeciduous,
   flower: Flower2, carrot: Carrot, bean: Bean, apple: Apple, wheat: Wheat, worm: Worm, bug: Bug, fish: Fish, bird: Bird, snail: Snail,
   rabbit: Rabbit, shell: Shell, neuron: Activity, brain: Brain, hand: Hand, heart: Heart, pulse: HeartPulse, lungs: Wind, eye: Eye,

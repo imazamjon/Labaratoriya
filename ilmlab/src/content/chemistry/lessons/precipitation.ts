@@ -7,10 +7,12 @@
  * After heating the hot tube goes back into the stand clamp (never on the bench).
  */
 import type { Lesson } from '../../../contracts/types'
+import { hwChoice, hwNumber, hwOpen, same, t } from './intro-kit'
 
 export const precipitation: Lesson = {
   id: 'precipitation',
   order: 14,
+  grade: 7,
   title: { uz: 'Cho‘kma hosil bo‘lishi: mis(II) gidroksid', ru: 'Образование осадка: гидроксид меди(II)', en: 'Forming a precipitate: copper(II) hydroxide' },
   summary: {
     uz: 'Mis(II) sulfat eritmasiga ishqor qo‘shib havorang Cu(OH)₂ cho‘kmasini olasiz, so‘ng uni qizdirib qora CuO ga aylantirasiz.',
@@ -383,5 +385,44 @@ export const precipitation: Lesson = {
         en: 'Cu²⁺ and OH⁻ went into the precipitate; Na⁺ and SO₄²⁻ stay dissolved as sodium sulfate.',
       },
     },
+  ],
+  formulas: [
+    {
+      formula: 'n = c · V',
+      meaning: {
+        uz: 'n — modda miqdori (mmol), c — konsentratsiya (mmol/ml; 0,1 mol/l = 0,1 mmol/ml), V — hajm (ml). Masalan, 2 ml 0,1 M CuSO₄ da 0,1 · 2 = 0,2 mmol Cu²⁺ bor.',
+        ru: 'n — количество вещества (ммоль), c — концентрация (ммоль/мл; 0,1 моль/л = 0,1 ммоль/мл), V — объём (мл). Например, в 2 мл CuSO₄ 0,1 М: 0,1 · 2 = 0,2 ммоль Cu²⁺.',
+        en: 'n — amount of substance (mmol), c — concentration (mmol/mL; 0.1 mol/L = 0.1 mmol/mL), V — volume (mL). For example, 2 mL of 0.1 M CuSO₄ holds 0.1 · 2 = 0.2 mmol of Cu²⁺.',
+      },
+    },
+    {
+      formula: 'm = n · M',
+      meaning: {
+        uz: 'm — massa (mg), n — modda miqdori (mmol), M — molyar massa (mg/mmol, son jihatidan g/mol bilan bir xil). Cu(OH)₂ uchun M = 63,5 + 2 · 17 = 97,5. Masalan, 0,2 mmol Cu(OH)₂ massasi 0,2 · 97,5 = 19,5 mg.',
+        ru: 'm — масса (мг), n — количество (ммоль), M — молярная масса (мг/ммоль, численно равна г/моль). Для Cu(OH)₂: M = 63,5 + 2 · 17 = 97,5. Например, 0,2 ммоль Cu(OH)₂ весят 0,2 · 97,5 = 19,5 мг.',
+        en: 'm — mass (mg), n — amount (mmol), M — molar mass (mg/mmol, the same number as g/mol). For Cu(OH)₂: M = 63.5 + 2 · 17 = 97.5. For example, 0.2 mmol of Cu(OH)₂ weighs 0.2 · 97.5 = 19.5 mg.',
+      },
+    },
+    {
+      formula: 'n(NaOH) = 2 · n(Cu²⁺)',
+      meaning: {
+        uz: 'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓: 1 mmol Cu²⁺ uchun 2 mmol OH⁻ (ya’ni 2 mmol NaOH) kerak. Masalan, 0,2 mmol Cu²⁺ uchun 0,4 mmol NaOH, bu 0,4 ml 1 M eritma (8 tomchi).',
+        ru: 'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓: на 1 ммоль Cu²⁺ нужно 2 ммоль OH⁻ (то есть 2 ммоль NaOH). Например, для 0,2 ммоль Cu²⁺ нужно 0,4 ммоль NaOH — это 0,4 мл 1 М раствора (8 капель).',
+        en: 'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓: 1 mmol of Cu²⁺ needs 2 mmol of OH⁻ (that is 2 mmol of NaOH). For example, 0.2 mmol of Cu²⁺ needs 0.4 mmol of NaOH — 0.4 mL of 1 M solution (8 drops).',
+      },
+    },
+  ],
+  homework: [
+    hwChoice('hw1', t('CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄ reaksiyaning qisqa ionli tenglamasi qaysi?', 'Каково сокращённое ионное уравнение реакции CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄?', 'What is the short ionic equation of CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄?'),
+      [same('Na⁺ + SO₄²⁻ → Na₂SO₄↓'), same('Cu²⁺ + 2OH⁻ → Cu(OH)₂↓'), same('Cu²⁺ + SO₄²⁻ → CuSO₄↓'), same('2Na⁺ + 2OH⁻ → 2NaOH↓')], 1,
+      t('Ionlar sherik almashadi: faqat erimaydigan Cu(OH)₂ cho‘kmasi hosil bo‘ladi. Na⁺ va SO₄²⁻ ionlari eritmada o‘zgarmay qoladi, shuning uchun qisqa tenglamaga kirmaydi.', 'Ионы меняются партнёрами: образуется только нерастворимый Cu(OH)₂. Ионы Na⁺ и SO₄²⁻ остаются в растворе без изменений, поэтому в сокращённом уравнении их не пишут.', 'The ions swap partners: only the insoluble Cu(OH)₂ forms. The Na⁺ and SO₄²⁻ ions stay unchanged in solution, so they are left out of the short equation.')),
+    hwNumber('hw2', t('0,2 mmol Cu²⁺ ni to‘liq cho‘ktirish uchun 1 mol/l NaOH dan necha ml kerak?', 'Сколько мл NaOH 1 моль/л нужно, чтобы полностью осадить 0,2 ммоль Cu²⁺?', 'How many mL of 1 mol/L NaOH are needed to precipitate 0.2 mmol of Cu²⁺ completely?'),
+      0.4, 'ml', 0.01, t('n(NaOH) = 2 · 0,2 = 0,4 mmol; V = n / c = 0,4 / 1 = 0,4 ml (8 tomchi, 1 tomchi = 0,05 ml).', 'n(NaOH) = 2 · 0,2 = 0,4 ммоль; V = n / c = 0,4 / 1 = 0,4 мл (8 капель, 1 капля = 0,05 мл).', 'n(NaOH) = 2 · 0.2 = 0.4 mmol; V = n / c = 0.4 / 1 = 0.4 mL (8 drops, 1 drop = 0.05 mL).')),
+    hwNumber('hw3', t('0,2 mmol Cu(OH)₂ ning massasini hisoblang. (Ar: Cu = 63,5, O = 16, H = 1)', 'Вычислите массу 0,2 ммоль Cu(OH)₂. (Ar: Cu = 63,5, O = 16, H = 1)', 'Calculate the mass of 0.2 mmol of Cu(OH)₂. (Ar: Cu = 63.5, O = 16, H = 1)'),
+      19.5, 'mg', 0.1, t('M(Cu(OH)₂) = 63,5 + 2 · 17 = 97,5 mg/mmol; m = 0,2 · 97,5 = 19,5 mg.', 'M(Cu(OH)₂) = 63,5 + 2 · 17 = 97,5 мг/ммоль; m = 0,2 · 97,5 = 19,5 мг.', 'M(Cu(OH)₂) = 63.5 + 2 · 17 = 97.5 mg/mmol; m = 0.2 · 97.5 = 19.5 mg.')),
+    hwNumber('hw4', t('Cu(OH)₂ → CuO + H₂O: 0,2 mmol Cu(OH)₂ qizdirilganda necha mg qora CuO hosil bo‘ladi? (Ar: Cu = 63,5, O = 16)', 'Cu(OH)₂ → CuO + H₂O: сколько мг чёрного CuO образуется из 0,2 ммоль Cu(OH)₂ при нагревании? (Ar: Cu = 63,5, O = 16)', 'Cu(OH)₂ → CuO + H₂O: how many mg of black CuO form from 0.2 mmol of Cu(OH)₂ on heating? (Ar: Cu = 63.5, O = 16)'),
+      15.9, 'mg', 0.1, t('n(CuO) = n(Cu(OH)₂) = 0,2 mmol; M(CuO) = 63,5 + 16 = 79,5; m = 0,2 · 79,5 = 15,9 mg.', 'n(CuO) = n(Cu(OH)₂) = 0,2 ммоль; M(CuO) = 63,5 + 16 = 79,5; m = 0,2 · 79,5 = 15,9 мг.', 'n(CuO) = n(Cu(OH)₂) = 0.2 mmol; M(CuO) = 63.5 + 16 = 79.5; m = 0.2 · 79.5 = 15.9 mg.')),
+    hwOpen('hw5', t('Nega tajribada 8 tomchi hisobiy miqdor bo‘lsa ham, 10 tomchi NaOH qo‘shamiz? Kam qo‘shilsa nima bo‘ladi?', 'Почему в опыте добавляют 10 капель NaOH, хотя расчётно хватает 8? Что будет, если добавить меньше?', 'Why do we add 10 drops of NaOH in the experiment when 8 drops is the calculated amount? What happens if less is added?'),
+      t('Hisob bo‘yicha 8 tomchi (0,4 mmol NaOH) yetarli, ammo tomchi hajmi taxminiy bo‘lishi mumkin. 10 tomchi (0,5 mmol) biroz ortiqcha ishqor beradi, shuning uchun barcha Cu²⁺ kafolatli cho‘kadi. Kam qo‘shilsa, bir qism mis eritmada qoladi va cho‘kma to‘liq bo‘lmaydi.', 'По расчёту достаточно 8 капель (0,4 ммоль NaOH), но объём капли приблизителен. 10 капель (0,5 ммоль) дают небольшой избыток щёлочи, поэтому вся Cu²⁺ гарантированно выпадет в осадок. Если добавить меньше, часть меди останется в растворе, и осадок будет неполным.', 'By calculation 8 drops (0.4 mmol NaOH) is enough, but the volume of a drop is only approximate. 10 drops (0.5 mmol) give a small excess of alkali, so all the Cu²⁺ is sure to precipitate. With less alkali some copper would stay in solution and the precipitate would be incomplete.')),
   ],
 }

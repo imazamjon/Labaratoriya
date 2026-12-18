@@ -3,7 +3,7 @@
  * practical test. Owner: content. Every lesson here starts with the PPE step (goggles + gloves + lab coat)
  * and ends with the quiz step, so the PPE gate in the engine and the quiz tab work the same everywhere.
  */
-import type { BenchItem, LessonStep, LocalizedText, QuizQuestion, StepGoal } from '../../../contracts/types'
+import type { BenchItem, FormulaNote, HomeworkTask, LessonStep, LocalizedText, QuizQuestion, StepGoal } from '../../../contracts/types'
 
 export const t = (uz: string, ru: string, en: string): LocalizedText => ({ uz, ru, en })
 
@@ -74,6 +74,24 @@ export function q(id: string, question: LocalizedText, options: LocalizedText[],
 
 /** Option whose text is the same in all languages (formulas, numbers). */
 export const same = (s: string): LocalizedText => ({ uz: s, ru: s, en: s })
+
+/** Key formula of a lesson (theory tab): the formula itself is the same in every language, `meaning` explains the letters. */
+export const fx = (formula: string, meaning: LocalizedText): FormulaNote => ({ formula, meaning })
+
+/** Homework: choose one option (`correct` = index). */
+export function hwChoice(id: string, question: LocalizedText, options: LocalizedText[], correct: number, explanation: LocalizedText): HomeworkTask {
+  return { id, kind: 'choice', question, options, correct, explanation }
+}
+
+/** Homework: a calculation; accepted when |input − answer| ≤ tolerance. `unit` is shown next to the input. */
+export function hwNumber(id: string, question: LocalizedText, answer: number, unit: string | null, tolerance: number, explanation: LocalizedText): HomeworkTask {
+  return unit ? { id, kind: 'number', question, answer, unit, tolerance, explanation } : { id, kind: 'number', question, answer, tolerance, explanation }
+}
+
+/** Homework: a written answer, compared by the student with the model answer `sample`. */
+export function hwOpen(id: string, question: LocalizedText, sample: LocalizedText): HomeworkTask {
+  return { id, kind: 'open', question, sample }
+}
 
 /** Rack (x) + six slot positions; tubes are re-laid out by the engine from the anchor. */
 export function rackWithTubes(x: number, tubes: Omit<BenchItem, 'kind' | 'x' | 'y' | 'attachedTo'>[], rackId = 'rack'): BenchItem[] {

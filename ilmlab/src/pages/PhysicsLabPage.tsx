@@ -3,19 +3,23 @@
 import { useEffect, useMemo, useState } from 'react'
 import { reportProgress } from '../account/sync'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, CheckCircle2, FlaskConical, Lightbulb, Lock, Play, Plus, Sigma, Target, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, CheckCircle2, FlaskConical, Lightbulb, Lock, Play, Plus, Sigma, Target, Trash2 } from 'lucide-react'
 import type { Lang, LocalizedText } from '../contracts/types'
-import { LAB_PARTS, physicsLabs, physicsProgressId, type PhysicsLab } from '../content/physics'
+import { LAB_PARTS, physicsGradeOf, physicsLabsOfGrade, physicsLabs, physicsProgressId, type PhysicsLab } from '../content/physics'
 import { PartsShelf, useAssembly } from '../physics/Assembly'
 import { subjects } from '../content/chemistry'
 import { useLang, useT, useTr } from '../i18n'
 import { PhysicsStage } from '../physics/sims'
+import { FormulaList, HomeworkPanel, useHomeworkRecord } from '../components/Homework'
 import {
   AppHeader, Badge, Button, ButtonLink, Card, CornerBrackets, EmptyState, GirihPattern, IslimiBorder, ProgressBar, SectionTitle,
   StepItem, StepList, TabPanel, Tabs, PROGRESS_KEY, cn, focusRing, readProgress, type StepStatus,
 } from '../ui'
 
 type Row = Record<string, number>
+type Tab = 'lab' | 'theory' | 'homework'
+/** Sims with a run button: the stage animates a motion and the table row is recorded with it. */
+const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision'])
 
 const rowsKey = (id: string) => `zehnup-physics-${id}`
 function loadRows(id: string): Row[] {
@@ -80,10 +84,12 @@ function Lab({ lab }: { lab: PhysicsLab }) {
   const [dup, setDup] = useState(false)
   const [dipped, setDipped] = useState(false)
   const [dropKey, setDropKey] = useState(0)
-  const [tab, setTab] = useState<'lab' | 'theory'>('lab')
+  const [tab, setTab] = useState<Tab>('lab')
   const idBase = 'physics-tabs'
   const parts = LAB_PARTS[lab.sim]
   const asm = useAssembly(parts)
+  const hasHw = !!lab.homework?.length
+  const hw = useHomeworkRecord(physicsProgressId(lab.id))
 
   useEffect(() => { saveRows(lab.id, rows) }, [lab.id, rows])
   useEffect(() => {
@@ -95,13 +101,15 @@ function Lab({ lab }: { lab: PhysicsLab }) {
   const enough = rows.length >= lab.minRows
   const unit = (u: LocalizedText) => tr(u)
   const pKey = lab.columns[0].key
-  const next = physicsLabs.find(l => l.group === lab.group && l.order === lab.order + 1)
+  // next lab of the same grade (orders of different grades may repeat)
+  const sameGrade = physicsLabsOfGrade(physicsGradeOf(lab))
+  const next = sameGrade[sameGrade.indexOf(lab) + 1]
   const labels = lab.param.labels
   const valueText = (v: number) => (labels ? tr(labels[Math.round(v)]) : `${fmt(lang, v, lab.param.digits)} ${unit(lab.param.unit)}`)
 
   const measure = () => {
     const row = lab.measure(value)
-    if (lab.sim === 'freefall' || lab.sim === 'chute') setDropKey(k => k + 1)
+    if (RUN_SIMS.has(lab.sim)) setDropKey(k => k + 1)
     if (lab.sim === 'archimedes' || lab.sim === 'density' || lab.sim === 'mixing') setDipped(true)
     if (rows.some(r => Math.abs(r[pKey] - row[pKey]) < 1e-9)) { setDup(true); return }
     const nextRows = [...rows, row].sort((a, b) => a[pKey] - b[pKey])
@@ -224,8 +232,14 @@ function Lab({ lab }: { lab: PhysicsLab }) {
               {lab.sim === 'freefall' && (
                 <Button variant="secondary" icon={<ArrowDown aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.drop')}</Button>
               )}
-              {lab.sim === 'chute' && (
+              {(lab.sim === 'chute' || lab.sim === 'incline') && (
                 <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.roll')}</Button>
+              )}
+              {lab.sim === 'cart' && (
+                <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.pull')}</Button>
+              )}
+              {lab.sim === 'collision' && (
+                <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.push')}</Button>
               )}
               <Button icon={<Plus aria-hidden="true" />} onClick={measure}>{t('physics.measure')}</Button>
             </div>
@@ -243,6 +257,10 @@ function Lab({ lab }: { lab: PhysicsLab }) {
             items={[
               { id: 'lab', label: t('physics.lab'), icon: <FlaskConical aria-hidden="true" /> },
               { id: 'theory', label: t('physics.theory'), icon: <BookOpen aria-hidden="true" /> },
+              ...(hasHw ? [{
+                id: 'homework' as const, label: t('physics.homework'), icon: <BookOpenCheck aria-hidden="true" />,
+                badge: hw?.checked ? <CheckCircle2 aria-hidden="true" className="text-ok" /> : undefined,
+              }] : []),
             ]}
             className="px-3"
           />
@@ -290,7 +308,7 @@ function Lab({ lab }: { lab: PhysicsLab }) {
                           <th scope="col" className="px-2.5 py-2 text-left font-semibold">№</th>
                           {lab.columns.map(c => (
                             <th key={c.key} scope="col" className="px-2.5 py-2 text-right font-semibold">
-                              {c.key === 'idx' ? unit(c.unit) : <><span className="font-mono text-ink">{c.symbol}</span>, {unit(c.unit)}</>}
+                              {c.key === 'idx' ? unit(c.unit) : <><span className="font-mono text-ink">{c.symbol}</span>{unit(c.unit) && <>, {unit(c.unit)}</>}</>}
                             </th>
                           ))}
                         </tr>
@@ -351,11 +369,19 @@ function Lab({ lab }: { lab: PhysicsLab }) {
                 <SectionTitle icon={<Sigma aria-hidden="true" />} className="relative justify-center">{t('physics.formula')}</SectionTitle>
                 <p className="relative mb-0 mt-2 font-mono text-2xl font-bold text-brand">{lab.formula}</p>
               </div>
+              <FormulaList items={lab.formulas} />
               <IslimiBorder tone="gold" opacity={0.6} />
               <Link to="/physics" className={cn('inline-flex items-center gap-1.5 self-start rounded-md text-sm font-bold text-brand hover:underline', focusRing)}>
                 <ArrowLeft aria-hidden="true" className="size-4" />{t('physics.back')}
               </Link>
             </TabPanel>
+
+            {hasHw && (
+              <TabPanel idBase={idBase} id="homework" value={tab} className="flex flex-col gap-5">
+                <SectionTitle icon={<BookOpenCheck aria-hidden="true" />}>{t('hw.title')}</SectionTitle>
+                <HomeworkPanel id={physicsProgressId(lab.id)} tasks={lab.homework} />
+              </TabPanel>
+            )}
           </div>
         </aside>
       </div>

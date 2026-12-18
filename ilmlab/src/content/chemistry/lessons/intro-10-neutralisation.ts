@@ -5,11 +5,12 @@
  * The intermediate lesson `indicators` does the same with phenolphthalein. TZ: docs/content/intro-10-neutralisation.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 export const neutralisationBasic: Lesson = {
   id: 'neutralisation-basic',
   order: 10,
+  grade: 7,
   title: t('Neytrallanish reaksiyasi', 'Реакция нейтрализации', 'The neutralisation reaction'),
   summary: t(
     'Ishqor eritmasiga kislotani tomchilab qo‘shasiz va universal indikator rangi bo‘yicha neytrallanish nuqtasini topasiz.',
@@ -107,5 +108,40 @@ export const neutralisationBasic: Lesson = {
     q('q5', t('Ari chaqqan joy (kislota) nima bilan yuviladi?', 'Чем промывают место укуса пчелы (кислота)?', 'What is a bee sting (acidic) washed with?'),
       [t('Sirka bilan', 'Уксусом', 'Vinegar'), t('Sovunli suv bilan', 'Мыльной водой', 'Soapy water'), t('Limon sharbati bilan', 'Лимонным соком', 'Lemon juice'), t('Hech narsa bilan', 'Ничем', 'Nothing')],
       1, t('Sovunli suv kuchsiz ishqoriy — u kislotani neytrallaydi.', 'Мыльная вода слабощелочная — она нейтрализует кислоту.', 'Soapy water is mildly alkaline — it neutralises the acid.')),
+  ],
+  formulas: [
+    fx('n(HCl) = n(NaOH)', t(
+      'HCl + NaOH → NaCl + H₂O reaksiyasi 1 : 1 nisbatda boradi: 1 mol kislota 1 mol ishqorni neytrallaydi va 1 mol tuz hosil bo‘ladi.',
+      'Реакция HCl + NaOH → NaCl + H₂O идёт в соотношении 1 : 1: 1 моль кислоты нейтрализует 1 моль щёлочи, образуется 1 моль соли.',
+      'The reaction HCl + NaOH → NaCl + H₂O is 1 : 1: 1 mol of acid neutralises 1 mol of alkali and gives 1 mol of salt.',
+    )),
+    fx('n = c · V', t(
+      'n — modda miqdori (mol), c — eritmaning molyar konsentratsiyasi (mol/l), V — eritma hajmi (l). Masalan, 1 ml 0,1 mol/l NaOH: 0,1 · 0,001 = 0,0001 mol.',
+      'n — количество вещества (моль), c — молярная концентрация раствора (моль/л), V — объём раствора (л). Например, 1 мл NaOH 0,1 моль/л: 0,1 · 0,001 = 0,0001 моль.',
+      'n — amount of substance (mol), c — molar concentration (mol/L), V — volume of solution (L). For example, 1 mL of 0.1 mol/L NaOH: 0.1 · 0.001 = 0.0001 mol.',
+    )),
+    fx('n = m / M', t(
+      'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol): M(NaOH) = 40, M(HCl) = 36,5, M(NaCl) = 58,5 g/mol.',
+      'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль): M(NaOH) = 40, M(HCl) = 36,5, M(NaCl) = 58,5 г/моль.',
+      'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol): M(NaOH) = 40, M(HCl) = 36.5, M(NaCl) = 58.5 g/mol.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Eritma yashil bo‘lgandan (pH = 7) keyin yana bir tomchi xlorid kislota qo‘shildi. Universal indikator qanday rangga kiradi?', 'После того как раствор стал зелёным (pH = 7), добавили ещё одну каплю соляной кислоты. Какой станет окраска универсального индикатора?', 'After the solution turned green (pH 7), one more drop of hydrochloric acid was added. What colour does the universal indicator turn?'),
+      [t('Binafsha', 'Фиолетовой', 'Violet'), t('Yashilligicha qoladi', 'Останется зелёной', 'It stays green'), t('To‘q sariq', 'Оранжевой', 'Orange'), t('Ko‘k', 'Синей', 'Blue')],
+      2, t('Ishqor tugagan, ortiqcha kislota muhitni kislotali qiladi (pH ≈ 2,6) — indikator to‘q sariq rangga kiradi.', 'Щёлочи больше нет, избыток кислоты делает среду кислой (pH ≈ 2,6) — индикатор становится оранжевым.', 'There is no alkali left, so the extra acid makes the solution acidic (pH ≈ 2.6) — the indicator turns orange.')),
+    hwChoice('hw2', t('Qaysi reaksiya neytrallanish reaksiyasi?', 'Какая реакция является реакцией нейтрализации?', 'Which reaction is a neutralisation?'),
+      [same('Zn + 2HCl → ZnCl₂ + H₂↑'), same('KOH + HCl → KCl + H₂O'), same('CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄'), same('2H₂ + O₂ → 2H₂O')],
+      1, t('Neytrallanishda ishqor (KOH) va kislota (HCl) tuz (KCl) va suv hosil qiladi.', 'При нейтрализации щёлочь (KOH) и кислота (HCl) образуют соль (KCl) и воду.', 'In neutralisation an alkali (KOH) and an acid (HCl) form a salt (KCl) and water.')),
+    hwNumber('hw3', t('4 g NaOH ni to‘liq neytrallash uchun necha gramm HCl kerak? (M(NaOH) = 40 g/mol, M(HCl) = 36,5 g/mol)', 'Сколько граммов HCl нужно для полной нейтрализации 4 г NaOH? (M(NaOH) = 40 г/моль, M(HCl) = 36,5 г/моль)', 'How many grams of HCl are needed to neutralise 4 g of NaOH completely? (M(NaOH) = 40 g/mol, M(HCl) = 36.5 g/mol)'),
+      3.65, 'g', 0.05, t('n(NaOH) = 4 / 40 = 0,1 mol; n(HCl) = n(NaOH) = 0,1 mol; m(HCl) = 0,1 · 36,5 = 3,65 g.', 'n(NaOH) = 4 / 40 = 0,1 моль; n(HCl) = n(NaOH) = 0,1 моль; m(HCl) = 0,1 · 36,5 = 3,65 г.', 'n(NaOH) = 4 / 40 = 0.1 mol; n(HCl) = n(NaOH) = 0.1 mol; m(HCl) = 0.1 · 36.5 = 3.65 g.')),
+    hwNumber('hw4', t('4 g NaOH xlorid kislota bilan to‘liq neytrallanganda necha gramm osh tuzi (NaCl) hosil bo‘ladi? (M(NaCl) = 58,5 g/mol)', 'Сколько граммов поваренной соли (NaCl) образуется при полной нейтрализации 4 г NaOH соляной кислотой? (M(NaCl) = 58,5 г/моль)', 'How many grams of table salt (NaCl) form when 4 g of NaOH is completely neutralised with hydrochloric acid? (M(NaCl) = 58.5 g/mol)'),
+      5.85, 'g', 0.05, t('n(NaOH) = 4 / 40 = 0,1 mol; n(NaCl) = 0,1 mol; m(NaCl) = 0,1 · 58,5 = 5,85 g.', 'n(NaOH) = 4 / 40 = 0,1 моль; n(NaCl) = 0,1 моль; m(NaCl) = 0,1 · 58,5 = 5,85 г.', 'n(NaOH) = 4 / 40 = 0.1 mol; n(NaCl) = 0.1 mol; m(NaCl) = 0.1 · 58.5 = 5.85 g.')),
+    hwOpen('hw5', t('Nega neytrallanish nuqtasiga yaqinlashganda kislota bittadan tomchilab qo‘shiladi va har tomchidan keyin rang kuzatiladi?', 'Почему вблизи точки нейтрализации кислоту добавляют по одной капле и после каждой следят за окраской?', 'Why is the acid added one drop at a time near the neutral point, watching the colour after each drop?'),
+      t(
+        'Neytrallanish nuqtasi yaqinida ishqor juda oz qoladi, shuning uchun bitta tomchi kislota pH ni keskin o‘zgartiradi: eritma ishqoriydan (binafsha) neytralga (yashil), keyingi tomchida esa kislotaliga (to‘q sariq) o‘tadi. Kislota bir yo‘la quyilsa, neytral nuqtadan o‘tib ketiladi va eritmada ortiqcha kislota qoladi. Bittadan tomchilab, aynan kerakli hajmni (1 ml = 20 tomchi) topamiz.',
+        'Вблизи точки нейтрализации щёлочи остаётся очень мало, поэтому одна капля кислоты резко меняет pH: раствор переходит из щелочного (фиолетовый) в нейтральный (зелёный), а следующая капля делает его кислым (оранжевый). Если влить кислоту сразу, точку нейтрализации проскочат и в растворе останется избыток кислоты. Добавляя по капле, находят точный объём (1 мл = 20 капель).',
+        'Near the neutral point very little alkali is left, so a single drop of acid changes the pH sharply: the solution goes from alkaline (violet) to neutral (green), and the next drop makes it acidic (orange). If the acid is poured in all at once, you overshoot the neutral point and excess acid is left. Adding one drop at a time finds exactly the right volume (1 mL = 20 drops).',
+      )),
   ],
 }

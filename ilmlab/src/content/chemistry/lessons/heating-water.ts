@@ -10,6 +10,7 @@ import type { Lesson } from '../../../contracts/types'
 export const heatingWater: Lesson = {
   id: 'heating-water',
   order: 12,
+  grade: 7,
   title: { uz: 'Suvni isitish', ru: 'Нагревание воды', en: 'Heating water' },
   summary: {
     uz: '100 ml suvni gaz gorelkada qaynaguncha isitasiz, haroratni termometr bilan kuzatasiz va qaynash harorati nima ekanini bilib olasiz.',
@@ -380,6 +381,124 @@ export const heatingWater: Lesson = {
         uz: 'Avval issiqlik manbaini o‘chiring, keyin issiq idishni qisqich bilan oling. Nitril qo‘lqop issiqdan himoya qilmaydi, ho‘l latta esa bug‘ bilan kuydiradi.',
         ru: 'Сначала выключите источник тепла, затем возьмите горячий сосуд щипцами. Нитриловые перчатки не защищают от жара, а мокрая тряпка обжигает паром.',
         en: 'First turn off the heat source, then take the hot vessel with tongs. Nitrile gloves do not protect from heat, and a wet cloth scalds with steam.',
+      },
+    },
+  ],
+  formulas: [
+    {
+      formula: 'Q = m · c · Δt',
+      meaning: {
+        uz: 'Q — issiqlik miqdori (J), m — massa (g), c — solishtirma issiqlik sig‘imi (suv uchun 4,18 J/(g·°C)), Δt — haroratning o‘zgarishi (°C). 100 g suv 22 °C dan 100 °C gacha: Q = 100 · 4,18 · 78 ≈ 32 600 J.',
+        ru: 'Q — количество теплоты (Дж), m — масса (г), c — удельная теплоёмкость (для воды 4,18 Дж/(г·°C)), Δt — изменение температуры (°C). 100 г воды от 22 °C до 100 °C: Q = 100 · 4,18 · 78 ≈ 32 600 Дж.',
+        en: 'Q — heat (J), m — mass (g), c — specific heat capacity (for water 4.18 J/(g·°C)), Δt — change in temperature (°C). 100 g of water from 22 °C to 100 °C: Q = 100 · 4.18 · 78 ≈ 32,600 J.',
+      },
+    },
+    {
+      formula: 'Q = m · L',
+      meaning: {
+        uz: 'L — solishtirma bug‘lanish issiqligi: suv uchun 2260 J/g. Qaynash paytida 1 g suvni bug‘ga aylantirish uchun 2260 J kerak. Masalan, 10 g suv uchun Q = 10 · 2260 = 22 600 J.',
+        ru: 'L — удельная теплота парообразования: для воды 2260 Дж/г. При кипении на превращение 1 г воды в пар нужно 2260 Дж. Например, для 10 г воды Q = 10 · 2260 = 22 600 Дж.',
+        en: 'L — specific heat of vaporisation: for water 2260 J/g. While boiling, 2260 J is needed to turn 1 g of water into vapour. For example, for 10 g of water Q = 10 · 2260 = 22,600 J.',
+      },
+    },
+    {
+      formula: 't = Q / P',
+      meaning: {
+        uz: 't — vaqt (s), Q — issiqlik (J), P — gorelka quvvati (J/s). Alanga stakanga ≈250 J/s beradi, shuning uchun 32 600 J ≈ 130 s ≈ 2 daqiqa.',
+        ru: 't — время (с), Q — теплота (Дж), P — мощность (Дж/с). Пламя передаёт стакану ≈250 Дж/с, поэтому 32 600 Дж нагреют воду примерно за 130 с ≈ 2 мин.',
+        en: 't — time (s), Q — heat (J), P — power (J/s). The flame gives the beaker about 250 J/s, so 32,600 J takes about 130 s ≈ 2 min.',
+      },
+    },
+  ],
+  homework: [
+    {
+      id: 'hw1',
+      kind: 'choice',
+      question: {
+        uz: 'Tog‘da suv qanday haroratda qaynaydi?',
+        ru: 'При какой температуре кипит вода в горах?',
+        en: 'At what temperature does water boil in the mountains?',
+      },
+      options: [
+        { uz: '100 °C dan yuqori', ru: 'Выше 100 °C', en: 'Above 100 °C' },
+        { uz: '100 °C dan past', ru: 'Ниже 100 °C', en: 'Below 100 °C' },
+        { uz: 'Aniq 100 °C', ru: 'Ровно 100 °C', en: 'Exactly 100 °C' },
+        { uz: 'Har doim 50 °C', ru: 'Всегда 50 °C', en: 'Always 50 °C' },
+      ],
+      correct: 1,
+      explanation: {
+        uz: 'Tog‘da havo bosimi past, shuning uchun suv pastroq haroratda qaynaydi. Masalan, Toshkentda suv ≈98,5 °C da qaynaydi.',
+        ru: 'В горах давление воздуха ниже, поэтому вода кипит при более низкой температуре. Например, в Ташкенте вода кипит при ≈98,5 °C.',
+        en: 'In the mountains the air pressure is lower, so water boils at a lower temperature. For example, in Tashkent water boils at about 98.5 °C.',
+      },
+    },
+    {
+      id: 'hw2',
+      kind: 'choice',
+      question: {
+        uz: 'Issiqlik miqdori (Q) qaysi birlikda o‘lchanadi?',
+        ru: 'В каких единицах измеряют количество теплоты Q?',
+        en: 'In which unit is the amount of heat Q measured?',
+      },
+      options: [
+        { uz: '°C', ru: '°C', en: '°C' },
+        { uz: 'J', ru: 'Дж', en: 'J' },
+        { uz: 'g', ru: 'г', en: 'g' },
+        { uz: 'ml', ru: 'мл', en: 'ml' },
+      ],
+      correct: 1,
+      explanation: {
+        uz: 'Issiqlik energiya bo‘lgani uchun u joulda (J) o‘lchanadi. Harorat °C da, massa g da, hajm ml da o‘lchanadi.',
+        ru: 'Теплота — это энергия, её измеряют в джоулях (Дж). Температуру — в °C, массу — в г, объём — в мл.',
+        en: 'Heat is energy, so it is measured in joules (J). Temperature is in °C, mass in g and volume in ml.',
+      },
+    },
+    {
+      id: 'hw3',
+      kind: 'number',
+      question: {
+        uz: '200 g suvni 20 °C dan 80 °C gacha isitish uchun necha kilojoul issiqlik kerak? (c = 4,18 J/(g·°C))',
+        ru: 'Сколько килоджоулей теплоты нужно, чтобы нагреть 200 г воды от 20 °C до 80 °C? (c = 4,18 Дж/(г·°C))',
+        en: 'How many kilojoules of heat are needed to heat 200 g of water from 20 °C to 80 °C? (c = 4.18 J/(g·°C))',
+      },
+      answer: 50.16,
+      tolerance: 0.05,
+      unit: 'kJ',
+      explanation: {
+        uz: 'Q = m · c · Δt = 200 · 4,18 · 60 = 50 160 J = 50,16 kJ.',
+        ru: 'Q = m · c · Δt = 200 · 4,18 · 60 = 50 160 Дж = 50,16 кДж.',
+        en: 'Q = m · c · Δt = 200 · 4.18 · 60 = 50,160 J = 50.16 kJ.',
+      },
+    },
+    {
+      id: 'hw4',
+      kind: 'number',
+      question: {
+        uz: 'Gorelka stakanga ≈250 J/s beradi. 100 g suvni 22 °C dan 100 °C gacha isitish uchun necha sekund kerak? (Issiqlik yo‘qolmaydi deb hisoblang, c = 4,18)',
+        ru: 'Горелка передаёт стакану ≈250 Дж/с. Сколько секунд нужно, чтобы нагреть 100 г воды от 22 °C до 100 °C? (Потерями теплоты пренебречь, c = 4,18)',
+        en: 'The burner gives the beaker about 250 J/s. How many seconds does it take to heat 100 g of water from 22 °C to 100 °C? (Ignore heat losses, c = 4.18)',
+      },
+      answer: 130.4,
+      tolerance: 1,
+      unit: 's',
+      explanation: {
+        uz: 'Q = 100 · 4,18 · 78 = 32 604 J; t = Q / P = 32 604 / 250 ≈ 130,4 s (≈2 daqiqa).',
+        ru: 'Q = 100 · 4,18 · 78 = 32 604 Дж; t = Q / P = 32 604 / 250 ≈ 130,4 с (≈2 мин).',
+        en: 'Q = 100 · 4.18 · 78 = 32,604 J; t = Q / P = 32,604 / 250 ≈ 130.4 s (≈2 min).',
+      },
+    },
+    {
+      id: 'hw5',
+      kind: 'open',
+      question: {
+        uz: 'Nega 100 g suvni 100 °C gacha isitish (≈33 kJ) va xuddi shu suvni bug‘ga aylantirish (≈226 kJ) uchun turlicha issiqlik kerak? Tushuntiring.',
+        ru: 'Почему для нагревания 100 г воды до 100 °C (≈33 кДж) и для превращения той же воды в пар (≈226 кДж) требуется разное количество теплоты? Объясните.',
+        en: 'Why does heating 100 g of water to 100 °C (≈33 kJ) need a different amount of heat from turning the same water into vapour (≈226 kJ)? Explain.',
+      },
+      sample: {
+        uz: 'Isitishda issiqlik suv haroratini 22 °C dan 100 °C gacha oshiradi (≈33 kJ). Qaynashda harorat 100 °C da o‘zgarmaydi, issiqlik esa molekulalarni suyuqlikdan bug‘ holatiga o‘tkazishga sarflanadi: 100 g · 2260 J/g ≈ 226 kJ. Shuning uchun bug‘lash isitishdan ancha ko‘p issiqlik talab qiladi.',
+        ru: 'При нагревании теплота повышает температуру воды с 22 °C до 100 °C (≈33 кДж). При кипении температура не меняется, а теплота уходит на переход молекул из жидкости в пар: 100 г · 2260 Дж/г ≈ 226 кДж. Поэтому испарение требует гораздо больше теплоты, чем нагревание.',
+        en: 'Heating raises the water temperature from 22 °C to 100 °C (≈33 kJ). While boiling the temperature stays at 100 °C, and the heat goes into moving the molecules from liquid to vapour: 100 g · 2260 J/g ≈ 226 kJ. So vaporising needs much more heat than heating.',
       },
     },
   ],

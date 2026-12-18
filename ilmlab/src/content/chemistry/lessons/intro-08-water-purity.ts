@@ -5,11 +5,12 @@
  * TZ: docs/content/intro-08-water-purity.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 export const waterPurity: Lesson = {
   id: 'water-purity',
   order: 8,
+  grade: 7,
   title: t('Suvning tozaligini tekshirish', 'Проверка чистоты воды', 'Testing the purity of water'),
   summary: t(
     'Distillangan va vodoprovod suvini indikator va kumush nitrat bilan sinab, ulardagi erigan tuzlarni aniqlaysiz.',
@@ -126,5 +127,40 @@ export const waterPurity: Lesson = {
     q('q5', t('№1 probirka (distillangan suv) nima uchun kerak edi?', 'Зачем нужна пробирка №1 (дистиллированная вода)?', 'Why was tube №1 (distilled water) needed?'),
       [t('Nazorat namunasi sifatida solishtirish uchun', 'Как контрольный образец для сравнения', 'As a control for comparison'), t('Kumush nitratni suyultirish uchun', 'Чтобы разбавить нитрат серебра', 'To dilute the silver nitrate'), t('Kerak emas edi', 'Она не нужна', 'It was not needed'), t('Tomizgichni yuvish uchun', 'Чтобы мыть пипетку', 'To rinse the dropper')],
       0, t('Nazorat namunasi reaktivning o‘zi loyqa bermasligini ko‘rsatadi.', 'Контрольный образец показывает, что сам реактив муть не даёт.', 'The control shows that the reagent alone does not make the water cloudy.')),
+  ],
+  formulas: [
+    fx('Mr(AgNO₃) = 108 + 14 + 3 · 16 = 170', t(
+      'Kumush nitratning nisbiy molekulyar massasi: Ar(Ag) = 108, Ar(N) = 14, Ar(O) = 16.',
+      'Относительная молекулярная масса нитрата серебра: Ar(Ag) = 108, Ar(N) = 14, Ar(O) = 16.',
+      'Relative molecular mass of silver nitrate: Ar(Ag) = 108, Ar(N) = 14, Ar(O) = 16.',
+    )),
+    fx('Mr(AgCl) = 108 + 35,5 = 143,5', t(
+      'Kumush xlorid — oq cho‘kma, xlorid ionlarining belgisi. Ar(Ag) = 108, Ar(Cl) = 35,5.',
+      'Хлорид серебра — белый осадок, признак хлорид-ионов. Ar(Ag) = 108, Ar(Cl) = 35,5.',
+      'Silver chloride is the white precipitate that shows chloride ions. Ar(Ag) = 108, Ar(Cl) = 35.5.',
+    )),
+    fx('n = m / M', t(
+      'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol). AgNO₃ + NaCl tenglamasi bo‘yicha 1 mol NaCl dan 1 mol AgCl cho‘kadi.',
+      'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль). По уравнению AgNO₃ + NaCl из 1 моль NaCl выпадает 1 моль AgCl.',
+      'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol). By the equation AgNO₃ + NaCl, 1 mol of NaCl gives 1 mol of AgCl precipitate.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Qaysi suvga AgNO₃ eritmasi tomizilsa, oq loyqa hosil bo‘lmaydi?', 'В какой воде при добавлении раствора AgNO₃ не появится белая муть?', 'Which water does not turn white and cloudy when AgNO₃ solution is added?'),
+      [t('Dengiz suvi', 'Морская вода', 'Sea water'), t('Vodoprovod suvi', 'Водопроводная вода', 'Tap water'), t('Distillangan suv', 'Дистиллированная вода', 'Distilled water'), t('Mineral suv', 'Минеральная вода', 'Mineral water')],
+      2, t('Distillangan suvda erigan tuzlar, jumladan xloridlar, deyarli yo‘q — AgCl cho‘kmasi hosil bo‘lmaydi. Tabiiy suvlarda xloridlar bor.', 'В дистиллированной воде почти нет растворённых солей, в том числе хлоридов, — осадок AgCl не образуется. В природной воде хлориды есть.', 'Distilled water has almost no dissolved salts, chlorides included, so no AgCl forms. Natural waters contain chlorides.')),
+    hwChoice('hw2', t('Distillangan suv qanday olinadi?', 'Как получают дистиллированную воду?', 'How is distilled water made?'),
+      [t('Suvni filtrlab', 'Фильтрованием воды', 'By filtering water'), t('Suvni tindirib', 'Отстаиванием воды', 'By letting water settle'), t('Suvni bug‘latib, so‘ng bug‘ni sovitib (kondensatsiyalab)', 'Испарением воды и охлаждением (конденсацией) пара', 'By evaporating water and then cooling (condensing) the vapour'), t('Suvga tuz qo‘shib', 'Добавлением соли в воду', 'By adding salt to water')],
+      2, t('Bug‘latishda erigan tuzlar idishda qoladi, bug‘ esa sovib toza suvga aylanadi. Filtrlash va tindirish erigan tuzlarni ajratmaydi.', 'При испарении растворённые соли остаются в сосуде, а пар при охлаждении превращается в чистую воду. Фильтрование и отстаивание растворённые соли не удаляют.', 'On evaporation the dissolved salts stay behind and the vapour condenses into pure water. Filtering and settling do not remove dissolved salts.')),
+    hwNumber('hw3', t('Kumush xlorid AgCl ning nisbiy molekulyar massasini hisoblang (Ar: Ag = 108, Cl = 35,5).', 'Вычислите относительную молекулярную массу хлорида серебра AgCl (Ar: Ag = 108, Cl = 35,5).', 'Calculate the relative molecular mass of silver chloride, AgCl (Ar: Ag = 108, Cl = 35.5).'),
+      143.5, null, 0.1, t('Mr(AgCl) = 108 + 35,5 = 143,5', 'Mr(AgCl) = 108 + 35,5 = 143,5', 'Mr(AgCl) = 108 + 35.5 = 143.5')),
+    hwNumber('hw4', t('0,585 g NaCl erigan eritmaga yetarli miqdorda AgNO₃ qo‘shildi. Necha gramm AgCl cho‘kmasi hosil bo‘ladi? (M(NaCl) = 58,5 g/mol)', 'К раствору, содержащему 0,585 г NaCl, добавили достаточно AgNO₃. Сколько граммов осадка AgCl образуется? (M(NaCl) = 58,5 г/моль)', 'Enough AgNO₃ was added to a solution containing 0.585 g of NaCl. How many grams of AgCl precipitate form? (M(NaCl) = 58.5 g/mol)'),
+      1.435, 'g', 0.01, t('n(NaCl) = 0,585 / 58,5 = 0,01 mol; n(AgCl) = n(NaCl) = 0,01 mol; m(AgCl) = 0,01 · 143,5 = 1,435 g.', 'n(NaCl) = 0,585 / 58,5 = 0,01 моль; n(AgCl) = n(NaCl) = 0,01 моль; m(AgCl) = 0,01 · 143,5 = 1,435 г.', 'n(NaCl) = 0.585 / 58.5 = 0.01 mol; n(AgCl) = n(NaCl) = 0.01 mol; m(AgCl) = 0.01 · 143.5 = 1.435 g.')),
+    hwOpen('hw5', t('Uydagi choynakning ichki devorida vaqt o‘tishi bilan oq quyqa (nakip) hosil bo‘ladi. Bu vodoprovod suvi haqida nimani bildiradi? Choynakda faqat distillangan suv qaynatilsa, quyqa paydo bo‘ladimi?', 'Со временем на стенках чайника образуется белая накипь. Что это говорит о водопроводной воде? Появится ли накипь, если кипятить только дистиллированную воду?', 'Over time a white scale builds up inside a kettle. What does this tell you about tap water? Would scale form if only distilled water were boiled?'),
+      t(
+        'Vodoprovod suvi toza modda emas, aralashma: unda erigan kalsiy va magniy tuzlari bor. Suv qaynab bug‘langanda bu tuzlar (asosan karbonatlar) devorda oq quyqa bo‘lib qoladi. Distillangan suvda erigan tuzlar deyarli yo‘q, shuning uchun undan quyqa hosil bo‘lmaydi.',
+        'Водопроводная вода — не чистое вещество, а смесь: в ней растворены соли кальция и магния. Когда вода кипит и испаряется, эти соли (в основном карбонаты) остаются на стенках белой накипью. В дистиллированной воде растворённых солей почти нет, поэтому накипь не образуется.',
+        'Tap water is not a pure substance but a mixture: it contains dissolved calcium and magnesium salts. When the water boils and evaporates, these salts (mainly carbonates) are left on the walls as white scale. Distilled water has almost no dissolved salts, so it leaves no scale.',
+      )),
   ],
 }

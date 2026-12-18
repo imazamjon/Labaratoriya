@@ -339,7 +339,9 @@ export const useLab = create<LabStore>()((rawSet, get) => {
     const w = new Work(s0)
     ticking = true
     try {
-      if (s0.dragId) armPour(w, s0.dragId)
+      // the held item is dragged by the pointer (dragId) or carried from the keyboard (carryId): both can arm a pour
+      const held = s0.dragId ?? s0.carryId
+      if (held) armPour(w, held)
       runTick(w, dt)
       w.commit(set)
     } finally {

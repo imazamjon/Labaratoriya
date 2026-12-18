@@ -4,11 +4,12 @@
  * Spirit lamp ≈80 W, a test tube takes ≈16 % of it → 2 mL water warms ≈0,8 °C/s. TZ: docs/content/intro-02-spirit-lamp.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 export const spiritLampFlame: Lesson = {
   id: 'spirit-lamp-flame',
   order: 2,
+  grade: 7,
   title: t('Spirt lampa alangasining tuzilishini o‘rganish', 'Изучение строения пламени спиртовки', 'The structure of a spirit-lamp flame'),
   summary: t(
     'Spirt lampani xavfsiz yoqasiz, alanga qismlarini cho‘p bilan tekshirasiz va probirkadagi suvni alanganing eng issiq qismida isitasiz.',
@@ -134,5 +135,40 @@ export const spiritLampFlame: Lesson = {
     q('q4', t('Nega spirt lampani boshqa yonib turgan lampadan yoqib bo‘lmaydi?', 'Почему нельзя зажигать спиртовку от другой горящей?', 'Why must a spirit lamp never be lit from another lit lamp?'),
       [t('Alanga rangi o‘zgaradi', 'Изменится цвет пламени', 'The flame changes colour'), t('Spirt to‘kilib yong‘in chiqishi mumkin', 'Спирт может пролиться и вспыхнуть', 'Alcohol may spill and catch fire'), t('Pilik tez tugaydi', 'Фитиль быстро сгорит', 'The wick burns down fast'), t('Hech qanday sabab yo‘q', 'Причин нет', 'There is no reason')],
       1, t('Lampani egganda spirt to‘kiladi va alangalanib ketadi.', 'При наклоне спиртовки спирт проливается и вспыхивает.', 'When a lamp is tilted, alcohol spills and ignites.')),
+  ],
+  formulas: [
+    fx('C₂H₅OH', t(
+      'Etil spirti molekulasi: 2 ta uglerod (C), 6 ta vodorod (H) va 1 ta kislorod (O) atomi. Kichik raqam (indeks) atomlar sonini bildiradi.',
+      'Молекула этилового спирта: 2 атома углерода (C), 6 атомов водорода (H) и 1 атом кислорода (O). Маленькая цифра (индекс) — число атомов.',
+      'A molecule of ethanol: 2 carbon (C), 6 hydrogen (H) and 1 oxygen (O) atoms. The small number (subscript) is the number of atoms.',
+    )),
+    fx('Mr = Σ Ar', t(
+      'Mr — nisbiy molekulyar massa, Ar — nisbiy atom massa (C = 12, H = 1, O = 16). Masalan, Mr(C₂H₅OH) = 2 · 12 + 6 · 1 + 16 = 46.',
+      'Mr — относительная молекулярная масса, Ar — относительная атомная масса (C = 12, H = 1, O = 16). Например, Mr(C₂H₅OH) = 2 · 12 + 6 · 1 + 16 = 46.',
+      'Mr — relative molecular mass, Ar — relative atomic mass (C = 12, H = 1, O = 16). For example, Mr(C₂H₅OH) = 2 · 12 + 6 · 1 + 16 = 46.',
+    )),
+    fx('Q = c · m · Δt', t(
+      'Q — isitish uchun kerakli issiqlik (J), c — solishtirma issiqlik sig‘imi (suv uchun 4,18 J/(g·°C)), m — massa (g), Δt — harorat o‘zgarishi (°C).',
+      'Q — теплота на нагревание (Дж), c — удельная теплоёмкость (у воды 4,18 Дж/(г·°C)), m — масса (г), Δt — изменение температуры (°C).',
+      'Q — heat needed (J), c — specific heat capacity (4.18 J/(g·°C) for water), m — mass (g), Δt — temperature change (°C).',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Spirt lampada spirt to‘liq yonganda qanday moddalar hosil bo‘ladi?', 'Какие вещества образуются при полном сгорании спирта в спиртовке?', 'What substances form when the alcohol in a spirit lamp burns completely?'),
+      [t('Karbonat angidrid va suv', 'Углекислый газ и вода', 'Carbon dioxide and water'), t('Faqat suv', 'Только вода', 'Water only'), t('Vodorod va kislorod', 'Водород и кислород', 'Hydrogen and oxygen'), t('Faqat qurum', 'Только сажа', 'Soot only')],
+      0, same('C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O')),
+    hwChoice('hw2', t('Probirkani isitganda qisqich probirkaning qayeridan ushlanadi?', 'За какое место держатель берёт пробирку при нагревании?', 'Where do the tongs grip a test tube during heating?'),
+      [t('Tubidan', 'За дно', 'At the bottom'), t('O‘rtasidan', 'За середину', 'In the middle'), t('Og‘zidan uchdan bir qism pastrog‘idan', 'На трети от отверстия', 'A third of the way down from the mouth'), t('Qisqichsiz, qo‘lda ushlanadi', 'Без держателя, рукой', 'By hand, without tongs')],
+      2, t('Og‘ziga yaqin ushlansa, qo‘l alangadan uzoqda bo‘ladi, probirka tubi esa bemalol isitiladi.', 'Если держать ближе к отверстию, рука далеко от пламени, а дно пробирки свободно нагревается.', 'Held near the mouth, your hand stays far from the flame and the bottom of the tube can be heated freely.')),
+    hwNumber('hw3', t('Etil spirti C₂H₅OH ning nisbiy molekulyar massasini hisoblang (Ar: C = 12, H = 1, O = 16).', 'Вычислите относительную молекулярную массу этилового спирта C₂H₅OH (Ar: C = 12, H = 1, O = 16).', 'Calculate the relative molecular mass of ethanol, C₂H₅OH (Ar: C = 12, H = 1, O = 16).'),
+      46, null, 0.5, same('Mr(C₂H₅OH) = 2 · 12 + 6 · 1 + 16 = 24 + 6 + 16 = 46')),
+    hwNumber('hw4', t('Probirkadagi 2 g suv 22 °C dan 62 °C gacha isitildi. Suv qancha issiqlik oldi? (c = 4,18 J/(g·°C))', 'В пробирке нагрели 2 г воды от 22 °C до 62 °C. Сколько теплоты получила вода? (c = 4,18 Дж/(г·°C))', '2 g of water in a test tube was heated from 22 °C to 62 °C. How much heat did the water take in? (c = 4.18 J/(g·°C))'),
+      334.4, 'J', 1, t('Δt = 62 − 22 = 40 °C; Q = c · m · Δt = 4,18 · 2 · 40 = 334,4 J.', 'Δt = 62 − 22 = 40 °C; Q = c · m · Δt = 4,18 · 2 · 40 = 334,4 Дж.', 'Δt = 62 − 22 = 40 °C; Q = c · m · Δt = 4.18 · 2 · 40 = 334.4 J.')),
+    hwOpen('hw5', t('Nega spirt lampani puflab o‘chirish mumkin emas? Qalpoq bilan yopilganda alanga nima uchun o‘chadi?', 'Почему спиртовку нельзя задувать? Почему пламя гаснет, если накрыть его колпачком?', 'Why must a spirit lamp never be blown out? Why does the flame go out when it is covered with the cap?'),
+      t(
+        'Puflaganda alanga va yonayotgan spirt bug‘i chetga yoki lampa ichiga urilishi, spirt sachrab yong‘in chiqishi mumkin. Qalpoq alangaga havo kirishini to‘xtatadi: kislorodsiz yonish davom etmaydi, alanga xavfsiz o‘chadi. Qalpoq spirtning bug‘lanib ketishiga ham yo‘l qo‘ymaydi.',
+        'При задувании пламя и горящие пары спирта могут отбросить в сторону или внутрь спиртовки, спирт может разбрызгаться и вызвать пожар. Колпачок перекрывает доступ воздуха: без кислорода горение прекращается, и пламя безопасно гаснет. Кроме того, колпачок не даёт спирту испаряться.',
+        'Blowing can push the flame and burning alcohol vapour sideways or back into the lamp, and splashed alcohol can start a fire. The cap cuts off the air: without oxygen burning cannot continue, so the flame goes out safely. The cap also stops the alcohol from evaporating.',
+      )),
   ],
 }

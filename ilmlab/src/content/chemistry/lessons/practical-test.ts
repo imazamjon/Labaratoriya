@@ -11,7 +11,7 @@
  * TZ: docs/content/practical-test.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 const ANSWERS = [same('HCl'), same('NaOH'), same('NaCl'), same('Na₂CO₃')] // option order for every question
 const neutral = t('Kuzatgan rangingizni yozib oling.', 'Запишите наблюдаемую окраску.', 'Write down the colour you see.')
@@ -30,6 +30,7 @@ function uiStep(tube: 'A' | 'B' | 'C' | 'D') {
 export const practicalTest: Lesson = {
   id: 'practical-test',
   order: 24,
+  grade: 7,
   title: t('Amaliy sinov: nomaʼlum eritmalarni aniqlash', 'Практический зачёт: определение неизвестных растворов', 'Practical test: identifying unknown solutions'),
   summary: t(
     'SINOV. To‘rtta yorliqsiz probirkada HCl, NaOH, NaCl va Na₂CO₃ bor. Indikator va reaksiyalar yordamida har birini aniqlang. 100 balldan baholanadi, xavfsizlik xatolari uchun ball ayiriladi.',
@@ -109,4 +110,34 @@ export const practicalTest: Lesson = {
       t('D: indikator qizil — kislota, HCl.', 'D: индикатор красный — кислота, HCl.', 'D: indicator red — an acid, HCl.')),
   ],
   exam: { passScore: 60, penaltyPerWarning: 10 },
+  formulas: [
+    fx('n = c · V', t(
+      'n — modda miqdori (mmol), c — konsentratsiya (mmol/ml; 0,1 mol/l = 0,1 mmol/ml), V — hajm (ml). Masalan, 3 ml 0,1 M Na₂CO₃: n = 0,1 · 3 = 0,3 mmol.',
+      'n — количество вещества (ммоль), c — концентрация (ммоль/мл; 0,1 моль/л = 0,1 ммоль/мл), V — объём (мл). Например, 3 мл Na₂CO₃ 0,1 М: n = 0,1 · 3 = 0,3 ммоль.',
+      'n — amount of substance (mmol), c — concentration (mmol/mL; 0.1 mol/L = 0.1 mmol/mL), V — volume (mL). For example, 3 mL of 0.1 M Na₂CO₃: n = 0.1 · 3 = 0.3 mmol.',
+    )),
+    fx('n(HCl) = 2 · n(Na₂CO₃)', t(
+      'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑: 1 mol soda 2 mol HCl bilan reaksiyaga kirishadi. Masalan, 0,3 mmol Na₂CO₃ uchun 0,6 mmol HCl kerak.',
+      'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑: 1 моль соды реагирует с 2 моль HCl. Например, для 0,3 ммоль Na₂CO₃ нужно 0,6 ммоль HCl.',
+      'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑: 1 mol of soda reacts with 2 mol of HCl. For example, 0.3 mmol Na₂CO₃ needs 0.6 mmol HCl.',
+    )),
+    fx('Ball = 25 · k − 10 · w', t(
+      'Ball — sinov bali (100 gacha), k — to‘g‘ri aniqlangan eritmalar soni (har biri 25 ball), w — xavfsizlik ogohlantirishlari soni (har biri −10 ball). O‘tish uchun ball ≥ 60.',
+      'Баллы — за зачёт (до 100), k — число верно определённых растворов (по 25 баллов), w — число предупреждений о безопасности (по −10 баллов). Для зачёта нужно ≥ 60 баллов.',
+      'Score — test score (up to 100), k — number of correctly identified solutions (25 points each), w — number of safety warnings (−10 points each). A score of ≥ 60 passes.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Universal indikator qaysi eritmada yashil rang beradi?', 'В каком растворе универсальный индикатор становится зелёным?', 'In which solution does universal indicator turn green?'),
+      [same('NaOH'), same('NaCl'), same('Na₂CO₃'), same('HCl')], 1,
+      t('Universal indikator yashil bo‘lsa, muhit neytral (pH ≈7). NaCl — kuchli kislota va kuchli ishqordan hosil bo‘lgan neytral tuz.', 'Зелёный цвет универсального индикатора означает нейтральную среду (pH ≈7). NaCl — нейтральная соль сильной кислоты и сильного основания.', 'Green universal indicator means a neutral solution (pH ≈7). NaCl is a neutral salt of a strong acid and a strong base.')),
+    hwNumber('hw2', t('Probirkada 3 ml 0,1 M Na₂CO₃ bor. Undagi Na₂CO₃ miqdorini mmol da toping.', 'В пробирке 3 мл Na₂CO₃ 0,1 М. Найдите количество Na₂CO₃ в ммоль.', 'The tube holds 3 mL of 0.1 M Na₂CO₃. Find the amount of Na₂CO₃ in mmol.'),
+      0.3, 'mmol', 0.01, t('n = c · V = 0,1 · 3 = 0,3 mmol.', 'n = c · V = 0,1 · 3 = 0,3 ммоль.', 'n = c · V = 0.1 · 3 = 0.3 mmol.')),
+    hwNumber('hw3', t('0,3 mmol Na₂CO₃ ni to‘liq reaksiyaga kirishtirish uchun 1 M HCl dan necha ml kerak? (Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑)', 'Сколько мл HCl 1 М нужно для полной реакции с 0,3 ммоль Na₂CO₃? (Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑)', 'How many mL of 1 M HCl are needed to react completely with 0.3 mmol of Na₂CO₃? (Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑)'),
+      0.6, 'ml', 0.02, t('n(HCl) = 2 · 0,3 = 0,6 mmol; V = n / c = 0,6 / 1 = 0,6 ml (≈12 tomchi, 1 tomchi = 0,05 ml).', 'n(HCl) = 2 · 0,3 = 0,6 ммоль; V = n / c = 0,6 / 1 = 0,6 мл (≈12 капель, 1 капля = 0,05 мл).', 'n(HCl) = 2 · 0.3 = 0.6 mmol; V = n / c = 0.6 / 1 = 0.6 mL (≈12 drops, 1 drop = 0.05 mL).')),
+    hwNumber('hw4', t('Talaba 4 ta eritmadan 3 tasini to‘g‘ri aniqladi, lekin 1 ta xavfsizlik ogohlantirishi oldi. Ball formulasi bo‘yicha necha ball oldi?', 'Студент правильно определил 3 из 4 растворов, но получил 1 предупреждение о безопасности. Сколько баллов он получил по формуле?', 'A student identified 3 of the 4 solutions correctly but got 1 safety warning. How many points did they score by the formula?'),
+      65, null, 0.5, t('Ball = 25 · 3 − 10 · 1 = 65. 65 ≥ 60, demak sinovdan o‘tdi.', 'Баллы = 25 · 3 − 10 · 1 = 65. 65 ≥ 60, значит, зачёт сдан.', 'Score = 25 · 3 − 10 · 1 = 65. 65 ≥ 60, so the test is passed.')),
+    hwOpen('hw5', t('A va C probirkalar universal indikatorda ikkalasi ham binafsha rang beradi. Nima uchun ularni faqat indikator bilan farqlab bo‘lmaydi va qaysi reaksiya yordam beradi?', 'В пробирках A и C универсальный индикатор даёт фиолетовый цвет. Почему их нельзя различить одним индикатором и какая реакция поможет?', 'Tubes A and C both turn violet with universal indicator. Why can you not tell them apart with the indicator alone, and which reaction helps?'),
+      t('Ikkalasi ham ishqoriy eritma (NaOH va Na₂CO₃), shuning uchun universal indikator ularda bir xil binafsha rang beradi. Aniq farqni 1 M HCl beradi: faqat C (Na₂CO₃) CO₂ gazini ajratadi, A (NaOH) esa gaz bermaydi. CuSO₄ bilan ikkalasi ham ko‘k cho‘kma beradi, bu farqni aniq ko‘rsatmaydi.', 'Оба раствора щелочные (NaOH и Na₂CO₃), поэтому универсальный индикатор даёт им одинаковый фиолетовый цвет. Точное различие даёт HCl 1 М: только C (Na₂CO₃) выделяет газ CO₂, а A (NaOH) газа не даёт. С CuSO₄ оба дают голубые осадки, и по цвету их уверенно не различить.', 'Both are alkaline solutions (NaOH and Na₂CO₃), so universal indicator gives them the same violet colour. A clear difference comes from 1 M HCl: only C (Na₂CO₃) gives off CO₂ gas, while A (NaOH) gives no gas. With CuSO₄ both form blue precipitates, which does not reliably tell them apart.')),
+  ],
 }

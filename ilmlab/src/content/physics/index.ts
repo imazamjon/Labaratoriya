@@ -6,8 +6,12 @@
  * Physics is self-contained: content here, page in pages/Physics*.tsx, stage art in physics/sims.tsx.
  */
 import type { FormulaNote, Grade, HomeworkTask, LocalizedText } from '../../contracts/types'
+import { F as fx, hwChoice, hwNum, hwOpen } from './shared'
+import { grade8Labs } from './grade8'
+import { grade9Labs } from './grade9'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
+  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc'
 export type PhysicsGroup = 'grade7' | 'extra'
 
 export interface PhysicsColumn {
@@ -21,7 +25,7 @@ export interface PhysicsColumn {
 export type PartIcon =
   | 'stand' | 'ball' | 'stopwatch' | 'battery' | 'meter' | 'resistor' | 'rheostat' | 'key' | 'scale' | 'cylinder'
   | 'water' | 'body' | 'spring' | 'weight' | 'ruler' | 'chute' | 'stopper' | 'platform' | 'beaker' | 'dynamometer'
-  | 'thermometer' | 'hotwater' | 'lamp' | 'mirror' | 'laser' | 'protractor'
+  | 'thermometer' | 'hotwater' | 'lamp' | 'mirror' | 'laser' | 'protractor' | 'lens' | 'cart'
   // biology / anatomy
   | 'microscope' | 'slide' | 'pipette' | 'testtube' | 'leaf' | 'plant' | 'tree' | 'flower' | 'carrot' | 'bean' | 'apple' | 'wheat'
   | 'worm' | 'bug' | 'fish' | 'bird' | 'snail' | 'rabbit' | 'shell' | 'neuron' | 'brain' | 'hand' | 'heart' | 'pulse'
@@ -117,6 +121,64 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('ruler', 'ruler', L('Balandlik shkalasi', 'Шкала высоты', 'Height scale')),
     P('platform', 'platform', L('Tashlash moslamasi', 'Пусковая полка', 'Release shelf')),
     P('ball', 'ball', L('Sharcha', 'Шарик', 'Ball'), 'platform'),
+    P('stopwatch', 'stopwatch', PART_NAMES.stopwatch),
+  ],
+  refraction: [
+    P('protractor', 'protractor', L('Transportir disk', 'Оптический диск', 'Protractor disc')),
+    P('block', 'body', L('Shisha brusok', 'Стеклянный брусок', 'Glass block'), 'protractor'),
+    P('laser', 'laser', L('Yorug‘lik manbai', 'Источник света', 'Light source'), 'protractor'),
+  ],
+  lens: [
+    P('ruler', 'ruler', L('Optik reyka', 'Оптическая скамья', 'Optical bench')),
+    P('lens', 'lens', L('Yig‘uvchi linza', 'Собирающая линза', 'Converging lens'), 'ruler'),
+    P('lamp', 'lamp', L('Yoritilgan predmet', 'Светящийся предмет', 'Lit object'), 'ruler'),
+    P('screen', 'paper', L('Ekran', 'Экран', 'Screen'), 'ruler'),
+  ],
+  series: [
+    P('battery', 'battery', PART_NAMES.battery),
+    P('r1', 'resistor', L('Rezistor R₁', 'Резистор R₁', 'Resistor R₁')),
+    P('r2', 'resistor', L('Rezistor R₂', 'Резистор R₂', 'Resistor R₂')),
+    P('voltmeter', 'meter', PART_NAMES.voltmeter),
+    P('ammeter', 'meter', PART_NAMES.ammeter),
+    P('key', 'key', PART_NAMES.key),
+  ],
+  parallel: [
+    P('battery', 'battery', PART_NAMES.battery),
+    P('r1', 'resistor', L('Rezistor R₁', 'Резистор R₁', 'Resistor R₁')),
+    P('r2', 'resistor', L('Rezistor R₂', 'Резистор R₂', 'Resistor R₂')),
+    P('ammeter', 'meter', L('Ampermetr (umumiy tok)', 'Амперметр (общий ток)', 'Ammeter (total current)')),
+    P('ammeter2', 'meter', L('Ampermetr (R₂ tarmog‘i)', 'Амперметр (ветвь R₂)', 'Ammeter (R₂ branch)')),
+    P('key', 'key', PART_NAMES.key),
+  ],
+  joule: [
+    P('battery', 'battery', PART_NAMES.battery),
+    P('heater', 'resistor', L('Isitish spirali', 'Нагревательная спираль', 'Heating coil')),
+    P('ammeter', 'meter', PART_NAMES.ammeter),
+    P('key', 'key', PART_NAMES.key),
+    P('beaker', 'beaker', L('Shisha stakan', 'Стеклянный стакан', 'Glass beaker')),
+    P('water', 'water', L('Suv (100 g)', 'Вода (100 г)', 'Water (100 g)'), 'beaker'),
+    P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'beaker'),
+  ],
+  incline: [
+    P('incline', 'chute', L('Qiya tekislik', 'Наклонная плоскость', 'Inclined plane')),
+    P('block', 'body', L('Brusok', 'Брусок', 'Block'), 'incline'),
+    P('stopwatch', 'stopwatch', PART_NAMES.stopwatch),
+  ],
+  cart: [
+    P('track', 'platform', L('Gorizontal relsa', 'Горизонтальный рельс', 'Horizontal track')),
+    P('cart', 'cart', L('Aravacha', 'Тележка', 'Cart'), 'track'),
+    P('dynamometer', 'dynamometer', L('Dinamometr', 'Динамометр', 'Spring scale'), 'cart'),
+    P('stopwatch', 'stopwatch', PART_NAMES.stopwatch),
+  ],
+  collision: [
+    P('track', 'platform', L('Gorizontal relsa', 'Горизонтальный рельс', 'Horizontal track')),
+    P('cart1', 'cart', L('Harakatlanuvchi aravacha', 'Движущаяся тележка', 'Moving cart'), 'track'),
+    P('cart2', 'cart', L('Tinch turgan aravacha', 'Покоящаяся тележка', 'Cart at rest'), 'track'),
+  ],
+  springosc: [
+    P('stand', 'stand', PART_NAMES.stand),
+    P('spring', 'spring', L('Prujina', 'Пружина', 'Spring'), 'stand'),
+    P('weight', 'weight', L('Yuk', 'Груз', 'Load'), 'spring'),
     P('stopwatch', 'stopwatch', PART_NAMES.stopwatch),
   ],
 }
@@ -247,6 +309,62 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'v = s / t',
+    formulas: [
+      fx('v = s / t', L(
+        'v — o‘rtacha tezlik (m/s), s — butun yo‘l (m), t — butun vaqt (s). Masalan, 1,2 m ni 2 s da o‘tsa, v = 0,6 m/s.',
+        'v — средняя скорость (м/с), s — весь путь (м), t — всё время (с). Например, 1,2 м за 2 с дают v = 0,6 м/с.',
+        'v — average speed (m/s), s — whole distance (m), t — whole time (s). For example, 1.2 m in 2 s gives v = 0.6 m/s.',
+      )),
+      fx('s = a · t² / 2', L(
+        's — yo‘l (m), a — tezlanish (m/s²), t — vaqt (s). Qiya novdagi sharcha uchun a = 0,6 m/s² bo‘lsa, 2 s da s = 1,2 m.',
+        's — путь (м), a — ускорение (м/с²), t — время (с). Для шарика на жёлобе при a = 0,6 м/с² за 2 с путь s = 1,2 м.',
+        's — distance (m), a — acceleration (m/s²), t — time (s). For the chute ball with a = 0.6 m/s², after 2 s the distance is s = 1.2 m.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Notekis harakatda o‘rtacha tezlik qanday aniqlanadi?',
+        'Как определяется средняя скорость при неравномерном движении?',
+        'How is the average speed found for non-uniform motion?',
+      ), [
+        L('Oxirgi nuqtadagi tezlikni hisoblash orqali', 'По скорости в последней точке', 'From the speed at the last point'),
+        L('Butun yo‘lni butun vaqtga bo‘lish orqali', 'Делением всего пути на всё время', 'By dividing the whole distance by the whole time'),
+        L('Eng katta tezlikni ikkiga bo‘lish orqali', 'Делением наибольшей скорости пополам', 'By halving the highest speed'),
+        L('Vaqtni yo‘lga bo‘lish orqali', 'Делением времени на путь', 'By dividing the time by the distance'),
+      ], 1,
+        L(
+          'v = s / t: butun yo‘lni butun vaqtga bo‘lamiz. Vaqtni yo‘lga bo‘lsak, tezlikka teskari kattalik chiqadi.',
+          'v = s / t: весь путь делим на всё время. Деление времени на путь даёт обратную величину.',
+          'v = s / t: divide the whole distance by the whole time. Dividing time by distance gives the reciprocal.',
+        )),
+      hwNum('hw2', L(
+        'Sharcha 1,2 m yo‘lni 2 s da bosib o‘tdi. Uning o‘rtacha tezligini toping (m/s).',
+        'Шарик прошёл 1,2 м за 2 с. Найдите его среднюю скорость (м/с).',
+        'A ball covers 1.2 m in 2 s. Find its average speed (m/s).',
+      ), 0.6, 'm/s', 0.01, L(
+        'v = s / t = 1,2 / 2 = 0,6 m/s.',
+        'v = s / t = 1,2 / 2 = 0,6 м/с.',
+        'v = s / t = 1.2 / 2 = 0.6 m/s.',
+      )),
+      hwNum('hw3', L(
+        'Qiya novdada sharchaning tezlanishi 0,6 m/s². U 1,2 m yo‘lni necha sekundda bosib o‘tadi?',
+        'На жёлобе ускорение шарика 0,6 м/с². За сколько секунд он пройдёт 1,2 м?',
+        'On the chute the ball’s acceleration is 0.6 m/s². How many seconds does it take to cover 1.2 m?',
+      ), 2, 's', 0.05, L(
+        't = √(2s / a) = √(2 · 1,2 / 0,6) = √4 = 2 s.',
+        't = √(2s / a) = √(2 · 1,2 / 0,6) = √4 = 2 с.',
+        't = √(2s / a) = √(2 · 1.2 / 0.6) = √4 = 2 s.',
+      )),
+      hwOpen('hw4', L(
+        'Nega masofa oshganda o‘rtacha tezlik ham oshadi? Bu qanday harakat?',
+        'Почему с ростом расстояния средняя скорость тоже растёт? Что это за движение?',
+        'Why does the average speed grow as the distance grows? What kind of motion is this?',
+      ), L(
+        'Sharcha tezlanish bilan harakatlanadi: masofa qancha katta bo‘lsa, u shuncha uzoq tezlanadi, shuning uchun o‘rtacha tezlik ortadi. Bu notekis (tezlanuvchan) harakat; tekis harakatda o‘rtacha tezlik masofaga bog‘liq emas.',
+        'Шарик движется с ускорением: чем больше расстояние, тем дольше он разгоняется, поэтому средняя скорость растёт. Это неравномерное (ускоренное) движение; при равномерном средняя скорость от расстояния не зависит.',
+        'The ball moves with acceleration: the longer the distance, the longer it keeps speeding up, so the average speed grows. This is non-uniform (accelerated) motion; in uniform motion the average speed does not depend on distance.',
+      )),
+    ],
     durationMin: 15,
     level: 'basic',
     param: { label: L('Masofa (to‘siqgacha)', 'Расстояние (до упора)', 'Distance (to the stopper)'), symbol: 's', unit: U.m, min: 0.2, max: 1.2, step: 0.2, initial: 0.4, digits: 1 },
@@ -300,6 +418,71 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'ρ = m / V',
+    formulas: [
+      fx('ρ = m / V', L(
+        'ρ — zichlik (g/sm³), m — massa (g), V — hajm (sm³). Masalan, massa 72,9 g, hajm 27 sm³ bo‘lsa, ρ = 2,7 g/sm³.',
+        'ρ — плотность (г/см³), m — масса (г), V — объём (см³). Например, масса 72,9 г и объём 27 см³ дают ρ = 2,7 г/см³.',
+        'ρ — density (g/cm³), m — mass (g), V — volume (cm³). For example, 72.9 g and 27 cm³ give ρ = 2.7 g/cm³.',
+      )),
+      fx('V = V₂ − V₁', L(
+        'V — jism hajmi (sm³), V₁ — jism botirilishidan oldingi suv sathi, V₂ — botirilgandan keyingi sath (mensurkada). Masalan, 50 ml → 64,1 ml bo‘lsa, V = 14,1 sm³.',
+        'V — объём тела (см³), V₁ — уровень воды до погружения, V₂ — после погружения (по мензурке). Например, 50 мл → 64,1 мл дают V = 14,1 см³.',
+        'V — body volume (cm³), V₁ — water level before immersion, V₂ — level after immersion (read on the cylinder). For example, 50 mL → 64.1 mL gives V = 14.1 cm³.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Bir xil hajmli mis va alyuminiy jismlardan qaysi biri og‘irroq?',
+        'Какое тело тяжелее при одинаковом объёме: медное или алюминиевое?',
+        'Of a copper and an aluminium body of the same volume, which is heavier?',
+      ), [
+        L('Ikkalasi bir xil og‘irlikda, chunki hajmlari teng', 'Оба одинаковы по весу, так как объёмы равны', 'Both weigh the same, because their volumes are equal'),
+        L('Alyuminiy jism, chunki u yengil metall', 'Алюминиевое, так как это более лёгкий металл', 'The aluminium body, because it is a lighter metal'),
+        L('Mis jism, chunki uning zichligi katta (8,9 g/sm³ > 2,7 g/sm³)', 'Медное, так как его плотность больше (8,9 г/см³ > 2,7 г/см³)', 'The copper body, because its density is higher (8.9 g/cm³ > 2.7 g/cm³)'),
+        L('Og‘irlik hajmga bog‘liq emas, shuning uchun farq yo‘q', 'Вес не зависит от объёма, поэтому разницы нет', 'Weight does not depend on volume, so there is no difference'),
+      ], 2,
+        L(
+          'Massa m = ρ·V. Bir xil hajmda zichligi katta bo‘lgan mis jism alyuminiydan og‘irroq.',
+          'Масса m = ρ·V. При одинаковом объёме тело с большей плотностью (медь) тяжелее.',
+          'Mass m = ρ·V. For equal volumes, the body with the higher density (copper) is heavier.',
+        )),
+      hwNum('hw2', L(
+        'Po‘lat silindrning massasi 98,3 g, hajmi 12,6 sm³. Uning zichligini toping (g/sm³).',
+        'Масса стального цилиндра 98,3 г, объём 12,6 см³. Найдите его плотность (г/см³).',
+        'A steel cylinder has a mass of 98.3 g and a volume of 12.6 cm³. Find its density (g/cm³).',
+      ), 7.8, 'g/cm³', 0.05, L(
+        'ρ = m / V = 98,3 / 12,6 ≈ 7,8 g/sm³ — bu po‘latning zichligi.',
+        'ρ = m / V = 98,3 / 12,6 ≈ 7,8 г/см³ — плотность стали.',
+        'ρ = m / V = 98.3 / 12.6 ≈ 7.8 g/cm³ — the density of steel.',
+      )),
+      hwNum('hw3', L(
+        'Mensurkada suv 50 ml edi. Mis shar botirilgach, sath 64,1 ml ko‘rsatdi. Shar hajmi necha sm³?',
+        'В мензурке было 50 мл воды. После погружения медного шара уровень стал 64,1 мл. Каков объём шара (см³)?',
+        'The cylinder held 50 mL of water. After the copper sphere was lowered, the level read 64.1 mL. What is the sphere’s volume (cm³)?',
+      ), 14.1, 'cm³', 0.05, L(
+        'V = V₂ − V₁ = 64,1 − 50 = 14,1 sm³ (1 ml = 1 sm³).',
+        'V = V₂ − V₁ = 64,1 − 50 = 14,1 см³ (1 мл = 1 см³).',
+        'V = V₂ − V₁ = 64.1 − 50 = 14.1 cm³ (1 mL = 1 cm³).',
+      )),
+      hwNum('hw4', L(
+        'Shisha brusokning massasi 50 g, hajmi 20 sm³. Uning zichligi necha g/sm³?',
+        'Масса стеклянного бруска 50 г, объём 20 см³. Какова его плотность (г/см³)?',
+        'A glass bar has a mass of 50 g and a volume of 20 cm³. What is its density (g/cm³)?',
+      ), 2.5, 'g/cm³', 0.05, L(
+        'ρ = 50 / 20 = 2,5 g/sm³ — bu shishaning zichligi.',
+        'ρ = 50 / 20 = 2,5 г/см³ — плотность стекла.',
+        'ρ = 50 / 20 = 2.5 g/cm³ — the density of glass.',
+      )),
+      hwOpen('hw5', L(
+        'Alyuminiy kub (72,9 g, 27 sm³) va shisha brusok (50 g, 20 sm³) o‘lchangan. Ularning qaysi moddadan yasalganini qanday aniqlaysiz?',
+        'Измерены алюминиевый кубик (72,9 г, 27 см³) и стеклянный брусок (50 г, 20 см³). Как определить, из какого вещества каждый из них?',
+        'An aluminium cube (72.9 g, 27 cm³) and a glass bar (50 g, 20 cm³) were measured. How do you tell which material each is made of?',
+      ), L(
+        'Zichlikni hisoblayman: kub uchun 72,9 / 27 = 2,7 g/sm³, brusok uchun 50 / 20 = 2,5 g/sm³. Jadvaldagi qiymatlar bilan solishtirib, kub — alyuminiy, brusok — shisha ekanini aniqlayman.',
+        'Вычисляю плотность: для кубика 72,9 / 27 = 2,7 г/см³, для бруска 50 / 20 = 2,5 г/см³. Сравниваю с табличными значениями: кубик — алюминий, брусок — стекло.',
+        'I calculate the density: for the cube 72.9 / 27 = 2.7 g/cm³, for the bar 50 / 20 = 2.5 g/cm³. Comparing with the table: the cube is aluminium, the bar is glass.',
+      )),
+    ],
     durationMin: 15,
     level: 'basic',
     param: {
@@ -367,6 +550,71 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'Q₁ = Q₂',
+    formulas: [
+      fx('Q = c · m · Δt', L(
+        'Q — issiqlik miqdori (J), c — solishtirma issiqlik sig‘imi (suv uchun 4200 J/(kg·°C)), m — massa (kg), Δt — temperatura o‘zgarishi (°C). Masalan, 0,2 kg suvni 20 °C dan 80 °C gacha isitish: Q = 4200 · 0,2 · 60 = 50 400 J.',
+        'Q — количество теплоты (Дж), c — удельная теплоёмкость (для воды 4200 Дж/(кг·°C)), m — масса (кг), Δt — изменение температуры (°C). Например, нагрев 0,2 кг воды с 20 до 80 °C: Q = 4200 · 0,2 · 60 = 50 400 Дж.',
+        'Q — heat (J), c — specific heat capacity (4200 J/(kg·°C) for water), m — mass (kg), Δt — temperature change (°C). For example, heating 0.2 kg of water from 20 to 80 °C: Q = 4200 · 0.2 · 60 = 50 400 J.',
+      )),
+      fx('t = (m₁t₁ + m₂t₂) / (m₁ + m₂)', L(
+        'Aralashma temperaturasi: m₁, t₁ — sovuq suvning massasi va temperaturasi; m₂, t₂ — issiq suv. 100 g (20 °C) va 200 g (80 °C) aralashtirilsa, t = 60 °C.',
+        'Температура смеси: m₁, t₁ — масса и температура холодной воды; m₂, t₂ — горячей. При смешивании 100 г (20 °C) и 200 г (80 °C) получаем t = 60 °C.',
+        'Mixture temperature: m₁, t₁ — mass and temperature of the cold water; m₂, t₂ — of the hot water. Mixing 100 g at 20 °C with 200 g at 80 °C gives t = 60 °C.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Issiqlik balansi tenglamasi qaysi?',
+        'Какое уравнение является уравнением теплового баланса?',
+        'Which equation is the heat balance equation?',
+      ), [
+        L('Q₁ = 2Q₂', 'Q₁ = 2Q₂', 'Q₁ = 2Q₂'),
+        L('Q₁ = Q₂: issiq suv bergan issiqlik sovuq suv olgan issiqlikka teng', 'Q₁ = Q₂: теплота, отданная горячей водой, равна полученной холодной', 'Q₁ = Q₂: the heat given by the hot water equals the heat taken by the cold water'),
+        L('Q₁ · Q₂ = 1', 'Q₁ · Q₂ = 1', 'Q₁ · Q₂ = 1'),
+        L('Aralashma temperaturasi har doim 50 °C ga teng', 'Температура смеси всегда 50 °C', 'The mixture is always at 50 °C'),
+      ], 1,
+        L(
+          'Issiqlik isrof bo‘lmasa, issiq suv sovib bergan issiqlik sovuq suv isib olgan issiqlikka teng: Q₁ = Q₂.',
+          'Без потерь теплота, отданная горячей водой при остывании, равна теплоте, которую получает холодная при нагреве: Q₁ = Q₂.',
+          'With no losses, the heat the hot water gives up while cooling equals the heat the cold water takes up while warming: Q₁ = Q₂.',
+        )),
+      hwNum('hw2', L(
+        '100 g sovuq suv (20 °C) ga 200 g issiq suv (80 °C) quyildi. Aralashma temperaturasi necha °C?',
+        'В 100 г холодной воды (20 °C) налили 200 г горячей воды (80 °C). Какова температура смеси (°C)?',
+        '200 g of hot water at 80 °C was poured into 100 g of cold water at 20 °C. What is the mixture’s temperature (°C)?',
+      ), 60, '°C', 0.1, L(
+        't = (100 · 20 + 200 · 80) / (100 + 200) = 18 000 / 300 = 60 °C.',
+        't = (100 · 20 + 200 · 80) / (100 + 200) = 18 000 / 300 = 60 °C.',
+        't = (100 · 20 + 200 · 80) / (100 + 200) = 18 000 / 300 = 60 °C.',
+      )),
+      hwNum('hw3', L(
+        '200 g issiq suv 80 °C dan 60 °C gacha sovidi. U qancha issiqlik berdi (kJ)? (c = 4,2 J/(g·°C))',
+        '200 г горячей воды остыли с 80 °C до 60 °C. Сколько теплоты они отдали (кДж)? (c = 4,2 Дж/(г·°C))',
+        '200 g of hot water cooled from 80 °C to 60 °C. How much heat did it release (kJ)? (c = 4.2 J/(g·°C))',
+      ), 16.8, 'kJ', 0.05, L(
+        'Q₁ = c · m · Δt = 4,2 · 200 · 20 = 16 800 J = 16,8 kJ.',
+        'Q₁ = c · m · Δt = 4,2 · 200 · 20 = 16 800 Дж = 16,8 кДж.',
+        'Q₁ = c · m · Δt = 4.2 · 200 · 20 = 16 800 J = 16.8 kJ.',
+      )),
+      hwNum('hw4', L(
+        '0,2 kg suvni 20 °C dan 80 °C gacha isitish uchun necha kJ issiqlik kerak? (c = 4200 J/(kg·°C))',
+        'Сколько кДж теплоты нужно, чтобы нагреть 0,2 кг воды с 20 до 80 °C? (c = 4200 Дж/(кг·°C))',
+        'How many kJ of heat are needed to heat 0.2 kg of water from 20 to 80 °C? (c = 4200 J/(kg·°C))',
+      ), 50.4, 'kJ', 0.05, L(
+        'Q = 4200 · 0,2 · 60 = 50 400 J = 50,4 kJ.',
+        'Q = 4200 · 0,2 · 60 = 50 400 Дж = 50,4 кДж.',
+        'Q = 4200 · 0.2 · 60 = 50 400 J = 50.4 kJ.',
+      )),
+      hwOpen('hw5', L(
+        'Nega aralashma temperaturasi har doim issiq va sovuq suv temperaturalari orasida bo‘ladi?',
+        'Почему температура смеси всегда оказывается между температурами горячей и холодной воды?',
+        'Why does the mixture’s temperature always lie between those of the hot and cold water?',
+      ), L(
+        'Issiqlik issiq suvdan sovuq suvga o‘tadi. Muvozanatda issiq suv soviydi, sovuq suv isiydi, shuning uchun aralashma 20 °C dan past ham, 80 °C dan yuqori ham bo‘lmaydi.',
+        'Теплота переходит от горячей воды к холодной. В равновесии горячая вода остывает, холодная нагревается, поэтому смесь не может быть холоднее 20 °C или горячее 80 °C.',
+        'Heat flows from the hot water to the cold. At equilibrium the hot water cools and the cold water warms, so the mixture cannot be colder than 20 °C or hotter than 80 °C.',
+      )),
+    ],
     durationMin: 15,
     level: 'intermediate',
     param: { label: L('Issiq suv massasi', 'Масса горячей воды', 'Mass of hot water'), symbol: 'm₂', unit: U.g, min: 50, max: 250, step: 50, initial: 100, digits: 0 },
@@ -422,6 +670,71 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'I = U / R',
+    formulas: [
+      fx('I = U / R', L(
+        'I — tok kuchi (A), U — kuchlanish (V), R — qarshilik (Ω). Masalan, U = 6 V, R = 4 Ω bo‘lsa, I = 1,5 A.',
+        'I — сила тока (А), U — напряжение (В), R — сопротивление (Ом). Например, U = 6 В, R = 4 Ом: I = 1,5 А.',
+        'I — current (A), U — voltage (V), R — resistance (Ω). For example, U = 6 V, R = 4 Ω gives I = 1.5 A.',
+      )),
+      fx('U = I · R', L(
+        'Kuchlanish tok kuchi bilan qarshilikning ko‘paytmasiga teng. Rezistor uchun R = U / I = 4 Ω — bu uning doimiy qarshiligi.',
+        'Напряжение равно произведению силы тока на сопротивление. Для резистора R = U / I = 4 Ом — его постоянное сопротивление.',
+        'Voltage equals current times resistance. For the resistor, R = U / I = 4 Ω — its constant resistance.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Ampermetr zanjirga qanday ulanadi?',
+        'Как включается амперметр в цепь?',
+        'How is an ammeter connected in a circuit?',
+      ), [
+        L('Parallel, o‘lchanayotgan qismga', 'Параллельно участку, на котором измеряют', 'In parallel with the part being measured'),
+        L('Ketma-ket, butun tok unga o‘tadigan qilib', 'Последовательно, чтобы через него проходил весь ток', 'In series, so that the whole current flows through it'),
+        L('Manba qutblariga to‘g‘ridan-to‘g‘ri, qisqa tutashtirib', 'Прямо на полюса источника, замкнув накоротко', 'Straight across the source terminals, short-circuited'),
+        L('Qanday ulansa ham bir xil, farqi yo‘q', 'Как ни включай, результат одинаков', 'It makes no difference how it is connected'),
+      ], 1,
+        L(
+          'Ampermetr zanjirga ketma-ket ulanadi, shunda butun tok u orqali o‘tadi. Parallel ulansa, uning kichik qarshiligi tufayli qisqa tutashuv hosil bo‘ladi.',
+          'Амперметр включают последовательно, тогда через него идёт весь ток. Параллельное включение с его малым сопротивлением вызывает короткое замыкание.',
+          'An ammeter is connected in series so that the whole current passes through it. In parallel, its low resistance would short-circuit the circuit.',
+        )),
+      hwNum('hw2', L(
+        'Rezistor qarshiligi R = 4 Ω, kuchlanish U = 6 V. Tok kuchini toping (A).',
+        'Сопротивление резистора R = 4 Ом, напряжение U = 6 В. Найдите силу тока (А).',
+        'A resistor has R = 4 Ω and the voltage is U = 6 V. Find the current (A).',
+      ), 1.5, 'A', 0.01, L(
+        'I = U / R = 6 / 4 = 1,5 A.',
+        'I = U / R = 6 / 4 = 1,5 А.',
+        'I = U / R = 6 / 4 = 1.5 A.',
+      )),
+      hwNum('hw3', L(
+        'Rezistor 4 Ω, undagi tok 0,75 A. Kuchlanish necha volt?',
+        'Резистор 4 Ом, ток через него 0,75 А. Каково напряжение (В)?',
+        'A 4 Ω resistor carries 0.75 A. What is the voltage (V)?',
+      ), 3, 'V', 0.05, L(
+        'U = I · R = 0,75 · 4 = 3 V.',
+        'U = I · R = 0,75 · 4 = 3 В.',
+        'U = I · R = 0.75 · 4 = 3 V.',
+      )),
+      hwNum('hw4', L(
+        'Kuchlanish 9 V, tok kuchi 0,6 A. Rezistorning qarshiligini toping (Ω).',
+        'Напряжение 9 В, сила тока 0,6 А. Найдите сопротивление резистора (Ом).',
+        'The voltage is 9 V and the current is 0.6 A. Find the resistor’s resistance (Ω).',
+      ), 15, 'Ω', 0.1, L(
+        'R = U / I = 9 / 0,6 = 15 Ω.',
+        'R = U / I = 9 / 0,6 = 15 Ом.',
+        'R = U / I = 9 / 0.6 = 15 Ω.',
+      )),
+      hwOpen('hw5', L(
+        'Voltmetr zanjirga qanday ulanadi va nega?',
+        'Как включается вольтметр и почему?',
+        'How is a voltmeter connected and why?',
+      ), L(
+        'Voltmetr o‘lchanayotgan qismga parallel ulanadi, chunki kuchlanish ikki nuqta orasida o‘lchanadi. Uning ichki qarshiligi juda katta, shuning uchun zanjirdagi tokni deyarli o‘zgartirmaydi.',
+        'Вольтметр включают параллельно участку, так как напряжение измеряется между двумя точками. Его внутреннее сопротивление очень велико, поэтому он почти не меняет ток в цепи.',
+        'A voltmeter is connected in parallel with the part, because voltage is measured between two points. Its internal resistance is very high, so it hardly changes the current in the circuit.',
+      )),
+    ],
     durationMin: 15,
     level: 'intermediate',
     param: { label: L('Kuchlanish', 'Напряжение', 'Voltage'), symbol: 'U', unit: U.V, min: 1.5, max: 12, step: 1.5, initial: 3, digits: 1 },
@@ -473,6 +786,62 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'I = U / (Rₗ + Rᵣ)',
+    formulas: [
+      fx('R = Rₗ + Rᵣ', L(
+        'Ketma-ket ulanganda umumiy qarshilik qismlar qarshiliklari yig‘indisiga teng. Rₗ — lampochka (4 Ω), Rᵣ — reostat.',
+        'При последовательном соединении общее сопротивление равно сумме сопротивлений. Rₗ — лампочка (4 Ом), Rᵣ — реостат.',
+        'In series the total resistance is the sum of the resistances. Rₗ — the bulb (4 Ω), Rᵣ — the rheostat.',
+      )),
+      fx('I = U / (Rₗ + Rᵣ)', L(
+        'Om qonuni butun zanjir uchun: U = 6 V. Reostat 8 Ω bo‘lsa, I = 6 / (4 + 8) = 0,5 A.',
+        'Закон Ома для всей цепи: U = 6 В. При реостате 8 Ом I = 6 / (4 + 8) = 0,5 А.',
+        'Ohm’s law for the whole circuit: U = 6 V. With the rheostat at 8 Ω, I = 6 / (4 + 8) = 0.5 A.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Reostat lampochka bilan qanday ulanadi, tokni rostlash uchun?',
+        'Как включают реостат вместе с лампочкой, чтобы регулировать ток?',
+        'How is a rheostat connected with a bulb to regulate the current?',
+      ), [
+        L('Parallel: lampochkaga parallel', 'Параллельно лампочке', 'In parallel with the bulb'),
+        L('Ketma-ket: reostat qarshiligi o‘zgarganda tok ham o‘zgaradi', 'Последовательно: при изменении сопротивления реостата меняется и ток', 'In series: changing the rheostat changes the current'),
+        L('Ulanmaydi, u faqat manbaga tutashadi', 'Не включается, он только соединяется с источником', 'It is not connected; it only touches the source'),
+        L('Har qanday ulanish mumkin, farqi yo‘q', 'Любое включение годится, разницы нет', 'Any connection works equally well'),
+      ], 1,
+        L(
+          'Reostat iste’molchi bilan ketma-ket ulanadi: uning qarshiligini o‘zgartirib, butun zanjirning tokini rostlaymiz.',
+          'Реостат включают последовательно с потребителем: меняя его сопротивление, регулируют ток всей цепи.',
+          'A rheostat is connected in series with the load: changing its resistance regulates the current in the whole circuit.',
+        )),
+      hwNum('hw2', L(
+        'U = 6 V, lampochka Rₗ = 4 Ω, reostat Rᵣ = 8 Ω. Zanjirdagi tok kuchi (A)?',
+        'U = 6 В, лампочка Rₗ = 4 Ом, реостат Rᵣ = 8 Ом. Чему равен ток в цепи (А)?',
+        'U = 6 V, bulb Rₗ = 4 Ω, rheostat Rᵣ = 8 Ω. What is the current in the circuit (A)?',
+      ), 0.5, 'A', 0.01, L(
+        'R = 4 + 8 = 12 Ω; I = U / R = 6 / 12 = 0,5 A.',
+        'R = 4 + 8 = 12 Ом; I = U / R = 6 / 12 = 0,5 А.',
+        'R = 4 + 8 = 12 Ω; I = U / R = 6 / 12 = 0.5 A.',
+      )),
+      hwNum('hw3', L(
+        'Reostat qarshiligi 20 Ω ga o‘rnatildi (Rₗ = 4 Ω, U = 6 V). Tok kuchi necha amper?',
+        'Реостат установлен на 20 Ом (Rₗ = 4 Ом, U = 6 В). Какова сила тока (А)?',
+        'The rheostat is set to 20 Ω (Rₗ = 4 Ω, U = 6 V). What is the current (A)?',
+      ), 0.25, 'A', 0.01, L(
+        'R = 4 + 20 = 24 Ω; I = 6 / 24 = 0,25 A.',
+        'R = 4 + 20 = 24 Ом; I = 6 / 24 = 0,25 А.',
+        'R = 4 + 20 = 24 Ω; I = 6 / 24 = 0.25 A.',
+      )),
+      hwOpen('hw4', L(
+        'Reostat qarshiligi oshirilganda lampochka nega xiraydi?',
+        'Почему лампочка тускнеет, когда увеличивают сопротивление реостата?',
+        'Why does the bulb dim when the rheostat resistance is increased?',
+      ), L(
+        'Qarshilik ortganda umumiy qarshilik ham ortadi, shuning uchun tok kamayadi. Lampochkaning quvvati P = I²·Rₗ tok kvadratiga bog‘liq, shuning uchun u kamroq yorug‘lik chiqaradi.',
+        'С ростом сопротивления растёт общее сопротивление, ток уменьшается. Мощность лампы P = I²·Rₗ зависит от квадрата тока, поэтому она светит слабее.',
+        'As the resistance grows, the total resistance grows and the current falls. The bulb’s power P = I²·Rₗ depends on the square of the current, so it gives less light.',
+      )),
+    ],
     durationMin: 15,
     level: 'intermediate',
     param: { label: L('Reostat qarshiligi', 'Сопротивление реостата', 'Rheostat resistance'), symbol: 'Rᵣ', unit: U.Ohm, min: 0, max: 20, step: 4, initial: 8, digits: 0 },
@@ -523,6 +892,71 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'I = U / R',
+    formulas: [
+      fx('I = U / R', L(
+        'U o‘zgarmas (6 V) bo‘lganda: R = 4 Ω → I = 1,5 A; R = 8 Ω → I = 0,75 A. Qarshilik 2 marta ortsa, tok 2 marta kamayadi.',
+        'При постоянном U = 6 В: R = 4 Ом → I = 1,5 А; R = 8 Ом → I = 0,75 А. При двойном сопротивлении ток уменьшается вдвое.',
+        'With a fixed U = 6 V: R = 4 Ω → I = 1.5 A; R = 8 Ω → I = 0.75 A. Doubling the resistance halves the current.',
+      )),
+      fx('I · R = U = const', L(
+        'Kuchlanish o‘zgarmas bo‘lganda tok kuchi bilan qarshilikning ko‘paytmasi doim 6 V ga teng — bu manba kuchlanishi.',
+        'При постоянном напряжении произведение I·R всегда равно 6 В — напряжению источника.',
+        'At a fixed voltage the product I·R is always 6 V — the source voltage.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Kuchlanish o‘zgarmas, qarshilik 2 marta oshdi. Tok kuchi qanday o‘zgaradi?',
+        'Напряжение постоянно, сопротивление возросло в 2 раза. Как изменится сила тока?',
+        'The voltage stays fixed and the resistance doubles. How does the current change?',
+      ), [
+        L('2 marta ortadi', 'Возрастёт в 2 раза', 'It doubles'),
+        L('O‘zgarmaydi', 'Не изменится', 'It stays the same'),
+        L('2 marta kamayadi', 'Уменьшится в 2 раза', 'It halves'),
+        L('4 marta kamayadi', 'Уменьшится в 4 раза', 'It falls to a quarter'),
+      ], 2,
+        L(
+          'I = U / R: U o‘zgarmas, R 2 marta ortsa, I 2 marta kamayadi.',
+          'I = U / R: при постоянном U и вдвое большем R ток уменьшается вдвое.',
+          'I = U / R: with U fixed, doubling R halves I.',
+        )),
+      hwNum('hw2', L(
+        'U = 6 V, R = 3 Ω. Tok kuchi (A)?',
+        'U = 6 В, R = 3 Ом. Чему равна сила тока (А)?',
+        'U = 6 V, R = 3 Ω. What is the current (A)?',
+      ), 2, 'A', 0.01, L(
+        'I = U / R = 6 / 3 = 2 A.',
+        'I = U / R = 6 / 3 = 2 А.',
+        'I = U / R = 6 / 3 = 2 A.',
+      )),
+      hwNum('hw3', L(
+        'U = 6 V, R = 12 Ω. Tok kuchi (A)?',
+        'U = 6 В, R = 12 Ом. Чему равна сила тока (А)?',
+        'U = 6 V, R = 12 Ω. What is the current (A)?',
+      ), 0.5, 'A', 0.01, L(
+        'I = 6 / 12 = 0,5 A.',
+        'I = 6 / 12 = 0,5 А.',
+        'I = 6 / 12 = 0.5 A.',
+      )),
+      hwNum('hw4', L(
+        'U = 6 V, tok kuchi 0,75 A. Qarshilik necha ohm?',
+        'U = 6 В, сила тока 0,75 А. Чему равно сопротивление (Ом)?',
+        'U = 6 V, the current is 0.75 A. What is the resistance (Ω)?',
+      ), 8, 'Ω', 0.05, L(
+        'R = U / I = 6 / 0,75 = 8 Ω.',
+        'R = U / I = 6 / 0,75 = 8 Ом.',
+        'R = U / I = 6 / 0.75 = 8 Ω.',
+      )),
+      hwOpen('hw5', L(
+        'Nega reostat bilan tok kuchini o‘zgartirish mumkin?',
+        'Почему реостатом можно менять силу тока?',
+        'Why can a rheostat be used to change the current?',
+      ), L(
+        'Reostat — qarshiligi o‘zgaruvchan rezistor. Surgich siljiganda tok o‘tadigan sim uzunligi o‘zgaradi, zanjir qarshiligi o‘zgaradi va Om qonuniga ko‘ra tok kuchi rostlanadi.',
+        'Реостат — резистор с переменным сопротивлением. Когда ползунок перемещается, меняется длина провода, по которому идёт ток, меняется сопротивление цепи, и по закону Ома регулируется сила тока.',
+        'A rheostat is a variable resistor. Moving the slider changes the length of wire the current passes through, so the circuit resistance changes and by Ohm’s law the current is adjusted.',
+      )),
+    ],
     durationMin: 15,
     level: 'intermediate',
     param: { label: L('Qarshilik (reostat)', 'Сопротивление (реостат)', 'Resistance (rheostat)'), symbol: 'R', unit: U.Ohm, min: 2, max: 12, step: 2, initial: 4, digits: 0 },
@@ -574,6 +1008,71 @@ const grade7Labs: PhysicsLab[] = [
       ),
     ],
     formula: 'β = α',
+    formulas: [
+      fx('β = α', L(
+        'α — tushish burchagi, β — qaytish burchagi (ikkalasi ham normal bilan o‘lchanadi). Masalan, α = 30° bo‘lsa, β = 30°.',
+        'α — угол падения, β — угол отражения (оба отсчитываются от перпендикуляра). Например, α = 30° — β = 30°.',
+        'α — angle of incidence, β — angle of reflection (both measured from the normal). For example, α = 30° gives β = 30°.',
+      )),
+      fx('φ = 90° − α', L(
+        'φ — burchak nur bilan ko‘zgu sirti orasida. Tushish burchagi 30° bo‘lsa, φ = 60°.',
+        'φ — угол между лучом и поверхностью зеркала. При угле падения 30° φ = 60°.',
+        'φ — angle between the ray and the mirror surface. For an angle of incidence of 30°, φ = 60°.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Tushish burchagi 30° bo‘lsa, qaytish burchagi necha grad?',
+        'Угол падения 30°. Чему равен угол отражения?',
+        'The angle of incidence is 30°. What is the angle of reflection?',
+      ), [
+        L('60°', '60°', '60°'),
+        L('30°', '30°', '30°'),
+        L('90°', '90°', '90°'),
+        L('15°', '15°', '15°'),
+      ], 1,
+        L(
+          'Qaytish qonuniga ko‘ra β = α = 30°. 60° — bu nur bilan ko‘zgu sirti orasidagi burchak, normal bilan emas.',
+          'По закону отражения β = α = 30°. 60° — это угол между лучом и поверхностью зеркала, а не с перпендикуляром.',
+          'By the law of reflection β = α = 30°. 60° is the angle between the ray and the mirror surface, not with the normal.',
+        )),
+      hwNum('hw2', L(
+        'Nur ko‘zgu sirti bilan 60° burchak hosil qiladi. Tushish burchagini normalga nisbatan toping (°).',
+        'Луч образует с поверхностью зеркала угол 60°. Найдите угол падения относительно перпендикуляра (°).',
+        'A ray makes a 60° angle with the mirror surface. Find the angle of incidence measured from the normal (°).',
+      ), 30, '°', 0.5, L(
+        'Normal sirtga perpendikulyar: α = 90° − 60° = 30°.',
+        'Перпендикуляр перпендикулярен поверхности: α = 90° − 60° = 30°.',
+        'The normal is perpendicular to the surface: α = 90° − 60° = 30°.',
+      )),
+      hwNum('hw3', L(
+        'Tushish burchagi 35°. Tushuvchi va qaytgan nurlar orasidagi burchak necha grad?',
+        'Угол падения 35°. Чему равен угол между падающим и отражённым лучами (°)?',
+        'The angle of incidence is 35°. What is the angle between the incident and the reflected rays (°)?',
+      ), 70, '°', 0.5, L(
+        'Har bir nur normal bilan 35° hosil qiladi, shuning uchun nurlar orasidagi burchak 2 · 35° = 70°.',
+        'Каждый луч образует с перпендикуляром 35°, поэтому угол между лучами равен 2 · 35° = 70°.',
+        'Each ray makes 35° with the normal, so the angle between the rays is 2 · 35° = 70°.',
+      )),
+      hwNum('hw4', L(
+        'Nur ko‘zguga normal bo‘yicha 15° tushish burchagi bilan tushdi. Qaytgan nur bilan ko‘zgu sirti orasidagi burchak necha grad?',
+        'Луч падает на зеркало под углом 15° к перпендикуляру. Какой угол образует отражённый луч с поверхностью зеркала (°)?',
+        'A ray hits the mirror at 15° to the normal. What angle does the reflected ray make with the mirror surface (°)?',
+      ), 75, '°', 0.5, L(
+        'Qaytgan nur ham normal bilan 15° hosil qiladi, shuning uchun sirt bilan burchak 90° − 15° = 75°.',
+        'Отражённый луч тоже образует с перпендикуляром 15°, поэтому с поверхностью он образует 90° − 15° = 75°.',
+        'The reflected ray also makes 15° with the normal, so with the surface the angle is 90° − 15° = 75°.',
+      )),
+      hwOpen('hw5', L(
+        'Nega ko‘zgu sirti silliq bo‘lishi kerak?',
+        'Почему поверхность зеркала должна быть гладкой?',
+        'Why must the surface of a mirror be smooth?',
+      ), L(
+        'Silliq sirtda nurlar bir tomonga qaytadi va yassi ko‘zgu aniq tasvir beradi. G‘adir-budur sirtda nurlar turli tomonga sochiladi (tarqaladi), aniq tasvir hosil bo‘lmaydi.',
+        'На гладкой поверхности лучи отражаются в одну сторону, и плоское зеркало даёт чёткое изображение. На шероховатой поверхности лучи рассеиваются в разные стороны, и чёткого изображения нет.',
+        'On a smooth surface the rays reflect in one direction, so a plane mirror gives a clear image. On a rough surface the rays scatter in many directions and no clear image forms.',
+      )),
+    ],
     durationMin: 10,
     level: 'basic',
     param: { label: L('Tushish burchagi', 'Угол падения', 'Angle of incidence'), symbol: 'α', unit: U.deg, min: 10, max: 80, step: 10, initial: 30, digits: 0 },
@@ -625,6 +1124,71 @@ const extraLabs: PhysicsLab[] = [
       ),
     ],
     formula: 'T = 2π√(l / g)',
+    formulas: [
+      fx('T = 2π√(l / g)', L(
+        'T — davr (s), l — ip uzunligi (m), g ≈ 9,8 m/s². Masalan, l = 1 m bo‘lsa, T ≈ 2,01 s.',
+        'T — период (с), l — длина нити (м), g ≈ 9,8 м/с². Например, при l = 1 м T ≈ 2,01 с.',
+        'T — period (s), l — string length (m), g ≈ 9.8 m/s². For example, for l = 1 m, T ≈ 2.01 s.',
+      )),
+      fx('T = t / N', L(
+        't — vaqt (s), N — tebranishlar soni. Agar 20 ta tebranish 40 s da bo‘lsa, T = 40 / 20 = 2 s.',
+        't — время (с), N — число колебаний. Если 20 колебаний заняли 40 с, T = 40 / 20 = 2 с.',
+        't — time (s), N — number of swings. If 20 swings take 40 s, T = 40 / 20 = 2 s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Matematik mayatnikning davri nimaga bog‘liq?',
+        'От чего зависит период математического маятника?',
+        'What does the period of a simple pendulum depend on?',
+      ), [
+        L('Yuk massasiga va tebranish amplitudasiga', 'От массы груза и амплитуды', 'On the mass of the bob and the amplitude'),
+        L('Ip uzunligiga va erkin tushish tezlanishiga', 'От длины нити и ускорения свободного падения', 'On the string length and the free-fall acceleration'),
+        L('Faqat yuk massasiga', 'Только от массы груза', 'Only on the mass of the bob'),
+        L('Mayatnik osilgan joy balandligiga', 'От высоты точки подвеса', 'On the height of the support point'),
+      ], 1,
+        L(
+          'T = 2π√(l / g): davr faqat uzunlik va g ga bog‘liq. Kichik tebranishlarda massa va amplituda davrga ta’sir qilmaydi.',
+          'T = 2π√(l / g): период зависит только от длины и g. При малых колебаниях масса и амплитуда на период не влияют.',
+          'T = 2π√(l / g): the period depends only on the length and g. For small swings the mass and the amplitude do not affect it.',
+        )),
+      hwNum('hw2', L(
+        'Ip uzunligi l = 1,0 m. Mayatnikning davrini toping (s). (g = 9,8 m/s²)',
+        'Длина нити l = 1,0 м. Найдите период маятника (с). (g = 9,8 м/с²)',
+        'The string length is l = 1.0 m. Find the pendulum’s period (s). (g = 9.8 m/s²)',
+      ), 2.01, 's', 0.01, L(
+        'T = 2π√(1,0 / 9,8) ≈ 2,01 s.',
+        'T = 2π√(1,0 / 9,8) ≈ 2,01 с.',
+        'T = 2π√(1.0 / 9.8) ≈ 2.01 s.',
+      )),
+      hwNum('hw3', L(
+        'Ip uzunligi 0,4 m. Davr necha sekund?',
+        'Длина нити 0,4 м. Чему равен период (с)?',
+        'The string is 0.4 m long. What is the period (s)?',
+      ), 1.27, 's', 0.01, L(
+        'T = 2π√(0,4 / 9,8) ≈ 1,27 s.',
+        'T = 2π√(0,4 / 9,8) ≈ 1,27 с.',
+        'T = 2π√(0.4 / 9.8) ≈ 1.27 s.',
+      )),
+      hwNum('hw4', L(
+        'Mayatnik 20 ta tebranishni 40 s da bajardi. Uning davri necha sekund?',
+        'Маятник совершил 20 колебаний за 40 с. Чему равен его период (с)?',
+        'A pendulum makes 20 swings in 40 s. What is its period (s)?',
+      ), 2, 's', 0.01, L(
+        'T = t / N = 40 / 20 = 2 s.',
+        'T = t / N = 40 / 20 = 2 с.',
+        'T = t / N = 40 / 20 = 2 s.',
+      )),
+      hwOpen('hw5', L(
+        'Ip uzunligi 4 marta oshsa, davr necha marta ortadi? Nega?',
+        'Во сколько раз увеличится период, если длину нити увеличить в 4 раза? Почему?',
+        'By how many times does the period grow if the string length is quadrupled? Why?',
+      ), L(
+        '2 marta. T = 2π√(l / g): davr uzunlikning kvadrat ildiziga proporsional, √4 = 2.',
+        'В 2 раза. T = 2π√(l / g): период пропорционален квадратному корню из длины, √4 = 2.',
+        'Twice. T = 2π√(l / g): the period is proportional to the square root of the length, and √4 = 2.',
+      )),
+    ],
     durationMin: 12,
     level: 'basic',
     param: { label: L('Ip uzunligi', 'Длина нити', 'String length'), symbol: 'l', unit: U.m, min: 0.2, max: 1.4, step: 0.1, initial: 0.4, digits: 1 },
@@ -677,6 +1241,71 @@ const extraLabs: PhysicsLab[] = [
       ),
     ],
     formula: 'F = k · x',
+    formulas: [
+      fx('F = k · x', L(
+        'F — elastiklik kuchi (N), k — prujina bikrligi (N/m), x — cho‘zilish (m). k = 25 N/m, x = 0,04 m bo‘lsa, F = 1 N.',
+        'F — сила упругости (Н), k — жёсткость пружины (Н/м), x — удлинение (м). При k = 25 Н/м и x = 0,04 м F = 1 Н.',
+        'F — elastic force (N), k — spring stiffness (N/m), x — stretch (m). For k = 25 N/m and x = 0.04 m, F = 1 N.',
+      )),
+      fx('F = m · g', L(
+        'Yukning og‘irligi (N): m — massa (kg), g ≈ 9,8 m/s². m = 0,1 kg bo‘lsa, F ≈ 0,98 N.',
+        'Вес груза (Н): m — масса (кг), g ≈ 9,8 м/с². При m = 0,1 кг F ≈ 0,98 Н.',
+        'The weight of the load (N): m — mass (kg), g ≈ 9.8 m/s². For m = 0.1 kg, F ≈ 0.98 N.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Yuk 2 marta ortsa, prujinaning cho‘zilishi qanday o‘zgaradi (elastik chegarada)?',
+        'Груз увеличили в 2 раза. Как изменится удлинение пружины (в пределах упругости)?',
+        'The load is doubled. How does the spring’s stretch change (within the elastic limit)?',
+      ), [
+        L('2 marta kamayadi', 'Уменьшится в 2 раза', 'It halves'),
+        L('4 marta ortadi', 'Увеличится в 4 раза', 'It quadruples'),
+        L('2 marta ortadi', 'Увеличится в 2 раза', 'It doubles'),
+        L('O‘zgarmaydi', 'Не изменится', 'It does not change'),
+      ], 2,
+        L(
+          'Guk qonuniga ko‘ra F = kx: cho‘zilish kuchga to‘g‘ri proporsional. Kuch 2 marta ortsa, cho‘zilish ham 2 marta ortadi.',
+          'По закону Гука F = kx: удлинение пропорционально силе. Сила выросла вдвое — удлинение тоже вдвое.',
+          'By Hooke’s law F = kx: the stretch is proportional to the force. The force doubles, so the stretch doubles.',
+        )),
+      hwNum('hw2', L(
+        'Prujinaga m = 200 g yuk osildi, k = 25 N/m. Cho‘zilish necha sm?',
+        'К пружине подвесили груз 200 г, k = 25 Н/м. Каково удлинение (см)?',
+        'A 200 g load hangs on a spring with k = 25 N/m. What is the stretch (cm)?',
+      ), 7.84, 'cm', 0.05, L(
+        'F = m · g = 0,2 · 9,8 = 1,96 N; x = F / k = 1,96 / 25 = 0,0784 m = 7,84 sm.',
+        'F = m · g = 0,2 · 9,8 = 1,96 Н; x = F / k = 1,96 / 25 = 0,0784 м = 7,84 см.',
+        'F = m · g = 0.2 · 9.8 = 1.96 N; x = F / k = 1.96 / 25 = 0.0784 m = 7.84 cm.',
+      )),
+      hwNum('hw3', L(
+        'Prujinaga m = 100 g yuk osildi (k = 25 N/m). Cho‘zilish necha sm?',
+        'К пружине подвесили груз 100 г (k = 25 Н/м). Каково удлинение (см)?',
+        'A 100 g load hangs on the spring (k = 25 N/m). What is the stretch (cm)?',
+      ), 3.92, 'cm', 0.05, L(
+        'F = 0,1 · 9,8 = 0,98 N; x = 0,98 / 25 = 0,0392 m = 3,92 sm.',
+        'F = 0,1 · 9,8 = 0,98 Н; x = 0,98 / 25 = 0,0392 м = 3,92 см.',
+        'F = 0.1 · 9.8 = 0.98 N; x = 0.98 / 25 = 0.0392 m = 3.92 cm.',
+      )),
+      hwNum('hw4', L(
+        'Prujina 5 sm cho‘zilgan (k = 25 N/m). Elastiklik kuchi necha N?',
+        'Пружина растянута на 5 см (k = 25 Н/м). Чему равна сила упругости (Н)?',
+        'The spring is stretched by 5 cm (k = 25 N/m). What is the elastic force (N)?',
+      ), 1.25, 'N', 0.01, L(
+        'F = k · x = 25 · 0,05 = 1,25 N.',
+        'F = k · x = 25 · 0,05 = 1,25 Н.',
+        'F = k · x = 25 · 0.05 = 1.25 N.',
+      )),
+      hwOpen('hw5', L(
+        'Nega Guk qonuni faqat kichik deformatsiyalar uchun o‘rinli?',
+        'Почему закон Гука справедлив только для малых деформаций?',
+        'Why does Hooke’s law hold only for small deformations?',
+      ), L(
+        'Katta cho‘zilishda prujina elastik xossalarini yo‘qotadi (elastiklik chegarasi o‘tiladi), shuning uchun cho‘zilish kuchga endi proporsional bo‘lmaydi va prujina qaytmay qolishi mumkin.',
+        'При большом растяжении пружина теряет упругие свойства (превышен предел упругости): удлинение перестаёт быть пропорциональным силе, и пружина может не вернуться в исходное состояние.',
+        'With a large stretch the spring loses its elastic properties (the elastic limit is passed): the stretch is no longer proportional to the force and the spring may not return to its original length.',
+      )),
+    ],
     durationMin: 12,
     level: 'basic',
     param: { label: L('Yuk massasi', 'Масса груза', 'Load mass'), symbol: 'm', unit: U.g, min: 50, max: 300, step: 50, initial: 100, digits: 0 },
@@ -731,6 +1360,71 @@ const extraLabs: PhysicsLab[] = [
       ),
     ],
     formula: 'Fₐ = ρ · g · V',
+    formulas: [
+      fx('Fₐ = ρ · g · V', L(
+        'Fₐ — Arximed kuchi (N), ρ — suyuqlik zichligi (suv uchun 1000 kg/m³), g ≈ 9,8 m/s², V — suvga botgan qism hajmi (m³). V = 100 sm³ = 0,0001 m³ bo‘lsa, Fₐ = 0,98 N.',
+        'Fₐ — сила Архимеда (Н), ρ — плотность жидкости (для воды 1000 кг/м³), g ≈ 9,8 м/с², V — объём погружённой части (м³). При V = 100 см³ = 0,0001 м³ Fₐ = 0,98 Н.',
+        'Fₐ — buoyant force (N), ρ — liquid density (1000 kg/m³ for water), g ≈ 9.8 m/s², V — submerged volume (m³). For V = 100 cm³ = 0.0001 m³, Fₐ = 0.98 N.',
+      )),
+      fx('P = P₀ − Fₐ', L(
+        'P — jismning suvdagi og‘irligi (dinamometr ko‘rsatkichi), P₀ — havodagi og‘irligi, Fₐ — Arximed kuchi. P₀ = 2,65 N va Fₐ = 0,98 N bo‘lsa, P = 1,67 N.',
+        'P — вес тела в воде (показание динамометра), P₀ — вес в воздухе, Fₐ — сила Архимеда. При P₀ = 2,65 Н и Fₐ = 0,98 Н получаем P = 1,67 Н.',
+        'P — weight in water (the spring scale reading), P₀ — weight in air, Fₐ — buoyant force. With P₀ = 2.65 N and Fₐ = 0.98 N, P = 1.67 N.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Arximed kuchi nimaga teng?',
+        'Чему равна сила Архимеда?',
+        'What is the buoyant force equal to?',
+      ), [
+        L('Jism massasiga', 'Массе тела', 'The mass of the body'),
+        L('Jism siqib chiqargan suyuqlikning og‘irligiga', 'Весу вытесненной жидкости', 'The weight of the liquid the body displaces'),
+        L('Jismning og‘irligiga', 'Весу тела', 'The weight of the body'),
+        L('Suyuqlik balandligiga', 'Высоте уровня жидкости', 'The height of the liquid'),
+      ], 1,
+        L(
+          'Arximed qonuni: suyuqlikka botirilgan jismga yuqoriga yo‘nalgan kuch ta’sir qiladi va u jism siqib chiqargan suyuqlik og‘irligiga teng.',
+          'Закон Архимеда: на погружённое в жидкость тело действует сила, направленная вверх, равная весу вытесненной жидкости.',
+          'Archimedes’ law: a body in a liquid feels an upward force equal to the weight of the liquid it displaces.',
+        )),
+      hwNum('hw2', L(
+        'Hajmi 100 sm³ bo‘lgan jism to‘liq suvga botirildi. Arximed kuchini toping (N). (ρ = 1000 kg/m³, g = 9,8 m/s²)',
+        'Тело объёмом 100 см³ полностью погружено в воду. Найдите силу Архимеда (Н). (ρ = 1000 кг/м³, g = 9,8 м/с²)',
+        'A body of volume 100 cm³ is fully immersed in water. Find the buoyant force (N). (ρ = 1000 kg/m³, g = 9.8 m/s²)',
+      ), 0.98, 'N', 0.01, L(
+        'Fₐ = ρ · g · V = 1000 · 9,8 · 0,0001 = 0,98 N.',
+        'Fₐ = ρ · g · V = 1000 · 9,8 · 0,0001 = 0,98 Н.',
+        'Fₐ = ρ · g · V = 1000 · 9.8 · 0.0001 = 0.98 N.',
+      )),
+      hwNum('hw3', L(
+        'Alyuminiy jism havoda dinamometrda 2,65 N ko‘rsatadi. Hajmi 100 sm³, suvga to‘liq botirilgan. Suvda dinamometr necha N ko‘rsatadi?',
+        'Алюминиевое тело весит в воздухе 2,65 Н. Его объём 100 см³, оно полностью погружено в воду. Что покажет динамометр в воде (Н)?',
+        'An aluminium body weighs 2.65 N in air. Its volume is 100 cm³ and it is fully immersed in water. What does the spring scale read in water (N)?',
+      ), 1.67, 'N', 0.01, L(
+        'P = P₀ − Fₐ = 2,65 − 0,98 = 1,67 N.',
+        'P = P₀ − Fₐ = 2,65 − 0,98 = 1,67 Н.',
+        'P = P₀ − Fₐ = 2.65 − 0.98 = 1.67 N.',
+      )),
+      hwNum('hw4', L(
+        'Hajmi 250 sm³ bo‘lgan jism to‘liq suvga botirildi. Arximed kuchi necha N?',
+        'Тело объёмом 250 см³ полностью погружено в воду. Чему равна сила Архимеда (Н)?',
+        'A body of volume 250 cm³ is fully immersed in water. What is the buoyant force (N)?',
+      ), 2.45, 'N', 0.01, L(
+        'Fₐ = 1000 · 9,8 · 0,00025 = 2,45 N.',
+        'Fₐ = 1000 · 9,8 · 0,00025 = 2,45 Н.',
+        'Fₐ = 1000 · 9.8 · 0.00025 = 2.45 N.',
+      )),
+      hwOpen('hw5', L(
+        'Nega suvda jism yengilroq tuyuladi?',
+        'Почему в воде тело кажется легче?',
+        'Why does a body feel lighter in water?',
+      ), L(
+        'Suvga botirilgan jismga yuqoriga Arximed kuchi ta’sir qiladi. Dinamometr esa og‘irlik va Arximed kuchi orasidagi farqni ko‘rsatadi, shuning uchun jism yengilroq tuyuladi.',
+        'На погружённое тело действует выталкивающая сила Архимеда. Динамометр показывает разность между весом и этой силой, поэтому тело кажется легче.',
+        'A body submerged in water feels an upward Archimedes force. The spring scale shows the difference between the weight and this force, so the body feels lighter.',
+      )),
+    ],
     durationMin: 15,
     level: 'intermediate',
     param: { label: L('Jism hajmi', 'Объём тела', 'Body volume'), symbol: 'V', unit: U.cm3, min: 50, max: 250, step: 50, initial: 100, digits: 0 },
@@ -786,6 +1480,71 @@ const extraLabs: PhysicsLab[] = [
       ),
     ],
     formula: 'h = g · t² / 2',
+    formulas: [
+      fx('h = g · t² / 2', L(
+        'h — balandlik (m), g ≈ 9,8 m/s², t — tushish vaqti (s). Masalan, t = 2 s bo‘lsa, h = 19,6 m.',
+        'h — высота (м), g ≈ 9,8 м/с², t — время падения (с). Например, при t = 2 с h = 19,6 м.',
+        'h — height (m), g ≈ 9.8 m/s², t — fall time (s). For example, if t = 2 s then h = 19.6 m.',
+      )),
+      fx('v = g · t', L(
+        'v — tezlik (m/s), t — tushish vaqti (s). Tinch holatdan tushgan jism 1,5 s dan keyin v = 14,7 m/s tezlikka ega bo‘ladi.',
+        'v — скорость (м/с), t — время падения (с). Тело, упавшее с состояния покоя, через 1,5 с имеет скорость v = 14,7 м/с.',
+        'v — speed (m/s), t — fall time (s). A body dropped from rest has v = 14.7 m/s after 1.5 s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Havo qarshiligi hisobga olinmasa, og‘ir tosh va yengil pat bir xil balandlikdan tushganda nima bo‘ladi?',
+        'Что происходит, если сопротивлением воздуха пренебречь, и камень и перо падают с одной высоты?',
+        'If air resistance is ignored, what happens when a heavy stone and a light feather fall from the same height?',
+      ), [
+        L('Tosh past tezlanish bilan tushadi', 'Камень падает с меньшим ускорением', 'The stone falls with a smaller acceleration'),
+        L('Pat tezroq tushadi', 'Перо падает быстрее', 'The feather falls faster'),
+        L('Ikkalasi bir xil g tezlanish bilan tushadi va bir vaqtda yerga yetadi', 'Оба падают с одинаковым ускорением g и одновременно достигают земли', 'Both fall with the same acceleration g and reach the ground together'),
+        L('Tosh og‘irroq bo‘lgani uchun yerga 2 marta tez yetadi', 'Камень тяжелее, поэтому достигает земли вдвое быстрее', 'The stone, being heavier, reaches the ground twice as fast'),
+      ], 2,
+        L(
+          'Erkin tushishda barcha jismlar massasidan qat’i nazar bir xil g ≈ 9,8 m/s² tezlanish bilan tushadi. Patning sekin tushishi havo qarshiligi tufayli.',
+          'При свободном падении все тела, независимо от массы, падают с одинаковым ускорением g ≈ 9,8 м/с². Перо падает медленнее из-за сопротивления воздуха.',
+          'In free fall all bodies, whatever their mass, fall with the same acceleration g ≈ 9.8 m/s². The feather falls slowly only because of air resistance.',
+        )),
+      hwNum('hw2', L(
+        'Balandlik 5 m. Jism necha sekundda tushadi? (g = 9,8 m/s²)',
+        'Высота 5 м. За сколько секунд тело упадёт? (g = 9,8 м/с²)',
+        'The height is 5 m. How many seconds does the body take to fall? (g = 9.8 m/s²)',
+      ), 1.01, 's', 0.01, L(
+        't = √(2h / g) = √(10 / 9,8) ≈ 1,01 s.',
+        't = √(2h / g) = √(10 / 9,8) ≈ 1,01 с.',
+        't = √(2h / g) = √(10 / 9.8) ≈ 1.01 s.',
+      )),
+      hwNum('hw3', L(
+        'Jism 2 s davomida tushdi. U qancha balandlikdan tushgan (m)?',
+        'Тело падало 2 с. С какой высоты оно упало (м)?',
+        'A body fell for 2 s. From what height did it fall (m)?',
+      ), 19.6, 'm', 0.05, L(
+        'h = g · t² / 2 = 9,8 · 4 / 2 = 19,6 m.',
+        'h = g · t² / 2 = 9,8 · 4 / 2 = 19,6 м.',
+        'h = g · t² / 2 = 9.8 · 4 / 2 = 19.6 m.',
+      )),
+      hwNum('hw4', L(
+        'Tinch holatdan tushayotgan jismning 1,5 s dan keyin tezligi necha m/s?',
+        'Тело, падающее из состояния покоя, через 1,5 с имеет скорость (м/с)?',
+        'A body falling from rest has what speed (m/s) after 1.5 s?',
+      ), 14.7, 'm/s', 0.05, L(
+        'v = g · t = 9,8 · 1,5 = 14,7 m/s.',
+        'v = g · t = 9,8 · 1,5 = 14,7 м/с.',
+        'v = g · t = 9.8 · 1.5 = 14.7 m/s.',
+      )),
+      hwOpen('hw5', L(
+        'Balandlik 4 marta oshsa, tushish vaqti nega 2 marta ortadi?',
+        'Почему при увеличении высоты в 4 раза время падения возрастает вдвое?',
+        'Why does the fall time double when the height is increased four times?',
+      ), L(
+        'h = g·t²/2 ⇒ t = √(2h/g). Balandlik 4 marta ortsa, t² ham 4 marta ortadi, shuning uchun t = √4 = 2 marta ortadi.',
+        'h = g·t²/2 ⇒ t = √(2h/g). При увеличении высоты в 4 раза t² тоже растёт в 4 раза, поэтому t возрастает в √4 = 2 раза.',
+        'h = g·t²/2 ⇒ t = √(2h/g). If the height grows 4 times, t² also grows 4 times, so t grows √4 = 2 times.',
+      )),
+    ],
     durationMin: 12,
     level: 'intermediate',
     param: { label: L('Balandlik', 'Высота', 'Height'), symbol: 'h', unit: U.m, min: 0.5, max: 5, step: 0.5, initial: 1, digits: 1 },
@@ -808,7 +1567,7 @@ const extraLabs: PhysicsLab[] = [
   },
 ]
 
-export const physicsLabs: PhysicsLab[] = [...grade7Labs, ...extraLabs]
+export const physicsLabs: PhysicsLab[] = [...grade7Labs, ...extraLabs, ...grade8Labs, ...grade9Labs]
 
 /** Grade of the older extra labs (free fall and the pendulum are 9th-grade mechanics). */
 const EXTRA_GRADE: Record<string, Grade> = { pendulum: 9, freefall: 9, spring: 7, archimedes: 7 }

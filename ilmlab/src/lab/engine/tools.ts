@@ -320,30 +320,7 @@ function squirt(w: Work, wb: LabItem, repeat: boolean): void {
   if (moved > 0 && !repeat) sound.play('pour', { volume: 0.5 })
 }
 
-/** Reagent bottle pours into the vessel below its mouth. */
-function pour(w: Work, b: LabItem, repeat: boolean): void {
-  const target = pourTarget(w.items, b)
-  if (!target) { if (!repeat) w.log('info', 'hint.bottleAim'); return }
-  if (liquidMl(b.contents) < 0.05) { if (!repeat) w.log('info', 'hint.empty'); return }
-  const moved = transfer(w, b.id, target.id, repeat ? 0.5 : 1, 0)
-  if (moved > 0 && !repeat) sound.play('pour', { volume: 0.5 })
-}
-
-export function pourTarget(items: Record<string, LabItem>, b: LabItem): LabItem | null {
-  const mouth = anchorWorld(b, 'mouth')
-  if (!mouth) return null
-  let best: LabItem | null = null
-  let bestD = 110
-  for (const k in items) {
-    const v = items[k]
-    if (v.id === b.id || !SAMPLE_VESSELS.includes(v.kind)) continue
-    const m = anchorWorld(v, 'mouth')
-    if (!m || m.y < mouth.y - 20) continue          // target mouth must be below the bottle mouth
-    const d = dist(m, mouth)
-    if (d < bestD) { bestD = d; best = v }
-  }
-  return best
-}
+// Reagent bottles have no use/click pour: a carried bottle held over a vessel pours by itself (physics.ts + store armPour).
 
 function toggleValve(w: Work, it: LabItem): void {
   const m = w.mut(it.id)
@@ -429,9 +406,6 @@ export function useItem(w: Work, id: string, opts: UseOpts = {}): void {
     case 'washBottle':
       squirt(w, it, !!opts.repeat)
       return
-    case 'reagentBottle':
-      pour(w, it, !!opts.repeat)
-      return
     case 'splint':
       if (it.flags.on) {
         const m = w.mut(id)
@@ -454,5 +428,5 @@ export function useItem(w: Work, id: string, opts: UseOpts = {}): void {
 }
 
 export function canRepeat(kind: LabItem['kind']): boolean {
-  return kind === 'dropper' || kind === 'syringe' || kind === 'washBottle' || kind === 'reagentBottle'
+  return kind === 'dropper' || kind === 'syringe' || kind === 'washBottle'
 }

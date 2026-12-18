@@ -4,11 +4,12 @@
  * reading a thermometer. (The Bunsen burner is taught later in `safety-and-tools`.) TZ: docs/content/intro-01-equipment.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, same, step, t } from './intro-kit'
 
 export const introEquipment: Lesson = {
   id: 'intro-equipment',
   order: 1,
+  grade: 7,
   title: t('Laboratoriya jihozlari va xavfsizlik qoidalari bilan tanishish', 'Знакомство с лабораторным оборудованием и правилами безопасности', 'Lab equipment and safety rules'),
   summary: t(
     'Kimyo xonasidagi asosiy idishlar va asboblarni taniysiz, probirkani taglikka qo‘yasiz, suv quyasiz va termometr ko‘rsatkichini o‘qiysiz.',
@@ -139,5 +140,40 @@ export const introEquipment: Lesson = {
     q('q5', t('Probirka ko‘pi bilan qanchaga to‘ldiriladi?', 'На сколько максимум наполняют пробирку?', 'How full may a test tube be filled at most?'),
       [t('To‘liq', 'Доверху', 'To the top'), t('Yarmigacha', 'Наполовину', 'Half full'), t('Uchdan bir qismigacha', 'На треть', 'One third full'), t('Farqi yo‘q', 'Неважно', 'It does not matter')],
       2, t('Uchdan birdan ko‘p to‘ldirilgan probirkada suyuqlik chayqatganda yoki isitganda sachraydi.', 'Из пробирки, заполненной больше чем на треть, жидкость выплёскивается при встряхивании и нагревании.', 'A tube more than one third full splashes when shaken or heated.')),
+  ],
+  formulas: [
+    fx('V = N · V₁', t(
+      'V — suyuqlik hajmi (ml), N — tomchilar soni, V₁ — bitta tomchining hajmi (≈ 0,05 ml, yaʼni 1 ml ≈ 20 tomchi).',
+      'V — объём жидкости (мл), N — число капель, V₁ — объём одной капли (≈ 0,05 мл, т. е. 1 мл ≈ 20 капель).',
+      'V — volume of liquid (mL), N — number of drops, V₁ — volume of one drop (≈ 0.05 mL, i.e. 1 mL ≈ 20 drops).',
+    )),
+    fx('V ≤ V₀ / 3', t(
+      'V — probirkaga quyiladigan suyuqlik hajmi, V₀ — probirkaning to‘liq sig‘imi: probirka uchdan bir qismidan ortiq to‘ldirilmaydi.',
+      'V — объём жидкости в пробирке, V₀ — полная вместимость пробирки: пробирку заполняют не больше чем на треть.',
+      'V — volume of liquid in the tube, V₀ — full capacity of the tube: a test tube is filled no more than one third.',
+    )),
+    fx('1 ml = 1 cm³', t(
+      'Millilitr va kub santimetr — bir xil hajm birligi; 1 l = 1000 ml.',
+      'Миллилитр и кубический сантиметр — одна и та же единица объёма; 1 л = 1000 мл.',
+      'A millilitre and a cubic centimetre are the same unit of volume; 1 L = 1000 mL.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Issiq probirka yoki stakanni nima bilan ushlash kerak?', 'Чем нужно брать горячую пробирку или стакан?', 'What should you hold a hot test tube or beaker with?'),
+      [t('Qo‘lqop kiygan qo‘l bilan', 'Рукой в перчатке', 'A gloved hand'), t('Qisqich bilan', 'Щипцами', 'Tongs'), t('Shpatel bilan', 'Шпателем', 'A spatula'), t('Tomizgich bilan', 'Пипеткой', 'A dropper')],
+      1, t('Qisqich issiq idishni ushlash uchun mo‘ljallangan. Oddiy qo‘lqop issiqdan himoya qilmaydi.', 'Щипцы предназначены для горячей посуды. Обычные перчатки от жара не защищают.', 'Tongs are made for hot glassware. Ordinary gloves do not protect you from heat.')),
+    hwChoice('hw2', t('Stolda yorliqsiz shisha idish turibdi. Nima qilasiz?', 'На столе стоит склянка без этикетки. Что вы сделаете?', 'There is a bottle without a label on the bench. What do you do?'),
+      [t('Hidlab, qanday modda ekanini aniqlayman', 'Понюхаю, чтобы узнать вещество', 'Smell it to find out what it is'), t('Ozgina tatib ko‘raman', 'Чуть-чуть попробую на вкус', 'Taste a tiny bit'), t('Ishlatmayman va o‘qituvchiga aytaman', 'Не буду его использовать и скажу учителю', 'Leave it unused and tell the teacher'), t('Rakovinaga to‘kib tashlayman', 'Вылью в раковину', 'Pour it down the sink')],
+      2, t('Yorliqsiz idishdagi modda nomaʼlum va xavfli bo‘lishi mumkin. Uni ishlatmang va to‘kmang — o‘qituvchiga xabar bering.', 'Вещество без этикетки неизвестно и может быть опасным. Не используйте и не выливайте его — сообщите учителю.', 'A substance without a label is unknown and may be dangerous. Do not use it or pour it away — tell the teacher.')),
+    hwNumber('hw3', t('Tomizgichning bitta tomchisi ≈ 0,05 ml. 3 ml suv necha tomchi bo‘ladi?', 'Одна капля из пипетки ≈ 0,05 мл. Сколько капель в 3 мл воды?', 'One drop from a dropper is ≈ 0.05 mL. How many drops are there in 3 mL of water?'),
+      60, null, 0, t('N = V / V₁ = 3 / 0,05 = 60 tomchi.', 'N = V / V₁ = 3 / 0,05 = 60 капель.', 'N = V / V₁ = 3 / 0.05 = 60 drops.')),
+    hwNumber('hw4', t('Probirkaning sig‘imi 18 ml. Unga ko‘pi bilan necha millilitr suyuqlik quyish mumkin?', 'Вместимость пробирки 18 мл. Сколько миллилитров жидкости можно налить в неё самое большее?', 'A test tube holds 18 mL. What is the most liquid you may pour into it?'),
+      6, 'ml', 0.1, t('V ≤ V₀ / 3 = 18 / 3 = 6 ml. Ko‘proq quyilsa, chayqatganda yoki isitganda suyuqlik sachraydi.', 'V ≤ V₀ / 3 = 18 / 3 = 6 мл. Если налить больше, жидкость выплеснется при встряхивании или нагревании.', 'V ≤ V₀ / 3 = 18 / 3 = 6 mL. A fuller tube splashes when shaken or heated.')),
+    hwOpen('hw5', t('Himoya ko‘zoynagi, xalat va qo‘lqop har biri nimadan himoya qiladi? Nega ularni tajriba tugaguncha yechmaslik kerak?', 'От чего защищают защитные очки, халат и перчатки? Почему их нельзя снимать до конца опыта?', 'What do goggles, a lab coat and gloves each protect you from? Why must they stay on until the experiment is over?'),
+      t(
+        'Ko‘zoynak ko‘zni sachragan suyuqlik va shisha parchalaridan, xalat kiyim va terini, qo‘lqop qo‘lni kimyoviy moddalardan himoya qiladi. Sachrash yoki idishning sinishi tajribaning istalgan paytida — hatto oxirida, idishlarni yig‘ishtirayotganda ham — sodir bo‘lishi mumkin. Shuning uchun himoya vositalari ish tugaguncha yechilmaydi.',
+        'Очки защищают глаза от брызг и осколков стекла, халат — одежду и кожу, перчатки — руки от химических веществ. Брызги или разбитая посуда возможны в любой момент опыта — даже в конце, когда убирают посуду. Поэтому средства защиты не снимают до окончания работы.',
+        'Goggles protect the eyes from splashes and broken glass, the lab coat protects clothes and skin, and gloves protect the hands from chemicals. A splash or broken glass can happen at any moment — even at the end while you tidy up. That is why protective equipment stays on until the work is finished.',
+      )),
   ],
 }

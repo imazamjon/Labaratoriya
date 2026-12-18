@@ -1,0 +1,505 @@
+/**
+ * Grade 9 physics labs: mechanics (friction on an incline, Newton's second law, momentum, spring pendulum).
+ * Stage art for these sims lives in physics/sims.tsx; apparatus lists in index.ts (LAB_PARTS).
+ */
+import type { PhysicsLab } from './index'
+import { F as fx, L, U, g, hwChoice, hwNum, hwOpen } from './shared'
+
+/** Friction coefficient of the block on the incline (lab "incline-friction"). */
+export const INCLINE_MU = 0.3
+/** Length of the incline the block slides along, m. */
+export const INCLINE_L = 1
+/** Constant pulling force of the cart (lab "newton-second"), N; the cart runs CART_S = 1 m. */
+export const CART_F = 1
+export const CART_S = 1
+/** Collision lab: the moving cart (mass m₁, speed v₁) hits the cart at rest. */
+export const COLLISION_M1 = 0.4
+export const COLLISION_V1 = 1
+/** Spring stiffness of the spring pendulum (N/m): the same spring as the Hooke lab. */
+export const OSC_K = 25
+
+const DEG = Math.PI / 180
+
+export const grade9Labs: PhysicsLab[] = [
+  {
+    id: 'incline-friction',
+    sim: 'incline',
+    group: 'extra',
+    grade: 9,
+    order: 5,
+    title: L('Qiya tekislikda ishqalanish koeffitsientini aniqlash', 'Определение коэффициента трения на наклонной плоскости', 'Finding the friction coefficient on an inclined plane'),
+    summary: L(
+      'Brusokni qiya tekislikning tepasiga qo‘ying va turli burchaklarda sirpanish vaqtini o‘lchang. Vaqtdan tezlanish, undan ishqalanish koeffitsientini toping.',
+      'Поставьте брусок на вершину наклонной плоскости и измерьте время скольжения при разных углах. По времени найдите ускорение, а затем коэффициент трения.',
+      'Place a block at the top of an inclined plane and time its slide at different angles. Use the time to find the acceleration, then the friction coefficient.',
+    ),
+    task: L(
+      'Kamida 3 xil burchakda brusokning 1 m sirpanish vaqtini o‘lchang va μ = (g·sin α − a) / (g·cos α) ni hisoblang.',
+      'Измерьте время скольжения бруска на 1 м хотя бы при 3 углах и вычислите μ = (g·sin α − a) / (g·cos α).',
+      'Time the block’s slide over 1 m at 3 or more angles and work out μ = (g·sin α − a) / (g·cos α).',
+    ),
+    goals: [
+      L('Qiya tekislikda sirpanish harakatini o‘rganish', 'Изучить движение при скольжении по наклонной плоскости', 'Study sliding motion on an inclined plane'),
+      L('Ishqalanish koeffitsientini tajribada aniqlash', 'Определить коэффициент трения на опыте', 'Find the friction coefficient by experiment'),
+    ],
+    theory: [
+      L(
+        'Qiyalikda brusokka og‘irlik kuchining qiyalik bo‘ylab tashkil etuvchisi **mg·sin α** ta’sir qiladi — u brusokni pastga tortadi. **Ishqalanish kuchi** esa harakatga qarshi yo‘naladi: F = μ·N = μ·mg·cos α.',
+        'На брусок на наклонной плоскости действует составляющая силы тяжести **mg·sin α**, которая тянет его вниз. **Сила трения** направлена против движения: F = μ·N = μ·mg·cos α.',
+        'On a slope the block feels the component of gravity **mg·sin α** along the plane, pulling it down. The **friction force** opposes the motion: F = μ·N = μ·mg·cos α.',
+      ),
+      L(
+        'Ikkinchi qonunga ko‘ra **a = g·(sin α − μ·cos α)**. Brusok sirpanadi, agar tg α > μ. Ishqalanish koeffitsienti **μ** — o‘lchamsiz kattalik, sirt materialiga bog‘liq; bu tajribada μ = 0,30.',
+        'По второму закону Ньютона **a = g·(sin α − μ·cos α)**. Брусок скользит, если tg α > μ. Коэффициент трения **μ** — безразмерная величина, зависящая от материала поверхностей; в этом опыте μ = 0,30.',
+        'By Newton’s second law **a = g·(sin α − μ·cos α)**. The block slides if tan α > μ. The friction coefficient **μ** is dimensionless and depends on the surfaces; in this lab μ = 0.30.',
+      ),
+    ],
+    formula: 'a = g · (sin α − μ · cos α)',
+    durationMin: 20,
+    level: 'advanced',
+    param: { label: L('Qiyalik burchagi', 'Угол наклона', 'Incline angle'), symbol: 'α', unit: U.deg, min: 20, max: 40, step: 5, initial: 30, digits: 0 },
+    columns: [
+      { key: 'al', symbol: 'α', unit: U.deg, digits: 0 },
+      { key: 't', symbol: 't', unit: U.s, digits: 2 },
+      { key: 'a', symbol: 'a', unit: U.ms2, digits: 2 },
+      { key: 'mu', symbol: 'μ', unit: U.none, digits: 2 },
+    ],
+    measure: al => {
+      const th = al * DEG
+      const a = g * (Math.sin(th) - INCLINE_MU * Math.cos(th))
+      const t = Math.sqrt((2 * INCLINE_L) / a)
+      const mu = (g * Math.sin(th) - a) / (g * Math.cos(th))
+      return { al, t, a, mu }
+    },
+    conclusion: L(
+      'Qiyalik burchagi ortgan sari sirpanish tezlanishi ortadi. Har bir tajribada hisoblangan μ ≈ 0,30 chiqdi — bu sirtlar juftining ishqalanish koeffitsienti. Ishqalanish kuchi F = μ·m·g·cos α.',
+      'С ростом угла наклона ускорение скольжения растёт. Во всех опытах μ ≈ 0,30 — это коэффициент трения для данной пары поверхностей. Сила трения F = μ·m·g·cos α.',
+      'As the incline angle grows, the sliding acceleration grows. In every trial μ ≈ 0.30 — the friction coefficient of this pair of surfaces. The friction force is F = μ·m·g·cos α.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('a = g · (sin α − μ · cos α)', L(
+        'a — tezlanish (m/s²), g ≈ 9,8 m/s², α — qiyalik burchagi, μ — ishqalanish koeffitsienti. α = 30° va μ = 0,3 bo‘lsa, a ≈ 2,35 m/s².',
+        'a — ускорение (м/с²), g ≈ 9,8 м/с², α — угол наклона, μ — коэффициент трения. При α = 30° и μ = 0,3 a ≈ 2,35 м/с².',
+        'a — acceleration (m/s²), g ≈ 9.8 m/s², α — incline angle, μ — friction coefficient. For α = 30° and μ = 0.3, a ≈ 2.35 m/s².',
+      )),
+      fx('F = μ · m · g · cos α', L(
+        'F — ishqalanish kuchi (N), m — brusok massasi (kg), m·g·cos α — normal bosim kuchi. m = 2 kg, α = 30°, μ = 0,3 bo‘lsa, F ≈ 5,09 N.',
+        'F — сила трения (Н), m — масса бруска (кг), m·g·cos α — сила нормального давления. При m = 2 кг, α = 30°, μ = 0,3 F ≈ 5,09 Н.',
+        'F — friction force (N), m — mass of the block (kg), m·g·cos α — normal force. For m = 2 kg, α = 30°, μ = 0.3, F ≈ 5.09 N.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Qiya tekislikda pastga sirpanayotgan brusokka ishqalanish kuchi qayerga yo‘naladi?',
+        'Куда направлена сила трения для бруска, скользящего вниз по наклонной плоскости?',
+        'Which way does the friction force act on a block sliding down an inclined plane?',
+      ), [
+        L('Harakat yo‘nalishi bo‘yicha, pastga', 'По направлению движения, вниз', 'In the direction of motion, down the slope'),
+        L('Harakatga qarshi, qiyalik bo‘ylab yuqoriga', 'Против движения, вверх вдоль наклонной плоскости', 'Against the motion, up along the slope'),
+        L('Tekislikka perpendikulyar, uni bosadi', 'Перпендикулярно плоскости, прижимая её', 'Perpendicular to the plane, pressing into it'),
+        L('Har doim og‘irlik kuchi bo‘yicha, pastga', 'Всегда по силе тяжести, вниз', 'Always in the direction of gravity, down'),
+      ], 1,
+        L(
+          'Ishqalanish kuchi jismning harakatiga qarshi yo‘naladi: pastga sirpanayotgan brusok uchun u qiyalik bo‘ylab yuqoriga.',
+          'Сила трения направлена против движения: для бруска, скользящего вниз, — вверх вдоль наклонной плоскости.',
+          'Friction opposes the motion: for a block sliding down, it points up along the slope.',
+        )),
+      hwNum('hw2', L(
+        'α = 30°, μ = 0,3. Brusokning sirpanish tezlanishi necha m/s²? (g = 9,8 m/s²)',
+        'α = 30°, μ = 0,3. Чему равно ускорение бруска при скольжении (м/с²)? (g = 9,8 м/с²)',
+        'α = 30°, μ = 0.3. What is the block’s sliding acceleration (m/s²)? (g = 9.8 m/s²)',
+      ), 2.35, 'm/s²', 0.01, L(
+        'a = g·(sin 30° − μ·cos 30°) = 9,8 · (0,5 − 0,3 · 0,866) = 9,8 · 0,2402 ≈ 2,35 m/s².',
+        'a = g·(sin 30° − μ·cos 30°) = 9,8 · (0,5 − 0,3 · 0,866) = 9,8 · 0,2402 ≈ 2,35 м/с².',
+        'a = g·(sin 30° − μ·cos 30°) = 9.8 · (0.5 − 0.3 · 0.866) = 9.8 · 0.2402 ≈ 2.35 m/s².',
+      )),
+      hwNum('hw3', L(
+        'Brusok 1 m masofani 2 s da sirpanib o‘tdi, α = 30°. Ishqalanish koeffitsienti μ ni toping. (g = 9,8 m/s²)',
+        'Брусок прошёл 1 м за 2 с при α = 30°. Найдите коэффициент трения μ. (g = 9,8 м/с²)',
+        'The block slid 1 m in 2 s at α = 30°. Find the friction coefficient μ. (g = 9.8 m/s²)',
+      ), 0.52, '', 0.01, L(
+        'a = 2s / t² = 2 · 1 / 4 = 0,5 m/s²; μ = (g·sin α − a) / (g·cos α) = (4,9 − 0,5) / 8,487 ≈ 0,52.',
+        'a = 2s / t² = 2 · 1 / 4 = 0,5 м/с²; μ = (g·sin α − a) / (g·cos α) = (4,9 − 0,5) / 8,487 ≈ 0,52.',
+        'a = 2s / t² = 2 · 1 / 4 = 0.5 m/s²; μ = (g·sin α − a) / (g·cos α) = (4.9 − 0.5) / 8.487 ≈ 0.52.',
+      )),
+      hwNum('hw4', L(
+        'Massasi 2 kg brusok α = 30° qiyalikda, μ = 0,3. Ishqalanish kuchi necha N? (g = 9,8 m/s²)',
+        'Брусок массой 2 кг на склоне 30°, μ = 0,3. Чему равна сила трения (Н)? (g = 9,8 м/с²)',
+        'A 2 kg block is on a 30° slope with μ = 0.3. What is the friction force (N)? (g = 9.8 m/s²)',
+      ), 5.09, 'N', 0.02, L(
+        'F = μ·m·g·cos α = 0,3 · 2 · 9,8 · 0,866 ≈ 5,09 N.',
+        'F = μ·m·g·cos α = 0,3 · 2 · 9,8 · 0,866 ≈ 5,09 Н.',
+        'F = μ·m·g·cos α = 0.3 · 2 · 9.8 · 0.866 ≈ 5.09 N.',
+      )),
+      hwOpen('hw5', L(
+        'Nega qiyalik burchagi kichik bo‘lganda brusok sirpanmay turadi?',
+        'Почему при малом угле наклона брусок не скользит?',
+        'Why does the block stay at rest when the incline angle is small?',
+      ), L(
+        'Og‘irlikning qiyalik bo‘ylab tashkil etuvchisi mg·sin α ishqalanish kuchidan kichik bo‘lsa, ya’ni tg α ≤ μ bo‘lsa, brusok tinch turadi. Burchak ortib tg α μ dan katta bo‘lgach, sirpanish boshlanadi.',
+        'Если составляющая силы тяжести вдоль плоскости mg·sin α не превышает максимальной силы трения (tg α ≤ μ), брусок остаётся в покое. Когда tg α становится больше μ, начинается скольжение.',
+        'If the component of gravity along the plane, mg·sin α, does not exceed the maximum friction force (tan α ≤ μ), the block stays at rest. Once tan α exceeds μ, it starts to slide.',
+      )),
+    ],
+  },
+  {
+    id: 'newton-second',
+    sim: 'cart',
+    group: 'extra',
+    grade: 9,
+    order: 6,
+    title: L('Nyutonning ikkinchi qonuni: a = F / m', 'Второй закон Ньютона: a = F / m', 'Newton’s second law: a = F / m'),
+    summary: L(
+      'Aravachani o‘zgarmas F kuch bilan torting va turli massalarda uning tezlanishini o‘lchang. Massa ortganda tezlanish qanday o‘zgarishini kuzating.',
+      'Тяните тележку с постоянной силой F и измеряйте её ускорение при разных массах. Смотрите, как меняется ускорение с ростом массы.',
+      'Pull the cart with a constant force F and measure its acceleration at different masses. Watch how the acceleration changes as the mass grows.',
+    ),
+    task: L(
+      'Dinamometr ko‘rsatkichini 1,0 N da ushlab turing, kamida 3 xil massada 1 m yo‘lni o‘tish vaqtini o‘lchang va a = F / m ni hisoblang.',
+      'Держите показание динамометра 1,0 Н, измерьте время прохождения 1 м хотя бы при 3 массах и вычислите a = F / m.',
+      'Hold the spring scale at 1.0 N, time the 1 m run for at least 3 masses and work out a = F / m.',
+    ),
+    goals: [
+      L('Kuch, massa va tezlanish orasidagi bog‘lanishni tajribada ko‘rish', 'Увидеть на опыте связь силы, массы и ускорения', 'See the link between force, mass and acceleration in an experiment'),
+      L('Nyutonning ikkinchi qonunini tekshirish', 'Проверить второй закон Ньютона', 'Check Newton’s second law'),
+    ],
+    theory: [
+      L(
+        'Jismga kuch ta’sir etsa, u **tezlanish** oladi. Tezlanish kuchga to‘g‘ri proporsional va massaga teskari proporsional: **a = F / m** (Nyutonning ikkinchi qonuni). Bir xil kuchda massa 2 marta ortsa, tezlanish 2 marta kamayadi.',
+        'Если на тело действует сила, оно получает **ускорение**. Ускорение прямо пропорционально силе и обратно пропорционально массе: **a = F / m** (второй закон Ньютона). При той же силе вдвое большая масса даёт вдвое меньшее ускорение.',
+        'When a force acts on a body it gains an **acceleration**. The acceleration is directly proportional to the force and inversely proportional to the mass: **a = F / m** (Newton’s second law). With the same force, doubling the mass halves the acceleration.',
+      ),
+      L(
+        'Tezlanish bilan bosib o‘tilgan yo‘l **s = a·t² / 2** orqali bog‘liq: tezlanish qancha katta bo‘lsa, aravacha 1 m ni shuncha tez bosib o‘tadi. Ishqalanish kichik deb hisoblanadi.',
+        'Пройденный путь связан с ускорением формулой **s = a·t² / 2**: чем больше ускорение, тем быстрее тележка проходит 1 м. Трение считаем малым.',
+        'The distance is linked to the acceleration by **s = a·t² / 2**: the larger the acceleration, the faster the cart covers 1 m. Friction is assumed to be small.',
+      ),
+    ],
+    formula: 'a = F / m',
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Aravacha massasi', 'Масса тележки', 'Cart mass'), symbol: 'm', unit: U.kg, min: 0.2, max: 1, step: 0.2, initial: 0.4, digits: 1 },
+    columns: [
+      { key: 'm', symbol: 'm', unit: U.kg, digits: 1 },
+      { key: 'a', symbol: 'a', unit: U.ms2, digits: 2 },
+      { key: 't', symbol: 't', unit: U.s, digits: 2 },
+      { key: 'Fa', symbol: 'F = a·m', unit: U.N, digits: 2 },
+    ],
+    measure: m => {
+      const a = CART_F / m
+      const t = Math.sqrt((2 * CART_S) / a)
+      return { m, a, t, Fa: a * m }
+    },
+    conclusion: L(
+      'Massa ortgani sari tezlanish kamaydi: a ~ 1/m. Har bir tajribada a·m ≈ 1,00 N — bu o‘zgarmas kuch, ya’ni a = F / m.',
+      'С ростом массы ускорение уменьшается: a ~ 1/m. Во всех опытах a·m ≈ 1,00 Н — это постоянная сила, то есть a = F / m.',
+      'As the mass grows, the acceleration falls: a ~ 1/m. In every trial a·m ≈ 1.00 N — the constant force, so a = F / m.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('a = F / m', L(
+        'a — tezlanish (m/s²), F — kuch (N), m — massa (kg). F = 1 N va m = 0,4 kg bo‘lsa, a = 2,5 m/s².',
+        'a — ускорение (м/с²), F — сила (Н), m — масса (кг). При F = 1 Н и m = 0,4 кг a = 2,5 м/с².',
+        'a — acceleration (m/s²), F — force (N), m — mass (kg). For F = 1 N and m = 0.4 kg, a = 2.5 m/s².',
+      )),
+      fx('s = a · t² / 2', L(
+        's — yo‘l (m), t — vaqt (s). a = 2,5 m/s² bo‘lsa, 1 m ni t = √(2s / a) ≈ 0,89 s da bosib o‘tadi.',
+        's — путь (м), t — время (с). При a = 2,5 м/с² путь 1 м проходится за t = √(2s / a) ≈ 0,89 с.',
+        's — distance (m), t — time (s). For a = 2.5 m/s² the 1 m takes t = √(2s / a) ≈ 0.89 s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Jismga o‘zgarmas kuch ta’sir etganda, uning tezlanishi massaga qanday bog‘liq?',
+        'Как зависит ускорение тела от массы при постоянной силе?',
+        'How does a body’s acceleration depend on its mass under a constant force?',
+      ), [
+        L('To‘g‘ri proporsional', 'Прямо пропорционально', 'Directly proportional'),
+        L('Teskari proporsional', 'Обратно пропорционально', 'Inversely proportional'),
+        L('Massaga bog‘liq emas', 'Не зависит от массы', 'Does not depend on the mass'),
+        L('Massaning kvadratiga proporsional', 'Пропорционально квадрату массы', 'Proportional to the square of the mass'),
+      ], 1,
+        L(
+          'a = F / m: kuch o‘zgarmas bo‘lsa, massa ortgani sari tezlanish kamayadi — teskari proporsional.',
+          'a = F / m: при постоянной силе с ростом массы ускорение уменьшается — обратно пропорционально.',
+          'a = F / m: with a constant force, the acceleration falls as the mass grows — inversely proportional.',
+        )),
+      hwNum('hw2', L(
+        'F = 2 N kuch ta’sirida m = 0,5 kg aravacha harakatlanmoqda. Tezlanish necha m/s²?',
+        'Тележка массой m = 0,5 кг движется под действием силы F = 2 Н. Чему равно ускорение (м/с²)?',
+        'A 0.5 kg cart is pulled by a force F = 2 N. What is its acceleration (m/s²)?',
+      ), 4, 'm/s²', 0.01, L(
+        'a = F / m = 2 / 0,5 = 4 m/s².',
+        'a = F / m = 2 / 0,5 = 4 м/с².',
+        'a = F / m = 2 / 0.5 = 4 m/s².',
+      )),
+      hwNum('hw3', L(
+        'Jismning tezlanishi 0,25 m/s², unga 1 N kuch ta’sir etadi. Jism massasi necha kg?',
+        'Тело получает ускорение 0,25 м/с² под действием силы 1 Н. Какова его масса (кг)?',
+        'A body accelerates at 0.25 m/s² under a force of 1 N. What is its mass (kg)?',
+      ), 4, 'kg', 0.01, L(
+        'm = F / a = 1 / 0,25 = 4 kg.',
+        'm = F / a = 1 / 0,25 = 4 кг.',
+        'm = F / a = 1 / 0.25 = 4 kg.',
+      )),
+      hwNum('hw4', L(
+        'Massasi 2 kg aravacha tinch turgan holatdan F = 3 N kuch ta’sirida 1,5 s harakatlandi. Uning tezligi necha m/s?',
+        'Тележка массой 2 кг начала двигаться из состояния покоя под действием силы 3 Н. Какова её скорость через 1,5 с (м/с)?',
+        'A 2 kg cart starts from rest under a 3 N force. What is its speed after 1.5 s (m/s)?',
+      ), 2.25, 'm/s', 0.01, L(
+        'a = F / m = 3 / 2 = 1,5 m/s²; v = a·t = 1,5 · 1,5 = 2,25 m/s.',
+        'a = F / m = 3 / 2 = 1,5 м/с²; v = a·t = 1,5 · 1,5 = 2,25 м/с.',
+        'a = F / m = 3 / 2 = 1.5 m/s²; v = a·t = 1.5 · 1.5 = 2.25 m/s.',
+      )),
+      hwOpen('hw5', L(
+        'Ishqalanish hisobga olinsa, a = F / m formula qanday o‘zgaradi? Nega?',
+        'Как изменится формула a = F / m, если учесть трение? Почему?',
+        'How does a = F / m change if friction is taken into account? Why?',
+      ), L(
+        'Ishqalanish kuchi F_ish tortish kuchi F dan ayriladi: a = (F − F_ish) / m, chunki tezlanishni jismga ta’sir etuvchi natijaviy kuch belgilaydi.',
+        'Сила трения F_тр вычитается из силы тяги: a = (F − F_тр) / m, потому что ускорение определяется равнодействующей силой.',
+        'The friction force F_f is subtracted from the pulling force: a = (F − F_f) / m, because acceleration is set by the net force.',
+      )),
+    ],
+  },
+  {
+    id: 'collision-momentum',
+    sim: 'collision',
+    group: 'extra',
+    grade: 9,
+    order: 7,
+    title: L('Jismlar to‘qnashuvida impulsning saqlanishi', 'Сохранение импульса при столкновении тел', 'Conservation of momentum in a collision'),
+    summary: L(
+      'Harakatlanayotgan aravachani tinch turgan aravachaga urdiring. Urilgandan keyin ikkalasi birga harakatlanadi; tezlikni o‘lchab, impulsni hisoblang.',
+      'Толкните движущуюся тележку в покоящуюся. После удара они едут вместе; измерьте скорость и вычислите импульс.',
+      'Push a moving cart into a cart at rest. After the impact they move together; measure the speed and work out the momentum.',
+    ),
+    task: L(
+      'Tinch aravachaning massasini 3 xil qiymatga o‘zgartirib, zarbadan keyingi tezlikni hisoblang va impulslarni solishtiring.',
+      'Меняя массу покоящейся тележки (3 значения), вычислите скорость после удара и сравните импульсы.',
+      'Change the mass of the cart at rest (3 or more values), work out the speed after the impact and compare the momenta.',
+    ),
+    goals: [
+      L('Impuls tushunchasini o‘rganish', 'Изучить понятие импульса', 'Learn the concept of momentum'),
+      L('To‘qnashuvda impulsning saqlanishini tajribada tekshirish', 'Проверить на опыте сохранение импульса при столкновении', 'Check the conservation of momentum in a collision by experiment'),
+    ],
+    theory: [
+      L(
+        '**Impuls** p = m·v — jism massasi bilan tezligi ko‘paytmasi (kg·m/s). Yopiq sistemada jismlar o‘zaro ta’sirlashganda umumiy impuls o‘zgarmaydi: **p₁ + p₂ = const**. Bu impulsning saqlanish qonuni.',
+        '**Импульс** p = m·v — произведение массы тела на его скорость (кг·м/с). В замкнутой системе при взаимодействии тел суммарный импульс не меняется: **p₁ + p₂ = const**. Это закон сохранения импульса.',
+        '**Momentum** p = m·v is the product of a body’s mass and velocity (kg·m/s). In a closed system the total momentum does not change when the bodies interact: **p₁ + p₂ = const**. This is the law of conservation of momentum.',
+      ),
+      L(
+        'Aravachalar yopishib qolsa (noelastik zarba): **m₁v₁ = (m₁ + m₂)·v**. Tinch turgan aravacha tezligi nolga teng, shuning uchun birgalikdagi tezlik kichikroq bo‘ladi.',
+        'Если тележки сцепляются (неупругий удар): **m₁v₁ = (m₁ + m₂)·v**. Покоящаяся тележка имеет нулевую скорость, поэтому общая скорость меньше.',
+        'If the carts stick together (a perfectly inelastic impact): **m₁v₁ = (m₁ + m₂)·v**. The resting cart has zero speed, so the joint speed is lower.',
+      ),
+    ],
+    formula: 'm₁v₁ = (m₁ + m₂) · v',
+    durationMin: 20,
+    level: 'advanced',
+    param: { label: L('Tinch aravacha massasi m₂', 'Масса покоящейся тележки m₂', 'Mass of the cart at rest m₂'), symbol: 'm₂', unit: U.kg, min: 0.1, max: 0.6, step: 0.1, initial: 0.2, digits: 1 },
+    columns: [
+      { key: 'm2', symbol: 'm₂', unit: U.kg, digits: 1 },
+      { key: 'v', symbol: 'v', unit: U.ms, digits: 2 },
+      { key: 'p0', symbol: 'p₁', unit: U.kgms, digits: 2 },
+      { key: 'p', symbol: 'p', unit: U.kgms, digits: 2 },
+    ],
+    measure: m2 => {
+      const v = (COLLISION_M1 * COLLISION_V1) / (COLLISION_M1 + m2)
+      return { m2, v, p0: COLLISION_M1 * COLLISION_V1, p: (COLLISION_M1 + m2) * v }
+    },
+    conclusion: L(
+      'Tinch aravacha massasi ortgani sari birgalikdagi tezlik kamaydi, lekin impuls o‘zgarmadi: p₁ = p ≈ 0,40 kg·m/s. Bu impulsning saqlanish qonuni.',
+      'С ростом массы покоящейся тележки общая скорость уменьшилась, но импульс не изменился: p₁ = p ≈ 0,40 кг·м/с. Это закон сохранения импульса.',
+      'As the mass of the cart at rest grows, the joint speed falls, but the momentum does not change: p₁ = p ≈ 0.40 kg·m/s. This is the law of conservation of momentum.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('p = m · v', L(
+        'p — impuls (kg·m/s), m — massa (kg), v — tezlik (m/s). m = 1,5 kg va v = 4 m/s bo‘lsa, p = 6 kg·m/s.',
+        'p — импульс (кг·м/с), m — масса (кг), v — скорость (м/с). При m = 1,5 кг и v = 4 м/с p = 6 кг·м/с.',
+        'p — momentum (kg·m/s), m — mass (kg), v — velocity (m/s). For m = 1.5 kg and v = 4 m/s, p = 6 kg·m/s.',
+      )),
+      fx('m₁v₁ = (m₁ + m₂) · v', L(
+        'Yopishadigan aravachalar uchun. m₁ = 0,4 kg, v₁ = 1 m/s, m₂ = 0,2 kg bo‘lsa, v = 0,4 / 0,6 ≈ 0,67 m/s.',
+        'Для сцепившихся тележек. При m₁ = 0,4 кг, v₁ = 1 м/с, m₂ = 0,2 кг v = 0,4 / 0,6 ≈ 0,67 м/с.',
+        'For carts that stick together. For m₁ = 0.4 kg, v₁ = 1 m/s, m₂ = 0.2 kg, v = 0.4 / 0.6 ≈ 0.67 m/s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Yopishadigan (noelastik) zarbadan keyin birgalikdagi tezlik qanday hisoblanadi?',
+        'Как вычислить общую скорость после неупругого удара?',
+        'How is the joint speed after a perfectly inelastic impact calculated?',
+      ), [
+        L('v = m₁v₁ · (m₁ + m₂)', 'v = m₁v₁ · (m₁ + m₂)', 'v = m₁v₁ · (m₁ + m₂)'),
+        L('v = m₁v₁ / (m₁ + m₂)', 'v = m₁v₁ / (m₁ + m₂)', 'v = m₁v₁ / (m₁ + m₂)'),
+        L('v = v₁ + m₂', 'v = v₁ + m₂', 'v = v₁ + m₂'),
+        L('v = m₁ / (m₁ + m₂)', 'v = m₁ / (m₁ + m₂)', 'v = m₁ / (m₁ + m₂)'),
+      ], 1,
+        L(
+          'Impuls saqlanadi: m₁v₁ = (m₁ + m₂)·v, bundan v = m₁v₁ / (m₁ + m₂).',
+          'Импульс сохраняется: m₁v₁ = (m₁ + m₂)·v, откуда v = m₁v₁ / (m₁ + m₂).',
+          'Momentum is conserved: m₁v₁ = (m₁ + m₂)·v, so v = m₁v₁ / (m₁ + m₂).',
+        )),
+      hwNum('hw2', L(
+        'm₁ = 0,4 kg, v₁ = 1 m/s; tinch turgan m₂ = 0,2 kg. Birgalikdagi tezlik necha m/s?',
+        'm₁ = 0,4 кг, v₁ = 1 м/с; покоящаяся m₂ = 0,2 кг. Чему равна общая скорость (м/с)?',
+        'm₁ = 0.4 kg, v₁ = 1 m/s; the resting m₂ = 0.2 kg. What is the joint speed (m/s)?',
+      ), 0.67, 'm/s', 0.01, L(
+        'v = m₁v₁ / (m₁ + m₂) = 0,4 / 0,6 ≈ 0,67 m/s.',
+        'v = m₁v₁ / (m₁ + m₂) = 0,4 / 0,6 ≈ 0,67 м/с.',
+        'v = m₁v₁ / (m₁ + m₂) = 0.4 / 0.6 ≈ 0.67 m/s.',
+      )),
+      hwNum('hw3', L(
+        'Massasi 1,5 kg, tezligi 4 m/s bo‘lgan jismning impulsi necha kg·m/s?',
+        'Каков импульс тела массой 1,5 кг, движущегося со скоростью 4 м/с (кг·м/с)?',
+        'What is the momentum of a 1.5 kg body moving at 4 m/s (kg·m/s)?',
+      ), 6, 'kg·m/s', 0.01, L(
+        'p = m·v = 1,5 · 4 = 6 kg·m/s.',
+        'p = m·v = 1,5 · 4 = 6 кг·м/с.',
+        'p = m·v = 1.5 · 4 = 6 kg·m/s.',
+      )),
+      hwNum('hw4', L(
+        '20 t massali vagon 2 m/s tezlikda yurib, tinch turgan 30 t massali vagonga yopishdi. Birgalikdagi tezlik necha m/s?',
+        'Вагон массой 20 т, движущийся со скоростью 2 м/с, сцепился с покоящимся вагоном массой 30 т. Чему равна общая скорость (м/с)?',
+        'A 20 t wagon moving at 2 m/s couples with a stationary 30 t wagon. What is the joint speed (m/s)?',
+      ), 0.8, 'm/s', 0.01, L(
+        'v = m₁v₁ / (m₁ + m₂) = 20 · 2 / 50 = 0,8 m/s.',
+        'v = m₁v₁ / (m₁ + m₂) = 20 · 2 / 50 = 0,8 м/с.',
+        'v = m₁v₁ / (m₁ + m₂) = 20 · 2 / 50 = 0.8 m/s.',
+      )),
+      hwOpen('hw5', L(
+        'Zarba paytida ichki kuchlar impulsni o‘zgartiradimi? Nega?',
+        'Меняют ли внутренние силы суммарный импульс при ударе? Почему?',
+        'Do internal forces change the total momentum during an impact? Why?',
+      ), L(
+        'Yo‘q. Aravachalarning o‘zaro ta’siri ichki kuchlar: ular bir-biriga teng va qarama-qarshi impulslar beradi, shuning uchun sistemaning umumiy impulsi o‘zgarmaydi.',
+        'Нет. Взаимодействие тележек — внутренние силы: они равны по модулю и противоположны по направлению, поэтому суммарный импульс системы не меняется.',
+        'No. The interaction between the carts consists of internal forces: they are equal and opposite, so the total momentum of the system does not change.',
+      )),
+    ],
+  },
+  {
+    id: 'spring-pendulum',
+    sim: 'springosc',
+    group: 'extra',
+    grade: 9,
+    order: 8,
+    title: L('Prujinali mayatnik davri', 'Период пружинного маятника', 'Period of a spring pendulum'),
+    summary: L(
+      'Prujinaga turli massali yuklar osib, tebranish davrini o‘lchang. Davrning massaga qanday bog‘liqligini toping.',
+      'Подвешивайте к пружине грузы разной массы и измеряйте период колебаний. Найдите, как период зависит от массы.',
+      'Hang loads of different masses on a spring, measure the swing period and find how it depends on the mass.',
+    ),
+    task: L(
+      'Kamida 3 xil massada davrni o‘lchang (10 ta tebranish vaqtini o‘lchab) va T²/m nisbatini solishtiring.',
+      'Измерьте период хотя бы при 3 массах (время 10 колебаний) и сравните отношения T²/m.',
+      'Find the period for at least 3 masses (time 10 swings) and compare the ratios T²/m.',
+    ),
+    goals: [
+      L('Prujinali mayatnikning tebranish davrini o‘rganish', 'Изучить период колебаний пружинного маятника', 'Study the swing period of a spring pendulum'),
+      L('Davrning massa va bikrlikka bog‘liqligini tekshirish', 'Проверить зависимость периода от массы и жёсткости', 'Check how the period depends on the mass and the stiffness'),
+    ],
+    theory: [
+      L(
+        'Prujinaga osilgan yuk tebranganda davr faqat **massa m** va **bikrlik k** ga bog‘liq: **T = 2π√(m / k)**. Kichik tebranishlarda amplituda davrga ta’sir qilmaydi.',
+        'Груз на пружине при колебаниях имеет период, который зависит только от **массы m** и **жёсткости k**: **T = 2π√(m / k)**. При малых колебаниях амплитуда на период не влияет.',
+        'A load on a spring oscillates with a period that depends only on the **mass m** and the **stiffness k**: **T = 2π√(m / k)**. For small swings the amplitude does not affect the period.',
+      ),
+      L(
+        'Massa 4 marta ortsa, davr 2 marta ortadi. k = 25 N/m bo‘lgan prujina uchun T²/m = 4π²/k ≈ 1,58 s²/kg — bu doimiy nisbat.',
+        'Если масса растёт в 4 раза, период растёт в 2 раза. Для пружины с k = 25 Н/м T²/m = 4π²/k ≈ 1,58 с²/кг — постоянное отношение.',
+        'If the mass grows 4 times, the period doubles. For a spring with k = 25 N/m, T²/m = 4π²/k ≈ 1.58 s²/kg — a constant ratio.',
+      ),
+    ],
+    formula: 'T = 2π√(m / k)',
+    durationMin: 20,
+    level: 'advanced',
+    param: { label: L('Yuk massasi', 'Масса груза', 'Load mass'), symbol: 'm', unit: U.g, min: 50, max: 300, step: 50, initial: 100, digits: 0 },
+    columns: [
+      { key: 'm', symbol: 'm', unit: U.g, digits: 0 },
+      { key: 'T', symbol: 'T', unit: U.s, digits: 2 },
+      { key: 't10', symbol: 't₁₀', unit: U.s, digits: 2 },
+      { key: 'K', symbol: 'T²/m', unit: L('s²/kg', 'с²/кг', 's²/kg'), digits: 2 },
+    ],
+    measure: m => {
+      const kg = m / 1000
+      const T = 2 * Math.PI * Math.sqrt(kg / OSC_K)
+      return { m, T, t10: 10 * T, K: (T * T) / kg }
+    },
+    conclusion: L(
+      'Yuk massasi ortgani sari davr ham ortadi: T ~ √m. T²/m nisbati har bir tajribada ≈ 1,58 s²/kg chiqdi — bu 4π²/k, undan prujina bikrligi k = 25 N/m.',
+      'С ростом массы груза период растёт: T ~ √m. Отношение T²/m во всех опытах ≈ 1,58 с²/кг — это 4π²/k, откуда жёсткость пружины k = 25 Н/м.',
+      'As the load mass grows, the period grows: T ~ √m. The ratio T²/m came out ≈ 1.58 s²/kg in every trial — that is 4π²/k, giving the spring stiffness k = 25 N/m.',
+    ),
+    minRows: 3,
+    formulas: [
+      fx('T = 2π√(m / k)', L(
+        'T — davr (s), m — yuk massasi (kg), k — prujina bikrligi (N/m). m = 0,1 kg va k = 25 N/m bo‘lsa, T ≈ 0,40 s.',
+        'T — период (с), m — масса груза (кг), k — жёсткость пружины (Н/м). При m = 0,1 кг и k = 25 Н/м T ≈ 0,40 с.',
+        'T — period (s), m — load mass (kg), k — spring stiffness (N/m). For m = 0.1 kg and k = 25 N/m, T ≈ 0.40 s.',
+      )),
+      fx('k = 4π²m / T²', L(
+        'Davrni o‘lchab, prujina bikrligini topish mumkin. T = 0,6 s va m = 0,2 kg bo‘lsa, k ≈ 22 N/m.',
+        'Измерив период, можно найти жёсткость пружины. При T = 0,6 с и m = 0,2 кг k ≈ 22 Н/м.',
+        'By measuring the period one can find the spring stiffness. For T = 0.6 s and m = 0.2 kg, k ≈ 22 N/m.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Prujinali mayatnikning tebranish davri nimalarga bog‘liq?',
+        'От чего зависит период колебаний пружинного маятника?',
+        'What does the period of a spring pendulum depend on?',
+      ), [
+        L('Faqat tebranish amplitudasiga', 'Только от амплитуды колебаний', 'Only on the swing amplitude'),
+        L('Yuk massasiga va prujina bikrligiga', 'От массы груза и жёсткости пружины', 'On the load mass and the spring stiffness'),
+        L('Faqat erkin tushish tezlanishiga', 'Только от ускорения свободного падения', 'Only on the free-fall acceleration'),
+        L('Prujina rangiga va yuk shakliga', 'От цвета пружины и формы груза', 'On the colour of the spring and the shape of the load'),
+      ], 1,
+        L(
+          'T = 2π√(m/k): davr massa va bikrlikka bog‘liq. Kichik tebranishlarda amplituda va g davrga ta’sir qilmaydi.',
+          'T = 2π√(m/k): период зависит от массы и жёсткости. При малых колебаниях амплитуда и g на период не влияют.',
+          'T = 2π√(m/k): the period depends on the mass and the stiffness. For small swings the amplitude and g do not affect it.',
+        )),
+      hwNum('hw2', L(
+        'Yuk m = 0,1 kg, prujina bikrligi k = 25 N/m. Davr necha sekund?',
+        'Груз m = 0,1 кг, жёсткость пружины k = 25 Н/м. Чему равен период (с)?',
+        'The load is m = 0.1 kg and the spring stiffness k = 25 N/m. What is the period (s)?',
+      ), 0.4, 's', 0.01, L(
+        'T = 2π√(0,1 / 25) = 2π · 0,0632 ≈ 0,40 s.',
+        'T = 2π√(0,1 / 25) = 2π · 0,0632 ≈ 0,40 с.',
+        'T = 2π√(0.1 / 25) = 2π · 0.0632 ≈ 0.40 s.',
+      )),
+      hwNum('hw3', L(
+        'Mayatnik 20 ta tebranishni 12 s da bajardi. Uning davri necha sekund?',
+        'Маятник совершил 20 колебаний за 12 с. Чему равен его период (с)?',
+        'A pendulum made 20 swings in 12 s. What is its period (s)?',
+      ), 0.6, 's', 0.01, L(
+        'T = t / N = 12 / 20 = 0,6 s.',
+        'T = t / N = 12 / 20 = 0,6 с.',
+        'T = t / N = 12 / 20 = 0.6 s.',
+      )),
+      hwNum('hw4', L(
+        'Prujina bikrligi k = 40 N/m, yuk m = 0,4 kg. Davr necha sekund?',
+        'Жёсткость пружины k = 40 Н/м, груз m = 0,4 кг. Чему равен период (с)?',
+        'The spring stiffness is k = 40 N/m and the load is m = 0.4 kg. What is the period (s)?',
+      ), 0.63, 's', 0.01, L(
+        'T = 2π√(0,4 / 40) = 2π · 0,1 ≈ 0,63 s.',
+        'T = 2π√(0,4 / 40) = 2π · 0,1 ≈ 0,63 с.',
+        'T = 2π√(0.4 / 40) = 2π · 0.1 ≈ 0.63 s.',
+      )),
+      hwOpen('hw5', L(
+        'Nega tebranish amplitudasi davrga ta’sir qilmaydi?',
+        'Почему амплитуда колебаний не влияет на период?',
+        'Why does the swing amplitude not affect the period?',
+      ), L(
+        'Prujinaning qaytaruvchi kuchi cho‘zilishga proporsional (F = −kx), shuning uchun tezlanish amplitudaga proporsional va davr amplitudaga bog‘liq emas. Bu faqat kichik tebranishlarda to‘g‘ri.',
+        'Возвращающая сила пружины пропорциональна удлинению (F = −kx), поэтому ускорение пропорционально смещению, и период от амплитуды не зависит. Это верно для малых колебаний.',
+        'The spring’s restoring force is proportional to the stretch (F = −kx), so the acceleration is proportional to the displacement and the period does not depend on the amplitude. This holds for small swings.',
+      )),
+    ],
+  },
+]

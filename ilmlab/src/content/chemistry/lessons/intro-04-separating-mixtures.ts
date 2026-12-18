@@ -5,11 +5,12 @@
  * TZ: docs/content/intro-04-separating-mixtures.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, same, step, t } from './intro-kit'
 
 export const separatingMixtures: Lesson = {
   id: 'separating-mixtures',
   order: 4,
+  grade: 7,
   title: t('Aralashmalarni ajratish: tindirish va quyib olish', 'Разделение смесей: отстаивание и декантация', 'Separating mixtures: settling and decanting'),
   summary: t(
     'Qum va suv aralashmasini tayyorlaysiz, uni tindirasiz va tiniq suvni boshqa stakanga ehtiyotlik bilan quyib olasiz.',
@@ -106,5 +107,40 @@ export const separatingMixtures: Lesson = {
     q('q4', t('Nega qum suvda tez cho‘kadi?', 'Почему песок быстро оседает в воде?', 'Why does sand settle quickly in water?'),
       [t('U suvda eriydi', 'Он растворяется', 'It dissolves'), t('Uning zichligi suvnikidan katta', 'Его плотность больше, чем у воды', 'It is denser than water'), t('U suvdan yengil', 'Он легче воды', 'It is lighter than water'), t('U suv bilan reaksiyaga kirishadi', 'Он реагирует с водой', 'It reacts with water')],
       1, t('Qumning zichligi ≈2,65 g/ml, suvniki 1 g/ml — og‘ir zarrachalar cho‘kadi.', 'Плотность песка ≈2,65 г/мл, воды — 1 г/мл: тяжёлые частицы оседают.', 'Sand is ≈2.65 g/mL and water 1 g/mL — the heavier grains sink.')),
+  ],
+  formulas: [
+    fx('ρ = m / V', t(
+      'ρ — zichlik (g/cm³), m — massa (g), V — hajm (cm³). Zichligi suvnikidan (1 g/cm³) katta erimaydigan zarrachalar cho‘kadi: qum ≈ 2,6 g/cm³.',
+      'ρ — плотность (г/см³), m — масса (г), V — объём (см³). Нерастворимые частицы плотнее воды (1 г/см³) оседают: песок ≈ 2,6 г/см³.',
+      'ρ — density (g/cm³), m — mass (g), V — volume (cm³). Insoluble particles denser than water (1 g/cm³) settle: sand ≈ 2.6 g/cm³.',
+    )),
+    fx('m(aralashma) = m(qum) + m(suv)', t(
+      'Aralashma massasi uning tarkibiy qismlari massalarining yig‘indisiga teng: aralashmada har bir modda o‘z massasi va xossalarini saqlaydi.',
+      'Масса смеси равна сумме масс её составных частей: в смеси каждое вещество сохраняет свою массу и свойства.',
+      'The mass of a mixture equals the sum of the masses of its parts: in a mixture each substance keeps its own mass and properties.',
+    )),
+    fx('ω(qum) = m(qum) / m(aralashma) · 100 %', t(
+      'ω(qum) — aralashmadagi qumning massa ulushi (%), m(qum) — qum massasi, m(aralashma) — butun aralashma massasi (g).',
+      'ω(песка) — массовая доля песка в смеси (%), m(песка) — масса песка, m(смеси) — масса всей смеси (г).',
+      'ω(sand) — mass fraction of sand in the mixture (%), m(sand) — mass of sand, m(mixture) — mass of the whole mixture (g).',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Qaysi aralashmani tindirish va dekantatsiya bilan ajratish mumkin?', 'Какую смесь можно разделить отстаиванием и декантацией?', 'Which mixture can be separated by settling and decanting?'),
+      [t('Osh tuzi va suv', 'Поваренная соль и вода', 'Table salt and water'), t('Shakar va suv', 'Сахар и вода', 'Sugar and water'), t('Bo‘r kukuni va suv', 'Порошок мела и вода', 'Chalk powder and water'), t('Spirt va suv', 'Спирт и вода', 'Alcohol and water')],
+      2, t('Bo‘r suvda erimaydi va suvdan og‘ir — u cho‘kadi. Tuz, shakar va spirt suvda eriydi, ular cho‘kmaydi.', 'Мел не растворяется в воде и тяжелее её — он оседает. Соль, сахар и спирт растворяются в воде и не оседают.', 'Chalk does not dissolve and is denser than water, so it settles. Salt, sugar and alcohol dissolve in water and do not settle.')),
+    hwChoice('hw2', t('Filtrlashda filtr qog‘ozidan o‘tib, pastga oqib tushgan tiniq suyuqlik nima deb ataladi?', 'Как называется прозрачная жидкость, которая прошла через фильтровальную бумагу?', 'What is the clear liquid that passes through the filter paper called?'),
+      [t('Cho‘kma', 'Осадок', 'Sediment'), t('Filtrat', 'Фильтрат', 'Filtrate'), t('Suspenziya', 'Суспензия', 'Suspension'), t('Kondensat', 'Конденсат', 'Condensate')],
+      1, t('Filtr qog‘ozida qolgan qattiq modda — cho‘kma, o‘tib ketgan tiniq suyuqlik — filtrat.', 'Твёрдое вещество на бумаге — осадок, прошедшая прозрачная жидкость — фильтрат.', 'The solid left on the paper is the residue; the clear liquid that passes through is the filtrate.')),
+    hwNumber('hw3', t('Aralashma 6 g qum va 54 g suvdan tayyorlandi. Aralashmadagi qumning massa ulushini toping.', 'Смесь приготовили из 6 г песка и 54 г воды. Найдите массовую долю песка в смеси.', 'A mixture was made from 6 g of sand and 54 g of water. Find the mass fraction of sand in it.'),
+      10, '%', 0.1, t('m(aralashma) = 6 + 54 = 60 g; ω(qum) = 6 / 60 · 100 % = 10 %.', 'm(смеси) = 6 + 54 = 60 г; ω(песка) = 6 / 60 · 100 % = 10 %.', 'm(mixture) = 6 + 54 = 60 g; ω(sand) = 6 / 60 · 100% = 10%.')),
+    hwNumber('hw4', t('Qumning zichligi 2,6 g/cm³. 13 g qum qancha hajmni egallaydi?', 'Плотность песка 2,6 г/см³. Какой объём занимают 13 г песка?', 'Sand has a density of 2.6 g/cm³. What volume do 13 g of sand take up?'),
+      5, 'cm³', 0.05, t('V = m / ρ = 13 / 2,6 = 5 cm³. Xuddi shuncha hajmdagi suvning massasi atigi 5 g — qum 2,6 marta og‘ir, shuning uchun cho‘kadi.', 'V = m / ρ = 13 / 2,6 = 5 см³. Такой же объём воды весит всего 5 г — песок в 2,6 раза тяжелее, поэтому оседает.', 'V = m / ρ = 13 / 2.6 = 5 cm³. The same volume of water weighs only 5 g — sand is 2.6 times heavier, so it settles.')),
+    hwOpen('hw5', t('Nega dekantatsiyada suyuqlik sekin va idishni chayqatmasdan quyiladi? Quyib olingan suv hali loyqa bo‘lsa, nima qilish kerak?', 'Почему при декантации жидкость сливают медленно и не встряхивая сосуд? Что делать, если слитая вода ещё мутная?', 'Why is the liquid poured slowly and without shaking during decanting? What should you do if the poured-off water is still cloudy?'),
+      t(
+        'Idish chayqatilsa yoki tez quyilsa, cho‘kma ko‘tarilib, zarrachalar yana suyuqlikka aralashadi va u bilan birga o‘tib ketadi. Shuning uchun aralashma avval yaxshi tindiriladi, so‘ng suyuqlik ehtiyotlik bilan, sekin quyiladi. Quyib olingan suv loyqa bo‘lsa, uni filtr qog‘ozli voronka orqali filtrlash kerak — mayda zarrachalar qog‘ozda qoladi.',
+        'Если сосуд встряхнуть или лить быстро, осадок взмучивается, частицы снова смешиваются с жидкостью и уходят вместе с ней. Поэтому смеси сначала дают хорошо отстояться, затем сливают жидкость медленно и осторожно. Если слитая вода мутная, её нужно профильтровать через воронку с фильтровальной бумагой — мелкие частицы останутся на бумаге.',
+        'If the vessel is shaken or the liquid poured fast, the sediment is stirred up and the particles mix back into the liquid and go with it. So the mixture is first left to settle well, then the liquid is poured off slowly and carefully. If the water is still cloudy, filter it through a funnel with filter paper — the fine particles stay on the paper.',
+      )),
   ],
 }

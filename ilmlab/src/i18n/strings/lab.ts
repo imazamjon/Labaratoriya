@@ -163,7 +163,7 @@ export default {
   'lab.hint.nothingToDraw': { uz: 'Bu idishda suyuqlik yo‘q.', ru: 'В этом сосуде нет жидкости.', en: 'There is no liquid in this vessel.' },
   'lab.hint.washAim': { uz: 'Yuvgich uchini idish og‘ziga yaqinlashtiring.', ru: 'Поднесите носик промывалки к горлу сосуда.', en: 'Bring the wash-bottle nozzle to a vessel mouth.' },
   'lab.hint.empty': { uz: 'Idish bo‘sh.', ru: 'Сосуд пуст.', en: 'The container is empty.' },
-  'lab.hint.bottleAim': { uz: 'Shishani idish ustida ushlab turing, so‘ng bosing.', ru: 'Держите склянку над сосудом и нажмите.', en: 'Hold the bottle above a vessel, then click.' },
+  'lab.hint.bottleAim': { uz: 'Shishani idish ustida ushlab turing — suyuqlik o‘zi quyiladi.', ru: 'Держите склянку над сосудом — жидкость нальётся сама.', en: 'Hold the bottle over a vessel — it pours by itself.' },
   'lab.hint.lampIgniter': { uz: 'Spirt lampani o‘t oldirgich bilan yoqing.', ru: 'Зажгите спиртовку зажигалкой.', en: 'Light the spirit lamp with the igniter.' },
   'lab.hint.igniterToWick': {
     uz: 'O‘t oldirgich uchi pilikkacha yetmadi. Uni ko‘tarib, uchini pilik ustiga olib boring — lampa o‘zi yonadi.',

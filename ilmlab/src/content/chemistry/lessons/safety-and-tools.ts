@@ -9,6 +9,7 @@ import type { Lesson } from '../../../contracts/types'
 export const safetyAndTools: Lesson = {
   id: 'safety-and-tools',
   order: 11,
+  grade: 7,
   title: { uz: 'Laboratoriya xavfsizligi va asboblar', ru: 'Техника безопасности и оборудование', en: 'Lab safety and equipment' },
   summary: {
     uz: 'Himoya vositalarini kiyasiz, asosiy asboblar bilan tanishasiz va gaz gorelkani to‘g‘ri yoqish, sozlash va o‘chirishni o‘rganasiz.',
@@ -361,6 +362,123 @@ export const safetyAndTools: Lesson = {
         uz: 'Ko‘p miqdordagi toza suv moddani yuvib, suyultiradi. Ishqalash zararni kuchaytiradi; o‘qituvchi birinchi yordam ko‘rsatadi.',
         ru: 'Большое количество чистой воды смывает и разбавляет вещество. Трение усиливает повреждение; учитель окажет первую помощь.',
         en: 'Plenty of clean water washes the chemical away and dilutes it. Rubbing makes the damage worse; the teacher will give first aid.',
+      },
+    },
+  ],
+  formulas: [
+    {
+      formula: 'CH₄',
+      meaning: {
+        uz: 'Metan — tabiiy gazning asosiy qismi. Molekulasida 1 ta uglerod (C) va 4 ta vodorod (H) atomi bor.',
+        ru: 'Метан — основная часть природного газа. В его молекуле 1 атом углерода (C) и 4 атома водорода (H).',
+        en: 'Methane is the main part of natural gas. Its molecule has 1 carbon (C) atom and 4 hydrogen (H) atoms.',
+      },
+    },
+    {
+      formula: 'Mr(CH₄) = 12 + 4 · 1 = 16',
+      meaning: {
+        uz: 'Mr — nisbiy molekulyar massa, atomlarning nisbiy atom massalari (Ar) yig‘indisi: Ar(C) = 12, Ar(H) = 1.',
+        ru: 'Mr — относительная молекулярная масса, сумма относительных атомных масс (Ar) атомов: Ar(C) = 12, Ar(H) = 1.',
+        en: 'Mr — relative molecular mass, the sum of the relative atomic masses (Ar) of the atoms: Ar(C) = 12, Ar(H) = 1.',
+      },
+    },
+    {
+      formula: 'n = m / M',
+      meaning: {
+        uz: 'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol). CH₄ + 2O₂ → CO₂ + 2H₂O bo‘yicha 1 mol metan yonganda 1 mol CO₂ va 2 mol suv hosil bo‘ladi.',
+        ru: 'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль). По уравнению CH₄ + 2O₂ → CO₂ + 2H₂O при сгорании 1 моль метана образуются 1 моль CO₂ и 2 моль воды.',
+        en: 'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol). By CH₄ + 2O₂ → CO₂ + 2H₂O, burning 1 mol of methane gives 1 mol of CO₂ and 2 mol of water.',
+      },
+    },
+  ],
+  homework: [
+    {
+      id: 'hw1',
+      kind: 'choice',
+      question: {
+        uz: 'Gaz ventilini ochdingiz, lekin gorelka 5 soniya ichida yonmadi. Nima qilish kerak?',
+        ru: 'Вы открыли газовый вентиль, но горелка не зажглась за 5 секунд. Что нужно сделать?',
+        en: 'You opened the gas valve but the burner did not light within 5 seconds. What should you do?',
+      },
+      options: [
+        { uz: 'Ventilni ochiq qoldirib, yoqishga urinishda davom etish', ru: 'Оставить вентиль открытым и продолжать попытки', en: 'Leave the valve open and keep trying' },
+        { uz: 'Ventilni yopish, gaz tarqalguncha kutish va qaytadan tartib bilan yoqish', ru: 'Закрыть вентиль, подождать, пока газ рассеется, и зажечь заново по порядку', en: 'Close the valve, wait for the gas to clear and light it again in the right order' },
+        { uz: 'Gorelka ustiga egilib, gaz chiqayotganini tekshirish', ru: 'Наклониться над горелкой и проверить, идёт ли газ', en: 'Lean over the burner to check whether gas is coming out' },
+        { uz: 'Gorelkaga yonib turgan qog‘oz tashlash', ru: 'Бросить в горелку горящую бумагу', en: 'Drop a burning piece of paper onto the burner' },
+      ],
+      correct: 1,
+      explanation: {
+        uz: 'Ochiq ventildan chiqqan gaz havo bilan portlovchi aralashma hosil qiladi. Avval ventilni yoping, gaz tarqalsin, so‘ng havo teshigi yopiq holda qayta yoqing.',
+        ru: 'Газ из открытого вентиля образует с воздухом взрывоопасную смесь. Сначала закройте вентиль, дайте газу рассеяться, затем зажгите снова при закрытом воздушном отверстии.',
+        en: 'Gas from an open valve forms an explosive mixture with air. Close the valve first, let the gas clear, then light the burner again with the air hole closed.',
+      },
+    },
+    {
+      id: 'hw2',
+      kind: 'choice',
+      question: {
+        uz: 'Havo teshigi yopiq bo‘lsa, nega gorelka alangasi sariq bo‘lib, idishni qurum bilan qoraytiradi?',
+        ru: 'Почему при закрытом воздушном отверстии пламя горелки жёлтое и покрывает посуду сажей?',
+        en: 'Why is the burner flame yellow and sooty when the air hole is closed?',
+      },
+      options: [
+        { uz: 'Gazga kislorod juda ko‘p aralashgan', ru: 'К газу примешано слишком много кислорода', en: 'The gas is mixed with too much oxygen' },
+        { uz: 'Havo yetishmaydi: metan to‘liq yonmaydi va qurum (uglerod) zarralari hosil bo‘ladi', ru: 'Не хватает воздуха: метан сгорает не полностью и образуются частицы сажи (углерода)', en: 'There is not enough air: the methane burns incompletely and soot (carbon) particles form' },
+        { uz: 'Alanga juda issiq', ru: 'Пламя слишком горячее', en: 'The flame is too hot' },
+        { uz: 'Gorelka ho‘l', ru: 'Горелка мокрая', en: 'The burner is wet' },
+      ],
+      correct: 1,
+      explanation: {
+        uz: 'To‘liq yonish uchun 1 mol CH₄ ga 2 mol O₂ kerak. Kislorod kam bo‘lsa, uglerodning bir qismi qurum bo‘lib qoladi; cho‘g‘langan qurum zarralari sariq nur sochadi.',
+        ru: 'Для полного сгорания на 1 моль CH₄ нужно 2 моль O₂. Если кислорода мало, часть углерода остаётся в виде сажи; раскалённые частицы сажи светятся жёлтым.',
+        en: 'Complete burning needs 2 mol of O₂ for every 1 mol of CH₄. With too little oxygen part of the carbon is left as soot, and the glowing soot particles shine yellow.',
+      },
+    },
+    {
+      id: 'hw3',
+      kind: 'number',
+      question: {
+        uz: 'Metan CH₄ ning nisbiy molekulyar massasini hisoblang (Ar: C = 12, H = 1).',
+        ru: 'Вычислите относительную молекулярную массу метана CH₄ (Ar: C = 12, H = 1).',
+        en: 'Calculate the relative molecular mass of methane, CH₄ (Ar: C = 12, H = 1).',
+      },
+      answer: 16,
+      tolerance: 0.5,
+      explanation: {
+        uz: 'Mr(CH₄) = 12 + 4 · 1 = 16',
+        ru: 'Mr(CH₄) = 12 + 4 · 1 = 16',
+        en: 'Mr(CH₄) = 12 + 4 · 1 = 16',
+      },
+    },
+    {
+      id: 'hw4',
+      kind: 'number',
+      question: {
+        uz: 'Gorelkada 8 g metan to‘liq yondi. Necha gramm suv hosil bo‘ladi? (CH₄ + 2O₂ → CO₂ + 2H₂O; M(CH₄) = 16 g/mol, M(H₂O) = 18 g/mol)',
+        ru: 'В горелке полностью сгорело 8 г метана. Сколько граммов воды образуется? (CH₄ + 2O₂ → CO₂ + 2H₂O; M(CH₄) = 16 г/моль, M(H₂O) = 18 г/моль)',
+        en: '8 g of methane burned completely in the burner. How many grams of water form? (CH₄ + 2O₂ → CO₂ + 2H₂O; M(CH₄) = 16 g/mol, M(H₂O) = 18 g/mol)',
+      },
+      answer: 18,
+      unit: 'g',
+      tolerance: 0.2,
+      explanation: {
+        uz: 'n(CH₄) = 8 / 16 = 0,5 mol; tenglama bo‘yicha n(H₂O) = 2 · 0,5 = 1 mol; m(H₂O) = 1 · 18 = 18 g. Shu suv bug‘i sovuq stakan tagida tuman bo‘lib ko‘rinadi.',
+        ru: 'n(CH₄) = 8 / 16 = 0,5 моль; по уравнению n(H₂O) = 2 · 0,5 = 1 моль; m(H₂O) = 1 · 18 = 18 г. Этот водяной пар и запотевает на холодном дне стакана.',
+        en: 'n(CH₄) = 8 / 16 = 0.5 mol; by the equation n(H₂O) = 2 · 0.5 = 1 mol; m(H₂O) = 1 · 18 = 18 g. This water vapour is what mists up the cold bottom of a beaker.',
+      },
+    },
+    {
+      id: 'hw5',
+      kind: 'open',
+      question: {
+        uz: 'Yonish uchun qanday uchta shart kerak? Nega gorelkani gaz ventilini yopib o‘chirish eng xavfsiz usul?',
+        ru: 'Какие три условия нужны для горения? Почему гасить горелку, закрывая газовый вентиль, — самый безопасный способ?',
+        en: 'What three things does burning need? Why is closing the gas valve the safest way to turn a burner off?',
+      },
+      sample: {
+        uz: 'Yonish uchun yoqilg‘i (metan), kislorod (havo) va yetarli issiqlik kerak; bittasi yo‘qolsa, alanga o‘chadi. Ventil yopilganda yoqilg‘i kelishi to‘xtaydi va alanga darhol o‘chadi, gaz esa xonaga chiqmaydi. Puflash yoki alangani boshqa yo‘l bilan o‘chirish gazni ochiq qoldiradi — gaz to‘planib, portlash xavfi tug‘iladi.',
+        ru: 'Для горения нужны горючее (метан), кислород (воздух) и достаточная температура; если убрать одно из них, пламя гаснет. При закрытии вентиля прекращается подача горючего, пламя сразу гаснет, а газ не выходит в помещение. Если задуть пламя или погасить его иначе, газ останется открытым — он накапливается, и возникает опасность взрыва.',
+        en: 'Burning needs a fuel (methane), oxygen (air) and enough heat; take away any one and the flame goes out. Closing the valve stops the fuel, so the flame goes out at once and no gas escapes into the room. Blowing the flame out or putting it out another way leaves the gas on — it builds up and could explode.',
       },
     },
   ],

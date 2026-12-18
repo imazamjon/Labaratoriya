@@ -4,7 +4,7 @@
  * The intermediate lesson `indicators` covers litmus, phenolphthalein and titration. TZ: docs/content/intro-09-indicators-basic.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 const hcl = [{ substance: 'hcl' as const, ml: 2, molL: 0.1 }]
 const naoh = [{ substance: 'naoh' as const, ml: 2, molL: 0.1 }]
@@ -13,6 +13,7 @@ const water = [{ substance: 'water' as const, ml: 2 }]
 export const indicatorsBasic: Lesson = {
   id: 'indicators-basic',
   order: 9,
+  grade: 7,
   title: t('Indikatorlar yordamida kislota va ishqorlarni aniqlash', 'Определение кислот и щелочей с помощью индикаторов', 'Telling acids and alkalis apart with indicators'),
   summary: t(
     'Universal indikator va qizil karam sharbati bilan kislota, suv va ishqorning rangini solishtirasiz va pH shkalasi bilan tanishasiz.',
@@ -122,5 +123,40 @@ export const indicatorsBasic: Lesson = {
     q('q4', t('Nega laboratoriyada kislotani tatib ko‘rib aniqlab bo‘lmaydi?', 'Почему в лаборатории кислоту нельзя определять на вкус?', 'Why must you never identify an acid by tasting it?'),
       [t('Taʼmi sezilmaydi', 'Вкус не чувствуется', 'It has no taste'), t('U zaharli va o‘yuvchi bo‘lishi mumkin', 'Она может быть ядовитой и едкой', 'It may be poisonous and corrosive'), t('Bu juda sekin', 'Это слишком долго', 'It takes too long'), t('Mumkin', 'Можно', 'You may')],
       1, t('Laboratoriya moddalari xavfli — ular faqat indikator bilan aniqlanadi.', 'Лабораторные вещества опасны — их определяют только индикатором.', 'Lab chemicals are dangerous — identify them only with indicators.')),
+  ],
+  formulas: [
+    fx('pH < 7 · pH = 7 · pH > 7', t(
+      'pH — muhit ko‘rsatkichi (0 dan 14 gacha): 7 dan kichik — kislotali, 7 ga teng — neytral, 7 dan katta — ishqoriy muhit.',
+      'pH — показатель среды (от 0 до 14): меньше 7 — кислая, равен 7 — нейтральная, больше 7 — щелочная среда.',
+      'pH shows how acidic or alkaline a solution is (0 to 14): below 7 — acidic, 7 — neutral, above 7 — alkaline.',
+    )),
+    fx('Mr(NaOH) = 23 + 16 + 1 = 40', t(
+      'Natriy gidroksidning nisbiy molekulyar massasi: Ar(Na) = 23, Ar(O) = 16, Ar(H) = 1.',
+      'Относительная молекулярная масса гидроксида натрия: Ar(Na) = 23, Ar(O) = 16, Ar(H) = 1.',
+      'Relative molecular mass of sodium hydroxide: Ar(Na) = 23, Ar(O) = 16, Ar(H) = 1.',
+    )),
+    fx('ω = m(modda) / m(eritma) · 100 %', t(
+      'ω — erigan moddaning massa ulushi (%), m(modda) — erigan modda massasi (g), m(eritma) — eritma massasi (g).',
+      'ω — массовая доля растворённого вещества (%), m(вещества) — его масса (г), m(раствора) — масса раствора (г).',
+      'ω — mass fraction of the dissolved substance (%), m(substance) — its mass (g), m(solution) — mass of the solution (g).',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Universal indikator eritmada sariq rangga kirdi. Muhit qanday?', 'Универсальный индикатор в растворе стал жёлтым. Какая среда?', 'Universal indicator turned yellow in a solution. What kind of solution is it?'),
+      [t('Kuchli ishqoriy', 'Сильнощелочная', 'Strongly alkaline'), t('Neytral', 'Нейтральная', 'Neutral'), t('Kuchsiz kislotali', 'Слабокислая', 'Weakly acidic'), t('Kuchsiz ishqoriy', 'Слабощелочная', 'Weakly alkaline')],
+      2, t('Shkala: qizil (kuchli kislota) → sariq (kuchsiz kislota) → yashil (neytral) → ko‘k → binafsha (kuchli ishqor).', 'Шкала: красный (сильная кислота) → жёлтый (слабая кислота) → зелёный (нейтральная) → синий → фиолетовый (сильная щёлочь).', 'The scale: red (strong acid) → yellow (weak acid) → green (neutral) → blue → violet (strong alkali).')),
+    hwChoice('hw2', t('Qaysi eritmaning pH qiymati 7 dan katta?', 'У какого раствора pH больше 7?', 'Which solution has a pH above 7?'),
+      [t('Limon sharbati', 'Лимонный сок', 'Lemon juice'), t('Sirka', 'Уксус', 'Vinegar'), t('Sovunli suv', 'Мыльная вода', 'Soapy water'), t('Distillangan suv', 'Дистиллированная вода', 'Distilled water')],
+      2, t('Sovun eritmasi ishqoriy (pH > 7). Limon sharbati va sirka — kislotali (pH < 7), distillangan suv — neytral (pH = 7).', 'Мыльный раствор щелочной (pH > 7). Лимонный сок и уксус — кислые (pH < 7), дистиллированная вода — нейтральная (pH = 7).', 'Soapy water is alkaline (pH > 7). Lemon juice and vinegar are acidic (pH < 7); distilled water is neutral (pH = 7).')),
+    hwNumber('hw3', t('Xlorid kislota HCl ning nisbiy molekulyar massasini hisoblang (Ar: H = 1, Cl = 35,5).', 'Вычислите относительную молекулярную массу хлороводорода HCl (Ar: H = 1, Cl = 35,5).', 'Calculate the relative molecular mass of hydrogen chloride, HCl (Ar: H = 1, Cl = 35.5).'),
+      36.5, null, 0.1, t('Mr(HCl) = 1 + 35,5 = 36,5', 'Mr(HCl) = 1 + 35,5 = 36,5', 'Mr(HCl) = 1 + 35.5 = 36.5')),
+    hwNumber('hw4', t('NaOH ning 2 % li eritmasidan 200 g tayyorlash uchun necha gramm NaOH kerak?', 'Сколько граммов NaOH нужно, чтобы приготовить 200 г 2 %-ного раствора NaOH?', 'How many grams of NaOH are needed to make 200 g of a 2% NaOH solution?'),
+      4, 'g', 0.05, t('m(NaOH) = m(eritma) · ω = 200 · 0,02 = 4 g; suv: 200 − 4 = 196 g.', 'm(NaOH) = m(раствора) · ω = 200 · 0,02 = 4 г; воды: 200 − 4 = 196 г.', 'm(NaOH) = m(solution) · ω = 200 · 0.02 = 4 g; water: 200 − 4 = 196 g.')),
+    hwOpen('hw5', t('Uyda qizil karamdan indikator qanday tayyorlanadi? U bilan sirka va sovunli suvni qanday farqlaysiz?', 'Как приготовить индикатор из краснокочанной капусты дома? Как с его помощью отличить уксус от мыльной воды?', 'How can you make an indicator from red cabbage at home? How would you use it to tell vinegar from soapy water?'),
+      t(
+        'Qizil karam bargini maydalab, issiq suvda bir necha daqiqa ushlab turish va binafsha rangli sharbatni suzib olish kerak. Ikki stakanga sirka va sovunli suv quyib, har biriga bir necha tomchi sharbat qo‘shiladi. Sirkada sharbat qizil (kislotali muhit), sovunli suvda ko‘k-yashil (ishqoriy muhit) bo‘ladi. Rang o‘zgarishiga karamdagi antotsianlar sabab bo‘ladi.',
+        'Нужно нарезать листья красной капусты, подержать их несколько минут в горячей воде и процедить фиолетовый сок. В два стакана наливают уксус и мыльную воду и добавляют в каждый несколько капель сока. В уксусе сок станет красным (кислая среда), в мыльной воде — сине-зелёным (щелочная среда). Цвет меняют антоцианы капусты.',
+        'Chop red-cabbage leaves, leave them in hot water for a few minutes and strain off the violet juice. Pour vinegar and soapy water into two glasses and add a few drops of juice to each. In vinegar the juice turns red (acidic), in soapy water blue-green (alkaline). The colour change comes from the anthocyanins in the cabbage.',
+      )),
   ],
 }

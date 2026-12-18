@@ -116,4 +116,7 @@ export default {
   'physics.sim.air': { uz: 'Havoda', ru: 'В воздухе', en: 'In air' },
   'physics.sim.water': { uz: 'Suvda', ru: 'В воде', en: 'In water' },
   'physics.sim.label': { uz: 'Tajriba sahnasi: {name}', ru: 'Сцена опыта: {name}', en: 'Experiment stage: {name}' },
+  'physics.sim.pull': { uz: 'Aravachani tortish', ru: 'Тянуть тележку', en: 'Pull the cart' },
+  'physics.sim.push': { uz: 'Aravachani itarish', ru: 'Толкнуть тележку', en: 'Push the cart' },
+  'physics.homework': { uz: 'Uyga vazifa', ru: 'Домашнее задание', en: 'Homework' },
 } satisfies Record<string, LocalizedText>

@@ -5,11 +5,12 @@
  * item ids `beaker` and `burner`. ≈29 kJ at 250 W → ≈2 min at ×1. TZ: docs/content/intro-05-evaporating-salt.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, same, step, t } from './intro-kit'
 
 export const evaporatingSalt: Lesson = {
   id: 'evaporating-salt',
   order: 5,
+  grade: 7,
   title: t('Bug‘latish orqali tuzni ajratib olish', 'Выделение соли выпариванием', 'Recovering salt by evaporation'),
   summary: t(
     'Osh tuzi eritmasini qizdirib suvni bug‘latasiz va kristallar paydo bo‘lishini kuzatasiz.',
@@ -121,5 +122,39 @@ export const evaporatingSalt: Lesson = {
     q('q4', t('Issiq stakan qanday olinadi?', 'Как берут горячий стакан?', 'How do you pick up a hot beaker?'),
       [t('Qo‘lqopli qo‘l bilan', 'Рукой в перчатке', 'With a gloved hand'), t('Qisqich bilan', 'Щипцами', 'With tongs'), t('Ho‘l latta bilan', 'Мокрой тряпкой', 'With a wet cloth'), t('Termometr bilan', 'Термометром', 'With the thermometer')],
       1, t('Nitril qo‘lqop issiqdan himoya qilmaydi — faqat qisqich.', 'Нитриловые перчатки не защищают от жара — только щипцы.', 'Nitrile gloves give no heat protection — use tongs.')),
+  ],
+  formulas: [
+    fx('ω = m(tuz) / m(eritma) · 100 %', t(
+      'ω — tuzning massa ulushi (%), m(tuz) — erigan tuz massasi (g), m(eritma) — eritma massasi (g).',
+      'ω — массовая доля соли (%), m(соли) — масса растворённой соли (г), m(раствора) — масса раствора (г).',
+      'ω — mass fraction of salt (%), m(salt) — mass of dissolved salt (g), m(solution) — mass of the solution (g).',
+    )),
+    fx('m(tuz) = m(eritma) · ω / 100 %', t(
+      'Bug‘latishda olinadigan tuz massasi: eritma massasi uning massa ulushiga ko‘paytiriladi. Suv bug‘lanadi, tuz massasi o‘zgarmaydi.',
+      'Масса соли, которую получают выпариванием: массу раствора умножают на массовую долю. Вода испаряется, масса соли не меняется.',
+      'The mass of salt recovered by evaporation: multiply the mass of solution by the mass fraction. The water evaporates; the mass of salt stays the same.',
+    )),
+    fx('S(NaCl, 20 °C) ≈ 36 g / 100 g H₂O', t(
+      'S — eruvchanlik: 20 °C da 100 g suvda ko‘pi bilan ≈ 36 g NaCl eriydi. Bundan ortiq tuz bo‘lsa, eritma to‘yingan va ortiqchasi kristall holida ajraladi.',
+      'S — растворимость: при 20 °C в 100 г воды растворяется не более ≈ 36 г NaCl. Если соли больше, раствор насыщен и избыток выделяется кристаллами.',
+      'S — solubility: at 20 °C at most ≈ 36 g of NaCl dissolves in 100 g of water. Any more and the solution is saturated; the excess comes out as crystals.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('20 °C da 100 g suvga 50 g osh tuzi solib, yaxshilab aralashtirildi. Nima bo‘ladi?', 'При 20 °C в 100 г воды насыпали 50 г поваренной соли и хорошо перемешали. Что произойдёт?', 'At 20 °C, 50 g of table salt was added to 100 g of water and stirred well. What happens?'),
+      [t('Tuzning hammasi eriydi', 'Вся соль растворится', 'All the salt dissolves'), t('≈ 36 g eriydi, ≈ 14 g erimay qoladi', '≈ 36 г растворится, ≈ 14 г останется нерастворённой', '≈ 36 g dissolves and ≈ 14 g stays undissolved'), t('Tuz umuman erimaydi', 'Соль совсем не растворится', 'None of the salt dissolves'), t('Tuz suv bilan birga bug‘lanadi', 'Соль испарится вместе с водой', 'The salt evaporates with the water')],
+      1, t('20 °C da 100 g suvda ≈ 36 g NaCl eriydi: eritma to‘yinadi, qolgan 50 − 36 = 14 g tuz tubida qoladi.', 'При 20 °C в 100 г воды растворяется ≈ 36 г NaCl: раствор насыщается, остальные 50 − 36 = 14 г остаются на дне.', 'At 20 °C about 36 g of NaCl dissolves in 100 g of water: the solution becomes saturated and the other 50 − 36 = 14 g stays on the bottom.')),
+    hwNumber('hw2', t('NaCl ning 10 % li eritmasidan 50 g bug‘latildi. Idishda necha gramm tuz qoladi?', 'Выпарили 50 г 10 %-ного раствора NaCl. Сколько граммов соли останется в чашке?', '50 g of a 10% NaCl solution was evaporated. How many grams of salt are left?'),
+      5, 'g', 0.05, t('m(tuz) = m(eritma) · ω = 50 · 0,10 = 5 g. Qolgan 45 g suv bug‘ bo‘lib ketdi.', 'm(соли) = m(раствора) · ω = 50 · 0,10 = 5 г. Остальные 45 г воды ушли в виде пара.', 'm(salt) = m(solution) · ω = 50 · 0.10 = 5 g. The other 45 g of water left as vapour.')),
+    hwNumber('hw3', t('20 °C da 100 g suvda 36 g NaCl erib, to‘yingan eritma hosil bo‘ldi. Bu eritmadagi tuzning massa ulushini toping.', 'При 20 °C в 100 г воды растворили 36 г NaCl и получили насыщенный раствор. Найдите массовую долю соли в нём.', 'At 20 °C, 36 g of NaCl dissolved in 100 g of water to give a saturated solution. Find the mass fraction of salt in it.'),
+      26.47, '%', 0.1, t('m(eritma) = 100 + 36 = 136 g; ω = 36 / 136 · 100 % ≈ 26,47 %.', 'm(раствора) = 100 + 36 = 136 г; ω = 36 / 136 · 100 % ≈ 26,47 %.', 'm(solution) = 100 + 36 = 136 g; ω = 36 / 136 · 100% ≈ 26.47%.')),
+    hwNumber('hw4', t('Dengiz suvida o‘rtacha 3,5 % tuz bor. 2 kg dengiz suvi bug‘latilsa, necha gramm tuz olinadi?', 'Морская вода содержит в среднем 3,5 % соли. Сколько граммов соли получится при выпаривании 2 кг морской воды?', 'Sea water contains about 3.5% salt on average. How many grams of salt are obtained by evaporating 2 kg of sea water?'),
+      70, 'g', 0.5, t('2 kg = 2000 g; m(tuz) = 2000 · 0,035 = 70 g.', '2 кг = 2000 г; m(соли) = 2000 · 0,035 = 70 г.', '2 kg = 2000 g; m(salt) = 2000 · 0.035 = 70 g.')),
+    hwOpen('hw5', t('Nega tuz eritmasini quruq holgacha qizdirmasdan, tubida ozgina eritma qolganda gorelka o‘chiriladi?', 'Почему раствор соли не выпаривают досуха, а выключают горелку, пока на дне ещё немного раствора?', 'Why is the burner turned off while a little solution is still left, instead of heating the salt solution to dryness?'),
+      t(
+        'Suv tugaganda tuz kristallari qizib, chirsillab sachraydi — ular ko‘z yoki teriga tushishi mumkin. Quruq shisha esa ortiqcha qiziydi va darz ketishi mumkin. Idish hali issiq bo‘lgani uchun qolgan oz suv o‘z-o‘zidan bug‘lanadi va tuz baribir ajraladi.',
+        'Когда вода заканчивается, кристаллы соли перегреваются и с треском разлетаются — они могут попасть в глаза или на кожу. Сухое стекло перегревается и может треснуть. Сосуд ещё горячий, поэтому остаток воды испарится сам и соль всё равно выделится.',
+        'When the water runs out, the salt crystals overheat and spit — they can hit your eyes or skin. Dry glass overheats and may crack. The dish is still hot, so the last of the water evaporates by itself and the salt is recovered anyway.',
+      )),
   ],
 }

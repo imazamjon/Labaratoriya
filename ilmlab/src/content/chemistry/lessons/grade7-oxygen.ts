@@ -3,12 +3,13 @@
  * a burning splint flares up at the mouth of the tube. 10 drops ≈ 5 mL of O₂ (see reactions 'h2o2-decomposition').
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 import { burnerOffStep, lightBurnerStep, splintHint } from './grade7-burner'
 
 export const oxygenPreparation: Lesson = {
   id: 'oxygen-preparation',
   order: 21,
+  grade: 7,
   title: t('Kislorod olish va uning xossalari bilan tanishish', 'Получение кислорода и изучение его свойств', 'Making oxygen and studying its properties'),
   summary: t(
     'Vodorod peroksidni marganes(IV) oksid ustiga tomizib kislorod olasiz va uni yonayotgan cho‘p bilan aniqlaysiz.',
@@ -109,5 +110,46 @@ export const oxygenPreparation: Lesson = {
     q('q4', t('Havoda kislorod qancha?', 'Сколько кислорода в воздухе?', 'How much of the air is oxygen?'),
       [same('≈ 1 %'), same('≈ 21 %'), same('≈ 50 %'), same('≈ 78 %')],
       1, t('Havoning ≈78 % i azot, ≈21 % i kislorod.', 'Воздух — это ≈78 % азота и ≈21 % кислорода.', 'Air is about 78% nitrogen and 21% oxygen.')),
+  ],
+  formulas: [
+    fx('n = m / M', t(
+      'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol). Masalan, 3,4 g H₂O₂ (M = 34 g/mol) bu 0,1 mol.',
+      'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль). Например, 3,4 г H₂O₂ (M = 34 г/моль) — это 0,1 моль.',
+      'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol). For example, 3.4 g of H₂O₂ (M = 34 g/mol) is 0.1 mol.',
+    )),
+    fx('M(H₂O₂) = 2 · 1 + 2 · 16 = 34 g/mol', t(
+      'Ar(H) = 1, Ar(O) = 16. Vodorod peroksid molekulasida 2 ta H va 2 ta O atomi bor.',
+      'Ar(H) = 1, Ar(O) = 16. В молекуле пероксида водорода 2 атома H и 2 атома O.',
+      'Ar(H) = 1, Ar(O) = 16. A hydrogen peroxide molecule has 2 H and 2 O atoms.',
+    )),
+    fx('n(O₂) = n(H₂O₂) / 2', t(
+      'Tenglamadan: 2 mol H₂O₂ dan 1 mol O₂ hosil bo‘ladi, shuning uchun kislorod miqdori vodorod peroksidnikidan ikki marta kam.',
+      'По уравнению: из 2 моль H₂O₂ получается 1 моль O₂, поэтому кислорода в два раза меньше, чем пероксида.',
+      'From the equation: 2 mol of H₂O₂ give 1 mol of O₂, so there is half as much oxygen as peroxide.',
+    )),
+    fx('V(O₂) = n(O₂) · Vm', t(
+      'V — hajm (l), Vm — molyar hajm: xona sharoitida Vm = 24 l/mol. Masalan, 0,005 mol O₂ hajmi 0,005 · 24 = 0,12 l = 120 ml.',
+      'V — объём (л), Vm — молярный объём: при комнатных условиях Vm = 24 л/моль. Например, 0,005 моль O₂ занимает 0,005 · 24 = 0,12 л = 120 мл.',
+      'V — volume (l), Vm — molar volume: at room conditions Vm = 24 l/mol. For example, 0.005 mol of O₂ occupies 0.005 · 24 = 0.12 l = 120 ml.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Qaysi xulosa noto‘g‘ri?', 'Какой вывод неверен?', 'Which conclusion is wrong?'),
+      [
+        t('Kislorod rangsiz va hidsiz gaz', 'Кислород — бесцветный газ без запаха', 'Oxygen is a colourless, odourless gas'),
+        t('Kislorod o‘zi yonadi', 'Кислород сам горит', 'Oxygen itself burns'),
+        t('Kislorod yonishni quvvatlaydi', 'Кислород поддерживает горение', 'Oxygen supports burning'),
+        t('Havoda taxminan 21 % kislorod bor', 'В воздухе около 21 % кислорода', 'Air contains about 21 % oxygen'),
+      ], 1,
+      t('Kislorod o‘zi yonmaydi, lekin yonishni quvvatlaydi. Yonadigan moddalar (cho‘p, metan) kislorodda yorqinroq yonadi.', 'Кислород сам не горит, но поддерживает горение. Горючие вещества (лучина, метан) горят в кислороде ярче.', 'Oxygen does not burn itself, but it supports burning. Flammable substances (a splint, methane) burn more brightly in oxygen.')),
+    hwChoice('hw2', t('2H₂O₂ → 2H₂O + O₂↑ reaksiyada MnO₂ katalizatori ishtirokida 2 mol H₂O₂ dan necha mol O₂ hosil bo‘ladi?', 'В реакции 2H₂O₂ → 2H₂O + O₂↑ с катализатором MnO₂ из 2 моль H₂O₂ образуется сколько моль O₂?', 'In 2H₂O₂ → 2H₂O + O₂↑ with the MnO₂ catalyst, how many moles of O₂ form from 2 mol of H₂O₂?'),
+      [same('1'), same('2'), same('0,5'), same('4')], 0,
+      t('Tenglamada 2 mol H₂O₂ dan 1 mol O₂ hosil bo‘ladi. Katalizator koeffitsiyentlarni yoki hosil bo‘ladigan kislorod miqdorini o‘zgartirmaydi, faqat reaksiya tezligini oshiradi.', 'По уравнению из 2 моль H₂O₂ образуется 1 моль O₂. Катализатор не меняет коэффициенты и количество образующегося кислорода, он лишь ускоряет реакцию.', 'By the equation, 2 mol of H₂O₂ give 1 mol of O₂. The catalyst does not change the coefficients or the amount of oxygen formed; it only speeds the reaction up.')),
+    hwNumber('hw3', t('3,4 g vodorod peroksid to‘liq parchalanganda necha gramm kislorod ajraladi? (Ar(H) = 1, Ar(O) = 16)', 'Сколько граммов кислорода выделится при полном разложении 3,4 г пероксида водорода? (Ar(H) = 1, Ar(O) = 16)', 'How many grams of oxygen are released when 3.4 g of hydrogen peroxide decompose completely? (Ar(H) = 1, Ar(O) = 16)'),
+      1.6, 'g', 0.02, t('n(H₂O₂) = 3,4 / 34 = 0,1 mol; n(O₂) = 0,1 / 2 = 0,05 mol; m(O₂) = 0,05 · 32 = 1,6 g.', 'n(H₂O₂) = 3,4 / 34 = 0,1 моль; n(O₂) = 0,1 / 2 = 0,05 моль; m(O₂) = 0,05 · 32 = 1,6 г.', 'n(H₂O₂) = 3.4 / 34 = 0.1 mol; n(O₂) = 0.1 / 2 = 0.05 mol; m(O₂) = 0.05 · 32 = 1.6 g.')),
+    hwNumber('hw4', t('120 ml kislorod olish uchun necha gramm vodorod peroksid kerak? (xona sharoitida Vm = 24 l/mol, Ar(H) = 1, Ar(O) = 16)', 'Сколько граммов пероксида водорода нужно, чтобы получить 120 мл кислорода? (Vm = 24 л/моль, Ar(H) = 1, Ar(O) = 16)', 'How many grams of hydrogen peroxide are needed to make 120 ml of oxygen? (Vm = 24 l/mol, Ar(H) = 1, Ar(O) = 16)'),
+      0.34, 'g', 0.005, t('n(O₂) = 0,120 / 24 = 0,005 mol; n(H₂O₂) = 2 · 0,005 = 0,01 mol; m(H₂O₂) = 0,01 · 34 = 0,34 g.', 'n(O₂) = 0,120 / 24 = 0,005 моль; n(H₂O₂) = 2 · 0,005 = 0,01 моль; m(H₂O₂) = 0,01 · 34 = 0,34 г.', 'n(O₂) = 0.120 / 24 = 0.005 mol; n(H₂O₂) = 2 · 0.005 = 0.01 mol; m(H₂O₂) = 0.01 · 34 = 0.34 g.')),
+    hwOpen('hw5', t('Katalizator nima va nega tajriba oxirida MnO₂ tarozida tortilganda massasi o‘zgarmaydi? Bu nimani anglatadi?', 'Что такое катализатор и почему масса MnO₂ после опыта не меняется? Что это означает?', 'What is a catalyst, and why does the mass of MnO₂ stay the same at the end of the experiment? What does this mean?'),
+      t('Katalizator reaksiyani tezlashtiradi, lekin o‘zi reaksiyada sarflanmaydi. Shuning uchun tajriba oxirida MnO₂ ning massasi va tarkibi o‘zgarmaydi, uni keyingi tajribada qayta ishlatish mumkin. Katalizator faqat reaksiya tezligini o‘zgartiradi, hosil bo‘ladigan kislorod miqdorini emas.', 'Катализатор ускоряет реакцию, но сам в ней не расходуется. Поэтому после опыта масса и состав MnO₂ не меняются, и его можно использовать в следующем опыте. Катализатор меняет только скорость реакции, но не количество образующегося кислорода.', 'A catalyst speeds up a reaction but is not used up in it. So after the experiment the mass and composition of the MnO₂ are unchanged, and it can be used again. A catalyst changes only the rate of the reaction, not the amount of oxygen formed.')),
   ],
 }

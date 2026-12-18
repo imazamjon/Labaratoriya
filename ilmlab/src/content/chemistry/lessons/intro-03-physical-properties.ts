@@ -4,11 +4,12 @@
  * the blue becomes clearly paler. TZ: docs/content/intro-03-physical-properties.md
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 
 export const physicalProperties: Lesson = {
   id: 'physical-properties',
   order: 3,
+  grade: 7,
   title: t('Moddalarning fizik xossalarini kuzatish', 'Наблюдение физических свойств веществ', 'Observing physical properties of substances'),
   summary: t(
     'Moddalarning agregat holati, rangi va tiniqligini kuzatasiz, eritmani suyultirib rang qanday o‘zgarishini ko‘rasiz va haroratni o‘lchaysiz.',
@@ -117,5 +118,40 @@ export const physicalProperties: Lesson = {
     q('q4', t('Moddaning hidi qanday aniqlanadi?', 'Как правильно определить запах вещества?', 'How should you smell a substance?'),
       [t('Idishga burunni yaqinlashtirib', 'Поднеся сосуд к носу', 'Put your nose to the container'), t('Bug‘ni qo‘l bilan o‘zingizga yelpitib', 'Направляя пары к себе рукой', 'Waft the vapour towards you with your hand'), t('Tatib ko‘rib', 'Попробовав на вкус', 'By tasting it'), t('Qizdirib', 'Нагрев его', 'By heating it')],
       1, t('Bug‘ni yelpitish xavfli moddalar bilan nafas yo‘llarini kuydirishdan saqlaydi.', 'Направление паров рукой защищает дыхательные пути от едких веществ.', 'Wafting protects your airways from harmful vapours.')),
+  ],
+  formulas: [
+    fx('ρ = m / V', t(
+      'ρ — zichlik (g/ml), m — moddaning massasi (g), V — uning hajmi (ml). Zichlik — fizik xossa: suvniki 1 g/ml.',
+      'ρ — плотность (г/мл), m — масса вещества (г), V — его объём (мл). Плотность — физическое свойство: у воды 1 г/мл.',
+      'ρ — density (g/mL), m — mass of the substance (g), V — its volume (mL). Density is a physical property: water has 1 g/mL.',
+    )),
+    fx('ω = m(modda) / m(eritma) · 100 %', t(
+      'ω — erigan moddaning massa ulushi (%), m(modda) — erigan modda massasi, m(eritma) — butun eritma massasi (g).',
+      'ω — массовая доля растворённого вещества (%), m(вещества) — масса растворённого вещества, m(раствора) — масса всего раствора (г).',
+      'ω — mass fraction of the dissolved substance (%), m(substance) — mass of the dissolved substance, m(solution) — mass of the whole solution (g).',
+    )),
+    fx('m(eritma) = m(modda) + m(suv)', t(
+      'Eritma massasi erigan modda va suv massalarining yig‘indisiga teng. Suyultirishda faqat m(suv) ortadi, m(modda) o‘zgarmaydi.',
+      'Масса раствора равна сумме масс растворённого вещества и воды. При разбавлении растёт только масса воды, масса вещества не меняется.',
+      'The mass of a solution is the mass of the dissolved substance plus the mass of water. Dilution adds only water; the mass of the substance stays the same.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Moddaning qaysi fizik xossasini aniqlash uchun termometr kerak?', 'Для определения какого физического свойства нужен термометр?', 'Which physical property needs a thermometer to determine it?'),
+      [t('Rangi', 'Цвет', 'Colour'), t('Hidi', 'Запах', 'Smell'), t('Qaynash harorati', 'Температура кипения', 'Boiling point'), t('Tiniqligi', 'Прозрачность', 'Clarity')],
+      2, t('Qaynash va suyuqlanish harorati termometr bilan o‘lchanadi; rang va tiniqlik ko‘z bilan kuzatiladi.', 'Температуры кипения и плавления измеряют термометром; цвет и прозрачность наблюдают глазами.', 'Boiling and melting points are measured with a thermometer; colour and clarity are seen by eye.')),
+    hwChoice('hw2', t('CuSO₄ eritmasi suv qo‘shib 10 marta suyultirildi. Idishdagi CuSO₄ ning massasi qanday o‘zgardi?', 'Раствор CuSO₄ разбавили водой в 10 раз. Как изменилась масса CuSO₄ в сосуде?', 'A CuSO₄ solution was diluted tenfold with water. How did the mass of CuSO₄ in the vessel change?'),
+      [t('10 marta kamaydi', 'Уменьшилась в 10 раз', 'It fell tenfold'), t('O‘zgarmadi', 'Не изменилась', 'It did not change'), t('10 marta ortdi', 'Увеличилась в 10 раз', 'It rose tenfold'), t('CuSO₄ butunlay yo‘qoldi', 'CuSO₄ полностью исчез', 'The CuSO₄ disappeared')],
+      1, t('Suv qo‘shilganda modda yo‘qolmaydi va yangi modda hosil bo‘lmaydi: CuSO₄ massasi o‘sha, faqat konsentratsiyasi 10 marta kamaydi, shuning uchun rang ochardi.', 'При добавлении воды вещество не исчезает и новое не образуется: масса CuSO₄ та же, только концентрация уменьшилась в 10 раз, поэтому окраска побледнела.', 'Adding water neither destroys the substance nor makes a new one: the mass of CuSO₄ is the same, only its concentration fell tenfold, so the colour got paler.')),
+    hwNumber('hw3', t('20 ml etil spirtining massasi 15,8 g. Spirtning zichligini toping.', 'Масса 20 мл этилового спирта — 15,8 г. Найдите плотность спирта.', '20 mL of ethanol has a mass of 15.8 g. Find the density of ethanol.'),
+      0.79, 'g/ml', 0.01, t('ρ = m / V = 15,8 / 20 = 0,79 g/ml — suvnikidan kichik, shuning uchun spirt suvdan yengil.', 'ρ = m / V = 15,8 / 20 = 0,79 г/мл — меньше, чем у воды, поэтому спирт легче воды.', 'ρ = m / V = 15.8 / 20 = 0.79 g/mL — less than water, so ethanol is lighter than water.')),
+    hwNumber('hw4', t('CuSO₄ ning 10 % li eritmasidan 20 g olinib, unga 30 g suv qo‘shildi. Hosil bo‘lgan eritmadagi CuSO₄ ning massa ulushini toping.', 'К 20 г 10 %-ного раствора CuSO₄ добавили 30 г воды. Найдите массовую долю CuSO₄ в полученном растворе.', '30 g of water was added to 20 g of a 10% CuSO₄ solution. Find the mass fraction of CuSO₄ in the new solution.'),
+      4, '%', 0.1, t('m(CuSO₄) = 20 · 0,10 = 2 g; m(eritma) = 20 + 30 = 50 g; ω = 2 / 50 · 100 % = 4 %.', 'm(CuSO₄) = 20 · 0,10 = 2 г; m(раствора) = 20 + 30 = 50 г; ω = 2 / 50 · 100 % = 4 %.', 'm(CuSO₄) = 20 · 0.10 = 2 g; m(solution) = 20 + 30 = 50 g; ω = 2 / 50 · 100% = 4%.')),
+    hwOpen('hw5', t('Ikki probirkada rangsiz, tiniq suyuqlik bor: birida suv, ikkinchisida osh tuzi eritmasi. Tatib ko‘rmasdan ularni qanday farqlash mumkin?', 'В двух пробирках бесцветные прозрачные жидкости: в одной вода, в другой раствор поваренной соли. Как различить их, не пробуя на вкус?', 'Two test tubes hold a colourless, clear liquid: one is water, the other salt solution. How can you tell them apart without tasting?'),
+      t(
+        'Rang va tiniqlik bir xil, shuning uchun boshqa xossadan foydalanish kerak. Har biridan bir necha tomchini shisha plastinkada bug‘lating: tuz eritmasidan oq kristallar qoladi, suvdan hech narsa qolmaydi. Yana bir usul — zichlikni o‘lchash: tuz eritmasi suvdan og‘irroq (ρ > 1 g/ml). Moddalarni hech qachon tatib ko‘rmaymiz.',
+        'Цвет и прозрачность одинаковы, поэтому нужно другое свойство. Выпарите по несколько капель каждой жидкости на стеклянной пластинке: от раствора соли останутся белые кристаллы, от воды — ничего. Другой способ — измерить плотность: раствор соли тяжелее воды (ρ > 1 г/мл). Вещества никогда не пробуют на вкус.',
+        'Colour and clarity are the same, so another property is needed. Evaporate a few drops of each on a glass plate: the salt solution leaves white crystals, water leaves nothing. Another way is to measure the density: salt solution is denser than water (ρ > 1 g/mL). Never taste substances.',
+      )),
   ],
 }

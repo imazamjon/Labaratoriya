@@ -3,12 +3,13 @@
  * a burning splint at the mouth of the tube gives a soft “pop”. 10 drops ≈ 12 mL of H₂ (reaction 'zn-hcl-gas').
  */
 import type { Lesson } from '../../../contracts/types'
-import { PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from './intro-kit'
 import { burnerOffStep, lightBurnerStep, splintHint } from './grade7-burner'
 
 export const hydrogenPreparation: Lesson = {
   id: 'hydrogen-preparation',
   order: 22,
+  grade: 7,
   title: t('Vodorodning olinishi va uning xossalarini sinash', 'Получение водорода и проверка его свойств', 'Making hydrogen and testing its properties'),
   summary: t(
     'Rux donachalariga xlorid kislota tomizib vodorod olasiz va uni yonayotgan cho‘p bilan “paq” ovozi orqali aniqlaysiz.',
@@ -109,5 +110,41 @@ export const hydrogenPreparation: Lesson = {
     q('q4', t('Nega vodorod olinayotganda yaqinda alanga bo‘lmasligi kerak?', 'Почему рядом с получением водорода не должно быть огня?', 'Why must there be no flame near where hydrogen is being made?'),
       [t('Vodorod havo bilan portlovchi aralashma hosil qiladi', 'Водород с воздухом образует взрывчатую смесь', 'Hydrogen forms an explosive mixture with air'), t('Alanga ruxni eritadi', 'Пламя расплавит цинк', 'The flame would melt the zinc'), t('Kislota bug‘lanib ketadi', 'Кислота испарится', 'The acid would evaporate'), t('Vodorod rangini o‘zgartiradi', 'Водород изменит цвет', 'The hydrogen would change colour')],
       0, t('Havoda 4 % dan 75 % gacha vodorod bo‘lsa, aralashma portlaydi.', 'Смесь с воздухом при 4–75 % водорода взрывоопасна.', 'Hydrogen in air at 4–75% is explosive.')),
+  ],
+  formulas: [
+    fx('n = m / M', t(
+      'n — modda miqdori (mol), m — massa (g), M — molyar massa (g/mol). Zn + 2HCl → ZnCl₂ + H₂↑ bo‘yicha 1 mol rux 1 mol vodorod beradi.',
+      'n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль). По уравнению Zn + 2HCl → ZnCl₂ + H₂↑ 1 моль цинка даёт 1 моль водорода.',
+      'n — amount of substance (mol), m — mass (g), M — molar mass (g/mol). By Zn + 2HCl → ZnCl₂ + H₂↑, 1 mol of zinc gives 1 mol of hydrogen.',
+    )),
+    fx('V(H₂) = n(H₂) · Vm', t(
+      'V — hajm (l), Vm — gazning molyar hajmi: xona sharoitida Vm = 24 l/mol. Masalan, 0,01 mol H₂ 0,01 · 24 = 0,24 l = 240 ml hajmni egallaydi.',
+      'V — объём (л), Vm — молярный объём газа: при комнатных условиях Vm = 24 л/моль. Например, 0,01 моль H₂ занимает 0,01 · 24 = 0,24 л = 240 мл.',
+      'V — volume (l), Vm — molar volume of a gas: at room conditions Vm = 24 l/mol. For example, 0.01 mol of H₂ occupies 0.01 · 24 = 0.24 l = 240 ml.',
+    )),
+    fx('M(H₂) = 2 · 1 = 2 g/mol', t(
+      'Vodorod molekulasida 2 ta H atomi bor, Ar(H) = 1. 1 mol H₂ ning massasi 2 g — vodorod eng yengil gaz.',
+      'В молекуле водорода 2 атома H, Ar(H) = 1. Масса 1 моль H₂ равна 2 г — водород самый лёгкий газ.',
+      'A hydrogen molecule has 2 H atoms, Ar(H) = 1. The mass of 1 mol of H₂ is 2 g — hydrogen is the lightest gas.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Zn + 2HCl → ZnCl₂ + H₂↑ qaysi turdagi reaksiya?', 'К какому типу относится реакция Zn + 2HCl → ZnCl₂ + H₂↑?', 'What type of reaction is Zn + 2HCl → ZnCl₂ + H₂↑?'),
+      [
+        t('Parchalanish reaksiyasi', 'Реакция разложения', 'A decomposition reaction'),
+        t('Birikish reaksiyasi', 'Реакция соединения', 'A combination reaction'),
+        t('O‘rin olish reaksiyasi: rux kislotadagi vodorodni siqib chiqaradi', 'Реакция замещения: цинк вытесняет водород из кислоты', 'A displacement reaction: zinc pushes hydrogen out of the acid'),
+        t('Faqat fizik jarayon, yangi modda hosil bo‘lmaydi', 'Только физический процесс, новое вещество не образуется', 'Only a physical process, no new substance forms'),
+      ], 2,
+      t('Sodda modda (rux) murakkab moddadagi vodorodning o‘rnini egallaydi — bu o‘rin olish reaksiyasi. Parchalanishda bitta modda ikkitaga bo‘linadi, birikishda ikkita modda bittaga qo‘shiladi. Yangi moddalar (ZnCl₂, H₂) hosil bo‘ladi.', 'Простое вещество (цинк) занимает место водорода в сложном веществе — это реакция замещения. При разложении одно вещество распадается на два, при соединении два вещества дают одно. Образуются новые вещества (ZnCl₂, H₂).', 'A simple substance (zinc) takes the place of hydrogen in a compound — this is a displacement reaction. In decomposition one substance splits into two; in combination two substances make one. New substances (ZnCl₂, H₂) form.')),
+    hwChoice('hw2', t('2H₂ + O₂ → 2H₂O tenglamaga ko‘ra, 1 mol kislorod yonganda necha mol suv hosil bo‘ladi?', 'По уравнению 2H₂ + O₂ → 2H₂O: сколько моль воды образуется из 1 моль кислорода?', 'By 2H₂ + O₂ → 2H₂O, how many moles of water form from 1 mol of oxygen?'),
+      [same('0,5'), same('1'), same('2'), same('4')], 2,
+      t('Koeffitsiyentlardan: 1 mol O₂ dan 2 mol H₂O hosil bo‘ladi (2 : 1 nisbat).', 'По коэффициентам: из 1 моль O₂ получается 2 моль H₂O (соотношение 2 : 1).', 'From the coefficients: 1 mol of O₂ gives 2 mol of H₂O (ratio 2 : 1).')),
+    hwNumber('hw3', t('0,65 g rux xlorid kislota bilan to‘liq reaksiyaga kirdi. Xona sharoitida (Vm = 24 l/mol) necha ml vodorod ajraladi?', '0,65 г цинка полностью прореагировали с соляной кислотой. Сколько миллилитров водорода выделилось при комнатных условиях (Vm = 24 л/моль)?', '0.65 g of zinc reacted completely with hydrochloric acid. How many millilitres of hydrogen are given off at room conditions (Vm = 24 l/mol)?'),
+      240, 'ml', 1, t('n(Zn) = 0,65 / 65 = 0,01 mol; n(H₂) = n(Zn) = 0,01 mol; V = 0,01 · 24 = 0,24 l = 240 ml.', 'n(Zn) = 0,65 / 65 = 0,01 моль; n(H₂) = n(Zn) = 0,01 моль; V = 0,01 · 24 = 0,24 л = 240 мл.', 'n(Zn) = 0.65 / 65 = 0.01 mol; n(H₂) = n(Zn) = 0.01 mol; V = 0.01 · 24 = 0.24 l = 240 ml.')),
+    hwNumber('hw4', t('120 ml vodorod olish uchun necha gramm rux kerak? (Xona sharoitida Vm = 24 l/mol, Ar(Zn) = 65)', 'Сколько граммов цинка нужно, чтобы получить 120 мл водорода? (Vm = 24 л/моль, Ar(Zn) = 65)', 'How many grams of zinc are needed to make 120 ml of hydrogen? (Vm = 24 l/mol, Ar(Zn) = 65)'),
+      0.325, 'g', 0.005, t('n(H₂) = 0,120 / 24 = 0,005 mol; n(Zn) = 0,005 mol; m(Zn) = 0,005 · 65 = 0,325 g.', 'n(H₂) = 0,120 / 24 = 0,005 моль; n(Zn) = 0,005 моль; m(Zn) = 0,005 · 65 = 0,325 г.', 'n(H₂) = 0.120 / 24 = 0.005 mol; n(Zn) = 0.005 mol; m(Zn) = 0.005 · 65 = 0.325 g.')),
+    hwOpen('hw5', t('Nega vodorodni yoqishdan oldin tozalikka tekshiramiz? Probirkadagi vodorodni qanday tekshirasiz va qattiq “vizillagan” ovoz nimani bildiradi?', 'Почему водород перед поджиганием проверяют на чистоту? Как проверить водород в пробирке и что означает резкий «лающий» звук?', 'Why is hydrogen tested for purity before it is lit? How would you test the hydrogen in the tube, and what does a sharp, barking sound mean?'),
+      t('Vodorod havo bilan aralashsa, portlovchi aralashma hosil qiladi. Shuning uchun probirka og‘ziga yonayotgan cho‘p yaqinlashtiriladi: toza vodorod bo‘g‘iq “paq” beradi. Qattiq “vizillagan” ovoz probirkada havo borligini bildiradi — bunday gazni yoqish xavfli: havo siqib chiqarilguncha kutib, yana tekshirish kerak.', 'Водород, смешанный с воздухом, образует взрывоопасную смесь. Поэтому к отверстию пробирки подносят горящую лучину: чистый водород даёт глухой хлопок. Резкий «лающий» звук означает, что в пробирке есть воздух. Такой газ поджигать нельзя: нужно дождаться, пока воздух вытеснится, и проверить снова.', 'Hydrogen mixed with air forms an explosive mixture. So a burning splint is brought to the mouth of the tube: pure hydrogen gives a soft pop. A sharp, barking bang means there is air in the tube. Such gas must not be lit: wait until the air is pushed out and test again.')),
   ],
 }

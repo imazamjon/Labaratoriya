@@ -1,0 +1,160 @@
+/**
+ * Demo 4 — "Qizil karam kamalagi": one natural indicator (red-cabbage juice, anthocyanins) in four tubes — HCl (red),
+ * water (violet), Na₂CO₃ (green) and NaOH (yellow). No reaction: the colours come from the pH bands of 'red-cabbage'.
+ */
+import type { Lesson } from '../../../contracts/types'
+import { fx, hwChoice, hwNumber, hwOpen, PPE_BENCH, ppeStep, q, quizStep, rackWithTubes, same, step, t } from '../lessons/intro-kit'
+
+export const redCabbage: Lesson = {
+  id: 'demo-red-cabbage',
+  track: 'demo',
+  order: 4,
+  title: t('Qizil karam kamalagi', 'Радуга из краснокочанной капусты', 'Red cabbage rainbow'),
+  summary: t(
+    'Qizil karam sharbati kislota, suv, soda va ishqor eritmalarida turli ranglarga kiradi — bitta indikatordan kamalak hosil bo‘ladi.',
+    'Сок краснокочанной капусты в кислоте, воде, соде и щёлочи даёт разные цвета — один индикатор создаёт целую радугу.',
+    'Red-cabbage juice turns different colours in acid, water, soda and alkali: one indicator gives a whole rainbow.',
+  ),
+  goals: [
+    t('Tabiiy indikatorning rangi pH ga bog‘liqligini ko‘rsatish', 'Показать зависимость цвета природного индикатора от pH', 'Show how a natural indicator’s colour depends on pH'),
+    t('pH shkalasi bo‘yicha kislota, neytral muhit va ishqorni ajratish', 'Различать по шкале pH кислоту, нейтральную среду и щёлочь', 'Tell acid, neutral and alkali on the pH scale'),
+    t('Soda eritmasining kuchsiz ishqoriy ekanini aniqlash', 'Определять, что раствор соды слабощелочной', 'Recognise that soda solution is weakly alkaline'),
+  ],
+  durationMin: 6,
+  level: 'basic',
+  theory: [
+    t(
+      '**Antotsianlar** — qizil karam, lavlagi va qora smorodina ranglarini beradigan tabiiy bo‘yoqlar. Ular **indikator** sifatida ishlaydi: muhit pH si o‘zgarganda molekulaning tuzilishi o‘zgaradi va rang ham boshqa bo‘ladi.',
+      '**Антоцианы** — природные красители краснокочанной капусты, свёклы и чёрной смородины. Они работают как **индикаторы**: при изменении pH среды строение молекулы меняется, и меняется цвет.',
+      '**Anthocyanins** are the natural dyes of red cabbage, beetroot and blackcurrant. They act as **indicators**: when the pH of the medium changes, the structure of the molecule changes and so does the colour.',
+    ),
+    t(
+      '**pH shkalasi.** Kislotali muhitda (pH < 7) karam sharbati qizil; neytral suvda (pH ≈ 7) binafsha; soda eritmasida (pH ≈ 11–12) yashil; kuchli ishqorda (pH ≈ 13) sariq. Har bir rang muhitning aniq pH qiymatiga mos keladi.',
+      '**Шкала pH.** В кислой среде (pH < 7) сок капусты красный; в нейтральной воде (pH ≈ 7) фиолетовый; в растворе соды (pH ≈ 11–12) зелёный; в сильной щёлочи (pH ≈ 13) жёлтый. Каждый цвет соответствует определённому значению pH.',
+      '**The pH scale.** In acid (pH below 7) cabbage juice is red; in neutral water (pH about 7) it is violet; in soda solution (pH about 11–12) it is green; in strong alkali (pH about 13) it is yellow. Each colour matches a particular pH.',
+    ),
+    t(
+      '**Soda va ishqor.** Na₂CO₃ — kuchsiz ishqoriy tuz: u suvda CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ tenglamaga binoan gidrolizlanib, muhitni biroz ishqoriy qiladi. NaOH esa kuchli ishqor, muhitni ancha ishqoriy qiladi. Shuning uchun ularning ranglari farq qiladi.',
+      '**Сода и щёлочь.** Na₂CO₃ — слабощелочная соль: в воде по уравнению CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ она гидролизуется и делает среду слабощелочной. NaOH — сильная щёлочь, среда становится заметно щелочной. Поэтому их цвета различаются.',
+      '**Soda and alkali.** Na₂CO₃ is a weakly alkaline salt: in water it hydrolyses by CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ and makes the solution slightly alkaline. NaOH is a strong alkali and makes it much more alkaline. That is why their colours differ.',
+    ),
+  ],
+  equations: ['HCl → H⁺ + Cl⁻', 'NaOH → Na⁺ + OH⁻', 'CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻'],
+  formulas: [
+    fx('pH = −lg[H⁺]', t(
+      '[H⁺] — vodorod ionlari konsentratsiyasi (mol/l). 0,1 M HCl uchun [H⁺] = 0,1 mol/l, shuning uchun pH = 1.',
+      '[H⁺] — концентрация ионов водорода (моль/л). Для 0,1 M HCl [H⁺] = 0,1 моль/л, значит pH = 1.',
+      '[H⁺] — concentration of hydrogen ions (mol/L). For 0.1 M HCl, [H⁺] = 0.1 mol/L, so pH = 1.',
+    )),
+    fx('pH + pOH = 14', t(
+      'Suyultirilgan suvli eritmalarda (25 °C) pH va pOH yig‘indisi 14 ga teng. 0,01 M NaOH da pOH = 2, demak pH = 12.',
+      'В разбавленных водных растворах (25 °C) сумма pH и pOH равна 14. Для 0,01 M NaOH pOH = 2, значит pH = 12.',
+      'In dilute aqueous solutions (25 °C) pH + pOH = 14. For 0.01 M NaOH, pOH = 2, so pH = 12.',
+    )),
+    fx('n = c · V', t(
+      'n — modda miqdori (mol), c — molyar konsentratsiya (mol/l), V — hajm (l). 250 ml 0,1 M eritmada n = 0,1 · 0,25 = 0,025 mol.',
+      'n — количество вещества (моль), c — молярная концентрация (моль/л), V — объём (л). В 250 мл раствора с c = 0,1 моль/л: n = 0,1 · 0,25 = 0,025 моль.',
+      'n — amount (mol), c — molar concentration (mol/L), V — volume (L). In 250 mL of 0.1 M solution: n = 0.1 · 0.25 = 0.025 mol.',
+    )),
+  ],
+  homework: [
+    hwChoice('hw1', t('Qizil karam sharbati qaysi muhitda qizil rangga kiradi?', 'В какой среде сок краснокочанной капусты становится красным?', 'In which medium does red-cabbage juice turn red?'),
+      [
+        t('Kuchli ishqoriy', 'Сильнощелочной', 'Strongly alkaline'),
+        t('Neytral', 'Нейтральной', 'Neutral'),
+        t('Kislotali', 'Кислой', 'Acidic'),
+        t('Har qanday', 'Любой', 'Any'),
+      ], 2,
+      t('Antotsianlar kislotali muhitda (pH < 3) qizil. Ishqorda rang yashil yoki sariq bo‘ladi.', 'Антоцианы в кислой среде (pH < 3) красные. В щёлочи цвет зелёный или жёлтый.', 'Anthocyanins are red in acidic solution (pH below 3). In alkali the colour is green or yellow.')),
+    hwNumber('hw2', t('250 ml 0,1 M Na₂CO₃ eritmasi uchun necha gramm soda kerak? (Ar: Na = 23, C = 12, O = 16)', 'Сколько граммов соды нужно для 250 мл раствора Na₂CO₃ с c = 0,1 моль/л? (Ar: Na = 23, C = 12, O = 16)', 'How many grams of soda are needed for 250 mL of 0.1 M Na₂CO₃? (Ar: Na = 23, C = 12, O = 16)'),
+      2.65, 'g', 0.01,
+      t('M(Na₂CO₃) = 2 · 23 + 12 + 3 · 16 = 106 g/mol; n = 0,1 · 0,25 = 0,025 mol; m = 0,025 · 106 = 2,65 g.', 'M(Na₂CO₃) = 2 · 23 + 12 + 3 · 16 = 106 г/моль; n = 0,1 · 0,25 = 0,025 моль; m = 0,025 · 106 = 2,65 г.', 'M(Na₂CO₃) = 2 · 23 + 12 + 3 · 16 = 106 g/mol; n = 0.1 · 0.25 = 0.025 mol; m = 0.025 · 106 = 2.65 g.')),
+    hwNumber('hw3', t('0,01 mol/l NaOH eritmasining pH qiymati nechaga teng? (NaOH to‘liq dissotsiatsiyalanadi, 25 °C)', 'Чему равен pH раствора NaOH с c = 0,01 моль/л? (NaOH полностью диссоциирует, 25 °C)', 'What is the pH of 0.01 mol/L NaOH? (NaOH dissociates completely, 25 °C)'),
+      12, 'pH', 0.05,
+      t('[OH⁻] = 0,01 mol/l → pOH = 2 → pH = 14 − 2 = 12.', '[OH⁻] = 0,01 моль/л → pOH = 2 → pH = 14 − 2 = 12.', '[OH⁻] = 0.01 mol/L → pOH = 2 → pH = 14 − 2 = 12.')),
+    hwOpen('hw4', t('Nega soda eritmasi karam sharbatini yashil rangga bo‘yaydi, kuchli ishqor esa sariq rang beradi? Har bir rang muhit haqida nimani bildiradi?', 'Почему раствор соды окрашивает сок капусты в зелёный цвет, а сильная щёлочь даёт жёлтый? Что каждый цвет говорит о среде?', 'Why does soda solution turn cabbage juice green, while strong alkali gives yellow? What does each colour tell about the medium?'),
+      t(
+        'Na₂CO₃ — kuchsiz ishqoriy tuz, eritmasi pH ≈ 11–12, shuning uchun antotsianlar yashil rangda. NaOH esa kuchli ishqor (pH ≈ 13), rang sariq. Rang muhitning ishqoriylik darajasiga bog‘liq: ishqoriylik ortgani sari sharbat yashildan sariqqa o‘tadi, ya’ni rang muhitning kuchini ko‘rsatadi.',
+        'Na₂CO₃ — слабощелочная соль, pH раствора ≈ 11–12, поэтому антоцианы зелёные. NaOH — сильная щёлочь (pH ≈ 13), цвет жёлтый. Цвет зависит от степени щёлочности: с её ростом сок переходит от зелёного к жёлтому, то есть цвет показывает силу среды.',
+        'Na₂CO₃ is a weakly alkaline salt with a solution pH of about 11–12, so the anthocyanins are green. NaOH is a strong alkali (pH about 13), so the colour is yellow. The colour depends on how alkaline the medium is: as the alkalinity rises, the juice goes from green to yellow, so the colour shows the strength of the medium.',
+      )),
+  ],
+  bench: [
+    ...PPE_BENCH,
+    ...rackWithTubes(420, [
+      { id: 'tube1', label: 'HCl', contents: [{ substance: 'hcl', ml: 2, molL: 0.1 }] },
+      { id: 'tube2', label: 'H₂O', contents: [{ substance: 'water', ml: 2 }] },
+      { id: 'tube3', label: 'Na₂CO₃', contents: [{ substance: 'na2co3', ml: 2, molL: 0.1 }] },
+      { id: 'tube4', label: 'NaOH', contents: [{ substance: 'naoh', ml: 2, molL: 0.1 }] },
+    ]),
+    { id: 'bottleCabbage', kind: 'reagentBottle', x: 840, y: 610, contents: [{ substance: 'red-cabbage', ml: 50, molL: 0.002 }] },
+    { id: 'dropperCabbage', kind: 'dropper', x: 930, y: 600 },
+  ],
+  reagents: ['red-cabbage', 'hcl', 'water', 'na2co3', 'naoh'],
+  steps: [
+    ppeStep(t(
+      'HCl va NaOH kuchli kislota va ishqor: ko‘z va teriga tekkanda darhol ko‘p suv bilan yuving.',
+      'HCl и NaOH — сильная кислота и щёлочь: при попадании на глаза или кожу сразу промойте большим количеством воды.',
+      'HCl and NaOH are a strong acid and a strong alkali: if they touch eyes or skin, rinse at once with plenty of water.',
+    )),
+    step({
+      id: 'inspect',
+      title: t('Eritmalarni ko‘zdan kechiring', 'Осмотрите растворы', 'Look at the solutions'),
+      instruction: t('Probirkalarda kislota, suv, soda va NaOH; shishada karam sharbati. Ularning ustiga kursorni olib boring.', 'В пробирках кислота, вода, сода и NaOH; в склянке сок капусты. Наведите курсор на каждую.', 'The tubes hold acid, water, soda and NaOH; the bottle holds cabbage juice. Hover over each.'),
+      safety: [t('Reaktivlarni hidlab yoki tatib ko‘rmang.', 'Не нюхайте и не пробуйте реактивы.', 'Do not smell or taste the reagents.')],
+      observation: t('Hammasi rangsiz eritmalar; sharbat esa binafsha-to‘q rangli indikator.', 'Все растворы бесцветны; сок капусты — фиолетово-тёмный индикатор.', 'All the solutions are colourless; the juice is a dark violet indicator.'),
+      goal: { type: 'inspect', kinds: ['testTube', 'reagentBottle'] },
+    }),
+    step({
+      id: 'cabbage-hcl',
+      title: t('Kislotaga karam sharbati qo‘shing', 'Добавьте сок капусты в кислоту', 'Add cabbage juice to the acid'),
+      instruction: t('Karam sharbati tomizgichi bilan 1-probirkaga (HCl) 3 tomchi tomizing.', 'Пипеткой для сока капусты добавьте 3 капли в пробирку 1 (HCl).', 'With the cabbage-juice dropper add 3 drops to tube 1 (HCl).'),
+      safety: [t('Har bir indikator uchun o‘z tomizgichidan foydalaning.', 'Для каждого индикатора используйте свою пипетку.', 'Use each indicator’s own dropper.')],
+      hint: t('Karam sharbati — o‘ngdagi binafsha shisha. Har safar tomizgichni shishadan qayta to‘ldiring.', 'Сок капусты — фиолетовая склянка справа. Каждый раз набирайте пипетку из склянки заново.', 'The cabbage juice is the violet bottle on the right. Refill the dropper from the bottle each time.'),
+      observation: t('Karam sharbati kislotada qizil rangga kirdi (pH ≈ 1).', 'Сок капусты в кислоте стал красным (pH ≈ 1).', 'The cabbage juice turned red in the acid (pH ≈ 1).'),
+      goal: { type: 'add', substance: 'red-cabbage', to: 'testTube', minDrops: 3, target: 'tube1' },
+    }),
+    step({
+      id: 'cabbage-water',
+      title: t('Suvga karam sharbati qo‘shing', 'Добавьте сок капусты в воду', 'Add cabbage juice to the water'),
+      instruction: t('2-probirkaga (suv) 3 tomchi karam sharbati tomizing.', 'Добавьте 3 капли сока капусты в пробирку 2 (вода).', 'Add 3 drops of cabbage juice to tube 2 (water).'),
+      safety: [t('Tomizgich uchini probirka devoriga tekkizmang.', 'Не касайтесь пипеткой стенок пробирки.', 'Keep the dropper tip off the tube wall.')],
+      hint: t('Tomizgichni shishada qayta to‘ldirishni unutmang.', 'Не забудьте снова набрать пипетку из склянки.', 'Do not forget to refill the dropper from the bottle.'),
+      observation: t('Neytral suvda sharbat binafsha rangda qoldi (pH ≈ 7).', 'В нейтральной воде сок остался фиолетовым (pH ≈ 7).', 'In neutral water the juice stayed violet (pH ≈ 7).'),
+      goal: { type: 'add', substance: 'red-cabbage', to: 'testTube', minDrops: 3, target: 'tube2' },
+    }),
+    step({
+      id: 'cabbage-soda',
+      title: t('Soda eritmasiga karam sharbati qo‘shing', 'Добавьте сок капусты в раствор соды', 'Add cabbage juice to the soda solution'),
+      instruction: t('3-probirkaga (Na₂CO₃) 3 tomchi karam sharbati tomizing.', 'Добавьте 3 капли сока капусты в пробирку 3 (Na₂CO₃).', 'Add 3 drops of cabbage juice to tube 3 (Na₂CO₃).'),
+      safety: [t('Soda eritmasi kuchsiz ishqoriy, lekin ko‘zga tushsa, ko‘p suv bilan yuving.', 'Раствор соды слабощелочной, но при попадании в глаза промойте большим количеством воды.', 'Soda solution is weakly alkaline, but rinse the eyes with plenty of water if it splashes in.')],
+      hint: t('Tomizgichni shishada qayta to‘ldiring.', 'Снова наберите пипетку из склянки.', 'Refill the dropper from the bottle.'),
+      observation: t('Soda eritmasida sharbat yashil rangga kirdi (pH ≈ 11–12).', 'В растворе соды сок стал зелёным (pH ≈ 11–12).', 'In the soda solution the juice turned green (pH ≈ 11–12).'),
+      goal: { type: 'add', substance: 'red-cabbage', to: 'testTube', minDrops: 3, target: 'tube3' },
+    }),
+    step({
+      id: 'cabbage-naoh',
+      title: t('Ishqorga karam sharbati qo‘shing', 'Добавьте сок капусты в щёлочь', 'Add cabbage juice to the alkali'),
+      instruction: t('4-probirkaga (NaOH) 3 tomchi karam sharbati tomizing. Hosil bo‘lgan to‘rt rangni solishtiring.', 'Добавьте 3 капли сока капусты в пробирку 4 (NaOH). Сравните цвета всех четырёх пробирок.', 'Add 3 drops of cabbage juice to tube 4 (NaOH). Compare the colours of all four tubes.'),
+      safety: [t('NaOH o‘yuvchi — qo‘lqop kiying va tomizgich uchini probirkaga tekkizmang.', 'NaOH едкий — работайте в перчатках и не касайтесь пробиркой стенок.', 'NaOH is corrosive — wear gloves and keep the dropper tip off the tube wall.')],
+      hint: t('Rangni boshqa uchta probirka bilan solishtiring: qizil, binafsha, yashil.', 'Сравните цвет с тремя другими пробирками: красной, фиолетовой, зелёной.', 'Compare the colour with the other three tubes: red, violet, green.'),
+      observation: t('Kuchli ishqorda sharbat sariq rangga kirdi (pH ≈ 13). To‘rt probirkada kamalak: qizil, binafsha, yashil, sariq.', 'В сильной щёлочи сок стал жёлтым (pH ≈ 13). В четырёх пробирках получилась радуга: красный, фиолетовый, зелёный, жёлтый.', 'In strong alkali the juice turned yellow (pH ≈ 13). The four tubes show a rainbow: red, violet, green, yellow.'),
+      goal: { type: 'add', substance: 'red-cabbage', to: 'testTube', minDrops: 3, target: 'tube4' },
+    }),
+    quizStep(t('Barakalla! Bitta indikator yordamida to‘rt xil muhitni va ularning pH farqini ko‘rdingiz.', 'Молодец! С помощью одного индикатора вы различили четыре среды и увидели разницу их pH.', 'Well done! With one indicator you told apart four media and saw their pH differences.')),
+  ],
+  quiz: [
+    q('q1', t('Qizil karam sharbatining rangi nimaga bog‘liq?', 'От чего зависит цвет сока краснокочанной капусты?', 'What does the colour of red-cabbage juice depend on?'),
+      [t('Haroratga', 'От температуры', 'The temperature'), t('Muhitning pH qiymatiga', 'От значения pH среды', 'The pH value of the medium'), t('Idish materialiga', 'От материала сосуда', 'The material of the vessel'), t('Yorug‘likka', 'От освещения', 'The light')], 1,
+      t('Antotsianlar pH ga qarab tuzilishini o‘zgartiradi va rangi o‘zgaradi.', 'Антоцианы меняют строение в зависимости от pH, и их цвет меняется.', 'Anthocyanins change structure with pH, and their colour changes with it.')),
+    q('q2', t('Kislotali muhitda sharbat qanday rangga kiradi?', 'Какой цвет принимает сок в кислой среде?', 'What colour does the juice take in acidic medium?'),
+      [t('Qizil', 'Красный', 'Red'), t('Ko‘k', 'Синий', 'Blue'), t('Sariq', 'Жёлтый', 'Yellow'), t('Rangsiz', 'Бесцветный', 'Colourless')], 0,
+      t('Kislotali muhitda (pH < 3) antotsianlar qizil rangda bo‘ladi.', 'В кислой среде (pH < 3) антоцианы красные.', 'In acidic medium (pH below 3) the anthocyanins are red.')),
+    q('q3', t('Qaysi eritma eng kuchli ishqoriy (pH ≈ 13)?', 'Какой раствор самый сильнощелочной (pH ≈ 13)?', 'Which solution is the most strongly alkaline (pH ≈ 13)?'),
+      [same('HCl 0,1 M'), t('Suv (distillangan)', 'Вода (дистиллированная)', 'Water (distilled)'), same('Na₂CO₃ 0,1 M'), same('NaOH 0,1 M')], 3,
+      t('NaOH — kuchli ishqor, pH ≈ 13; soda kuchsiz ishqoriy (pH ≈ 11–12), HCl esa kislota.', 'NaOH — сильная щёлочь, pH ≈ 13; сода слабощелочная (pH ≈ 11–12), HCl — кислота.', 'NaOH is a strong alkali, pH about 13; soda is weakly alkaline (pH about 11–12) and HCl is an acid.')),
+    q('q4', t('Soda (Na₂CO₃) qanday turdagi modda?', 'К какому типу относится сода (Na₂CO₃)?', 'What kind of substance is soda (Na₂CO₃)?'),
+      [t('Kuchli kislota', 'Сильная кислота', 'A strong acid'), t('Kuchsiz ishqoriy tuz', 'Слабощелочная соль', 'A weakly alkaline salt'), t('Neytral indikator', 'Нейтральный индикатор', 'A neutral indicator'), t('Kuchli ishqor', 'Сильная щёлочь', 'A strong alkali')], 1,
+      t('Na₂CO₃ suvda gidrolizlanib muhitni biroz ishqoriy qiladi (pH ≈ 11–12).', 'Na₂CO₃ гидролизуется в воде и делает среду слабощелочной (pH ≈ 11–12).', 'Na₂CO₃ hydrolyses in water and makes the medium slightly alkaline (pH about 11–12).')),
+  ],
+}
