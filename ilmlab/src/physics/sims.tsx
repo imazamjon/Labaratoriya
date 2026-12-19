@@ -1017,6 +1017,41 @@ function Melt({ value, reduce, has }: { value: number; reduce: boolean; has: Has
   )
 }
 
+/** Vaporization (lab "vaporization"): boiling water in a glass beaker over a gas burner. The water boils away while the burner is lit; the thermometer shows 100 °C. */
+function Vapor({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const lit = has('burner') && has('beaker') && has('water')
+  // the water boils away while the burner is lit (a spring, so the change is smooth)
+  const gone = Math.max(0, Math.min(1, useSpringValue(lit ? 1 : 0, reduce, 6, 6)))
+  const bottom = 312 // inside bottom of the beaker
+  const fullH = (value / 100) * 60 // water column height, px, for the full mass
+  const waterH = fullH * (1 - gone)
+  return (
+    <g>
+      <Floor />
+      {has('burner') && <g>
+        <rect x="266" y="346" width="68" height="24" rx="4" fill={STEEL_DARK} />
+        <rect x="292" y="330" width="16" height="18" fill={STEEL} />
+        {lit && <path d="M292 346 C292 332 306 330 300 318 C314 330 310 338 308 346 Z" fill="#5fb3f2" opacity="0.9" />}
+      </g>}
+      {has('water') && has('beaker') && waterH > 0.5 && (
+        <rect x="220" y={bottom - waterH} width="160" height={waterH} fill={TILE.turquoiseLight} opacity="0.6" />
+      )}
+      {has('beaker') && <path d="M212 170 V318 H388 V170" fill="none" stroke={TILE.glass} strokeWidth="4" strokeLinejoin="round" />}
+      {lit && gone > 0.02 && [0, 1, 2].map(i => (
+        <circle key={i} cx={252 + i * 48} cy={142 - gone * 24} r={6} fill="#ffffff" opacity={0.55 * gone} />
+      ))}
+      {has('water') && has('beaker') && <Label x={300} y={156} size={14}>{q(value, 0, 'g')}</Label>}
+      {has('thermometer') && has('beaker') && <g>
+        <rect x="346" y="110" width="14" height="200" rx="7" fill="#fbfcfd" stroke={STEEL_DARK} strokeWidth="2" />
+        <rect x="350" y="130" width="6" height="184" fill={TILE.terracotta} />
+        <circle cx="353" cy="312" r="8" fill={TILE.terracotta} />
+        <Label x={372} y={124} anchor="start" size={13}>{q(100, 0, 'C')}</Label>
+      </g>}
+    </g>
+  )
+}
+
 function Joule({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
   const q = useQ()
   const I = value / JOULE_R
@@ -1308,6 +1343,13 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         ice: { x: 250, y: 230, w: 100, h: 84 },
         thermometer: { x: 340, y: 104, w: 26, h: 214 },
       }
+    case 'vapor':
+      return {
+        burner: { x: 258, y: 326, w: 84, h: 50 },
+        beaker: { x: 206, y: 164, w: 188, h: 156 },
+        water: { x: 226, y: 236, w: 148, h: 70 },
+        thermometer: { x: 340, y: 104, w: 26, h: 214 },
+      }
     case 'lamp':
       return {
         battery: { x: 82, y: 208, w: 76, h: 74 },
@@ -1482,6 +1524,7 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'parallel' && <TwoResistors mode="parallel" value={value} reduce={reduce} has={has} />}
       {sim === 'joule' && <Joule value={value} reduce={reduce} has={has} />}
       {sim === 'melt' && <Melt value={value} reduce={reduce} has={has} />}
+      {sim === 'vapor' && <Vapor value={value} reduce={reduce} has={has} />}
       {sim === 'incline' && <Incline value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'cart' && <Cart value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'collision' && <Collision value={value} runKey={dropKey} reduce={reduce} has={has} />}

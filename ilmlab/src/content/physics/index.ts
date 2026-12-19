@@ -11,7 +11,7 @@ import { grade8Labs } from './grade8'
 import { grade9Labs } from './grade9'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
-  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt'
+  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor'
 export type PhysicsGroup = 'grade7' | 'extra'
 
 export interface PhysicsColumn {
@@ -154,6 +154,12 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('burner', 'flame', L('Gorelka', 'Горелка', 'Burner')),
     P('beaker', 'beaker', L('Shisha stakan', 'Стеклянный стакан', 'Glass beaker')),
     P('ice', 'body', L('Muz bo‘lagi', 'Кусок льда', 'Ice cube'), 'beaker'),
+    P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'beaker'),
+  ],
+  vapor: [
+    P('burner', 'flame', L('Gorelka', 'Горелка', 'Burner')),
+    P('beaker', 'beaker', L('Shisha stakan', 'Стеклянный стакан', 'Glass beaker')),
+    P('water', 'water', L('Suv', 'Вода', 'Water'), 'beaker'),
     P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'beaker'),
   ],
   joule: [

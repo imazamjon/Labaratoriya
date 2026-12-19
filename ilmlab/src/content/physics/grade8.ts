@@ -23,6 +23,8 @@ const POWER_R = 4
 /** Melting lab ("melting-ice"): heat of fusion of ice, J per gram (= kJ/kg), and the burner power, W. */
 const MELT_LAMBDA = 330
 const MELT_P = 250
+/** Vaporization lab ("vaporization"): heat of vaporization of water, J per gram (= kJ/kg). */
+const VAPOR_L = 2260
 
 const DEG = Math.PI / 180
 
@@ -976,6 +978,124 @@ export const grade8Labs: PhysicsLab[] = [
       'Turli kuchlanishlarda ham c ≈ 4200 J/(kg·°C) chiqdi: suvning solishtirma issiqlik sig‘imi isitish kuchiga bog‘liq emas.',
       'При всех напряжениях получилось c ≈ 4200 Дж/(кг·°C): удельная теплоёмкость воды не зависит от мощности нагрева.',
       'At all voltages c ≈ 4200 J/(kg·°C) came out: the specific heat capacity of water does not depend on the heating power.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'vaporization',
+    sim: 'vapor',
+    group: 'extra',
+    grade: 8,
+    order: 9,
+    title: L('Suvning bug‘lanish issiqligi', 'Удельная теплота парообразования воды', 'Heat of vaporization of water'),
+    summary: L(
+      'Qaynayotgan suvni gorelkada turli massalarda bug‘latib, bug‘lanish vaqtini o‘lchang va solishtirma bug‘lanish issiqligini toping.',
+      'Выпаривая кипящую воду разной массы на горелке, измерьте время парообразования и найдите удельную теплоту парообразования.',
+      'Evaporate boiling water of different masses on the burner, measure the evaporation time and find the specific heat of vaporization.',
+    ),
+    task: L(
+      'Suvning kamida 3 xil massasini bug‘latish vaqtini o‘lchang va L = Q / m ni hisoblang.',
+      'Измерьте время выпаривания воды хотя бы для 3 разных масс и вычислите L = Q / m.',
+      'Measure the evaporation time for at least 3 water masses and calculate L = Q / m.',
+    ),
+    goals: [
+      L('Bug‘lanish 100 °C da sodir bo‘lishini tajribada ko‘rish', 'Увидеть на опыте, что кипение и парообразование идут при 100 °C', 'See on the experiment that boiling and evaporation happen at 100 °C'),
+      L('Bug‘lanish issiqligini Q = L·m formula orqali topish', 'Находить теплоту парообразования по формуле Q = L·m', 'Find the heat of vaporization from Q = L·m'),
+    ],
+    theory: [
+      L(
+        '**Bug‘lanish** — suyuqlikning bug‘ga aylanishi. Qaynash paytida suv butun hajmida, 100 °C da (normal bosimda) bug‘ga aylanadi: alanga bergan issiqlik molekulalarni suyuqlikdan ajratishga sarflanadi, harorat o‘zgarmaydi.',
+        '**Парообразование** — переход жидкости в пар. При кипении (при нормальном давлении, 100 °C) вода превращается в пар по всему объёму: подводимая теплота идёт на отрыв молекул от жидкости, температура не меняется.',
+        '**Vaporization** is the change of a liquid into vapour. When water boils (at normal pressure, 100 °C) it turns into vapour throughout its volume: the heat supplied goes into separating the molecules from the liquid, and the temperature stays the same.',
+      ),
+      L(
+        '**Solishtirma bug‘lanish issiqligi** L — 1 kg suyuqlikni o‘sha haroratda bug‘ga aylantirish uchun kerak bo‘ladigan issiqlik. Suv uchun L = 2260 kJ/kg (2,26 · 10⁶ J/kg).',
+        '**Удельная теплота парообразования** L — количество теплоты, необходимое, чтобы превратить 1 кг жидкости в пар при той же температуре. Для воды L = 2260 кДж/кг (2,26 · 10⁶ Дж/кг).',
+        'The **specific heat of vaporization** L is the heat needed to turn 1 kg of a liquid into vapour at the same temperature. For water L = 2260 kJ/kg (2.26 · 10⁶ J/kg).',
+      ),
+    ],
+    formula: 'Q = L·m',
+    formulas: [
+      fx('Q = L·m', L(
+        'Q — bug‘lanish uchun kerakli issiqlik (J), L — bug‘lanish issiqligi (J/kg), m — massa (kg). 1 kg suv uchun Q = 2260 kJ.',
+        'Q — необходимая теплота (Дж), L — теплота парообразования (Дж/кг), m — масса (кг). Для 1 кг воды Q = 2260 кДж.',
+        'Q — heat needed (J), L — heat of vaporization (J/kg), m — mass (kg). For 1 kg of water Q = 2260 kJ.',
+      )),
+      fx('t = Q / P', L(
+        't — bug‘lanish vaqti (s), P — gorelka quvvati (W). Gorelka 250 W bersa, 100 g suv 904 s da bug‘lanadi.',
+        't — время выпаривания (с), P — мощность горелки (Вт). При 250 Вт 100 г воды выкипят за 904 с.',
+        't — evaporation time (s), P — burner power (W). With a 250 W burner, 100 g of water evaporates in 904 s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Suvni 100 °C da bug‘latish uchun issiqlik qaysi formula bilan hisoblanadi?',
+        'По какой формуле вычисляется теплота, нужная для выпаривания воды при 100 °C?',
+        'Which formula gives the heat needed to evaporate water at 100 °C?',
+      ), [
+        L('Q = c·m·Δt', 'Q = c·m·Δt', 'Q = c·m·Δt'),
+        L('Q = L·m', 'Q = L·m', 'Q = L·m'),
+        L('Q = λ·m', 'Q = λ·m', 'Q = λ·m'),
+        L('Q = m·g·h', 'Q = m·g·h', 'Q = m·g·h'),
+      ], 1, L(
+        'Bug‘lanish uchun Q = L·m, bu yerda L — bug‘lanish issiqligi. Q = c·m·Δt harorat o‘zgarganda, Q = λ·m esa erishda ishlatiladi.',
+        'Для парообразования Q = L·m, где L — теплота парообразования. Q = c·m·Δt используется при изменении температуры, Q = λ·m — при плавлении.',
+        'For vaporization Q = L·m, where L is the heat of vaporization. Q = c·m·Δt is used when the temperature changes, and Q = λ·m for melting.',
+      )),
+      hwNum('hw2', L(
+        '1 kg suvni 100 °C da bug‘latish uchun necha MJ issiqlik kerak? (L = 2260 kJ/kg)',
+        'Сколько МДж теплоты нужно, чтобы выпарить 1 кг воды при 100 °C? (L = 2260 кДж/кг)',
+        'How many MJ of heat are needed to evaporate 1 kg of water at 100 °C? (L = 2260 kJ/kg)',
+      ), 2.26, 'MJ', 0.01, L(
+        'Q = L·m = 2260 · 1 = 2260 kJ = 2,26 MJ.',
+        'Q = L·m = 2260 · 1 = 2260 кДж = 2,26 МДж.',
+        'Q = L·m = 2260 · 1 = 2260 kJ = 2.26 MJ.',
+      )),
+      hwNum('hw3', L(
+        'Gorelka 250 W quvvat beradi. 100 g suv 100 °C da necha sekundda bug‘lanadi? (L = 2260 kJ/kg)',
+        'Горелка даёт мощность 250 Вт. За сколько секунд выкипят 100 г воды при 100 °C? (L = 2260 кДж/кг)',
+        'The burner gives 250 W. How many seconds will 100 g of water at 100 °C take to evaporate? (L = 2260 kJ/kg)',
+      ), 904, 's', 1, L(
+        'Q = 2260 · 0,1 = 226 kJ = 226 000 J; t = Q / P = 226 000 / 250 = 904 s.',
+        'Q = 2260 · 0,1 = 226 кДж = 226 000 Дж; t = Q / P = 226 000 / 250 = 904 с.',
+        'Q = 2260 · 0.1 = 226 kJ = 226 000 J; t = Q / P = 226 000 / 250 = 904 s.',
+      )),
+      hwNum('hw4', L(
+        'Suvni bug‘latish uchun 678 kJ issiqlik sarflandi. Bug‘langan suvning massasi necha kg? (L = 2260 kJ/kg)',
+        'На выпаривание воды ушло 678 кДж теплоты. Какова масса выпаренной воды (кг)? (L = 2260 кДж/кг)',
+        'Evaporating the water took 678 kJ of heat. What is the mass of the evaporated water (kg)? (L = 2260 kJ/kg)',
+      ), 0.3, 'kg', 0.01, L(
+        'm = Q / L = 678 / 2260 = 0,3 kg.',
+        'm = Q / L = 678 / 2260 = 0,3 кг.',
+        'm = Q / L = 678 / 2260 = 0.3 kg.',
+      )),
+      hwOpen('hw5', L(
+        'Nega qaynayotgan suv bug‘lanayotganda harorati 100 °C da o‘zgarmaydi?',
+        'Почему температура кипящей воды во время парообразования остаётся равной 100 °C?',
+        'Why does the temperature of boiling water stay at 100 °C while it evaporates?',
+      ), L(
+        'Alanga bergan issiqlik suvni bug‘ga aylantirishga sarflanadi: molekulalar suyuqlikdan ajralib chiqadi. Harorat o‘zgarmaydi, chunki energiya molekulalarning tezligini emas, holatini o‘zgartiradi.',
+        'Подводимая теплота тратится на превращение воды в пар: молекулы отрываются от жидкости. Температура не меняется, потому что энергия меняет состояние вещества, а не скорость молекул.',
+        'The heat supplied is spent on turning the water into vapour: the molecules break away from the liquid. The temperature does not change, because the energy changes the state of the substance rather than the speed of its molecules.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Suv massasi', 'Масса воды', 'Water mass'), symbol: 'm', unit: U.g, min: 20, max: 100, step: 20, initial: 40, digits: 0 },
+    columns: [
+      { key: 'm', symbol: 'm', unit: U.g, digits: 0 },
+      { key: 't', symbol: 't', unit: U.s, digits: 0 },
+      { key: 'Q', symbol: 'Q', unit: U.kJ, digits: 1 },
+      { key: 'L', symbol: 'L', unit: L('kJ/kg', 'кДж/кг', 'kJ/kg'), digits: 0 },
+    ],
+    measure: m => {
+      const Q = VAPOR_L * m // J: 2260 J per gram of water
+      return { m, t: Q / MELT_P, Q: Q / 1000, L: Q / m }
+    },
+    conclusion: L(
+      'Suv massasi qancha katta bo‘lsa, bug‘lanish vaqti shuncha uzun. Q / m nisbat hamma o‘lchashlarda bir xil: bug‘lanish issiqligi L ≈ 2260 kJ/kg.',
+      'Чем больше масса воды, тем дольше она выкипает. Отношение Q / m одинаково во всех опытах: теплота парообразования L ≈ 2260 кДж/кг.',
+      'The larger the water mass, the longer it takes to evaporate. The ratio Q / m is the same in all measurements: the heat of vaporization L ≈ 2260 kJ/kg.',
     ),
     minRows: 3,
   },
