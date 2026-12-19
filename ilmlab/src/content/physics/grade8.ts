@@ -20,6 +20,9 @@ export const JOULE_T0 = 20
 /** Power lab ("power"): supply voltage and bulb resistance, V and Ω (the lamp circuit of the lamp labs). */
 const POWER_U = CIRCUIT_U
 const POWER_R = 4
+/** Melting lab ("melting-ice"): heat of fusion of ice, J per gram (= kJ/kg), and the burner power, W. */
+const MELT_LAMBDA = 330
+const MELT_P = 250
 
 const DEG = Math.PI / 180
 
@@ -735,6 +738,244 @@ export const grade8Labs: PhysicsLab[] = [
       'Reostat qarshiligi oshgan sari tok kamayadi, lampa quvvati esa tok kvadratiga mutanosib ravishda kamayadi. Quvvat P = I²·R formula bilan hisoblanadi.',
       'С ростом сопротивления реостата ток уменьшается, а мощность лампы падает пропорционально квадрату тока. Мощность вычисляется по формуле P = I²·R.',
       'As the rheostat resistance grows, the current falls and the bulb’s power drops in proportion to the square of the current. Power is calculated with P = I²·R.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'melting-ice',
+    sim: 'melt',
+    group: 'extra',
+    grade: 8,
+    order: 7,
+    title: L('Muzning erishi: suyuqlanish issiqligi', 'Плавление льда: удельная теплота плавления', 'Melting ice: heat of fusion'),
+    summary: L(
+      'Muz bo‘lagini shisha stakanga solib gorelkada isiting. Muz massasi turlicha bo‘lganda erish vaqtini o‘lchab, suyuqlanish issiqligini toping.',
+      'Положите кусок льда в стакан и нагревайте его горелкой. Измеряя время плавления при разных массах льда, найдите удельную теплоту плавления.',
+      'Put an ice cube in a glass beaker and heat it with the burner. Measuring the melting time for different ice masses, find the heat of fusion.',
+    ),
+    task: L(
+      'Muz massasining kamida 3 xil qiymatida erish vaqtini o‘lchang va λ = Q / m ni hisoblang.',
+      'Измерьте время плавления льда хотя бы при 3 значениях массы и вычислите λ = Q / m.',
+      'Measure the melting time for at least 3 ice masses and calculate λ = Q / m.',
+    ),
+    goals: [
+      L('Muzning 0 °C da erishini tajribada ko‘rish', 'Увидеть на опыте, что лёд плавится при 0 °C', 'See on the experiment that ice melts at 0 °C'),
+      L('Suyuqlanish issiqligini Q = λ·m formula orqali topish', 'Находить теплоту плавления по формуле Q = λ·m', 'Find the heat of fusion from Q = λ·m'),
+    ],
+    theory: [
+      L(
+        '**Suyuqlanish** — qattiq jismning suyuqlikka aylanishi. Kristall muz erish paytida 0 °C da o‘zgarmay turadi: alanga bergan issiqlik kristall panjarani buzishga sarflanadi.',
+        '**Плавление** — переход твёрдого тела в жидкость. Кристаллический лёд при плавлении остаётся при 0 °C: подводимая теплота идёт на разрушение кристаллической решётки.',
+        '**Melting** is the change of a solid into a liquid. Crystalline ice stays at 0 °C while it melts: the heat supplied goes into breaking the crystal lattice.',
+      ),
+      L(
+        '**Suyuqlanish issiqligi** λ — erish haroratidagi 1 kg kristall jismni suyuqlikka aylantirish uchun kerak bo‘ladigan issiqlik. Muz uchun λ = 330 kJ/kg (3,3 · 10⁵ J/kg).',
+        '**Удельная теплота плавления** λ — количество теплоты, необходимое, чтобы расплавить 1 кг кристаллического вещества при температуре плавления. Для льда λ = 330 кДж/кг (3,3 · 10⁵ Дж/кг).',
+        'The **heat of fusion** λ is the heat needed to melt 1 kg of a crystalline substance at its melting point. For ice λ = 330 kJ/kg (3.3 · 10⁵ J/kg).',
+      ),
+    ],
+    formula: 'Q = λ·m',
+    formulas: [
+      fx('Q = λ·m', L(
+        'Q — erish uchun kerakli issiqlik (J), λ — suyuqlanish issiqligi (J/kg), m — massa (kg). 2 kg muz uchun Q = 330 · 2 = 660 kJ.',
+        'Q — необходимая теплота (Дж), λ — теплота плавления (Дж/кг), m — масса (кг). Для 2 кг льда Q = 330 · 2 = 660 кДж.',
+        'Q — heat needed (J), λ — heat of fusion (J/kg), m — mass (kg). For 2 kg of ice, Q = 330 · 2 = 660 kJ.',
+      )),
+      fx('t = Q / P', L(
+        't — erish vaqti (s), P — gorelka quvvati (W). Gorelka 250 W bersa, 66 kJ issiqlik 264 s da yetkaziladi.',
+        't — время плавления (с), P — мощность горелки (Вт). При мощности горелки 250 Вт 66 кДж теплоты передаётся за 264 с.',
+        't — melting time (s), P — burner power (W). With a 250 W burner, 66 kJ of heat is delivered in 264 s.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Muzni eritish uchun kerakli issiqlik qaysi formula bilan hisoblanadi?',
+        'По какой формуле вычисляется теплота, нужная для плавления льда?',
+        'Which formula gives the heat needed to melt ice?',
+      ), [
+        L('Q = c·m·Δt', 'Q = c·m·Δt', 'Q = c·m·Δt'),
+        L('Q = λ·m', 'Q = λ·m', 'Q = λ·m'),
+        L('Q = m·v', 'Q = m·v', 'Q = m·v'),
+        L('Q = F·s', 'Q = F·s', 'Q = F·s'),
+      ], 1, L(
+        'Erish uchun Q = λ·m, bu yerda λ — suyuqlanish issiqligi (muz uchun 330 kJ/kg). Q = c·m·Δt harorat o‘zgarganda ishlatiladi.',
+        'Для плавления Q = λ·m, где λ — теплота плавления (для льда 330 кДж/кг). Формула Q = c·m·Δt используется при изменении температуры.',
+        'For melting Q = λ·m, where λ is the heat of fusion (330 kJ/kg for ice). Q = c·m·Δt is used when the temperature changes.',
+      )),
+      hwNum('hw2', L(
+        'Muz massasi 2 kg. Uni 0 °C da suvga aylantirish uchun necha kJ issiqlik kerak? (λ = 330 kJ/kg)',
+        'Масса льда 2 кг. Сколько кДж теплоты нужно, чтобы превратить его в воду при 0 °C? (λ = 330 кДж/кг)',
+        'The ice mass is 2 kg. How many kJ of heat are needed to turn it into water at 0 °C? (λ = 330 kJ/kg)',
+      ), 660, 'kJ', 0.5, L(
+        'Q = λ·m = 330 · 2 = 660 kJ.',
+        'Q = λ·m = 330 · 2 = 660 кДж.',
+        'Q = λ·m = 330 · 2 = 660 kJ.',
+      )),
+      hwNum('hw3', L(
+        'Muzni eritish uchun 99 kJ issiqlik kerak bo‘ldi. Muzning massasi necha kg? (λ = 330 kJ/kg)',
+        'На плавление льда ушло 99 кДж теплоты. Какова масса льда (кг)? (λ = 330 кДж/кг)',
+        'Melting the ice took 99 kJ of heat. What is the mass of the ice (kg)? (λ = 330 kJ/kg)',
+      ), 0.3, 'kg', 0.01, L(
+        'm = Q / λ = 99 / 330 = 0,3 kg.',
+        'm = Q / λ = 99 / 330 = 0,3 кг.',
+        'm = Q / λ = 99 / 330 = 0.3 kg.',
+      )),
+      hwNum('hw4', L(
+        'Gorelka 250 W quvvat beradi. 0,2 kg muzni eritish uchun necha sekund kerak? (λ = 330 kJ/kg)',
+        'Горелка даёт мощность 250 Вт. Сколько секунд нужно, чтобы расплавить 0,2 кг льда? (λ = 330 кДж/кг)',
+        'The burner gives 250 W. How many seconds are needed to melt 0.2 kg of ice? (λ = 330 kJ/kg)',
+      ), 264, 's', 1, L(
+        'Q = 330 · 0,2 = 66 kJ = 66 000 J; t = Q / P = 66 000 / 250 = 264 s.',
+        'Q = 330 · 0,2 = 66 кДж = 66 000 Дж; t = Q / P = 66 000 / 250 = 264 с.',
+        'Q = 330 · 0.2 = 66 kJ = 66 000 J; t = Q / P = 66 000 / 250 = 264 s.',
+      )),
+      hwOpen('hw5', L(
+        'Nega muz erish paytida harorati 0 °C da o‘zgarmay turadi?',
+        'Почему во время плавления температура льда остаётся равной 0 °C?',
+        'Why does the temperature of the ice stay at 0 °C while it melts?',
+      ), L(
+        'Alanga bergan issiqlik muz molekulalarini kristall panjaradan ajratishga (eritishga) sarflanadi. Harorat esa ko‘tarilmaydi, chunki energiya molekulalar tezligini emas, balki holatini o‘zgartiradi.',
+        'Подводимая теплота тратится на разрушение кристаллической решётки льда (плавление). Температура не растёт, потому что энергия меняет состояние вещества, а не скорость молекул.',
+        'The heat supplied is spent on breaking the crystal lattice of the ice (melting). The temperature does not rise, because the energy changes the state of the substance rather than the speed of its molecules.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Muz massasi', 'Масса льда', 'Ice mass'), symbol: 'm', unit: U.g, min: 20, max: 100, step: 20, initial: 40, digits: 0 },
+    columns: [
+      { key: 'm', symbol: 'm', unit: U.g, digits: 0 },
+      { key: 't', symbol: 't', unit: U.s, digits: 0 },
+      { key: 'Q', symbol: 'Q', unit: U.kJ, digits: 1 },
+      { key: 'lam', symbol: 'λ', unit: L('kJ/kg', 'кДж/кг', 'kJ/kg'), digits: 0 },
+    ],
+    measure: m => {
+      const Q = MELT_LAMBDA * m // J: 330 J per gram of ice
+      return { m, t: Q / MELT_P, Q: Q / 1000, lam: Q / m }
+    },
+    conclusion: L(
+      'Muz massasi qancha katta bo‘lsa, erish vaqti shuncha uzun. Q / m nisbat hamma o‘lchashlarda bir xil: suyuqlanish issiqligi λ ≈ 330 kJ/kg.',
+      'Чем больше масса льда, тем дольше он плавится. Отношение Q / m одинаково во всех опытах: теплота плавления λ ≈ 330 кДж/кг.',
+      'The larger the ice mass, the longer it takes to melt. The ratio Q / m is the same in all measurements: the heat of fusion λ ≈ 330 kJ/kg.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'specific-heat',
+    sim: 'joule',
+    group: 'extra',
+    grade: 8,
+    order: 8,
+    title: L('Suvning solishtirma issiqlik sig‘imi', 'Удельная теплоёмкость воды', 'Specific heat capacity of water'),
+    summary: L(
+      'Isitish spiralidagi tok turli kuchlanishlarda suvni isitadi. Ajralgan issiqlik va suv harorati o‘zgarishini o‘lchab, solishtirma issiqlik sig‘imini hisoblang.',
+      'Ток через нагревательную спираль при разных напряжениях нагревает воду. Измерив выделившуюся теплоту и изменение температуры воды, вычислите удельную теплоёмкость.',
+      'The current through the heating coil warms the water at different voltages. Measuring the heat released and the change in water temperature, calculate the specific heat capacity.',
+    ),
+    task: L(
+      'Kamida 3 xil kuchlanishda Q va ΔT ni o‘lchang va c = Q / (m·ΔT) formula bilan hisoblang.',
+      'Измерьте Q и ΔT хотя бы при 3 напряжениях и вычислите c = Q / (m·ΔT).',
+      'Measure Q and ΔT at 3 or more voltages and calculate c = Q / (m·ΔT).',
+    ),
+    goals: [
+      L('Solishtirma issiqlik sig‘imi tushunchasini o‘rganish', 'Изучить понятие удельной теплоёмкости', 'Learn the concept of specific heat capacity'),
+      L('Suv uchun c ni tajribada topish', 'Найти c для воды на опыте', 'Find c for water by experiment'),
+    ],
+    theory: [
+      L(
+        '**Solishtirma issiqlik sig‘imi** c — 1 kg moddani 1 °C ga isitish uchun kerak bo‘ladigan issiqlik. Suv uchun c = 4200 J/(kg·°C).',
+        '**Удельная теплоёмкость** c — количество теплоты, необходимое, чтобы нагреть 1 кг вещества на 1 °C. Для воды c = 4200 Дж/(кг·°C).',
+        'The **specific heat capacity** c is the heat needed to warm 1 kg of a substance by 1 °C. For water c = 4200 J/(kg·°C).',
+      ),
+      L(
+        'Spiralda ajralgan issiqlik Q = I²·R·t suvga o‘tadi va uning haroratini oshiradi. Kuchlanish oshganda Q ham, ΔT ham oshadi, lekin ularning nisbati Q / ΔT = c·m o‘zgarmaydi.',
+        'Теплота, выделяющаяся в спирали, Q = I²·R·t, идёт на нагрев воды. С ростом напряжения растут и Q, и ΔT, но их отношение Q / ΔT = c·m не меняется.',
+        'The heat released in the coil, Q = I²·R·t, goes into heating the water. As the voltage grows, both Q and ΔT grow, but their ratio Q / ΔT = c·m stays the same.',
+      ),
+    ],
+    formula: 'c = Q / (m·ΔT)',
+    formulas: [
+      fx('c = Q / (m·ΔT)', L(
+        'c — solishtirma issiqlik sig‘imi (J/(kg·°C)), Q — issiqlik (J), m — massa (kg), ΔT — harorat o‘zgarishi (°C). Masalan, Q = 4200 J, m = 0,1 kg, ΔT = 10 °C bo‘lsa, c = 4200 / (0,1 · 10) = 4200 J/(kg·°C).',
+        'c — удельная теплоёмкость (Дж/(кг·°C)), Q — теплота (Дж), m — масса (кг), ΔT — изменение температуры (°C). Например, при Q = 4200 Дж, m = 0,1 кг, ΔT = 10 °C получаем c = 4200 / (0,1 · 10) = 4200 Дж/(кг·°C).',
+        'c — specific heat capacity (J/(kg·°C)), Q — heat (J), m — mass (kg), ΔT — temperature change (°C). For example, with Q = 4200 J, m = 0.1 kg and ΔT = 10 °C, c = 4200 / (0.1 · 10) = 4200 J/(kg·°C).',
+      )),
+      fx('Q = I²·R·t', L(
+        'Q — spiralda ajralgan issiqlik (J), I — tok kuchi (A), R — spiral qarshiligi (Ω), t — vaqt (s). Joule–Lens qonuni.',
+        'Q — теплота, выделившаяся в спирали (Дж), I — сила тока (А), R — сопротивление спирали (Ом), t — время (с). Закон Джоуля–Ленца.',
+        'Q — heat released in the coil (J), I — current (A), R — coil resistance (Ω), t — time (s). The Joule–Lenz law.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Solishtirma issiqlik sig‘imi qaysi formula bilan topiladi?',
+        'По какой формуле находится удельная теплоёмкость?',
+        'Which formula gives the specific heat capacity?',
+      ), [
+        L('c = Q / (m·ΔT)', 'c = Q / (m·ΔT)', 'c = Q / (m·ΔT)'),
+        L('c = m / (Q·ΔT)', 'c = m / (Q·ΔT)', 'c = m / (Q·ΔT)'),
+        L('c = Q·m·ΔT', 'c = Q·m·ΔT', 'c = Q·m·ΔT'),
+        L('c = ΔT / (Q·m)', 'c = ΔT / (Q·m)', 'c = ΔT / (Q·m)'),
+      ], 0, L(
+        'c = Q / (m·ΔT): 1 kg moddani 1 °C ga isitish uchun kerak bo‘lgan issiqlik.',
+        'c = Q / (m·ΔT): теплота, нужная, чтобы нагреть 1 кг вещества на 1 °C.',
+        'c = Q / (m·ΔT): the heat needed to warm 1 kg of the substance by 1 °C.',
+      )),
+      hwNum('hw2', L(
+        '100 g suvni 10 °C ga isitish uchun 4200 J issiqlik kerak. Suvning solishtirma issiqlik sig‘imi (J/(kg·°C))?',
+        'Чтобы нагреть 100 г воды на 10 °C, нужно 4200 Дж теплоты. Удельная теплоёмкость воды (Дж/(кг·°C))?',
+        'To warm 100 g of water by 10 °C, 4200 J of heat is needed. What is the specific heat capacity of water (J/(kg·°C))?',
+      ), 4200, 'J/(kg·°C)', 10, L(
+        'c = Q / (m·ΔT) = 4200 / (0,1 · 10) = 4200 J/(kg·°C).',
+        'c = Q / (m·ΔT) = 4200 / (0,1 · 10) = 4200 Дж/(кг·°C).',
+        'c = Q / (m·ΔT) = 4200 / (0.1 · 10) = 4200 J/(kg·°C).',
+      )),
+      hwNum('hw3', L(
+        'Massasi 2 kg mis jism 10 °C ga isitildi, bunda 7,6 kJ issiqlik sarflandi. Misning solishtirma issiqlik sig‘imi (J/(kg·°C))?',
+        'Медное тело массой 2 кг нагрели на 10 °C, затратив 7,6 кДж теплоты. Удельная теплоёмкость меди (Дж/(кг·°C))?',
+        'A copper body of mass 2 kg was warmed by 10 °C using 7.6 kJ of heat. What is the specific heat capacity of copper (J/(kg·°C))?',
+      ), 380, 'J/(kg·°C)', 1, L(
+        'c = 7600 / (2 · 10) = 380 J/(kg·°C).',
+        'c = 7600 / (2 · 10) = 380 Дж/(кг·°C).',
+        'c = 7600 / (2 · 10) = 380 J/(kg·°C).',
+      )),
+      hwNum('hw4', L(
+        '0,2 kg suvga 16,8 kJ issiqlik berildi. Suv necha °C ga isiydi? (c = 4200 J/(kg·°C))',
+        'Воде массой 0,2 кг передали 16,8 кДж теплоты. На сколько °C нагреется вода? (c = 4200 Дж/(кг·°C))',
+        'The water of mass 0.2 kg received 16.8 kJ of heat. By how many °C does it warm up? (c = 4200 J/(kg·°C))',
+      ), 20, '°C', 0.1, L(
+        'ΔT = Q / (c·m) = 16800 / (4200 · 0,2) = 20 °C.',
+        'ΔT = Q / (c·m) = 16800 / (4200 · 0,2) = 20 °C.',
+        'ΔT = Q / (c·m) = 16800 / (4200 · 0.2) = 20 °C.',
+      )),
+      hwOpen('hw5', L(
+        'Nega c ni hisoblashda isitish kuchi o‘zgarsa ham natija bir xil chiqadi?',
+        'Почему при изменении мощности нагрева результат для c получается одинаковым?',
+        'Why does the result for c stay the same when the heating power changes?',
+      ), L(
+        'Q ham, ΔT ham tok kvadratiga proporsional o‘zgaradi. Ularning nisbati Q / ΔT = c·m o‘zgarmas, shuning uchun c ham o‘zgarmaydi.',
+        'Q и ΔT оба пропорциональны квадрату тока. Их отношение Q / ΔT = c·m постоянно, поэтому c не меняется.',
+        'Both Q and ΔT are proportional to the square of the current. Their ratio Q / ΔT = c·m is constant, so c does not change.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Kuchlanish', 'Напряжение', 'Voltage'), symbol: 'U', unit: U.V, min: 2, max: 12, step: 2, initial: 6, digits: 0 },
+    columns: [
+      { key: 'U', symbol: 'U', unit: U.V, digits: 0 },
+      { key: 'Q', symbol: 'Q', unit: U.kJ, digits: 2 },
+      { key: 'dT', symbol: 'ΔT', unit: U.C, digits: 2 },
+      { key: 'c', symbol: 'c', unit: L('J/(kg·°C)', 'Дж/(кг·°C)', 'J/(kg·°C)'), digits: 0 },
+    ],
+    measure: u => {
+      const I = u / JOULE_R
+      const Q = I * I * JOULE_R * JOULE_T // J
+      const dT = Q / (C_WATER * JOULE_M)
+      return { U: u, Q: Q / 1000, dT, c: Q / (JOULE_M * dT) }
+    },
+    conclusion: L(
+      'Turli kuchlanishlarda ham c ≈ 4200 J/(kg·°C) chiqdi: suvning solishtirma issiqlik sig‘imi isitish kuchiga bog‘liq emas.',
+      'При всех напряжениях получилось c ≈ 4200 Дж/(кг·°C): удельная теплоёмкость воды не зависит от мощности нагрева.',
+      'At all voltages c ≈ 4200 J/(kg·°C) came out: the specific heat capacity of water does not depend on the heating power.',
     ),
     minRows: 3,
   },
