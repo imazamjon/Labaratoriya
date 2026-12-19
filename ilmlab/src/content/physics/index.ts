@@ -15,7 +15,7 @@ import { grade11Labs } from './grade11'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
   | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance' | 'gas' | 'isobar' | 'induction' | 'induction-turns'
-  | 'projectile' | 'incline-eff' | 'pendulum-g' | 'emf' | 'diode'
+  | 'projectile' | 'incline-eff' | 'pendulum-g' | 'emf' | 'diode' | 'resonance' | 'grating' | 'illuminance'
 export type PhysicsGroup = 'grade7' | 'textbook' | 'extra'
 
 export interface PhysicsColumn {
@@ -262,6 +262,24 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('ammeter', 'meter', L('Milliampermetr', 'Миллиамперметр', 'Milliammeter')),
     P('voltmeter', 'meter', PART_NAMES.voltmeter, 'diode'),
     P('key', 'key', PART_NAMES.key),
+  ],
+  resonance: [
+    P('generator', 'battery', L('Tovush generatori', 'Звуковой генератор', 'Audio generator')),
+    P('coil', 'spring', L('G‘altak (L = 0,25 Gn)', 'Катушка (L = 0,25 Гн)', 'Coil (L = 0.25 H)')),
+    P('capacitor', 'layers', L('Kondensator (C = 4 mkF)', 'Конденсатор (C = 4 мкФ)', 'Capacitor (C = 4 µF)')),
+    P('ammeter', 'meter', L('O‘zgaruvchan tok milliampermetri', 'Миллиамперметр переменного тока', 'AC milliammeter')),
+  ],
+  grating: [
+    P('bench', 'ruler', L('Optik skameyka (chizg‘ich)', 'Оптическая скамья (линейка)', 'Optical bench (ruler)')),
+    P('screen', 'paper', L('Tirqishli shkala', 'Шкала со щелью', 'Scale with a slit'), 'bench'),
+    P('lamp', 'lamp', L('Cho‘g‘lanma lampa', 'Лампа накаливания', 'Filament lamp')),
+    P('grating', 'layers', L('Difraksion panjara (d = 0,01 mm)', 'Дифракционная решётка (d = 0,01 мм)', 'Diffraction grating (d = 0.01 mm)'), 'bench'),
+  ],
+  illuminance: [
+    P('battery', 'battery', PART_NAMES.battery),
+    P('lamps', 'lamp', L('Bir xil lampalar (har biri 25 kd)', 'Одинаковые лампы (по 25 кд)', 'Identical lamps (25 cd each)')),
+    P('luxmeter', 'meter', L('Lyuksmetr (fotoelement)', 'Люксметр (фотоэлемент)', 'Light meter (photocell)')),
+    P('ruler', 'ruler', L('O‘lchov lentasi', 'Измерительная лента', 'Measuring tape')),
   ],
 }
 

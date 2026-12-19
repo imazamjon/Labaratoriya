@@ -24,7 +24,7 @@ export default {
   'grade.chem.10': { uz: 'Organik kimyo: uglevodorodlar, spirtlar, karbon kislotalar', ru: 'Органическая химия: углеводороды, спирты, карбоновые кислоты', en: 'Organic chemistry: hydrocarbons, alcohols, carboxylic acids' },
   'grade.chem.11': { uz: 'Umumiy kimyo: elektroliz, tezlik va muvozanat, metallar', ru: 'Общая химия: электролиз, скорость и равновесие, металлы', en: 'General chemistry: electrolysis, rate and equilibrium, metals' },
   'grade.phys.10': { uz: 'Mexanika, tebranishlar, gaz qonunlari, o‘zgarmas tok va yarim o‘tkazgichlar', ru: 'Механика, колебания, газовые законы, постоянный ток и полупроводники', en: 'Mechanics, oscillations, gas laws, direct current and semiconductors' },
-  'grade.phys.11': { uz: 'Elektrodinamika: magnit maydon, induksiya, optika', ru: 'Электродинамика: магнитное поле, индукция, оптика', en: 'Electrodynamics: magnetic field, induction, optics' },
+  'grade.phys.11': { uz: 'Elektromagnit induksiya, o‘zgaruvchan tok, to‘lqin optikasi, fotometriya', ru: 'Электромагнитная индукция, переменный ток, волновая оптика, фотометрия', en: 'Electromagnetic induction, alternating current, wave optics, photometry' },
 
   'demo.title': { uz: 'Qiziqarli tajribalar', ru: 'Занимательные опыты', en: 'Fun experiments' },
   'demo.lead': { uz: 'Margansovka va boshqa moddalar bilan qisqa, ko‘rgazmali tajribalar: rang o‘zgaradi, gaz ajraladi, eritma “jonlanadi”.', ru: 'Короткие наглядные опыты с марганцовкой и другими веществами: меняется цвет, выделяется газ, раствор «оживает».', en: 'Short show experiments with permanganate and more: colours change, gas bubbles out, the solution “comes alive”.' },

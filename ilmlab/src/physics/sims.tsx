@@ -3,7 +3,7 @@
  * Each sim takes the current parameter value; the page shows readouts and the table.
  * Colours: the shared Samarkand tile palette (TILE) so physics looks like the chemistry lab.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { TILE } from '../assets/art'
 import {
@@ -15,13 +15,16 @@ import type { Lang } from '../contracts/types'
 import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ } from '../content/physics/grade8'
 import { CART_F, CART_S, COLLISION_M1, COLLISION_V1, INCLINE_L, INCLINE_MU, OSC_K } from '../content/physics/grade9'
 import { EFF_L, EMF_E, EMF_R, GAS_P0, GAS_T0, GAS_V0, PEND_N, PROJ_V0, diodeCurrent, inclinePull, projectile } from '../content/physics/grade10'
-import { IND_K, IND_N, IND_V } from '../content/physics/grade11'
+import { IND_K, IND_N, IND_V, LAMBDA_RED, LAMBDA_VIOLET, LUX_I1, LUX_R, RES_R, gratingB, rlc } from '../content/physics/grade11'
 import { C_WATER } from '../content/physics/shared'
 
-type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV' | 'mA'
+type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV' | 'mA' | 'Hz' | 'lx' | 'cd'
 const UNITS: Record<UnitKey, Record<Lang, string>> = {
   A: { uz: 'A', ru: 'А', en: 'A' },
   mA: { uz: 'mA', ru: 'мА', en: 'mA' },
+  Hz: { uz: 'Gs', ru: 'Гц', en: 'Hz' },
+  lx: { uz: 'lk', ru: 'лк', en: 'lx' },
+  cd: { uz: 'kd', ru: 'кд', en: 'cd' },
   kJ: { uz: 'kJ', ru: 'кДж', en: 'kJ' },
   kg: { uz: 'kg', ru: 'кг', en: 'kg' },
   ms: { uz: 'm/s', ru: 'м/с', en: 'm/s' },
@@ -1747,6 +1750,254 @@ function DiodeCircuit({ value, reduce, has }: { value: number; reduce: boolean; 
   )
 }
 
+/* ───────────────────────── 22. Resonance in a series R, L, C circuit (grade 11, topic 19) ───────────────────────── */
+const RES = { x0: 150, y0: 130, x1: 530, y1: 330 }
+
+function Resonance({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { x0, y0, x1, y1 } = RES
+  const cy = (y0 + y1) / 2
+  const closed = has('generator') && has('coil') && has('capacitor') && has('ammeter')
+  const I = closed ? rlc(value).I : 0 // mA, effective value
+  const t = useClock(!reduce && closed)
+  const perim = 2 * ((x1 - x0) + (y1 - y0))
+  // alternating current: the electrons swing back and forth along the wire, the wider the larger the current
+  const swing = (I / 100) * 16 * Math.sin(2 * Math.PI * 0.9 * t)
+  const electrons = Array.from({ length: 26 }, (_, i) => loopPoint((i * perim) / 26 + swing, x0, y0, x1, y1))
+  const glow = Math.min(1, I / 100)
+  // generator screen: more waves at a higher frequency
+  const scr = { x: x0 - 44, y: cy - 46, w: 88, h: 36 }
+  const waves = value / 40
+  const sine = Array.from({ length: 49 }, (_, i) => {
+    const u = i / 48
+    return `${i ? 'L' : 'M'}${(scr.x + 4 + u * (scr.w - 8)).toFixed(1)} ${(scr.y + scr.h / 2 - Math.sin(2 * Math.PI * waves * u) * 12).toFixed(1)}`
+  }).join(' ')
+  const knob = (-135 + (270 * (value - 80)) / 160) * (Math.PI / 180)
+  return (
+    <g>
+      <rect x="40" y="20" width="560" height="372" rx="18" fill="#fffaf0" stroke="#e5d7bb" />
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {closed && electrons.map(([ex, ey], i) => <circle key={i} cx={ex} cy={ey} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />)}
+      {/* gaps in the wire where a part is still missing */}
+      {!has('generator') && <rect x={x0 - 60} y={cy - 64} width="120" height="128" fill="#fffaf0" />}
+      {!has('coil') && <rect x="214" y={y0 - 22} width="132" height="44" fill="#fffaf0" />}
+      {!has('capacitor') && <rect x="384" y={y0 - 22} width="32" height="44" fill="#fffaf0" />}
+      {!has('ammeter') && <rect x={x1 - 44} y={cy - 46} width="88" height="92" fill="#fffaf0" />}
+      {/* the resistor R is part of the board */}
+      <rect x="300" y={y1 - 11} width="80" height="22" rx="3" fill="#efe3c9" stroke={INK} strokeWidth="2.4" />
+      <Label x="340" y={y1 + 34} size={13}>{`R = ${q(RES_R, 0, 'Ohm')}`}</Label>
+      {/* audio generator: frequency display, waveform, knob */}
+      {has('generator') && <g>
+        <rect x={x0 - 56} y={cy - 60} width="112" height="120" rx="10" fill={STEEL_DARK} />
+        <rect x={scr.x} y={scr.y} width={scr.w} height={scr.h} rx="4" fill="#0f1d2e" />
+        <path d={sine} fill="none" stroke={TILE.turquoiseLight} strokeWidth="1.8" />
+        <text x={x0} y={cy + 12} textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="ui-monospace, monospace">{q(value, 0, 'Hz')}</text>
+        <circle cx={x0} cy={cy + 36} r="12" fill={STEEL} stroke="#fff" strokeWidth="1.5" />
+        <line x1={x0} y1={cy + 36} x2={x0 + Math.sin(knob) * 10} y2={cy + 36 - Math.cos(knob) * 10} stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+        <text x={x0 + 34} y={cy + 42} textAnchor="middle" fontSize="18" fontWeight="700" fill="#fff">~</text>
+      </g>}
+      {/* coil L on the top wire */}
+      {has('coil') && <g>
+        <rect x="214" y={y0 - 22} width="132" height="30" fill="#fffaf0" />
+        <path d={`M214 ${y0} H220 ${Array.from({ length: 6 }, () => 'a10 10 0 0 1 20 0').join(' ')} H346`} fill="none" stroke={TILE.terracotta} strokeWidth="3.2" strokeLinejoin="round" />
+        <Label x="280" y={y0 - 30} size={14} color={TILE.terracotta}>L</Label>
+      </g>}
+      {/* capacitor C */}
+      {has('capacitor') && <g>
+        <rect x="388" y={y0 - 4} width="24" height="8" fill="#fffaf0" />
+        <line x1="394" y1={y0 - 18} x2="394" y2={y0 + 18} stroke={INK} strokeWidth="4" />
+        <line x1="406" y1={y0 - 18} x2="406" y2={y0 + 18} stroke={INK} strokeWidth="4" />
+        <Label x="400" y={y0 - 26} size={14} color={TILE.lapis}>C</Label>
+      </g>}
+      {has('ammeter') && <g>
+        <rect x={x1 - 44} y={cy - 46} width="88" height="92" fill="#fffaf0" />
+        <Dial cx={x1} cy={cy} r={38} letter="mA" value={I} max={120} color={TILE.terracotta} />
+      </g>}
+      {has('generator') && <g>
+        <rect x="452" y="34" width="140" height="62" rx="10" fill={INK} />
+        <text x="522" y="60" textAnchor="middle" fontSize="16" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{`f = ${q(value, 0, 'Hz')}`}</text>
+        <text x="522" y="84" textAnchor="middle" fontSize="16" fontWeight="700" fill="#f2b8a0" fontFamily="ui-monospace, monospace">{`I = ${q(has('ammeter') ? I : 0, 1, 'mA')}`}</text>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 23. Wavelength with a diffraction grating (grade 11, topic 26) ───────────────────────── */
+/**
+ * Top: the scale as the eye sees it through the grating (vx = slit, vpx px per cm). Bottom: the bench seen from above —
+ * the scale with the slit at bx, the grating a cm away (bpx px per cm), the eye behind it.
+ */
+const GRT = { vx: 320, vpx: 40, bx: 96, bpx: 7, sy: 254 }
+const SPECTRUM = ['#7b3fe4', '#3b5fe0', '#2aa9c9', '#3fb24f', '#e8d03a', '#f08a2c', '#d9312b']
+
+function Grating({ value, has }: { value: number; has: Has }) {
+  const q = useQ()
+  const id = `grt${useId().replace(/[^a-zA-Z0-9_-]/g, '')}` // usable inside url(#…)
+  const { vx, vpx, bx, bpx, sy } = GRT
+  const b1 = gratingB(value, LAMBDA_RED), b2 = gratingB(value, LAMBDA_VIOLET)
+  const lit = has('lamp') && has('screen')
+  const see = lit && has('bench') && has('grating')
+  const gx = bx + value * bpx
+  const xr = vx + b1 * vpx, xv = vx + b2 * vpx // right-hand spectrum edges in the view
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}r`} x1="0" x2="1">{SPECTRUM.map((c, i) => <stop key={i} offset={i / (SPECTRUM.length - 1)} stopColor={c} />)}</linearGradient>
+        <linearGradient id={`${id}l`} x1="1" x2="0">{SPECTRUM.map((c, i) => <stop key={i} offset={i / (SPECTRUM.length - 1)} stopColor={c} />)}</linearGradient>
+      </defs>
+      {/* view through the grating */}
+      <rect x="56" y="28" width="528" height="134" rx="14" fill="#0f1d2e" />
+      {has('screen') && <g>
+        <rect x="80" y="92" width="480" height="24" rx="3" fill="#fbf2dd" />
+        {Array.from({ length: 25 }, (_, i) => {
+          const x = 80 + i * 20
+          return <line key={i} x1={x} y1="92" x2={x} y2={i % 2 === 0 ? 101 : 97} stroke={INK} strokeWidth="1.1" />
+        })}
+        {Array.from({ length: 11 }, (_, i) => i - 5).filter(c => c !== 0).map(c => (
+          <text key={c} x={vx + c * vpx} y="112" textAnchor="middle" fontSize="9" fill={INK} fontFamily="Manrope Variable, sans-serif">{Math.abs(c)}</text>
+        ))}
+        <rect x={vx - 3} y="58" width="6" height="58" fill={lit ? '#fff7d6' : '#2a3a50'} />
+        {lit && <rect x={vx - 7} y="56" width="14" height="62" fill="#fff3b0" opacity="0.25" />}
+      </g>}
+      {see && <g>
+        <rect x={xv} y="66" width={xr - xv} height="20" fill={`url(#${id}r)`} />
+        <rect x={vx - (xr - vx)} y="66" width={xr - xv} height="20" fill={`url(#${id}l)`} />
+        {/* b₁ (red edge) below the scale, b₂ (violet edge) above the spectrum */}
+        <path d={`M${vx} 126 V134 M${vx} 130 H${xr} M${xr} 120 V134`} stroke={TILE.terracotta} strokeWidth="1.6" fill="none" />
+        <text x={xr + 6} y="138" fontSize="12" fontWeight="700" fill="#f2b8a0" fontFamily="Manrope Variable, sans-serif">{`b₁ = ${q(b1, 2, 'cm')}`}</text>
+        <path d={`M${vx} 44 V52 M${vx} 48 H${xv} M${xv} 44 V62`} stroke="#b9a2ff" strokeWidth="1.6" fill="none" />
+        <text x={xv + 6} y="52" fontSize="12" fontWeight="700" fill="#cdbbff" fontFamily="Manrope Variable, sans-serif">{`b₂ = ${q(b2, 2, 'cm')}`}</text>
+      </g>}
+      {/* optical bench (top view) */}
+      {has('bench') && <g>
+        <rect x="72" y="318" width="530" height="22" rx="3" fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: 15 }, (_, i) => (
+          <g key={i}>
+            <line x1={bx + i * 5 * bpx} y1="318" x2={bx + i * 5 * bpx} y2={i % 2 === 0 ? 328 : 324} stroke={INK} strokeWidth="1.1" />
+            {i % 2 === 0 && i > 0 && <text x={bx + i * 5 * bpx} y="337" textAnchor="middle" fontSize="9" fill={INK} fontFamily="Manrope Variable, sans-serif">{i * 5}</text>}
+          </g>
+        ))}
+        <rect x="72" y="340" width="530" height="10" fill={WOOD_DARK} />
+      </g>}
+      {/* lamp behind the slit */}
+      {has('lamp') && <g>
+        {has('screen') && <path d={`M${58} ${sy - 12} L${bx} ${sy - 3} L${bx} ${sy + 3} L${58} ${sy + 12} Z`} fill="#ffe27a" opacity="0.5" />}
+        <circle cx="52" cy={sy} r="20" fill="#fff3b0" opacity="0.45" />
+        <circle cx="52" cy={sy} r="13" fill="#ffe27a" stroke={TILE.goldDeep} strokeWidth="2" />
+        <rect x="34" y={sy - 6} width="7" height="12" rx="2" fill={STEEL_DARK} />
+      </g>}
+      {/* the scale with the slit, edge-on */}
+      {has('screen') && <g>
+        <rect x={bx - 4} y={sy - 46} width="8" height="40" fill={STEEL_DARK} />
+        <rect x={bx - 4} y={sy + 6} width="8" height="40" fill={STEEL_DARK} />
+        {see && [b1, b2].map((b, i) => (
+          <g key={i}>
+            <circle cx={bx + 7} cy={sy - b * bpx} r="2.6" fill={i === 0 ? '#d9312b' : '#7b3fe4'} />
+            <circle cx={bx + 7} cy={sy + b * bpx} r="2.6" fill={i === 0 ? '#d9312b' : '#7b3fe4'} />
+          </g>
+        ))}
+      </g>}
+      {/* rays the eye follows back to the scale */}
+      {see && <g>
+        <line x1={bx} y1={sy} x2={gx} y2={sy} stroke="#e8c33a" strokeWidth="1.6" />
+        {([[b1, '#d9312b'], [b2, '#7b3fe4']] as const).map(([b, c]) => (
+          <g key={c}>
+            <line x1={gx} y1={sy} x2={bx + 7} y2={sy - b * bpx} stroke={c} strokeWidth="1.3" strokeDasharray="4 4" />
+            <line x1={gx} y1={sy} x2={bx + 7} y2={sy + b * bpx} stroke={c} strokeWidth="1.3" strokeDasharray="4 4" />
+          </g>
+        ))}
+      </g>}
+      {/* grating in its holder, the eye behind it */}
+      {has('grating') && has('bench') && <g>
+        <rect x={gx - 5} y={sy - 40} width="10" height="80" rx="2" fill={STEEL} />
+        <rect x={gx - 2} y={sy - 32} width="4" height="64" fill="#cfe3f5" />
+        <rect x={gx - 12} y="312" width="24" height="10" rx="2" fill={STEEL_DARK} />
+        <line x1={gx} y1={sy + 40} x2={gx} y2="312" stroke={STEEL_DARK} strokeWidth="3" />
+        <g transform={`translate(${gx + 30} ${sy})`}>
+          <path d="M-14 0 Q0 -11 14 0 Q0 11 -14 0 Z" fill="#fff" stroke={INK} strokeWidth="1.8" />
+          <circle cx="-4" cy="0" r="4.4" fill={TILE.lapis} />
+        </g>
+      </g>}
+      {has('bench') && has('grating') && <g>
+        <path d={`M${bx} 296 v10 M${bx} 301 H${gx} M${gx} 296 v10`} stroke={TILE.goldDeep} strokeWidth="1.5" fill="none" />
+        <Label x={(bx + gx) / 2} y={292} size={13} color={TILE.goldDeep}>{`a = ${q(value, 0, 'cm')}`}</Label>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 24. Illuminance and luminous intensity (grade 11, topic 31) ───────────────────────── */
+const LUX = { lx: 150, sx: 450, ly: 242, top: 330, px: 600 }
+
+function Illuminance({ value, has }: { value: number; has: Has }) {
+  const q = useQ()
+  const { lx, sx, ly, top, px } = LUX
+  const n = Math.round(value)
+  const on = has('battery') && has('lamps')
+  const I = on ? n * LUX_I1 : 0
+  const E = I / LUX_R ** 2
+  const bulbs = [194, 226, 258, 290]
+  return (
+    <g>
+      <Floor />
+      {/* table */}
+      <rect x="36" y={top} width="568" height="16" rx="3" fill={WOOD} />
+      <rect x="36" y={top + 16} width="568" height="12" fill={WOOD_DARK} />
+      <rect x="56" y={top + 28} width="14" height={FLOOR - top - 28} fill={WOOD_DARK} />
+      <rect x="570" y={top + 28} width="14" height={FLOOR - top - 28} fill={WOOD_DARK} />
+      {/* light from the lit lamps to the photocell */}
+      {on && has('luxmeter') && <path d={`M${lx + 14} ${bulbs[0] - 8} L${sx - 4} ${ly - 24} L${sx - 4} ${ly + 24} L${lx + 14} ${bulbs[3] + 8} Z`} fill="#ffe27a" opacity={0.08 + 0.07 * n} />}
+      {/* power supply */}
+      {has('battery') && <g>
+        <rect x="50" y={top - 40} width="74" height="40" rx="6" fill={STEEL_DARK} />
+        <rect x="58" y={top - 32} width="34" height="16" rx="3" fill="#0f1d2e" />
+        <circle cx="108" cy={top - 22} r="7" fill={STEEL} stroke="#fff" strokeWidth="1.2" />
+        {has('lamps') && <path d={`M100 ${top - 40} C100 ${top - 70} ${lx - 30} ${top - 40} ${lx - 14} ${top - 30}`} fill="none" stroke={INK} strokeWidth="2" />}
+      </g>}
+      {/* the identical lamps on one stand; the first n are switched on */}
+      {has('lamps') && <g>
+        <rect x={lx - 16} y="176" width="32" height="132" rx="6" fill={STEEL} />
+        <rect x={lx - 4} y="308" width="8" height={top - 308} fill={STEEL_DARK} />
+        <rect x={lx - 26} y={top - 6} width="52" height="6" rx="2" fill={STEEL_DARK} />
+        {bulbs.map((by, i) => {
+          const lit = on && i < n
+          return (
+            <g key={i}>
+              {lit && <circle cx={lx + 6} cy={by} r="20" fill="#fff3b0" opacity="0.55" />}
+              <circle cx={lx + 6} cy={by} r="12" fill={lit ? '#ffe27a' : '#e8e2d4'} stroke={lit ? TILE.goldDeep : STEEL_DARK} strokeWidth="2" />
+            </g>
+          )
+        })}
+        <Label x={lx} y="166" size={13} color={TILE.goldDeep}>{`I = ${q(I, 0, 'cd')}`}</Label>
+      </g>}
+      {/* light meter: the photocell faces the lamps, the meter shows lux */}
+      {has('luxmeter') && <g>
+        <rect x={sx + 2} y={ly + 22} width="6" height={top - ly - 22} fill={STEEL_DARK} />
+        <rect x={sx - 18} y={top - 6} width="46" height="6" rx="2" fill={STEEL_DARK} />
+        <rect x={sx} y={ly - 26} width="12" height="52" rx="3" fill={STEEL_DARK} />
+        <ellipse cx={sx} cy={ly} rx="5" ry="22" fill="#3a4f7a" stroke={INK} strokeWidth="1.5" />
+        <path d={`M${sx + 12} ${ly + 10} C${sx + 40} ${ly + 10} ${sx + 30} ${top - 50} ${sx + 46} ${top - 50}`} fill="none" stroke={INK} strokeWidth="2" />
+        <rect x={sx + 46} y={top - 84} width="104" height="84" rx="10" fill={STEEL_DARK} />
+        <rect x={sx + 56} y={top - 74} width="84" height="36" rx="4" fill="#0f1d2e" />
+        <text x={sx + 98} y={top - 49} textAnchor="middle" fontSize="16" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{q(E, 0, 'lx')}</text>
+        <text x={sx + 98} y={top - 18} textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff" fontFamily="Manrope Variable, sans-serif">E</text>
+      </g>}
+      {/* measuring tape from the lamps to the photocell */}
+      {has('ruler') && <g>
+        <rect x={lx} y={top + 1} width={sx - lx} height="14" fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <g key={i}>
+            <line x1={lx + i * 0.1 * px} y1={top + 1} x2={lx + i * 0.1 * px} y2={top + 7} stroke={INK} strokeWidth="1.2" />
+            {i > 0 && <text x={lx + i * 0.1 * px} y={top + 14} textAnchor="middle" fontSize="8" fill={INK} fontFamily="Manrope Variable, sans-serif">{q(i / 10, 1, 'm')}</text>}
+          </g>
+        ))}
+        <path d={`M${lx} 140 v12 M${lx} 146 H${sx} M${sx} 140 v12`} stroke={TILE.goldDeep} strokeWidth="1.5" fill="none" />
+        <Label x={(lx + sx) / 2} y={136} size={13} color={TILE.goldDeep}>{`r = ${q(LUX_R, 1, 'm')}`}</Label>
+      </g>}
+    </g>
+  )
+}
+
 /* ───────────────────────── Assembly slots ───────────────────────── */
 export interface SlotRect { x: number; y: number; w: number; h: number }
 
@@ -2016,6 +2267,35 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         voltmeter: { x: 280, y: 32, w: 80, h: 80 },
         key: { x: 284, y: 316, w: 72, h: 40 },
       }
+    case 'resonance': {
+      const { x0, y0, x1, y1 } = RES
+      const cy = (y0 + y1) / 2
+      return {
+        generator: { x: x0 - 60, y: cy - 64, w: 120, h: 128 },
+        coil: { x: 212, y: y0 - 30, w: 136, h: 54 },
+        capacitor: { x: 378, y: y0 - 30, w: 44, h: 58 },
+        ammeter: { x: x1 - 46, y: cy - 46, w: 92, h: 92 },
+      }
+    }
+    case 'grating': {
+      const { bx, bpx, sy } = GRT
+      const gx = bx + value * bpx
+      return {
+        bench: { x: 66, y: 312, w: 542, h: 42 },
+        screen: { x: bx - 16, y: sy - 52, w: 32, h: 104 },
+        lamp: { x: 28, y: sy - 28, w: 48, h: 56 },
+        grating: { x: gx - 18, y: sy - 46, w: 36, h: 92 },
+      }
+    }
+    case 'illuminance': {
+      const { lx, sx, ly, top } = LUX
+      return {
+        battery: { x: 44, y: top - 46, w: 86, h: 50 },
+        lamps: { x: lx - 30, y: 166, w: 60, h: top - 166 },
+        luxmeter: { x: sx - 22, y: ly - 34, w: 180, h: top - ly + 34 },
+        ruler: { x: lx - 6, y: top - 2, w: sx - lx + 12, h: 22 },
+      }
+    }
   }
 }
 
@@ -2101,6 +2381,9 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'pendulum-g' && <Pendulum value={value} reduce={reduce} has={has} runKey={dropKey} count={PEND_N} />}
       {sim === 'emf' && <EmfCircuit value={value} open={dipped} reduce={reduce} has={has} />}
       {sim === 'diode' && <DiodeCircuit value={value} reduce={reduce} has={has} />}
+      {sim === 'resonance' && <Resonance value={value} reduce={reduce} has={has} />}
+      {sim === 'grating' && <Grating value={value} has={has} />}
+      {sim === 'illuminance' && <Illuminance value={value} has={has} />}
       {openSlots.length > 0 && <Slots slots={partSlots(sim, value)} open={openSlots} hint={hintSlot} onSlot={onSlot} />}
     </svg>
   )
