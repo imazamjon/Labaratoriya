@@ -16,6 +16,7 @@ import { grade11Labs } from './grade11'
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
   | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance' | 'gas' | 'isobar' | 'induction' | 'induction-turns'
   | 'projectile' | 'incline-eff' | 'pendulum-g' | 'emf' | 'diode' | 'resonance' | 'grating' | 'illuminance'
+  | 'oil-film' | 'drops' | 'psychrometer'
 export type PhysicsGroup = 'grade7' | 'textbook' | 'extra'
 
 export interface PhysicsColumn {
@@ -280,6 +281,25 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('lamps', 'lamp', L('Bir xil lampalar (har biri 25 kd)', 'Одинаковые лампы (по 25 кд)', 'Identical lamps (25 cd each)')),
     P('luxmeter', 'meter', L('Lyuksmetr (fotoelement)', 'Люксметр (фотоэлемент)', 'Light meter (photocell)')),
     P('ruler', 'ruler', L('O‘lchov lentasi', 'Измерительная лента', 'Measuring tape')),
+  ],
+  'oil-film': [
+    P('tray', 'beaker', L('Suvli kyuveta', 'Кювета с водой', 'Tray of water')),
+    P('talc', 'layers', L('Talk kukuni', 'Тальк', 'Talc powder'), 'tray'),
+    P('pipette', 'pipette', L('Moy eritmasi solingan pipetka (1 : 2000)', 'Пипетка с раствором масла (1 : 2000)', 'Pipette with oil solution (1 : 2000)'), 'tray'),
+    P('ruler', 'ruler', L('Chizg‘ich', 'Линейка', 'Ruler')),
+  ],
+  drops: [
+    P('stand', 'stand', PART_NAMES.stand),
+    P('burette', 'pipette', L('Byuretka (bo‘yni d = 2 mm)', 'Бюретка (шейка d = 2 мм)', 'Burette (neck d = 2 mm)'), 'stand'),
+    P('balance', 'scale', L('Elektron tarozi', 'Электронные весы', 'Electronic balance')),
+    P('beaker', 'beaker', L('Stakan', 'Стакан', 'Beaker'), 'balance'),
+  ],
+  psychrometer: [
+    P('board', 'stand', L('Psixrometr asosi', 'Основание психрометра', 'Psychrometer board')),
+    P('dry', 'thermometer', L('Quruq termometr', 'Сухой термометр', 'Dry thermometer'), 'board'),
+    P('wet', 'thermometer', L('Nam termometr (pilik o‘ralgan)', 'Влажный термометр (с фитилём)', 'Wet thermometer (with a wick)'), 'board'),
+    P('water', 'water', L('Suvli idishcha', 'Сосуд с водой', 'Water cup'), 'wet'),
+    P('table', 'paper', L('Psixrometrik jadval', 'Психрометрическая таблица', 'Psychrometric table')),
   ],
 }
 

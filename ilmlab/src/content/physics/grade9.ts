@@ -1,9 +1,54 @@
 /**
- * Grade 9 physics labs: mechanics (friction on an incline, Newton's second law, momentum, spring pendulum).
+ * Grade 9 physics labs: the textbook works on molecular physics (size of a molecule, surface tension, humidity) and
+ * extra experiments in mechanics (friction on an incline, Newton's second law, momentum, spring pendulum).
  * Stage art for these sims lives in physics/sims.tsx; apparatus lists in index.ts (LAB_PARTS).
  */
 import type { PhysicsLab } from './index'
 import { F as fx, L, U, g, hwChoice, hwNum, hwOpen } from './shared'
+
+/** Oil film (topic 13): one drop of a 1 : 2000 oil solution (0.02 cm³) carries OIL_V1 mm³ of oil; the film is one molecule (OIL_D nm) thick. */
+export const OIL_V1 = 0.01
+export const OIL_D = 1
+/** Film of n drops: oil volume (mm³), area (cm²), diameter (cm). */
+export function oilFilm(n: number) {
+  const V = n * OIL_V1
+  const S = ((V * 1e-9) / (OIL_D * 1e-9)) * 1e4 // V/d in m², shown in cm²
+  return { V, S, D: Math.sqrt((4 * S) / Math.PI) }
+}
+
+/** Drop method (topic 34): a drop breaks off the burette when its weight reaches σ·π·d (d — the neck, mm); DROP_N drops are weighed. */
+export const DROP_NECK = 2
+export const DROP_N = 50
+export const DROP_LIQUIDS = [
+  { name: L('Suv', 'Вода', 'Water'), sigma: 0.073, color: '#9fd0ef' },
+  { name: L('Glitserin', 'Глицерин', 'Glycerol'), sigma: 0.063, color: '#efe2a6' },
+  { name: L('Sovunli suv', 'Мыльная вода', 'Soapy water'), sigma: 0.04, color: '#d6c6f2' },
+  { name: L('Spirt', 'Спирт', 'Alcohol'), sigma: 0.022, color: '#b9dccf' },
+]
+/** Mass (g) of DROP_N drops of a liquid with surface tension σ (N/m). */
+export const dropsMass = (sigma: number) => ((DROP_N * sigma * Math.PI * DROP_NECK * 1e-3) / g) * 1000
+
+/** Psychrometer (topic 42): the water-vapour pressure in the room (kPa) stays the same while the room warms up. */
+export const HUM_E = 1.4
+/** Saturated vapour pressure (kPa) at t °C, Magnus formula. */
+export const satPressure = (t: number) => 0.6112 * Math.exp((17.62 * t) / (243.12 + t))
+/** Relative humidity (%) at the room temperature t. */
+export const humidity = (t: number) => (HUM_E / satPressure(t)) * 100
+/** Wet-bulb temperature (°C) from the psychrometer equation e = e_s(t₂) − A·p·(t − t₂), A·p = 0.0667 kPa/°C. */
+export function wetBulb(t: number) {
+  let lo = -20, hi = t
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2
+    if (satPressure(mid) - 0.0667 * (t - mid) > HUM_E) hi = mid
+    else lo = mid
+  }
+  return (lo + hi) / 2
+}
+
+const MM3 = L('mm³', 'мм³', 'mm³')
+const CM2 = L('sm²', 'см²', 'cm²')
+const NM = L('nm', 'нм', 'nm')
+const PCT = L('%', '%', '%')
 
 /** Friction coefficient of the block on the incline (lab "incline-friction"). */
 export const INCLINE_MU = 0.3
@@ -23,6 +68,401 @@ export const OSC_K = 25
 const DEG = Math.PI / 180
 
 export const grade9Labs: PhysicsLab[] = [
+  // ───────────── laboratory and practical works of the textbook ─────────────
+  {
+    id: 'molecule-size',
+    sim: 'oil-film',
+    group: 'textbook',
+    grade: 9,
+    topic: 13,
+    practice: true,
+    order: 1,
+    title: L('Molekulalarning o‘lchamini baholash', 'Оценка размеров молекул', 'Estimating the size of a molecule'),
+    summary: L(
+      'Talk sepilgan suv sirtiga moy eritmasidan tomizing: moy yoyilib, qalinligi bitta molekulaga teng dog‘ hosil qiladi. Dog‘ diametrini o‘lchab, molekula o‘lchamini baholang.',
+      'Капните раствор масла на воду, посыпанную тальком: масло растекается в пятно толщиной в одну молекулу. Измерьте диаметр пятна и оцените размер молекулы.',
+      'Drop an oil solution onto water dusted with talc: the oil spreads into a patch one molecule thick. Measure the diameter of the patch and estimate the size of a molecule.',
+    ),
+    task: L(
+      'Suv sirtiga birin-ketin 1, 2, 3, 4 ta tomchi tomizib, har safar moy dog‘ining diametrini o‘lchang. Dog‘ yuzini va parda qalinligi d = V / S ni hisoblang.',
+      'Капайте на воду по одной капле (1, 2, 3, 4 капли) и каждый раз измеряйте диаметр масляного пятна. Вычислите площадь пятна и толщину плёнки d = V / S.',
+      'Add the drops one at a time (1, 2, 3, 4 drops) and measure the diameter of the oil patch each time. Calculate the area of the patch and the film thickness d = V / S.',
+    ),
+    goals: [
+      L('Moy pardasi usulida molekula o‘lchamini baholash', 'Оценить размер молекулы методом масляной плёнки', 'Estimate the size of a molecule by the oil-film method'),
+      L('Molekulalar juda kichik — 10⁻⁹ m tartibida ekaniga ishonch hosil qilish', 'Убедиться, что молекулы очень малы — порядка 10⁻⁹ м', 'See that molecules are very small — about 10⁻⁹ m'),
+    ],
+    theory: [
+      L(
+        'Moddalar juda kichik zarralar — **molekulalardan** tashkil topgan. Ularni oddiy mikroskopda ham ko‘rib bo‘lmaydi, lekin o‘lchamini oddiy tajriba bilan baholash mumkin: moy tomchisi suv sirtida yoyilib, qalinligi bitta molekulaga teng **monomolekulyar qatlam** hosil qiladi.',
+        'Вещества состоят из мельчайших частиц — **молекул**. Их не видно даже в обычный микроскоп, но размер можно оценить простым опытом: капля масла растекается по воде в **мономолекулярный слой** толщиной в одну молекулу.',
+        'Matter is made of tiny particles — **molecules**. They cannot be seen even in an ordinary microscope, but their size can be estimated with a simple experiment: a drop of oil spreads over water into a **monolayer** one molecule thick.',
+      ),
+      L(
+        'Moy pardasining hajmi V tomchidagi moy hajmiga teng, yuzi esa S = π·D² / 4 (D — dog‘ diametri). Parda qalinligi d = V / S bitta molekulaning o‘lchamiga teng. Dog‘ chegarasi yaxshi ko‘rinishi uchun suv sirtiga talk kukuni sepiladi: moy uni chetga surib, tiniq doira hosil qiladi.',
+        'Объём масляной плёнки V равен объёму масла в капле, а её площадь S = π·D² / 4 (D — диаметр пятна). Толщина плёнки d = V / S равна размеру одной молекулы. Чтобы граница пятна была видна, воду посыпают тальком: масло раздвигает его и образует чистый круг.',
+        'The volume V of the film equals the volume of oil in the drop, and its area is S = π·D² / 4 (D is the diameter of the patch). The film thickness d = V / S equals the size of one molecule. Talc is dusted on the water so that the edge shows: the oil pushes it aside into a clear circle.',
+      ),
+      L(
+        'Tomchidagi moy juda oz bo‘lishi kerak, shuning uchun moy spirtda eritiladi: 1 : 2000 eritmaning 0,02 sm³ li tomchisida atigi 0,01 mm³ moy bo‘ladi, spirt esa suvda erib ketadi. Tajriba ko‘rsatadiki, molekulalarning o‘lchami taxminan 10⁻⁹ m (1 nm) tartibida.',
+        'Масла в капле должно быть очень мало, поэтому его растворяют в спирте: в капле 1 : 2000 раствора объёмом 0,02 см³ всего 0,01 мм³ масла, а спирт растворяется в воде. Опыт показывает, что размеры молекул порядка 10⁻⁹ м (1 нм).',
+        'There must be very little oil in a drop, so the oil is dissolved in alcohol: a 0.02 cm³ drop of a 1 : 2000 solution holds only 0.01 mm³ of oil, and the alcohol dissolves in the water. The experiment shows that molecules are about 10⁻⁹ m (1 nm) in size.',
+      ),
+    ],
+    formula: 'd = V / S',
+    formulas: [
+      fx('d = V / S', L(
+        'Parda qalinligi — molekula o‘lchami. Bitta tomchi uchun V = 0,01 mm³ = 10⁻¹¹ m³, S ≈ 100 sm² = 10⁻² m²: d = 10⁻¹¹ / 10⁻² = 10⁻⁹ m = 1 nm.',
+        'Толщина плёнки — размер молекулы. Для одной капли V = 0,01 мм³ = 10⁻¹¹ м³, S ≈ 100 см² = 10⁻² м²: d = 10⁻¹¹ / 10⁻² = 10⁻⁹ м = 1 нм.',
+        'The film thickness is the size of a molecule. For one drop V = 0.01 mm³ = 10⁻¹¹ m³, S ≈ 100 cm² = 10⁻² m²: d = 10⁻¹¹ / 10⁻² = 10⁻⁹ m = 1 nm.',
+      )),
+      fx('S = π·D² / 4', L(
+        'Dog‘ yuzi uning diametri bo‘yicha: D = 11,3 sm bo‘lsa, S = 3,14 · 11,3² / 4 ≈ 100 sm².',
+        'Площадь пятна по его диаметру: при D = 11,3 см S = 3,14 · 11,3² / 4 ≈ 100 см².',
+        'The area of the patch from its diameter: for D = 11.3 cm, S = 3.14 · 11.3² / 4 ≈ 100 cm².',
+      )),
+      fx('V = c·V₀', L(
+        'Eritma tomchisidagi moy hajmi: c = 1/2000 — eritmadagi moy ulushi, V₀ = 0,02 sm³ — tomchi hajmi; V = 0,00001 sm³ = 0,01 mm³.',
+        'Объём масла в капле раствора: c = 1/2000 — доля масла в растворе, V₀ = 0,02 см³ — объём капли; V = 0,00001 см³ = 0,01 мм³.',
+        'The volume of oil in a drop of solution: c = 1/2000 is the share of oil, V₀ = 0.02 cm³ the drop volume; V = 0.00001 cm³ = 0.01 mm³.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Molekulalarning o‘lchami qanday tartibda?',
+        'Каков порядок размеров молекул?',
+        'What is the order of size of molecules?',
+      ), [
+        L('10⁻⁹ m (nanometrlar)', '10⁻⁹ м (нанометры)', '10⁻⁹ m (nanometres)'),
+        L('10⁻³ m (millimetrlar)', '10⁻³ м (миллиметры)', '10⁻³ m (millimetres)'),
+        L('10⁻⁶ m (mikrometrlar)', '10⁻⁶ м (микрометры)', '10⁻⁶ m (micrometres)'),
+        L('1 m', '1 м', '1 m'),
+      ], 0, L(
+        'Moy pardasi tajribasi d ≈ 10⁻⁹ m beradi: molekulalar millimetrdan million marta kichik.',
+        'Опыт с масляной плёнкой даёт d ≈ 10⁻⁹ м: молекулы в миллион раз меньше миллиметра.',
+        'The oil-film experiment gives d ≈ 10⁻⁹ m: molecules are a million times smaller than a millimetre.',
+      )),
+      hwNum('hw2', L(
+        'Hajmi 0,03 mm³ bo‘lgan moy suv sirtida yuzi 200 sm² bo‘lgan parda hosil qildi. Molekula o‘lchamini toping (nm).',
+        '0,03 мм³ масла растеклись по воде в плёнку площадью 200 см². Найдите размер молекулы (нм).',
+        '0.03 mm³ of oil spread over water into a film of 200 cm². Find the size of a molecule (nm).',
+      ), 1.5, 'nm', 0.02, L(
+        'd = V / S = 0,03·10⁻⁹ m³ / 0,02 m² = 1,5·10⁻⁹ m = 1,5 nm.',
+        'd = V / S = 0,03·10⁻⁹ м³ / 0,02 м² = 1,5·10⁻⁹ м = 1,5 нм.',
+        'd = V / S = 0.03·10⁻⁹ m³ / 0.02 m² = 1.5·10⁻⁹ m = 1.5 nm.',
+      )),
+      hwNum('hw3', L(
+        'Moy dog‘ining diametri 20 sm. Uning yuzi necha sm²?',
+        'Диаметр масляного пятна 20 см. Какова его площадь (см²)?',
+        'An oil patch is 20 cm across. What is its area (cm²)?',
+      ), 314, 'cm²', 1, L(
+        'S = π·D² / 4 = 3,14 · 400 / 4 ≈ 314 sm².',
+        'S = π·D² / 4 = 3,14 · 400 / 4 ≈ 314 см².',
+        'S = π·D² / 4 = 3.14 · 400 / 4 ≈ 314 cm².',
+      )),
+      hwNum('hw4', L(
+        'Hajmi 0,005 mm³ bo‘lgan moy qalinligi 10⁻⁹ m bo‘lgan parda hosil qiladi. Parda yuzi necha sm²?',
+        '0,005 мм³ масла образуют плёнку толщиной 10⁻⁹ м. Какова площадь плёнки (см²)?',
+        '0.005 mm³ of oil forms a film 10⁻⁹ m thick. What is the area of the film (cm²)?',
+      ), 50, 'cm²', 0.5, L(
+        'S = V / d = 5·10⁻¹² m³ / 10⁻⁹ m = 5·10⁻³ m² = 50 sm².',
+        'S = V / d = 5·10⁻¹² м³ / 10⁻⁹ м = 5·10⁻³ м² = 50 см².',
+        'S = V / d = 5·10⁻¹² m³ / 10⁻⁹ m = 5·10⁻³ m² = 50 cm².',
+      )),
+      hwOpen('hw5', L(
+        'Nega tajribada toza moy emas, balki moyning spirtdagi eritmasi tomiziladi?',
+        'Почему в опыте капают не чистое масло, а его раствор в спирте?',
+        'Why is a solution of oil in alcohol dropped instead of pure oil?',
+      ), L(
+        'Toza moy tomchisi (0,02 sm³) qalinligi bitta molekula bo‘lgan pardaga yoyilsa, uning yuzi taxminan 20 m² bo‘lardi — u idishga sig‘maydi. Eritma tomchisida moy 2000 marta kam, spirt esa suvda erib ketadi va sirtda faqat moy pardasi qoladi.',
+        'Капля чистого масла (0,02 см³), растекаясь в слой толщиной в одну молекулу, заняла бы около 20 м² — она не поместится в сосуде. В капле раствора масла в 2000 раз меньше, а спирт растворяется в воде, и на поверхности остаётся только масляная плёнка.',
+        'A drop of pure oil (0.02 cm³) spread one molecule thick would cover about 20 m² — far more than the dish. A drop of solution has 2000 times less oil, and the alcohol dissolves in the water, leaving only the oil film on the surface.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'basic',
+    param: { label: L('Tomchilar soni', 'Число капель', 'Number of drops'), symbol: 'n', unit: U.none, min: 1, max: 4, step: 1, initial: 1, digits: 0 },
+    columns: [
+      { key: 'n', symbol: 'n', unit: U.none, digits: 0 },
+      { key: 'V', symbol: 'V', unit: MM3, digits: 2 },
+      { key: 'D', symbol: 'D', unit: U.cm, digits: 1 },
+      { key: 'S', symbol: 'S', unit: CM2, digits: 0 },
+      { key: 'd', symbol: 'd', unit: NM, digits: 1 },
+    ],
+    measure: n => {
+      const { V, S, D } = oilFilm(n)
+      // d = V / S: mm³ → m³, cm² → m², shown in nm
+      return { n, V, D, S, d: ((V * 1e-9) / (S * 1e-4)) * 1e9 }
+    },
+    conclusion: L(
+      'Tomchilar soni necha marta ortsa, dog‘ yuzi ham shuncha marta ortadi (1 ta tomchida ≈ 100 sm², 4 tasida ≈ 400 sm²), parda qalinligi esa o‘zgarmaydi: d = V / S ≈ 1·10⁻⁹ m = 1 nm. Bu — moy molekulasining taxminiy o‘lchami: molekulalar juda kichik, ularning o‘lchami nanometrlar tartibida.',
+      'Во сколько раз растёт число капель, во столько же раз растёт площадь пятна (≈ 100 см² для одной капли, ≈ 400 см² для четырёх), а толщина плёнки не меняется: d = V / S ≈ 1·10⁻⁹ м = 1 нм. Это примерный размер молекулы масла: молекулы очень малы, их размеры порядка нанометров.',
+      'The area of the patch grows as many times as the number of drops (≈ 100 cm² for one drop, ≈ 400 cm² for four), while the film thickness stays the same: d = V / S ≈ 1·10⁻⁹ m = 1 nm. This is the approximate size of an oil molecule: molecules are very small, about a nanometre.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'surface-tension',
+    sim: 'drops',
+    group: 'textbook',
+    grade: 9,
+    topic: 34,
+    order: 2,
+    title: L('Suyuqlikning sirt taranglik koeffitsiyentini aniqlash', 'Определение коэффициента поверхностного натяжения жидкости', 'Measuring the surface tension of a liquid'),
+    summary: L(
+      'Byuretkadan suyuqlikni tomchilab tomizing: tomchi og‘irligi sirt taranglik kuchiga tenglashganda uziladi. 50 ta tomchining massasini o‘lchab, turli suyuqliklarning sirt taranglik koeffitsiyentini toping.',
+      'Пускайте жидкость из бюретки по каплям: капля отрывается, когда её вес сравнивается с силой поверхностного натяжения. Измерьте массу 50 капель и найдите коэффициент поверхностного натяжения разных жидкостей.',
+      'Let a liquid drip from a burette: a drop breaks off when its weight equals the surface tension force. Weigh 50 drops and find the surface tension of different liquids.',
+    ),
+    task: L(
+      'Kamida 3 xil suyuqlikdan 50 tadan tomchi tomizing, ularning massasini tarozida o‘lchang va σ = m·g / (N·π·d) formula bilan sirt taranglik koeffitsiyentini hisoblang (d = 2 mm).',
+      'Для трёх и более жидкостей отсчитайте по 50 капель, взвесьте их и вычислите коэффициент поверхностного натяжения по формуле σ = m·g / (N·π·d) (d = 2 мм).',
+      'For at least 3 liquids count out 50 drops, weigh them and calculate the surface tension with σ = m·g / (N·π·d) (d = 2 mm).',
+    ),
+    goals: [
+      L('Sirt taranglik hodisasini tomchi hosil bo‘lishida kuzatish', 'Пронаблюдать поверхностное натяжение при образовании капли', 'See surface tension at work as a drop forms'),
+      L('Turli suyuqliklarning sirt taranglik koeffitsiyentini o‘lchash va taqqoslash', 'Измерить и сравнить коэффициенты поверхностного натяжения разных жидкостей', 'Measure and compare the surface tension of different liquids'),
+    ],
+    theory: [
+      L(
+        'Suyuqlik sirtidagi molekulalarni qo‘shni molekulalar suyuqlik ichiga tortadi, shuning uchun sirt tarang tortilgan elastik pardaga o‘xshaydi. Sirt chegarasiga urinma bo‘ylab ta’sir etib, sirtni qisqartirishga intiladigan kuch **sirt taranglik kuchi** deyiladi: F = σ·l.',
+        'Молекулы на поверхности жидкости притягиваются соседями внутрь, поэтому поверхность похожа на натянутую упругую плёнку. Сила, действующая по касательной к поверхности вдоль её границы и стремящаяся сократить поверхность, называется **силой поверхностного натяжения**: F = σ·l.',
+        'Molecules at the surface of a liquid are pulled inwards by their neighbours, so the surface behaves like a stretched elastic film. The force that acts along the boundary, tangent to the surface, and tends to shrink it is the **surface tension force**: F = σ·l.',
+      ),
+      L(
+        '**Sirt taranglik koeffitsiyenti** σ — sirt chegarasining 1 m uzunligiga to‘g‘ri keladigan kuch; birligi N/m. 20 °C da suv uchun σ ≈ 0,073 N/m, spirt uchun ≈ 0,022 N/m. Sovun va boshqa sirt-faol moddalar σ ni kamaytiradi.',
+        '**Коэффициент поверхностного натяжения** σ — сила, приходящаяся на 1 м длины границы поверхности; единица Н/м. При 20 °C у воды σ ≈ 0,073 Н/м, у спирта ≈ 0,022 Н/м. Мыло и другие поверхностно-активные вещества уменьшают σ.',
+        'The **surface tension** σ is the force per 1 m of the boundary of the surface; its unit is N/m. At 20 °C σ ≈ 0.073 N/m for water and ≈ 0.022 N/m for alcohol. Soap and other surfactants lower σ.',
+      ),
+      L(
+        '**Tomchilar usuli**: byuretkadan tomayotgan tomchi og‘irligi bo‘yin aylanasi bo‘ylab ta’sir etuvchi sirt taranglik kuchiga tenglashganda uziladi: m₁·g = σ·π·d. N ta tomchining umumiy massasi m ni o‘lchab, σ = m·g / (N·π·d) topiladi.',
+        '**Метод отрыва капель**: капля из бюретки отрывается, когда её вес сравнивается с силой поверхностного натяжения, действующей по окружности шейки: m₁·g = σ·π·d. Измерив общую массу m N капель, находят σ = m·g / (N·π·d).',
+        '**The drop method**: a drop from a burette breaks off when its weight equals the surface tension force acting around the neck: m₁·g = σ·π·d. Weighing N drops (total mass m) gives σ = m·g / (N·π·d).',
+      ),
+    ],
+    formula: 'σ = m·g / (N·π·d)',
+    formulas: [
+      fx('σ = F / l', L(
+        'Sirt taranglik koeffitsiyenti — sirt chegarasining birlik uzunligiga ta’sir etuvchi kuch (N/m).',
+        'Коэффициент поверхностного натяжения — сила на единицу длины границы поверхности (Н/м).',
+        'Surface tension is the force per unit length of the boundary of the surface (N/m).',
+      )),
+      fx('m₁·g = σ·π·d', L(
+        'Tomchi uzilish sharti: tomchi og‘irligi bo‘yin aylanasi (uzunligi π·d) bo‘ylab ta’sir etuvchi sirt taranglik kuchiga tenglashadi.',
+        'Условие отрыва капли: её вес равен силе поверхностного натяжения по окружности шейки (длина π·d).',
+        'A drop breaks off when its weight equals the surface tension force around the neck (length π·d).',
+      )),
+      fx('σ = m·g / (N·π·d)', L(
+        'Suv uchun: m = 2,34 g, N = 50, d = 2 mm: σ = 0,00234 · 9,8 / (50 · 3,14 · 0,002) ≈ 0,073 N/m.',
+        'Для воды: m = 2,34 г, N = 50, d = 2 мм: σ = 0,00234 · 9,8 / (50 · 3,14 · 0,002) ≈ 0,073 Н/м.',
+        'For water: m = 2.34 g, N = 50, d = 2 mm: σ = 0.00234 · 9.8 / (50 · 3.14 · 0.002) ≈ 0.073 N/m.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Sirt taranglik kuchi qanday yo‘nalgan?',
+        'Как направлена сила поверхностного натяжения?',
+        'Which way does the surface tension force act?',
+      ), [
+        L('Sirtga urinma bo‘ylab, sirtni qisqartirishga intiladi', 'По касательной к поверхности, стремясь её сократить', 'Along the surface, tending to shrink it'),
+        L('Sirtga tik, suyuqlik ichiga', 'Перпендикулярно поверхности, внутрь жидкости', 'Perpendicular to the surface, into the liquid'),
+        L('Sirtga tik, tashqariga', 'Перпендикулярно поверхности, наружу', 'Perpendicular to the surface, outwards'),
+        L('Doim pastga, og‘irlik kuchi bo‘ylab', 'Всегда вниз, как сила тяжести', 'Always downwards, like gravity'),
+      ], 0, L(
+        'Sirt taranglik kuchi sirt chegarasiga tik va sirtga urinma bo‘ylab yo‘nalgan: u sirt yuzini kamaytirishga intiladi.',
+        'Сила поверхностного натяжения направлена перпендикулярно границе и по касательной к поверхности: она стремится уменьшить площадь поверхности.',
+        'The surface tension force is perpendicular to the boundary and tangent to the surface: it tends to reduce the area of the surface.',
+      )),
+      hwNum('hw2', L(
+        'Bo‘ynining diametri 2 mm bo‘lgan byuretkadan tomgan 40 ta suv tomchisining massasi 1,87 g. Suvning sirt taranglik koeffitsiyentini toping (N/m).',
+        'Масса 40 капель воды из бюретки с диаметром шейки 2 мм равна 1,87 г. Найдите коэффициент поверхностного натяжения воды (Н/м).',
+        '40 drops of water from a burette with a 2 mm neck have a mass of 1.87 g. Find the surface tension of water (N/m).',
+      ), 0.073, 'N/m', 0.001, L(
+        'σ = m·g / (N·π·d) = 0,00187 · 9,8 / (40 · 3,14 · 0,002) ≈ 0,073 N/m.',
+        'σ = m·g / (N·π·d) = 0,00187 · 9,8 / (40 · 3,14 · 0,002) ≈ 0,073 Н/м.',
+        'σ = m·g / (N·π·d) = 0.00187 · 9.8 / (40 · 3.14 · 0.002) ≈ 0.073 N/m.',
+      )),
+      hwNum('hw3', L(
+        'Uzunligi 5 sm bo‘lgan sim suv sirtidan ajratib olinmoqda. Suv pardasi simning ikki tomonidan tortadi. Sirt taranglik kuchi necha mN? (σ = 0,073 N/m)',
+        'Проволоку длиной 5 см отрывают от поверхности воды. Плёнка тянет её с двух сторон. Какова сила поверхностного натяжения (мН)? (σ = 0,073 Н/м)',
+        'A 5 cm wire is lifted off the water surface. The film pulls it on both sides. What is the surface tension force (mN)? (σ = 0.073 N/m)',
+      ), 7.3, 'mN', 0.05, L(
+        'Parda chegarasining uzunligi 2l: F = σ · 2l = 0,073 · 2 · 0,05 = 0,0073 N = 7,3 mN.',
+        'Длина границы плёнки 2l: F = σ · 2l = 0,073 · 2 · 0,05 = 0,0073 Н = 7,3 мН.',
+        'The boundary of the film is 2l long: F = σ · 2l = 0.073 · 2 · 0.05 = 0.0073 N = 7.3 mN.',
+      )),
+      hwNum('hw4', L(
+        'Bo‘yni 1,5 mm li pipetkadan tomayotgan spirt (σ = 0,022 N/m) tomchisining massasi uzilish paytida necha mg bo‘ladi?',
+        'Какова масса (мг) капли спирта (σ = 0,022 Н/м) в момент отрыва от пипетки с шейкой 1,5 мм?',
+        'What is the mass (mg) of a drop of alcohol (σ = 0.022 N/m) as it breaks off a pipette with a 1.5 mm neck?',
+      ), 10.6, 'mg', 0.1, L(
+        'm₁ = σ·π·d / g = 0,022 · 3,14 · 0,0015 / 9,8 ≈ 1,06·10⁻⁵ kg ≈ 10,6 mg.',
+        'm₁ = σ·π·d / g = 0,022 · 3,14 · 0,0015 / 9,8 ≈ 1,06·10⁻⁵ кг ≈ 10,6 мг.',
+        'm₁ = σ·π·d / g = 0.022 · 3.14 · 0.0015 / 9.8 ≈ 1.06·10⁻⁵ kg ≈ 10.6 mg.',
+      )),
+      hwOpen('hw5', L(
+        'Nega suvga sovun qo‘shilganda tomchilar kichikroq bo‘lib qoladi?',
+        'Почему капли мыльной воды мельче капель чистой воды?',
+        'Why are drops of soapy water smaller than drops of clean water?',
+      ), L(
+        'Sovun suvning sirt taranglik koeffitsiyentini kamaytiradi. Tomchi og‘irligi σ·π·d ga yetganda uziladi; σ kichik bo‘lsa, tomchi kichikroq og‘irlikda — ya’ni kichikroq hajmda uziladi. Shuning uchun bir xil hajmdagi sovunli suvdan ko‘proq tomchi chiqadi.',
+        'Мыло уменьшает коэффициент поверхностного натяжения воды. Капля отрывается, когда её вес достигает σ·π·d; при меньшем σ она отрывается при меньшем весе, то есть меньшем объёме. Поэтому из того же объёма мыльной воды получается больше капель.',
+        'Soap lowers the surface tension of water. A drop breaks off when its weight reaches σ·π·d; with a smaller σ it breaks off at a smaller weight, that is, a smaller volume. So the same volume of soapy water gives more drops.',
+      )),
+    ],
+    durationMin: 20,
+    level: 'intermediate',
+    param: {
+      label: L('Suyuqlik', 'Жидкость', 'Liquid'), symbol: '', unit: L('', '', ''), min: 0, max: DROP_LIQUIDS.length - 1, step: 1, initial: 0, digits: 0,
+      labels: DROP_LIQUIDS.map(l => l.name),
+    },
+    columns: [
+      { key: 'idx', symbol: '', unit: L('Suyuqlik', 'Жидкость', 'Liquid'), digits: 0 },
+      { key: 'm', symbol: 'm (N = 50)', unit: U.g, digits: 2 },
+      { key: 'sigma', symbol: 'σ', unit: U.Nm, digits: 3 },
+    ],
+    measure: i => {
+      const k = Math.round(i)
+      const m = dropsMass(DROP_LIQUIDS[k].sigma)
+      return { idx: k, m, sigma: ((m / 1000) * g) / (DROP_N * Math.PI * DROP_NECK * 1e-3) }
+    },
+    conclusion: L(
+      'Har bir suyuqlik uchun σ o‘ziga xos kattalik: suv — 0,073 N/m, glitserin — 0,063 N/m, sovunli suv — 0,040 N/m, spirt — 0,022 N/m. σ qancha kichik bo‘lsa, tomchi shuncha yengil bo‘lib uziladi; sovun suvning sirt tarangligini deyarli ikki marta kamaytiradi.',
+      'У каждой жидкости своё σ: вода — 0,073 Н/м, глицерин — 0,063 Н/м, мыльная вода — 0,040 Н/м, спирт — 0,022 Н/м. Чем меньше σ, тем легче капля в момент отрыва; мыло уменьшает поверхностное натяжение воды почти вдвое.',
+      'Each liquid has its own σ: water 0.073 N/m, glycerol 0.063 N/m, soapy water 0.040 N/m, alcohol 0.022 N/m. The smaller σ, the lighter the drop when it breaks off; soap almost halves the surface tension of water.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'air-humidity',
+    sim: 'psychrometer',
+    group: 'textbook',
+    grade: 9,
+    topic: 42,
+    order: 3,
+    title: L('Havoning nisbiy namligini aniqlash', 'Определение относительной влажности воздуха', 'Measuring the relative humidity of air'),
+    summary: L(
+      'Psixrometrning quruq va nam termometrlari ko‘rsatishlarini taqqoslang. Ularning farqi bo‘yicha psixrometrik jadvaldan havoning nisbiy namligini toping va xona isiganda namlik qanday o‘zgarishini kuzating.',
+      'Сравните показания сухого и влажного термометров психрометра. По их разности найдите относительную влажность воздуха по психрометрической таблице и проследите, как меняется влажность, когда комната нагревается.',
+      'Compare the dry and wet thermometers of a psychrometer. Use their difference and the psychrometric table to find the relative humidity, and see how it changes as the room warms up.',
+    ),
+    task: L(
+      'Xona haroratining kamida 3 qiymatida quruq (t₁) va nam (t₂) termometr ko‘rsatishlarini yozing, Δt = t₁ − t₂ ni hisoblang va psixrometrik jadvaldan nisbiy namlikni toping.',
+      'При трёх и более значениях температуры в комнате запишите показания сухого (t₁) и влажного (t₂) термометров, вычислите Δt = t₁ − t₂ и найдите относительную влажность по психрометрической таблице.',
+      'For at least 3 room temperatures record the dry (t₁) and wet (t₂) thermometer readings, calculate Δt = t₁ − t₂ and find the relative humidity from the psychrometric table.',
+    ),
+    goals: [
+      L('Psixrometr bilan havoning nisbiy namligini o‘lchashni o‘rganish', 'Научиться измерять относительную влажность психрометром', 'Learn to measure relative humidity with a psychrometer'),
+      L('Bug‘ miqdori o‘zgarmaganda nisbiy namlik haroratga qanday bog‘liqligini ko‘rish', 'Увидеть, как относительная влажность зависит от температуры при неизменном количестве пара', 'See how the relative humidity depends on temperature when the amount of vapour stays the same'),
+    ],
+    theory: [
+      L(
+        'Havo tarkibida doimo suv bug‘i bo‘ladi. 1 m³ havodagi suv bug‘ining massasi **absolyut namlik** ρ deyiladi. Har bir haroratda havoda bo‘lishi mumkin bo‘lgan bug‘ miqdori chegaralangan — bu **to‘yingan bug‘** zichligi ρ₀; u harorat ortishi bilan tez ortadi.',
+        'В воздухе всегда есть водяной пар. Масса водяного пара в 1 м³ воздуха называется **абсолютной влажностью** ρ. При каждой температуре количество пара в воздухе ограничено — это плотность **насыщенного пара** ρ₀; она быстро растёт с температурой.',
+        'Air always contains water vapour. The mass of vapour in 1 m³ of air is the **absolute humidity** ρ. At each temperature the amount of vapour the air can hold is limited — the density of **saturated vapour** ρ₀, which grows quickly with temperature.',
+      ),
+      L(
+        '**Nisbiy namlik** φ havodagi bug‘ zichligi (bosimi) shu haroratdagi to‘yingan bug‘ zichligining (bosimining) necha foizini tashkil etishini ko‘rsatadi: φ = ρ / ρ₀ · 100 % = p / p₀ · 100 %. Odam uchun eng qulay nisbiy namlik 40–60 %.',
+        '**Относительная влажность** φ показывает, сколько процентов составляет плотность (давление) пара в воздухе от плотности (давления) насыщенного пара при той же температуре: φ = ρ / ρ₀ · 100 % = p / p₀ · 100 %. Для человека наиболее благоприятна влажность 40–60 %.',
+        'The **relative humidity** φ shows what percentage the vapour density (pressure) in the air is of the saturated vapour density (pressure) at the same temperature: φ = ρ / ρ₀ · 100 % = p / p₀ · 100 %. People feel best at 40–60 %.',
+      ),
+      L(
+        'Nisbiy namlik **psixrometr** bilan o‘lchanadi. U ikkita termometrdan iborat: biri quruq, ikkinchisining idishchasi ho‘l pilikka o‘ralgan. Pilikdan suv bug‘lanib, idishchani sovitadi, shuning uchun nam termometr kamroq harorat ko‘rsatadi; havo qancha quruq bo‘lsa, farq Δt = t₁ − t₂ shuncha katta. φ psixrometrik jadvaldan t₁ va Δt bo‘yicha topiladi.',
+        'Относительную влажность измеряют **психрометром**. Он состоит из двух термометров: сухого и влажного, резервуар которого обёрнут мокрой тканью. Вода с ткани испаряется и охлаждает резервуар, поэтому влажный термометр показывает меньшую температуру; чем суше воздух, тем больше разность Δt = t₁ − t₂. φ находят по психрометрической таблице по t₁ и Δt.',
+        'Relative humidity is measured with a **psychrometer**: two thermometers, one dry and one with its bulb wrapped in a wet wick. Water evaporating from the wick cools the bulb, so the wet thermometer reads lower; the drier the air, the larger the difference Δt = t₁ − t₂. φ is read from the psychrometric table using t₁ and Δt.',
+      ),
+    ],
+    formula: 'φ = ρ / ρ₀ · 100 %',
+    formulas: [
+      fx('φ = ρ / ρ₀ · 100 %', L(
+        'ρ — havodagi bug‘ zichligi, ρ₀ — shu haroratdagi to‘yingan bug‘ zichligi. 20 °C da ρ₀ ≈ 17,3 g/m³: ρ = 10,4 g/m³ bo‘lsa, φ ≈ 60 %.',
+        'ρ — плотность пара в воздухе, ρ₀ — плотность насыщенного пара при той же температуре. При 20 °C ρ₀ ≈ 17,3 г/м³: если ρ = 10,4 г/м³, то φ ≈ 60 %.',
+        'ρ is the vapour density in the air, ρ₀ the saturated vapour density at the same temperature. At 20 °C ρ₀ ≈ 17.3 g/m³: with ρ = 10.4 g/m³, φ ≈ 60 %.',
+      )),
+      fx('φ = p / p₀ · 100 %', L(
+        'Xuddi shu bug‘ bosimi bo‘yicha: bu tajribada xonadagi bug‘ bosimi p = 1,4 kPa, 20 °C da p₀ ≈ 2,33 kPa, demak φ ≈ 60 %.',
+        'То же по давлению пара: в этом опыте давление пара в комнате p = 1,4 кПа, при 20 °C p₀ ≈ 2,33 кПа, значит φ ≈ 60 %.',
+        'The same with vapour pressure: in this experiment the vapour pressure in the room is p = 1.4 kPa, at 20 °C p₀ ≈ 2.33 kPa, so φ ≈ 60 %.',
+      )),
+      fx('Δt = t₁ − t₂', L(
+        'Quruq va nam termometrlar ko‘rsatishlari farqi. 20 °C da Δt ≈ 4,8 °C — psixrometrik jadval bo‘yicha φ ≈ 60 %.',
+        'Разность показаний сухого и влажного термометров. При 20 °C Δt ≈ 4,8 °C — по психрометрической таблице φ ≈ 60 %.',
+        'The difference between the dry and wet readings. At 20 °C Δt ≈ 4.8 °C — by the psychrometric table φ ≈ 60 %.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Psixrometrda nam termometr nima uchun quruq termometrdan kamroq harorat ko‘rsatadi?',
+        'Почему влажный термометр психрометра показывает меньшую температуру, чем сухой?',
+        'Why does the wet thermometer of a psychrometer read lower than the dry one?',
+      ), [
+        L('Pilikdan suv bug‘lanib, idishchani sovitadi', 'Вода испаряется с ткани и охлаждает резервуар', 'Water evaporating from the wick cools the bulb'),
+        L('Nam termometr noto‘g‘ri darajalangan', 'Влажный термометр неверно проградуирован', 'The wet thermometer is marked wrongly'),
+        L('Suv havoni isitadi', 'Вода нагревает воздух', 'The water warms the air'),
+        L('Nam termometrga yorug‘lik tushmaydi', 'На влажный термометр не падает свет', 'No light falls on the wet thermometer'),
+      ], 0, L(
+        'Bug‘lanishda suyuqlik eng tez molekulalarini yo‘qotadi va soviydi. Havo qancha quruq bo‘lsa, bug‘lanish shuncha tez va nam termometr shuncha past harorat ko‘rsatadi.',
+        'При испарении жидкость теряет самые быстрые молекулы и охлаждается. Чем суше воздух, тем быстрее испарение и тем ниже показание влажного термометра.',
+        'Evaporation takes away the fastest molecules, so the liquid cools. The drier the air, the faster the evaporation and the lower the wet reading.',
+      )),
+      hwNum('hw2', L(
+        '20 °C da to‘yingan bug‘ zichligi 17,3 g/m³. Havodagi bug‘ zichligi 8,65 g/m³ bo‘lsa, nisbiy namlik necha foiz?',
+        'При 20 °C плотность насыщенного пара 17,3 г/м³. Какова относительная влажность (%), если плотность пара в воздухе 8,65 г/м³?',
+        'At 20 °C the saturated vapour density is 17.3 g/m³. What is the relative humidity (%) if the vapour density is 8.65 g/m³?',
+      ), 50, '%', 0.5, L(
+        'φ = ρ / ρ₀ · 100 % = 8,65 / 17,3 · 100 % = 50 %.',
+        'φ = ρ / ρ₀ · 100 % = 8,65 / 17,3 · 100 % = 50 %.',
+        'φ = ρ / ρ₀ · 100 % = 8.65 / 17.3 · 100 % = 50 %.',
+      )),
+      hwNum('hw3', L(
+        'Xona havosining harorati 20 °C, nisbiy namligi 60 % (ρ₀ = 17,3 g/m³). 1 m³ havoda necha gramm suv bug‘i bor?',
+        'Температура воздуха в комнате 20 °C, относительная влажность 60 % (ρ₀ = 17,3 г/м³). Сколько граммов водяного пара в 1 м³ воздуха?',
+        'The room air is at 20 °C with 60 % relative humidity (ρ₀ = 17.3 g/m³). How many grams of water vapour are in 1 m³ of air?',
+      ), 10.4, 'g', 0.05, L(
+        'ρ = φ · ρ₀ = 0,6 · 17,3 ≈ 10,4 g/m³ — 1 m³ havoda 10,4 g bug‘ bor.',
+        'ρ = φ · ρ₀ = 0,6 · 17,3 ≈ 10,4 г/м³ — в 1 м³ воздуха 10,4 г пара.',
+        'ρ = φ · ρ₀ = 0.6 · 17.3 ≈ 10.4 g/m³ — 10.4 g of vapour per 1 m³ of air.',
+      )),
+      hwNum('hw4', L(
+        'Hajmi 50 m³ bo‘lgan sinfxonada harorat 20 °C, nisbiy namlik 40 % (ρ₀ = 17,3 g/m³). Xona havosida necha gramm suv bug‘i bor?',
+        'В классе объёмом 50 м³ температура 20 °C, относительная влажность 40 % (ρ₀ = 17,3 г/м³). Сколько граммов водяного пара в воздухе класса?',
+        'A 50 m³ classroom is at 20 °C with 40 % relative humidity (ρ₀ = 17.3 g/m³). How many grams of water vapour are in its air?',
+      ), 346, 'g', 1, L(
+        'm = φ · ρ₀ · V = 0,4 · 17,3 · 50 = 346 g.',
+        'm = φ · ρ₀ · V = 0,4 · 17,3 · 50 = 346 г.',
+        'm = φ · ρ₀ · V = 0.4 · 17.3 · 50 = 346 g.',
+      )),
+      hwOpen('hw5', L(
+        'Nega qishda isitilgan xonada havo quruq bo‘lib qoladi, garchi undagi bug‘ miqdori o‘zgarmasa ham?',
+        'Почему зимой в натопленной комнате воздух становится сухим, хотя количество пара в нём не меняется?',
+        'Why does the air in a heated room become dry in winter, even though the amount of vapour in it does not change?',
+      ), L(
+        'Isitilganda havo harorati ortadi, to‘yingan bug‘ zichligi ρ₀ esa tez ortadi. Bug‘ miqdori ρ o‘zgarmasa, φ = ρ / ρ₀ kamayadi — havo quruq bo‘lib qoladi. Shuning uchun qishda xonalarda havo namlatgichlardan foydalaniladi.',
+        'При нагревании температура воздуха растёт, а плотность насыщенного пара ρ₀ быстро увеличивается. Если количество пара ρ не меняется, φ = ρ / ρ₀ уменьшается — воздух становится сухим. Поэтому зимой в комнатах используют увлажнители.',
+        'Heating raises the air temperature, and the saturated vapour density ρ₀ grows quickly. If the amount of vapour ρ stays the same, φ = ρ / ρ₀ falls and the air becomes dry. That is why humidifiers are used in winter.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Xona harorati (quruq termometr)', 'Температура в комнате (сухой термометр)', 'Room temperature (dry thermometer)'), symbol: 't₁', unit: U.C, min: 14, max: 26, step: 2, initial: 20, digits: 0 },
+    columns: [
+      { key: 't1', symbol: 't₁', unit: U.C, digits: 0 },
+      { key: 't2', symbol: 't₂', unit: U.C, digits: 1 },
+      { key: 'dt', symbol: 'Δt', unit: U.C, digits: 1 },
+      { key: 'phi', symbol: 'φ', unit: PCT, digits: 0 },
+    ],
+    measure: t => {
+      const t2 = wetBulb(t)
+      return { t1: t, t2, dt: t - t2, phi: humidity(t) }
+    },
+    conclusion: L(
+      'Xona isiganda (havodagi bug‘ miqdori o‘zgarmasa) quruq va nam termometrlar farqi Δt ortadi, nisbiy namlik esa kamayadi: 14 °C da φ ≈ 88 %, 20 °C da ≈ 60 %, 26 °C da ≈ 42 %. Sababi — harorat ortishi bilan to‘yingan bug‘ zichligi tez ortadi.',
+      'Когда комната нагревается (а количество пара в воздухе не меняется), разность показаний Δt растёт, а относительная влажность уменьшается: при 14 °C φ ≈ 88 %, при 20 °C ≈ 60 %, при 26 °C ≈ 42 %. Причина — плотность насыщенного пара быстро растёт с температурой.',
+      'As the room warms up (with the same amount of vapour in the air) the difference Δt grows and the relative humidity falls: φ ≈ 88 % at 14 °C, ≈ 60 % at 20 °C, ≈ 42 % at 26 °C. The reason is that the saturated vapour density grows quickly with temperature.',
+    ),
+    minRows: 3,
+  },
+  // ───────────── extra labs ─────────────
   {
     id: 'incline-friction',
     sim: 'incline',

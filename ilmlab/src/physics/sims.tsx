@@ -13,12 +13,14 @@ import {
 import { useLang } from '../i18n'
 import type { Lang } from '../contracts/types'
 import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ } from '../content/physics/grade8'
-import { CART_F, CART_S, COLLISION_M1, COLLISION_V1, INCLINE_L, INCLINE_MU, OSC_K } from '../content/physics/grade9'
+import {
+  CART_F, CART_S, COLLISION_M1, COLLISION_V1, DROP_LIQUIDS, DROP_N, INCLINE_L, INCLINE_MU, OSC_K, dropsMass, oilFilm, satPressure, wetBulb,
+} from '../content/physics/grade9'
 import { EFF_L, EMF_E, EMF_R, GAS_P0, GAS_T0, GAS_V0, PEND_N, PROJ_V0, diodeCurrent, inclinePull, projectile } from '../content/physics/grade10'
 import { IND_K, IND_N, IND_V, LAMBDA_RED, LAMBDA_VIOLET, LUX_I1, LUX_R, RES_R, gratingB, rlc } from '../content/physics/grade11'
 import { C_WATER } from '../content/physics/shared'
 
-type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV' | 'mA' | 'Hz' | 'lx' | 'cd'
+type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'mm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV' | 'mA' | 'Hz' | 'lx' | 'cd'
 const UNITS: Record<UnitKey, Record<Lang, string>> = {
   A: { uz: 'A', ru: 'А', en: 'A' },
   mA: { uz: 'mA', ru: 'мА', en: 'mA' },
@@ -40,6 +42,7 @@ const UNITS: Record<UnitKey, Record<Lang, string>> = {
   m: { uz: 'm', ru: 'м', en: 'm' },
   g: { uz: 'g', ru: 'г', en: 'g' },
   cm: { uz: 'sm', ru: 'см', en: 'cm' },
+  mm: { uz: 'mm', ru: 'мм', en: 'mm' },
   Ohm: { uz: 'Om', ru: 'Ом', en: 'Ω' },
 }
 /** Fixed-digit number + unit in the current language (decimal comma for uz/ru). */
@@ -1998,6 +2001,206 @@ function Illuminance({ value, has }: { value: number; has: Has }) {
   )
 }
 
+/* ───────────────────────── 25. Size of a molecule: an oil film on water (grade 9, topic 13) ───────────────────────── */
+/** Top view of the tray: spot centre, 10 px per cm, tray rectangle. */
+const OIL = { cx: 300, cy: 196, px: 10, tx: 120, ty: 26, tw: 360, th: 330 }
+const frac = (v: number) => v - Math.floor(v)
+/** Talc specks: fixed pseudo-random positions over the water. */
+const TALC = Array.from({ length: 460 }, (_, i) => {
+  const a = frac(Math.sin(i * 12.9898) * 43758.5453), b = frac(Math.sin(i * 78.233) * 24634.6345)
+  return { x: OIL.tx + 10 + a * (OIL.tw - 20), y: OIL.ty + 10 + b * (OIL.th - 20), r: 0.9 + frac(a * 7.31) * 1 }
+})
+
+function OilFilm({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { cx, cy, px, tx, ty, tw, th } = OIL
+  const n = Math.round(value)
+  const { D } = oilFilm(n)
+  const spread = has('tray') && has('pipette')
+  const R = useSpringValue(spread ? (D / 2) * px : 0, reduce, 9, 7)
+  const ry = ty + th + 14 // top edge of the ruler
+  const tip = { x: cx + 10, y: cy - 10 }, top = { x: cx + 140, y: cy - 150 } // pipette axis
+  const along = (u: number) => ({ x: top.x + (tip.x - top.x) * u, y: top.y + (tip.y - top.y) * u })
+  return (
+    <g>
+      {/* tray of water, seen from above */}
+      {has('tray') && <g>
+        <rect x={tx - 8} y={ty - 8} width={tw + 16} height={th + 16} rx="22" fill={STEEL} />
+        <rect x={tx} y={ty} width={tw} height={th} rx="16" fill="#cfe6f5" />
+      </g>}
+      {/* the oil patch: a film one molecule thick */}
+      {spread && R > 0.5 && <g>
+        <circle cx={cx} cy={cy} r={R} fill="#e9f5ff" opacity={has('talc') ? 0.95 : 0.35} />
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke="#c9b7e8" strokeWidth="2" opacity="0.6" />
+        <circle cx={cx - R * 0.25} cy={cy - R * 0.2} r={R * 0.45} fill="#f6ecb8" opacity="0.22" />
+      </g>}
+      {/* talc: pushed aside by the oil, piling up at the edge of the patch */}
+      {has('tray') && has('talc') && <g>
+        {TALC.filter(p => Math.hypot(p.x - cx, p.y - cy) > R + 3).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#fbfbf6" opacity="0.9" />)}
+        {spread && R > 0.5 && <circle cx={cx} cy={cy} r={R + 3} fill="none" stroke="#fbfbf6" strokeWidth="4" strokeDasharray="2 2.5" opacity="0.95" />}
+      </g>}
+      {/* pipette held over the water */}
+      {has('tray') && has('pipette') && <g>
+        <line x1={top.x} y1={top.y} x2={tip.x} y2={tip.y} stroke="#eef6fb" strokeWidth="12" strokeLinecap="round" />
+        <line x1={top.x} y1={top.y} x2={tip.x} y2={tip.y} stroke={STEEL} strokeWidth="12" strokeLinecap="round" opacity="0.35" />
+        <line x1={along(0.25).x} y1={along(0.25).y} x2={along(0.96).x} y2={along(0.96).y} stroke="#f2d77a" strokeWidth="5" strokeLinecap="round" />
+        <ellipse cx={along(-0.08).x} cy={along(-0.08).y} rx="16" ry="12" fill={TILE.terracotta} transform={`rotate(-47 ${along(-0.08).x} ${along(-0.08).y})`} />
+        <circle cx={tip.x - 4} cy={tip.y + 5} r="3.5" fill="#f2d77a" />
+        <Label x={tx + tw + 16} y={ty + 34} anchor="start" size={15} color={TILE.lapis}>{`n = ${n}`}</Label>
+      </g>}
+      {/* ruler under the tray: the patch diameter */}
+      {has('ruler') && <g>
+        <rect x={cx - 15 * px} y={ry} width={30 * px} height="18" fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: 31 }, (_, i) => (
+          <g key={i}>
+            <line x1={cx - 15 * px + i * px} y1={ry} x2={cx - 15 * px + i * px} y2={ry + (i % 5 === 0 ? 9 : 5)} stroke={INK} strokeWidth="1" />
+            {i % 5 === 0 && <text x={cx - 15 * px + i * px} y={ry + 17} textAnchor="middle" fontSize="8" fill={INK} fontFamily="Manrope Variable, sans-serif">{i}</text>}
+          </g>
+        ))}
+        {spread && R > 0.5 && <g>
+          <line x1={cx - R} y1={cy} x2={cx - R} y2={ry + 24} stroke={TILE.goldDeep} strokeWidth="1.3" strokeDasharray="4 4" />
+          <line x1={cx + R} y1={cy} x2={cx + R} y2={ry + 24} stroke={TILE.goldDeep} strokeWidth="1.3" strokeDasharray="4 4" />
+          <line x1={cx - R} y1={ry + 22} x2={cx + R} y2={ry + 22} stroke={TILE.goldDeep} strokeWidth="1.5" />
+          <Label x={cx} y={ry + 40} size={13} color={TILE.goldDeep}>{`D = ${q(D, 1, 'cm')}`}</Label>
+        </g>}
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 26. Surface tension by counting drops (grade 9, topic 34) ───────────────────────── */
+/** Burette axis x, stand rod x and tip y; DROP_N drops take DRP.run seconds. */
+const DRP = { bx: 370, sx: 240, tip: 200, run: 10 }
+
+function Drops({ value, runKey, reduce, has }: { value: number; runKey: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { bx, sx, tip, run } = DRP
+  const liq = DROP_LIQUIDS[Math.round(value)] ?? DROP_LIQUIDS[0]
+  const m1 = dropsMass(liq.sigma) / DROP_N // g per drop
+  const { started, elapsed } = useRun(runKey, run, reduce, value)
+  const per = run / DROP_N
+  const ready = has('stand') && has('burette')
+  const count = ready && started ? Math.min(DROP_N, Math.floor(elapsed / per + 1e-9)) : 0
+  const phase = ready && started && count < DROP_N ? frac(elapsed / per) : 0
+  const rMax = 3 + 4 * (liq.sigma / 0.073) // smaller σ — smaller drop
+  const collect = has('balance') && has('beaker')
+  const level = 14 + (count / DROP_N) * 10 // liquid in the beaker, px
+  const bottom = collect ? FLOOR - 62 - level : FLOOR - 4
+  const growing = phase > 0 && phase < 0.7
+  const fallY = phase >= 0.7 ? tip + rMax + ((phase - 0.7) / 0.3) * (bottom - tip - rMax) : null
+  return (
+    <g>
+      <Floor />
+      {/* balance with the beaker on its pan */}
+      {has('balance') && <g>
+        <rect x={bx - 74} y={FLOOR - 54} width="148" height="54" rx="8" fill={STEEL_DARK} />
+        <rect x={bx - 62} y={FLOOR - 62} width="124" height="8" rx="3" fill={STEEL} />
+        <rect x={bx - 38} y={FLOOR - 42} width="76" height="28" rx="4" fill="#0f1d2e" />
+        <text x={bx} y={FLOOR - 22} textAnchor="middle" fontSize="15" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{q(collect ? count * m1 : 0, 2, 'g')}</text>
+      </g>}
+      {has('balance') && has('beaker') && <g>
+        <rect x={bx - 38} y={FLOOR - 62 - level} width="76" height={level} fill={liq.color} opacity="0.9" />
+        <path d={`M${bx - 42} ${FLOOR - 140} V${FLOOR - 66} Q${bx - 42} ${FLOOR - 62} ${bx - 38} ${FLOOR - 62} H${bx + 38} Q${bx + 42} ${FLOOR - 62} ${bx + 42} ${FLOOR - 66} V${FLOOR - 140}`} fill="rgb(230 242 250 / 0.35)" stroke={STEEL} strokeWidth="2.4" />
+      </g>}
+      {/* stand and clamp */}
+      {has('stand') && <g>
+        <rect x={sx - 54} y={FLOOR - 12} width="106" height="12" rx="3" fill={STEEL_DARK} />
+        <rect x={sx - 4} y="40" width="8" height={FLOOR - 52} fill={STEEL} />
+        <rect x={sx} y="104" width={bx - sx - 8} height="7" rx="2" fill={STEEL_DARK} />
+      </g>}
+      {/* burette with the liquid, stopcock and a 2 mm neck */}
+      {has('burette') && <g>
+        <rect x={bx - 8} y="40" width="16" height="140" rx="3" fill="rgb(230 242 250 / 0.5)" stroke={STEEL} strokeWidth="2" />
+        <rect x={bx - 6} y="62" width="12" height="116" fill={liq.color} stroke={STEEL} strokeWidth="0.6" />
+        {Array.from({ length: 7 }, (_, i) => <line key={i} x1={bx - 8} y1={70 + i * 16} x2={bx - 2} y2={70 + i * 16} stroke={INK} strokeWidth="1" />)}
+        <rect x={bx - 10} y="180" width="20" height="8" rx="2" fill={STEEL_DARK} />
+        <rect x={bx + 10} y="182" width="14" height="4" rx="1.5" fill={TILE.terracotta} />
+        <path d={`M${bx - 4} 188 L${bx - 2} ${tip} H${bx + 2} L${bx + 4} 188 Z`} fill="rgb(230 242 250 / 0.6)" stroke={STEEL} strokeWidth="1.5" />
+        <Label x={bx - 16} y={tip + 4} anchor="end" size={12} color={STEEL_DARK}>{`d = ${q(2, 0, 'mm')}`}</Label>
+      </g>}
+      {/* the drop growing on the tip, then falling */}
+      {ready && growing && <circle cx={bx} cy={tip + rMax * (phase / 0.7)} r={1.5 + rMax * (phase / 0.7)} fill={liq.color} stroke={STEEL} strokeWidth="0.8" />}
+      {ready && fallY !== null && <circle cx={bx} cy={fallY} r={rMax} fill={liq.color} stroke={STEEL} strokeWidth="0.8" />}
+      {ready && <Label x={bx + 34} y="150" anchor="start" size={15} color={TILE.lapis}>{`N = ${count}`}</Label>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 27. Relative humidity with a psychrometer (grade 9, topic 42) ───────────────────────── */
+/** Dry and wet thermometer x, top of the scale (40 °C), 0 °C level, px per °C. */
+const PSY = { xd: 270, xw: 370, zero: 310, px: 6, ox: -93 }
+/** Psychrometric table: φ (%) for the dry reading t and the difference Δt (same model as the lab). */
+const psyPhi = (t: number, dt: number) => Math.max(0, ((satPressure(t - dt) - 0.0667 * dt) / satPressure(t)) * 100)
+const PSY_ROWS = [14, 16, 18, 20, 22, 24, 26]
+const PSY_COLS = [0, 2, 4, 6, 8, 10]
+const PSY_TITLE = { uz: 'Psixrometrik jadval, φ (%)', ru: 'Психрометрическая таблица, φ (%)', en: 'Psychrometric table, φ (%)' }
+
+function Psychrometer({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { lang } = useLang()
+  const { xd, xw, zero, px } = PSY
+  const t1 = value
+  const t2Target = wetBulb(t1)
+  const cooling = has('wet') && has('water')
+  // the wick dries the bulb down slowly
+  const t2 = useSpringValue(cooling ? t2Target : t1, reduce, 1.2, 2.4)
+  const yOf = (t: number) => zero - t * px
+  const dt = t1 - t2Target
+  const phi = psyPhi(t1, dt)
+  const thermometer = (x: number, t: number, wick: boolean) => (
+    <g>
+      <rect x={x - 6} y={yOf(40) - 12} width="12" height={zero - yOf(40) + 30} rx="6" fill="#fbfcfd" stroke={STEEL} strokeWidth="1.6" />
+      <rect x={x - 2} y={yOf(t)} width="4" height={zero + 18 - yOf(t)} fill={TILE.terracotta} />
+      <circle cx={x} cy={zero + 28} r="10" fill={TILE.terracotta} stroke={STEEL} strokeWidth="1.6" />
+      {wick && <g>
+        <rect x={x - 13} y={zero + 14} width="26" height="30" rx="8" fill="#f4f1ea" stroke="#cfc6b4" strokeWidth="1.5" />
+        {[0, 1, 2].map(i => <line key={i} x1={x - 11} y1={zero + 22 + i * 8} x2={x + 11} y2={zero + 22 + i * 8} stroke="#ddd5c4" strokeWidth="1.2" />)}
+        <path d={`M${x - 4} ${zero + 44} C${x - 6} ${zero + 56} ${x + 4} ${zero + 58} ${x} ${zero + 70}`} fill="none" stroke="#f4f1ea" strokeWidth="6" strokeLinecap="round" />
+      </g>}
+      <Label x={x < 320 ? x - 10 : x + 10} y={yOf(t) + 4} anchor={x < 320 ? 'end' : 'start'} size={11} color={TILE.terracotta}>{q(t, 1, 'C')}</Label>
+    </g>
+  )
+  return (
+    <g transform={`translate(${PSY.ox} 0)`}>
+      {/* board with the scale between the thermometers */}
+      {has('board') && <g>
+        <rect x="220" y="36" width="200" height="314" rx="12" fill={WOOD} stroke={WOOD_DARK} strokeWidth="2" />
+        {Array.from({ length: 21 }, (_, i) => i * 2).map(t => (
+          <line key={t} x1={320 - (t % 10 === 0 ? 14 : 8)} y1={yOf(t)} x2={320 + (t % 10 === 0 ? 14 : 8)} y2={yOf(t)} stroke="#4a3522" strokeWidth={t % 10 === 0 ? 1.6 : 1} />
+        ))}
+        {[0, 10, 20, 30, 40].map(t => <text key={t} x="320" y={yOf(t) - 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#3a2a1a" fontFamily="Manrope Variable, sans-serif">{t}</text>)}
+        <Label x={xd} y="30" size={14} color={TILE.lapis}>t₁</Label>
+        <Label x={xw} y="30" size={14} color={TILE.lapis}>t₂</Label>
+      </g>}
+      {has('board') && has('dry') && thermometer(xd, t1, false)}
+      {has('board') && has('wet') && thermometer(xw, cooling ? t2 : t1, true)}
+      {/* water cup under the wet thermometer */}
+      {has('water') && <g>
+        <rect x={xw - 26} y="362" width="52" height="26" fill="#cfe6f5" />
+        <path d={`M${xw - 30} 352 V384 Q${xw - 30} 390 ${xw - 24} 390 H${xw + 24} Q${xw + 30} 390 ${xw + 30} 384 V352`} fill="none" stroke={STEEL} strokeWidth="2.4" />
+      </g>}
+      {/* psychrometric table: φ for t₁ (rows) and Δt (columns) */}
+      {has('table') && <g>
+        <rect x="432" y="40" width="174" height="190" rx="8" fill="#fffdf6" stroke="#e5d7bb" strokeWidth="1.5" />
+        <text x="519" y="57" textAnchor="middle" fontSize="9" fontWeight="700" fill={INK} fontFamily="Manrope Variable, sans-serif">{PSY_TITLE[lang]}</text>
+        <text x="442" y="75" fontSize="8" fontWeight="700" fill={STEEL_DARK} fontFamily="Manrope Variable, sans-serif">t₁ \ Δt</text>
+        {PSY_COLS.map((c, j) => <text key={c} x={482 + j * 22} y="75" textAnchor="middle" fontSize="9" fontWeight="700" fill={TILE.lapis} fontFamily="Manrope Variable, sans-serif">{c}</text>)}
+        {PSY_ROWS.map((r, i) => {
+          const on = Math.abs(r - t1) < 1e-9
+          return (
+            <g key={r}>
+              {on && <rect x="436" y={80 + i * 15} width="166" height="15" rx="3" fill="rgb(42 169 163 / 0.16)" />}
+              <text x="446" y={91 + i * 15} fontSize="9" fontWeight="700" fill={TILE.terracotta} fontFamily="Manrope Variable, sans-serif">{r}</text>
+              {PSY_COLS.map((c, j) => <text key={c} x={482 + j * 22} y={91 + i * 15} textAnchor="middle" fontSize="9" fill={INK} fontFamily="ui-monospace, monospace">{Math.round(psyPhi(r, c))}</text>)}
+            </g>
+          )
+        })}
+        {cooling && has('dry') && <text x="519" y="214" textAnchor="middle" fontSize="11" fontWeight="700" fill={TILE.turquoiseDeep} fontFamily="Manrope Variable, sans-serif">{`Δt = ${q(dt, 1, 'C')} → φ ≈ ${Math.round(phi)} %`}</text>}
+      </g>}
+    </g>
+  )
+}
+
 /* ───────────────────────── Assembly slots ───────────────────────── */
 export interface SlotRect { x: number; y: number; w: number; h: number }
 
@@ -2296,6 +2499,34 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         ruler: { x: lx - 6, y: top - 2, w: sx - lx + 12, h: 22 },
       }
     }
+    case 'oil-film': {
+      const { cx, cy, tx, ty, tw, th, px } = OIL
+      return {
+        tray: { x: tx - 10, y: ty - 10, w: tw + 20, h: th + 20 },
+        talc: { x: tx + 20, y: ty + 20, w: 90, h: 70 },
+        pipette: { x: cx + 90, y: cy - 176, w: 80, h: 80 },
+        ruler: { x: cx - 15 * px - 6, y: ty + th + 10, w: 30 * px + 12, h: 26 },
+      }
+    }
+    case 'drops': {
+      const { bx, sx } = DRP
+      return {
+        stand: { x: sx - 58, y: 36, w: 108, h: FLOOR - 34 },
+        burette: { x: bx - 16, y: 36, w: 32, h: 168 },
+        balance: { x: bx - 78, y: FLOOR - 66, w: 156, h: 66 },
+        beaker: { x: bx - 46, y: FLOOR - 144, w: 92, h: 84 },
+      }
+    }
+    case 'psychrometer': {
+      const { xd, xw, zero, ox } = PSY
+      return {
+        board: { x: 216 + ox, y: 32, w: 208, h: 322 },
+        dry: { x: xd - 14 + ox, y: 54, w: 28, h: zero - 54 + 42 },
+        wet: { x: xw - 16 + ox, y: 54, w: 32, h: zero - 54 + 48 },
+        water: { x: xw - 34 + ox, y: 350, w: 68, h: 42 },
+        table: { x: 428 + ox, y: 36, w: 182, h: 198 },
+      }
+    }
   }
 }
 
@@ -2384,6 +2615,9 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'resonance' && <Resonance value={value} reduce={reduce} has={has} />}
       {sim === 'grating' && <Grating value={value} has={has} />}
       {sim === 'illuminance' && <Illuminance value={value} has={has} />}
+      {sim === 'oil-film' && <OilFilm value={value} reduce={reduce} has={has} />}
+      {sim === 'drops' && <Drops value={value} runKey={dropKey} reduce={reduce} has={has} />}
+      {sim === 'psychrometer' && <Psychrometer value={value} reduce={reduce} has={has} />}
       {openSlots.length > 0 && <Slots slots={partSlots(sim, value)} open={openSlots} hint={hintSlot} onSlot={onSlot} />}
     </svg>
   )

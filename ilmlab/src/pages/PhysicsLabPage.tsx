@@ -19,7 +19,7 @@ import {
 type Row = Record<string, number>
 type Tab = 'lab' | 'theory' | 'homework'
 /** Sims with a run button: the stage animates a motion and the table row is recorded with it. */
-const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision', 'induction', 'induction-turns', 'projectile', 'incline-eff', 'pendulum-g'])
+const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision', 'induction', 'induction-turns', 'projectile', 'incline-eff', 'pendulum-g', 'drops'])
 
 const rowsKey = (id: string) => `zehnup-physics-${id}`
 function loadRows(id: string): Row[] {
@@ -251,6 +251,9 @@ function Lab({ lab }: { lab: PhysicsLab }) {
               )}
               {lab.sim === 'pendulum-g' && (
                 <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.swing')}</Button>
+              )}
+              {lab.sim === 'drops' && (
+                <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.drip')}</Button>
               )}
               {lab.sim === 'emf' && (
                 <Button variant="secondary" icon={dipped ? <ToggleLeft aria-hidden="true" /> : <ToggleRight aria-hidden="true" />} onClick={() => setDipped(d => !d)}>

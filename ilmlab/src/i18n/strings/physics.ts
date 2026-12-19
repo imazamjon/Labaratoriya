@@ -121,6 +121,7 @@ export default {
   'physics.sim.launch': { uz: 'Otish', ru: 'Выстрелить', en: 'Launch' },
   'physics.sim.pullBlock': { uz: 'Brusokni tortish', ru: 'Тянуть брусок', en: 'Pull the block' },
   'physics.sim.swing': { uz: 'Og‘dirib qo‘yib yuborish', ru: 'Отклонить и отпустить', en: 'Pull aside and release' },
+  'physics.sim.drip': { uz: 'Kranni ochish', ru: 'Открыть кран', en: 'Open the stopcock' },
   'physics.sim.keyOpen': { uz: 'Kalitni ochish', ru: 'Разомкнуть ключ', en: 'Open the switch' },
   'physics.sim.keyClose': { uz: 'Kalitni yopish', ru: 'Замкнуть ключ', en: 'Close the switch' },
   'physics.homework': { uz: 'Uyga vazifa', ru: 'Домашнее задание', en: 'Homework' },
