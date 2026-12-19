@@ -621,4 +621,243 @@ export const grade9Labs: PhysicsLab[] = [
     ),
     minRows: 3,
   },
+  {
+    id: 'energy-conservation',
+    sim: 'freefall',
+    group: 'extra',
+    grade: 9,
+    order: 9,
+    title: L('Mexanik energiyaning saqlanishi: erkin tushish', 'Сохранение механической энергии: свободное падение', 'Conservation of mechanical energy: free fall'),
+    summary: L(
+      'Sharchani turli balandliklardan tashlang. Erga yetgandagi tezligini o‘lchab, potensial energiya kinetik energiyaga qanday aylanishini tekshiring.',
+      'Бросайте шарик с разных высот. Измеряя его скорость у земли, проверьте, как потенциальная энергия переходит в кинетическую.',
+      'Drop a ball from different heights. Measuring its speed at the ground, check how potential energy turns into kinetic energy.',
+    ),
+    task: L(
+      'Sharchani kamida 3 xil balandlikdan tushiring, erga yetish vaqtini o‘lchang va Ep/m = g·h hamda Ek/m = v²/2 ni solishtiring.',
+      'Уроните шарик хотя бы с 3 разных высот, измерьте время падения и сравните Ep/m = g·h и Ek/m = v²/2.',
+      'Drop the ball from at least 3 different heights, measure the fall time and compare Ep/m = g·h with Ek/m = v²/2.',
+    ),
+    goals: [
+      L('Mexanik energiya saqlanish qonunini tajribada tekshirish', 'Проверить закон сохранения механической энергии на опыте', 'Check the law of conservation of mechanical energy by experiment'),
+      L('Potensial va kinetik energiyani hisoblash', 'Вычислять потенциальную и кинетическую энергию', 'Calculate potential and kinetic energy'),
+    ],
+    theory: [
+      L(
+        '**Potensial energiya** Ep = m·g·h — jism balandlikda turganda ega bo‘lgan energiya. **Kinetik energiya** Ek = m·v²/2 — harakatdagi jismning energiyasi.',
+        '**Потенциальная энергия** Ep = m·g·h — энергия тела, поднятого на высоту. **Кинетическая энергия** Ek = m·v²/2 — энергия движущегося тела.',
+        '**Potential energy** Ep = m·g·h is the energy of a body raised to a height. **Kinetic energy** Ek = m·v²/2 is the energy of a moving body.',
+      ),
+      L(
+        'Havo qarshiligi hisobga olinmasa, tushish davomida Ep kamayadi, Ek shuncha ortadi: Ep + Ek = const. Massa qisqaradi: g·h = v²/2, ya’ni v = √(2gh).',
+        'Без учёта сопротивления воздуха при падении Ep убывает, а Ek растёт на столько же: Ep + Ek = const. Масса сокращается: g·h = v²/2, то есть v = √(2gh).',
+        'Without air resistance, Ep falls during the fall while Ek grows by the same amount: Ep + Ek = const. The mass cancels: g·h = v²/2, so v = √(2gh).',
+      ),
+    ],
+    formula: 'm·g·h = m·v²/2',
+    formulas: [
+      fx('Ep = m·g·h', L(
+        'm — massa (kg), g ≈ 9,8 m/s², h — balandlik (m). Masalan, 1 kg jism 2 m balandlikda: Ep = 1 · 9,8 · 2 = 19,6 J.',
+        'm — масса (кг), g ≈ 9,8 м/с², h — высота (м). Например, тело 1 кг на высоте 2 м: Ep = 1 · 9,8 · 2 = 19,6 Дж.',
+        'm — mass (kg), g ≈ 9.8 m/s², h — height (m). For example, a 1 kg body at 2 m: Ep = 1 · 9.8 · 2 = 19.6 J.',
+      )),
+      fx('Ek = m·v²/2', L(
+        'v — tezlik (m/s). Erga yetganda tezlik v = √(2gh); 2 m balandlik uchun v ≈ 6,3 m/s, Ek = 19,6 J.',
+        'v — скорость (м/с). У земли v = √(2gh); для высоты 2 м v ≈ 6,3 м/с, Ek = 19,6 Дж.',
+        'v — speed (m/s). At the ground v = √(2gh); for a height of 2 m, v ≈ 6.3 m/s and Ek = 19.6 J.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Erkin tushayotgan jismning potensial energiyasi tushish davomida qayerga aylanadi?',
+        'Во что превращается потенциальная энергия падающего тела во время падения?',
+        'What does the potential energy of a falling body turn into during the fall?',
+      ), [
+        L('Kinetik energiyaga', 'В кинетическую энергию', 'Into kinetic energy'),
+        L('Faqat issiqlikka', 'Только в тепло', 'Only into heat'),
+        L('Yo‘qoladi', 'Исчезает', 'It disappears'),
+        L('Elektr energiyaga', 'В электрическую энергию', 'Into electrical energy'),
+      ], 0, L(
+        'Potensial energiya kamayadi, kinetik energiya shuncha ortadi: m·g·h = m·v²/2.',
+        'Потенциальная энергия убывает, кинетическая растёт на такую же величину: m·g·h = m·v²/2.',
+        'The potential energy falls and the kinetic energy grows by the same amount: m·g·h = m·v²/2.',
+      )),
+      hwNum('hw2', L(
+        'Jism 5 m balandlikdan erkin tushdi. Erga yetgandagi tezligi necha m/s? (g = 9,8 m/s²)',
+        'Тело упало с высоты 5 м без начальной скорости. Какова его скорость у земли (м/с)? (g = 9,8 м/с²)',
+        'A body falls freely from 5 m. What is its speed at the ground (m/s)? (g = 9.8 m/s²)',
+      ), 9.9, 'm/s', 0.05, L(
+        'v = √(2gh) = √(2 · 9,8 · 5) ≈ 9,9 m/s.',
+        'v = √(2gh) = √(2 · 9,8 · 5) ≈ 9,9 м/с.',
+        'v = √(2gh) = √(2 · 9.8 · 5) ≈ 9.9 m/s.',
+      )),
+      hwNum('hw3', L(
+        '2 m balandlikdan tushgan jismning erga yetgandagi kinetik energiyasi 1 kg massa uchun necha J/kg? (g = 9,8 m/s²)',
+        'Какова кинетическая энергия у земли на 1 кг массы тела, упавшего с высоты 2 м (Дж/кг)? (g = 9,8 м/с²)',
+        'What is the kinetic energy per 1 kg of mass of a body that fell from 2 m (J/kg)? (g = 9.8 m/s²)',
+      ), 19.6, 'J/kg', 0.1, L(
+        'Ek/m = m·g·h / m = g·h = 9,8 · 2 = 19,6 J/kg.',
+        'Ek/m = m·g·h / m = g·h = 9,8 · 2 = 19,6 Дж/кг.',
+        'Ek/m = m·g·h / m = g·h = 9.8 · 2 = 19.6 J/kg.',
+      )),
+      hwNum('hw4', L(
+        'Jism erga 6 m/s tezlik bilan yetdi. U qanday balandlikdan tushgan? (g = 9,8 m/s²)',
+        'Тело упало на землю со скоростью 6 м/с. С какой высоты оно падало (м)? (g = 9,8 м/с²)',
+        'A body reaches the ground at 6 m/s. From what height did it fall (m)? (g = 9.8 m/s²)',
+      ), 1.84, 'm', 0.02, L(
+        'h = v² / (2g) = 36 / 19,6 ≈ 1,84 m.',
+        'h = v² / (2g) = 36 / 19,6 ≈ 1,84 м.',
+        'h = v² / (2g) = 36 / 19.6 ≈ 1.84 m.',
+      )),
+      hwOpen('hw5', L(
+        'Havo qarshiligi bo‘lsa, erga yetgandagi tezlik hisoblangan qiymatdan nega kichik chiqadi?',
+        'Почему при наличии сопротивления воздуха скорость у земли получается меньше расчётной?',
+        'Why is the speed at the ground smaller than the calculated value when air resistance is present?',
+      ), L(
+        'Havo qarshiligi manfiy ish bajaradi: mexanik energiyaning bir qismi issiqlikka aylanadi, shuning uchun kinetik energiya va tezlik kamroq bo‘ladi.',
+        'Сила сопротивления воздуха совершает отрицательную работу: часть механической энергии переходит в тепло, поэтому кинетическая энергия и скорость меньше.',
+        'Air resistance does negative work: part of the mechanical energy turns into heat, so the kinetic energy and the speed are smaller.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Balandlik', 'Высота', 'Height'), symbol: 'h', unit: U.m, min: 0.5, max: 5, step: 0.5, initial: 1, digits: 1 },
+    columns: [
+      { key: 'h', symbol: 'h', unit: U.m, digits: 1 },
+      { key: 'v', symbol: 'v', unit: U.ms, digits: 2 },
+      { key: 'ep', symbol: 'Ep/m', unit: L('J/kg', 'Дж/кг', 'J/kg'), digits: 1 },
+      { key: 'ek', symbol: 'Ek/m', unit: L('J/kg', 'Дж/кг', 'J/kg'), digits: 1 },
+    ],
+    measure: h => {
+      const t = Math.sqrt((2 * h) / g) // time of the fall, s
+      const v = g * t // speed at the ground, m/s
+      return { h, v, ep: g * h, ek: (v * v) / 2 }
+    },
+    conclusion: L(
+      'Balandlik qanday bo‘lmasin, Ep/m ≈ Ek/m: potensial energiya to‘liq kinetik energiyaga aylandi. Mexanik energiya saqlanadi.',
+      'При любой высоте Ep/m ≈ Ek/m: потенциальная энергия полностью перешла в кинетическую. Механическая энергия сохраняется.',
+      'At any height Ep/m ≈ Ek/m: the potential energy fully turned into kinetic energy. The mechanical energy is conserved.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'energy-collision',
+    sim: 'collision',
+    group: 'extra',
+    grade: 9,
+    order: 10,
+    title: L('Noelastik to‘qnashuvda energiyaning yo‘qolishi', 'Потеря энергии при неупругом столкновении', 'Loss of energy in an inelastic collision'),
+    summary: L(
+      'Harakatdagi aravacha tinch turgan aravachaga urilib, unga yopishadi. Turli massali tinch aravachalar uchun birgalikdagi tezlik va yo‘qolgan energiyani hisoblang.',
+      'Движущаяся тележка сталкивается с покоящейся и сцепляется с ней. Для покоящихся тележек разной массы вычислите общую скорость и потерянную энергию.',
+      'A moving cart hits a cart at rest and sticks to it. For resting carts of different masses, calculate the joint speed and the energy lost.',
+    ),
+    task: L(
+      'Tinch aravacha massasining kamida 3 xil qiymatida tezlikni o‘lchang va sistemaning kinetik energiyasini oldin va keyin solishtiring.',
+      'Измерьте скорость хотя бы при 3 массах покоящейся тележки и сравните кинетическую энергию системы до и после удара.',
+      'Measure the speed for at least 3 masses of the cart at rest and compare the kinetic energy of the system before and after the collision.',
+    ),
+    goals: [
+      L('Noelastik zarbada kinetik energiya saqlanmasligini ko‘rish', 'Увидеть, что при неупругом ударе кинетическая энергия не сохраняется', 'See that kinetic energy is not conserved in an inelastic collision'),
+      L('Zarbada yo‘qolgan energiyani hisoblash', 'Вычислять энергию, потерянную при ударе', 'Calculate the energy lost in the collision'),
+    ],
+    theory: [
+      L(
+        '**Noelastik zarba** — to‘qnashgan jismlar birga harakatlanadi. Impuls saqlanadi, lekin kinetik energiya kamayadi: energiyaning bir qismi deformatsiyaga va ichki energiyaga (issiqlikka) aylanadi.',
+        '**Неупругий удар** — столкнувшиеся тела движутся вместе. Импульс сохраняется, а кинетическая энергия уменьшается: часть энергии уходит на деформацию и во внутреннюю энергию (тепло).',
+        '**Inelastic collision**: the colliding bodies move together. The momentum is conserved, but the kinetic energy decreases: part of the energy goes into deformation and internal energy (heat).',
+      ),
+      L(
+        'Yo‘qolgan energiya ΔE = E₁ − E₂. Yo‘qolgan ulush ΔE / E₁ = m₂ / (m₁ + m₂): tinch jism qancha og‘ir bo‘lsa, shuncha ko‘p energiya yo‘qoladi.',
+        'Потерянная энергия ΔE = E₁ − E₂. Потерянная доля ΔE / E₁ = m₂ / (m₁ + m₂): чем тяжелее покоящееся тело, тем больше энергии теряется.',
+        'The energy lost is ΔE = E₁ − E₂. The lost fraction is ΔE / E₁ = m₂ / (m₁ + m₂): the heavier the body at rest, the more energy is lost.',
+      ),
+    ],
+    formula: 'ΔE = E₁ − E₂',
+    formulas: [
+      fx('m₁v₁ = (m₁ + m₂)·v', L(
+        'Impuls saqlanadi: birgalikdagi tezlik v = m₁v₁ / (m₁ + m₂). Masalan, m₁ = 0,4 kg, v₁ = 1 m/s, m₂ = 0,6 kg bo‘lsa, v = 0,4 m/s.',
+        'Импульс сохраняется: общая скорость v = m₁v₁ / (m₁ + m₂). Например, m₁ = 0,4 кг, v₁ = 1 м/с, m₂ = 0,6 кг: v = 0,4 м/с.',
+        'The momentum is conserved: the joint speed is v = m₁v₁ / (m₁ + m₂). For example, with m₁ = 0.4 kg, v₁ = 1 m/s, m₂ = 0.6 kg: v = 0.4 m/s.',
+      )),
+      fx('ΔE = E₁ − E₂', L(
+        'E₁ = m₁v₁²/2 — zarbadan oldingi energiya, E₂ = (m₁+m₂)v²/2 — keyingi energiya. m₂ = 0,2 kg bo‘lsa, E₁ = 0,2 J, E₂ ≈ 0,13 J, ΔE ≈ 0,07 J.',
+        'E₁ = m₁v₁²/2 — энергия до удара, E₂ = (m₁+m₂)v²/2 — энергия после удара. При m₂ = 0,2 кг: E₁ = 0,2 Дж, E₂ ≈ 0,13 Дж, ΔE ≈ 0,07 Дж.',
+        'E₁ = m₁v₁²/2 is the energy before the collision, E₂ = (m₁+m₂)v²/2 after it. With m₂ = 0.2 kg: E₁ = 0.2 J, E₂ ≈ 0.13 J, ΔE ≈ 0.07 J.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Noelastik zarbada mexanik energiya qayerga ketadi?',
+        'Куда уходит механическая энергия при неупругом ударе?',
+        'Where does the mechanical energy go in an inelastic collision?',
+      ), [
+        L('Yo‘qolmaydi, to‘liq saqlanadi', 'Не теряется, полностью сохраняется', 'It is not lost; it is fully conserved'),
+        L('Ichki energiyaga (issiqlikka) va deformatsiyaga aylanadi', 'Переходит во внутреннюю энергию (тепло) и деформацию', 'It turns into internal energy (heat) and deformation'),
+        L('Faqat potensial energiyaga', 'Только в потенциальную энергию', 'Only into potential energy'),
+        L('Impulsga', 'В импульс', 'Into momentum'),
+      ], 1, L(
+        'Zarbada energiyaning bir qismi deformatsiya va issiqlikka o‘tadi, shuning uchun kinetik energiya kamayadi.',
+        'При ударе часть энергии переходит в деформацию и тепло, поэтому кинетическая энергия уменьшается.',
+        'In the collision part of the energy goes into deformation and heat, so the kinetic energy decreases.',
+      )),
+      hwNum('hw2', L(
+        'Massasi 0,4 kg aravacha 1 m/s tezlik bilan massasi 0,6 kg tinch aravachaga urilib, unga yopishdi. Birgalikdagi tezlik necha m/s?',
+        'Тележка массой 0,4 кг со скоростью 1 м/с сталкивается с покоящейся тележкой массой 0,6 кг и сцепляется с ней. Какова общая скорость (м/с)?',
+        'A 0.4 kg cart moving at 1 m/s hits a 0.6 kg cart at rest and sticks to it. What is the joint speed (m/s)?',
+      ), 0.4, 'm/s', 0.01, L(
+        'v = m₁v₁ / (m₁ + m₂) = 0,4 · 1 / 1,0 = 0,4 m/s.',
+        'v = m₁v₁ / (m₁ + m₂) = 0,4 · 1 / 1,0 = 0,4 м/с.',
+        'v = m₁v₁ / (m₁ + m₂) = 0.4 · 1 / 1.0 = 0.4 m/s.',
+      )),
+      hwNum('hw3', L(
+        'Yuqoridagi aravachaning zarbagacha kinetik energiyasi necha J?',
+        'Какова кинетическая энергия тележки до удара из задачи выше (Дж)?',
+        'What is the kinetic energy of the cart before the collision in the task above (J)?',
+      ), 0.2, 'J', 0.01, L(
+        'E₁ = m₁v₁²/2 = 0,4 · 1² / 2 = 0,2 J.',
+        'E₁ = m₁v₁²/2 = 0,4 · 1² / 2 = 0,2 Дж.',
+        'E₁ = m₁v₁²/2 = 0.4 · 1² / 2 = 0.2 J.',
+      )),
+      hwNum('hw4', L(
+        'Shu zarbada necha J energiya yo‘qoldi?',
+        'Сколько энергии (Дж) потерялось при этом ударе?',
+        'How many joules of energy were lost in this collision?',
+      ), 0.12, 'J', 0.01, L(
+        'E₂ = (m₁+m₂)v²/2 = 1,0 · 0,16 / 2 = 0,08 J; ΔE = 0,2 − 0,08 = 0,12 J.',
+        'E₂ = (m₁+m₂)v²/2 = 1,0 · 0,16 / 2 = 0,08 Дж; ΔE = 0,2 − 0,08 = 0,12 Дж.',
+        'E₂ = (m₁+m₂)v²/2 = 1.0 · 0.16 / 2 = 0.08 J; ΔE = 0.2 − 0.08 = 0.12 J.',
+      )),
+      hwOpen('hw5', L(
+        'Nega tinch aravachaning massasi ortganda yo‘qolgan energiya ulushi ortadi?',
+        'Почему с ростом массы покоящейся тележки доля потерянной энергии увеличивается?',
+        'Why does the fraction of lost energy grow as the mass of the cart at rest increases?',
+      ), L(
+        'Yo‘qolgan ulush ΔE/E₁ = m₂/(m₁+m₂). Tinch jism og‘irroq bo‘lsa, impulsni birgalikda harakatlanuvchi katta massa oladi, tezlik va kinetik energiya ko‘proq kamayadi.',
+        'Потерянная доля ΔE/E₁ = m₂/(m₁+m₂). Чем тяжелее покоящееся тело, тем сильнее падает скорость и кинетическая энергия.',
+        'The lost fraction is ΔE/E₁ = m₂/(m₁+m₂). The heavier the body at rest, the more the speed and the kinetic energy drop.',
+      )),
+    ],
+    durationMin: 20,
+    level: 'advanced',
+    param: { label: L('Tinch aravacha massasi m₂', 'Масса покоящейся тележки m₂', 'Mass of the cart at rest m₂'), symbol: 'm₂', unit: U.kg, min: 0.1, max: 0.6, step: 0.1, initial: 0.2, digits: 1 },
+    columns: [
+      { key: 'm2', symbol: 'm₂', unit: U.kg, digits: 1 },
+      { key: 'v', symbol: 'v', unit: U.ms, digits: 2 },
+      { key: 'E2', symbol: 'E₂', unit: L('J', 'Дж', 'J'), digits: 2 },
+      { key: 'dE', symbol: 'ΔE', unit: L('J', 'Дж', 'J'), digits: 2 },
+    ],
+    measure: m2 => {
+      const v = (COLLISION_M1 * COLLISION_V1) / (COLLISION_M1 + m2)
+      const E1 = (COLLISION_M1 * COLLISION_V1 * COLLISION_V1) / 2
+      const E2 = ((COLLISION_M1 + m2) * v * v) / 2
+      return { m2, v, E2, dE: E1 - E2 }
+    },
+    conclusion: L(
+      'Tinch aravacha massasi ortgani sari yo‘qolgan energiya ortdi (ΔE/E₁ = m₂/(m₁+m₂)). Impuls esa saqlandi: noelastik zarbada energiya saqlanmaydi.',
+      'С ростом массы покоящейся тележки потерянная энергия растёт (ΔE/E₁ = m₂/(m₁+m₂)). Импульс при этом сохраняется: при неупругом ударе энергия не сохраняется.',
+      'As the mass of the cart at rest grows, the lost energy grows (ΔE/E₁ = m₂/(m₁+m₂)). The momentum is conserved, but in an inelastic collision the energy is not.',
+    ),
+    minRows: 3,
+  },
 ]
