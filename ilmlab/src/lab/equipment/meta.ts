@@ -111,6 +111,19 @@ export const EQUIPMENT_TEXT: Record<EquipmentKind, EquipmentText> = {
       en: 'Lift a hot beaker with tongs or heat-resistant gloves.',
     },
   },
+  electrolyzer: {
+    name: { uz: 'Elektrolizyor (250 ml)', ru: 'Электролизёр (250 мл)', en: 'Electrolysis cell (250 mL)' },
+    description: {
+      uz: 'Ikki grafit elektrodli stakan va 2 A tok manbai. Chapdagi elektrod — katod (−), o‘ngdagisi — anod (+). Tokni yoqish va o‘chirish uchun asbobni tanlab, Probel tugmasini bosing.',
+      ru: 'Стакан с двумя графитовыми электродами и источником тока 2 А. Левый электрод — катод (−), правый — анод (+). Чтобы включить или выключить ток, выберите прибор и нажмите Пробел.',
+      en: 'A beaker with two graphite electrodes and a 2 A power supply. The left electrode is the cathode (−), the right one the anode (+). Select the cell and press Space to switch the current on or off.',
+    },
+    safety: {
+      uz: 'Tok yoqilganda elektrodlar va eritmaga qo‘l tekkizmang; ish tugagach tokni o‘chiring.',
+      ru: 'При включённом токе не касайтесь электродов и раствора; после работы выключите ток.',
+      en: 'Do not touch the electrodes or the solution while the current is on; switch it off when you finish.',
+    },
+  },
   erlenmeyer: {
     name: { uz: 'Konussimon kolba (250 ml)', ru: 'Коническая колба (250 мл)', en: 'Conical flask (250 mL)' },
     description: {

@@ -14,15 +14,19 @@ import { useLang } from '../i18n'
 import type { Lang } from '../contracts/types'
 import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ } from '../content/physics/grade8'
 import { CART_F, CART_S, COLLISION_M1, COLLISION_V1, INCLINE_L, INCLINE_MU, OSC_K } from '../content/physics/grade9'
+import { GAS_P0, GAS_T0, GAS_V0 } from '../content/physics/grade10'
+import { IND_K, IND_N, IND_V } from '../content/physics/grade11'
 import { C_WATER } from '../content/physics/shared'
 
-type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms'
+type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV'
 const UNITS: Record<UnitKey, Record<Lang, string>> = {
   A: { uz: 'A', ru: 'А', en: 'A' },
   kJ: { uz: 'kJ', ru: 'кДж', en: 'kJ' },
   kg: { uz: 'kg', ru: 'кг', en: 'kg' },
   ms: { uz: 'm/s', ru: 'м/с', en: 'm/s' },
   kgms: { uz: 'kg·m/s', ru: 'кг·м/с', en: 'kg·m/s' },
+  kPa: { uz: 'kPa', ru: 'кПа', en: 'kPa' },
+  mV: { uz: 'mV', ru: 'мВ', en: 'mV' },
   C: { uz: '°C', ru: '°C', en: '°C' },
   deg: { uz: '°', ru: '°', en: '°' },
   ml: { uz: 'ml', ru: 'мл', en: 'mL' },
@@ -1130,6 +1134,89 @@ function Balance({ value, reduce, has }: { value: number; reduce: boolean; has: 
   )
 }
 
+/** A gas in a cylinder under a piston. "gas" (Boyle): the volume is set, the gauge shows the pressure. "isobar" (Gay-Lussac): the temperature is set, the piston rises with it. */
+function Gas({ value, reduce, has, isobaric = false }: { value: number; reduce: boolean; has: Has; isobaric?: boolean }) {
+  const q = useQ()
+  const cylTop = 110, cylBottom = FLOOR - 12, cylW = 120, cylX = 230
+  const vol = isobaric ? (GAS_V0 * (value + 273)) / (GAS_T0 + 273) : value // ml
+  const pressure = (GAS_P0 * GAS_V0) / vol // kPa: p·V = const while the temperature is fixed
+  const gasTop = useSpringValue(cylBottom - (vol / 100) * (cylBottom - cylTop - 30), reduce, 60, 9) // the piston's level
+  const pistonTop = gasTop - 12
+  const thermoX = 440
+  const mercuryTop = 306 - value * 1.76
+  return (
+    <g>
+      <Floor />
+      {has('cylinder') && <rect x={cylX - cylW / 2} y={cylTop} width={cylW} height={cylBottom - cylTop} rx="6" fill="#fbfcfd" stroke={STEEL} strokeWidth="2" />}
+      {has('cylinder') && has('piston') && <g>
+        <rect x={cylX - cylW / 2 + 2} y={gasTop} width={cylW - 4} height={cylBottom - gasTop} fill={TILE.turquoiseLight} opacity="0.55" />
+        <rect x={cylX - cylW / 2} y={pistonTop} width={cylW} height="12" rx="3" fill={STEEL} stroke={STEEL_DARK} strokeWidth="1.5" />
+        <Label x={cylX} y={cylTop - 12} size={14}>{q(vol, 0, 'ml')}</Label>
+      </g>}
+      {!isobaric && has('manometer') && <g>
+        <Dial cx={470} cy={190} r={56} letter="p" value={pressure} max={300} color={INK} />
+        <Label x={470} y={280} size={15}>{q(pressure, 0, 'kPa')}</Label>
+      </g>}
+      {isobaric && has('thermometer') && has('cylinder') && <g>
+        <rect x={thermoX} y="110" width="14" height="200" rx="7" fill="#fbfcfd" stroke={STEEL_DARK} strokeWidth="2" />
+        <rect x={thermoX + 4} y={mercuryTop} width="6" height={306 - mercuryTop} fill={TILE.terracotta} />
+        <circle cx={thermoX + 7} cy="312" r="8" fill={TILE.terracotta} />
+        <Label x={thermoX + 26} y={124} anchor="start" size={13}>{q(value, 0, 'C')}</Label>
+      </g>}
+    </g>
+  )
+}
+
+/** Electromagnetic induction: a magnet is pushed through a coil and the galvanometer shows the EMF (mV).
+ * "induction": the magnet speed sets the EMF (N = IND_N turns); "induction-turns": the number of turns sets it (speed IND_V). */
+function Induction({ value, runKey, reduce, has, byTurns = false }: { value: number; runKey: number; reduce: boolean; has: Has; byTurns?: boolean }) {
+  const q = useQ()
+  const speed = byTurns ? IND_V : value // cm/s
+  const turns = byTurns ? value : IND_N
+  const emf = IND_K * turns * speed // mV, Faraday: ε = N·ΔΦ/Δt
+  const PX_PER_CMS = 6, D = 390 // the magnet crosses D px of the stage, from left of the coil to right of it
+  const tRun = D / (speed * PX_PER_CMS)
+  const { elapsed } = useRun(runKey, tRun, reduce, value)
+  const moving = elapsed > 0 && elapsed < tRun
+  const mx = 110 + Math.min(D, speed * PX_PER_CMS * elapsed) // magnet centre, px
+  const coilL = 290, coilW = 120, coilC = coilL + coilW / 2, coilY = 230
+  const loops = byTurns ? Math.max(2, Math.round(value / 10)) : 10
+  // the EMF has one sign while the magnet approaches the coil and the opposite sign as it leaves
+  const approach = mx > coilL - 70 && mx < coilC
+  const leave = mx >= coilC && mx < coilL + coilW + 70
+  const needle = moving ? (approach ? emf : leave ? -emf : 0) : 0 // mV
+  const GALV_MAX = 25, GX = 560, GY = 170, GR = 50
+  const ang = (Math.max(-1, Math.min(1, needle / GALV_MAX)) * 60 * Math.PI) / 180 // zero-centred scale
+  return (
+    <g>
+      <Floor />
+      {has('coil') && <g>
+        {Array.from({ length: loops }, (_, i) => (
+          <ellipse key={i} cx={coilL + ((i + 0.5) * coilW) / loops} cy={coilY} rx="4" ry="38" fill="none" stroke={TILE.terracotta} strokeWidth="3" />
+        ))}
+        <Label x={coilC} y={coilY + 62} size={13}>{`N = ${turns}`}</Label>
+      </g>}
+      {has('magnet') && <g transform={`translate(${mx - 35} ${coilY - 15})`}>
+        <rect x="0" y="0" width="35" height="30" rx="4" fill={TILE.terracotta} />
+        <rect x="35" y="0" width="35" height="30" rx="4" fill={TILE.lapis} />
+        <text x="17" y="20" textAnchor="middle" fontSize="14" fontWeight="700" fill="#fff">N</text>
+        <text x="52" y="20" textAnchor="middle" fontSize="14" fontWeight="700" fill="#fff">S</text>
+      </g>}
+      {has('galvanometer') && <g>
+        <circle cx={GX} cy={GY} r={GR + 4} fill={STEEL_DARK} />
+        <circle cx={GX} cy={GY} r={GR} fill="#fbf7ee" />
+        {[-60, -30, 0, 30, 60].map(d => {
+          const a = (d * Math.PI) / 180
+          return <line key={d} x1={GX + Math.sin(a) * (GR - 4)} y1={GY - Math.cos(a) * (GR - 4)} x2={GX + Math.sin(a) * (GR - 11)} y2={GY - Math.cos(a) * (GR - 11)} stroke={INK} strokeWidth="1.6" />
+        })}
+        <line x1={GX} y1={GY} x2={GX + Math.sin(ang) * (GR - 8)} y2={GY - Math.cos(ang) * (GR - 8)} stroke={TILE.terracotta} strokeWidth="2.6" strokeLinecap="round" />
+        <circle cx={GX} cy={GY} r="3.4" fill={INK} />
+        <Label x={GX} y={GY + GR + 22} size={14}>{q(Math.abs(needle), 1, 'mV')}</Label>
+      </g>}
+    </g>
+  )
+}
+
 function Joule({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
   const q = useQ()
   const I = value / JOULE_R
@@ -1442,6 +1529,25 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         body: { x: CAL_X - 50, y: 118, w: 100, h: 72 },
         thermometer: { x: CAL_X + 36, y: 124, w: 40, h: 266 },
       }
+    case 'gas':
+      return {
+        cylinder: { x: 170, y: 110, w: 120, h: FLOOR - 122 },
+        piston: { x: 176, y: 110, w: 108, h: 34 },
+        manometer: { x: 414, y: 134, w: 112, h: 112 },
+      }
+    case 'isobar':
+      return {
+        cylinder: { x: 170, y: 110, w: 120, h: FLOOR - 122 },
+        piston: { x: 176, y: 110, w: 108, h: 34 },
+        thermometer: { x: 432, y: 110, w: 40, h: 216 },
+      }
+    case 'induction':
+    case 'induction-turns':
+      return {
+        coil: { x: 280, y: 176, w: 140, h: 108 },
+        magnet: { x: 60, y: 190, w: 100, h: 80 },
+        galvanometer: { x: 510, y: 110, w: 100, h: 110 },
+      }
     case 'lamp':
       return {
         battery: { x: 82, y: 208, w: 76, h: 74 },
@@ -1619,6 +1725,10 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'vapor' && <Vapor value={value} reduce={reduce} has={has} />}
       {sim === 'fuel' && <Fuel value={value} reduce={reduce} has={has} />}
       {sim === 'balance' && <Balance value={value} reduce={reduce} has={has} />}
+      {sim === 'gas' && <Gas value={value} reduce={reduce} has={has} />}
+      {sim === 'isobar' && <Gas value={value} reduce={reduce} has={has} isobaric />}
+      {sim === 'induction' && <Induction value={value} runKey={dropKey} reduce={reduce} has={has} />}
+      {sim === 'induction-turns' && <Induction value={value} runKey={dropKey} reduce={reduce} has={has} byTurns />}
       {sim === 'incline' && <Incline value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'cart' && <Cart value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'collision' && <Collision value={value} runKey={dropKey} reduce={reduce} has={has} />}

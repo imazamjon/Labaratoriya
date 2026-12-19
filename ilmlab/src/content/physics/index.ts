@@ -9,9 +9,11 @@ import type { FormulaNote, Grade, HomeworkTask, LocalizedText } from '../../cont
 import { F as fx, hwChoice, hwNum, hwOpen } from './shared'
 import { grade8Labs } from './grade8'
 import { grade9Labs } from './grade9'
+import { grade10Labs } from './grade10'
+import { grade11Labs } from './grade11'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
-  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance'
+  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance' | 'gas' | 'isobar' | 'induction' | 'induction-turns'
 export type PhysicsGroup = 'grade7' | 'extra'
 
 export interface PhysicsColumn {
@@ -173,6 +175,26 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('water', 'water', L('Sovuq suv (100 g, 20 °C)', 'Холодная вода (100 г, 20 °C)', 'Cold water (100 g, 20 °C)'), 'calorimeter'),
     P('body', 'body', L('Alyuminiy jism (100 °C)', 'Алюминиевое тело (100 °C)', 'Aluminium body (100 °C)'), 'water'),
     P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'calorimeter'),
+  ],
+  gas: [
+    P('cylinder', 'beaker', L('Silindr', 'Цилиндр', 'Cylinder')),
+    P('piston', 'body', L('Porshen', 'Поршень', 'Piston'), 'cylinder'),
+    P('manometer', 'meter', L('Manometr', 'Манометр', 'Manometer'), 'cylinder'),
+  ],
+  isobar: [
+    P('cylinder', 'beaker', L('Silindr', 'Цилиндр', 'Cylinder')),
+    P('piston', 'body', L('Porshen', 'Поршень', 'Piston'), 'cylinder'),
+    P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'cylinder'),
+  ],
+  induction: [
+    P('coil', 'resistor', L('G‘altak', 'Катушка', 'Coil')),
+    P('magnet', 'body', L('Magnit', 'Магнит', 'Magnet')),
+    P('galvanometer', 'meter', L('Galvanometr', 'Гальванометр', 'Galvanometer'), 'coil'),
+  ],
+  'induction-turns': [
+    P('coil', 'resistor', L('G‘altak', 'Катушка', 'Coil')),
+    P('magnet', 'body', L('Magnit', 'Магнит', 'Magnet')),
+    P('galvanometer', 'meter', L('Galvanometr', 'Гальванометр', 'Galvanometer'), 'coil'),
   ],
   joule: [
     P('battery', 'battery', PART_NAMES.battery),
@@ -1591,7 +1613,7 @@ const extraLabs: PhysicsLab[] = [
   },
 ]
 
-export const physicsLabs: PhysicsLab[] = [...grade7Labs, ...extraLabs, ...grade8Labs, ...grade9Labs]
+export const physicsLabs: PhysicsLab[] = [...grade7Labs, ...extraLabs, ...grade8Labs, ...grade9Labs, ...grade10Labs, ...grade11Labs]
 
 /** Grade of the older extra labs (free fall and the pendulum are 9th-grade mechanics). */
 const EXTRA_GRADE: Record<string, Grade> = { pendulum: 9, freefall: 9, spring: 7, archimedes: 7 }

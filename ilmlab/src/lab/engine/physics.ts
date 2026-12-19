@@ -3,11 +3,11 @@
  *  - real-time things (tools, valves, gas flow, slosh, sparks) use dtR
  *  - slow physics/chemistry (heating, cooling, boiling, thermal reactions, thermometer lag) use dtS = dtR × timeSpeed
  */
-import type { SubstanceId } from '../../contracts/types'
+import type { ReactionDef, SubstanceId } from '../../contracts/types'
 import { sound } from '../../anim'
 import {
   allReactions, applyExtent, COOL_K, GAS_ML_PER_MOL, HEAT_EFF, hasReactants, heatCapacity, limitingExtent,
-  liquidMl, solidGrams, ventGases,
+  liquidMl, solidGrams, ventGases, CELL_CURRENT_A, equilibriumExtent, FARADAY, reverseOf,
 } from './chemistry'
 import {
   anchorWorld, capacityMl as capacityOf, CYLINDERS, dist, distToSegment, flameSegment, heatCoupling, HEATERS,
@@ -35,6 +35,57 @@ export function stopLoops(): void {
 }
 
 const approach = (x: number, target: number, dt: number, tau: number) => x + (target - x) * (1 - Math.exp(-dt / tau))
+
+/** Log + history of a reaction that ran in vessel `id` (same bookkeeping as the ordinary reactions). */
+function noteRun(w: Work, id: string, r: ReactionDef): void {
+  w.markReaction(r.id)
+  w.noteReaction(r.id)
+  const key = `${id}:${r.id}`
+  const narrated = w.get('narrated')
+  if (!narrated.includes(key)) {
+    w.patch.narrated = [...narrated, key]
+    w.log('ok', undefined, undefined, r.observation)
+  }
+}
+
+/**
+ * Electrolysis (grade 11): the charge 2 A × dt, given through the electrodes of a switched-on electrolyzer,
+ * sets the extent of the electrolysis reaction with the lowest priority that can run now (e.g. Cu²⁺ first, water when Cu²⁺ is gone).
+ */
+function runElectrolysis(w: Work, id: string, dtS: number): void {
+  const cur = w.items[id]
+  if (!cur.flags.on || dtS <= 0 || liquidMl(cur.contents) < 1) return
+  let pick: ReactionDef | null = null
+  for (const r of allReactions()) {
+    const e = r.conditions.electrolysis
+    if (!e || !hasReactants(cur.contents, r)) continue
+    if (e.requires && (cur.contents[e.requires] ?? 0) <= 1e-10) continue
+    if (!pick || (e.priority ?? 9) < (pick.conditions.electrolysis?.priority ?? 9)) pick = r
+  }
+  const e = pick?.conditions.electrolysis
+  if (!pick || !e) return
+  const ext = Math.min(limitingExtent(cur.contents, pick), (CELL_CURRENT_A * dtS) / (FARADAY * e.electrons))
+  if (ext <= 1e-15) return
+  const m = w.mut(id)
+  applyExtent(m.contents, pick, ext)
+  m.flags.chargeC = (m.flags.chargeC ?? 0) + ext * e.electrons * FARADAY
+  m.phys.bubbling = Math.max(m.phys.bubbling, 0.8)
+  noteRun(w, id, pick)
+}
+
+/** Reversible reaction (grade 11): the extent moves towards the equilibrium extent, exponentially, never past it. */
+function reversibleStep(w: Work, id: string, r: ReactionDef, dtS: number): void {
+  const cur = w.items[id]
+  const eq = r.conditions.equilibrium
+  if (!eq || dtS <= 0 || liquidMl(cur.contents) < 0.005) return
+  const target = equilibriumExtent(cur.contents, r, eq.K)
+  const ext = target * (1 - Math.exp(-(eq.rate ?? 0.3) * dtS))
+  if (Math.abs(ext) < 1e-12) return
+  const m = w.mut(id)
+  applyExtent(m.contents, ext > 0 ? r : reverseOf(r), Math.abs(ext))
+  // the approach is exponential: stop announcing the reaction once the shift is too small to see (< 10 nmol per tick)
+  if (Math.abs(ext) > 1e-8) noteRun(w, id, r)
+}
 
 export function tick(w: Work, dtRealRaw: number): void {
   const s = w.s
@@ -279,8 +330,10 @@ export function tick(w: Work, dtRealRaw: number): void {
 
     // reactions (not ignition — those are event driven)
     if (!hasContents) continue
+    if (v.kind === 'electrolyzer') runElectrolysis(w, v.id, dtS)
     for (const r of reactions) {
-      if (r.conditions.ignition) continue
+      if (r.conditions.ignition || r.conditions.electrolysis) continue
+      if (r.conditions.equilibrium) { reversibleStep(w, v.id, r, dtS); continue }
       const cur = w.items[v.id]
       if (!hasReactants(cur.contents, r)) continue
       const lim = limitingExtent(cur.contents, r)

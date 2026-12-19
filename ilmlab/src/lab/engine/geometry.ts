@@ -19,7 +19,7 @@ export const HAND_TOOLS: EquipmentKind[] = ['dropper', 'syringe', 'splint', 'ign
 /** Vessels that hold a sample (heated, reacted, inspected for contents). */
 export const SAMPLE_VESSELS: EquipmentKind[] = ['testTube', 'beaker', 'erlenmeyer']
 /** Liquid containers: every isVessel item (incl. bottles, dropper). */
-export const LIQUID_HOLDERS: EquipmentKind[] = ['testTube', 'beaker', 'erlenmeyer', 'reagentBottle', 'washBottle', 'dropper', 'syringe']
+export const LIQUID_HOLDERS: EquipmentKind[] = ['testTube', 'beaker', 'erlenmeyer', 'reagentBottle', 'washBottle', 'dropper', 'syringe', 'electrolyzer']
 
 export function def(kind: EquipmentKind): EquipmentDef {
   return equipment[kind]
@@ -33,7 +33,7 @@ export function isVessel(kind: EquipmentKind): boolean {
 export function capacityMl(kind: EquipmentKind): number {
   const d = def(kind)
   if (d.capacityMl) return d.capacityMl
-  return ({ testTube: 25, beaker: 250, erlenmeyer: 250, reagentBottle: 100, dropper: 2, washBottle: 250 } as Partial<Record<EquipmentKind, number>>)[kind] ?? 100
+  return ({ testTube: 25, beaker: 250, erlenmeyer: 250, electrolyzer: 250, reagentBottle: 100, dropper: 2, washBottle: 250 } as Partial<Record<EquipmentKind, number>>)[kind] ?? 100
 }
 
 const SLOT_INDEX: Partial<Record<AnchorName, number>> = { slot1: 0, slot2: 1, slot3: 2, slot4: 3, slot5: 4, slot6: 5 }

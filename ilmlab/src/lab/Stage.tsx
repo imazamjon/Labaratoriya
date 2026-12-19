@@ -708,7 +708,7 @@ const DRIP_SCALE = 1.9
 function surfaceY(v: LabItem): number {
   const fill = Math.min(1, liquidMl(v.contents) / Math.max(0.001, capacityMl(v.kind)))
   if (v.kind === 'testTube') return v.y + testTubeLevel(fill)
-  if (v.kind === 'beaker') return v.y + beakerLevel(fill)
+  if (v.kind === 'beaker' || v.kind === 'electrolyzer') return v.y + beakerLevel(fill)
   if (v.kind === 'erlenmeyer') return v.y + erlenmeyerLevel(fill)
   const base = anchorWorld(v, 'base')
   return (base?.y ?? v.y + def(v.kind).size.h) - 6

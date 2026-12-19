@@ -19,7 +19,7 @@ import {
 type Row = Record<string, number>
 type Tab = 'lab' | 'theory' | 'homework'
 /** Sims with a run button: the stage animates a motion and the table row is recorded with it. */
-const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision'])
+const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision', 'induction', 'induction-turns'])
 
 const rowsKey = (id: string) => `zehnup-physics-${id}`
 function loadRows(id: string): Row[] {

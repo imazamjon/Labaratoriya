@@ -191,10 +191,10 @@ export function phOf(c: Contents): number | null {
 // ─── heat ───
 /** Effective glass mass (g) that heats together with the contents (thin test-tube wall heats mostly near the liquid). */
 const GLASS_G: Partial<Record<EquipmentKind, number>> = {
-  testTube: 6, beaker: 100, erlenmeyer: 120, reagentBottle: 150, dropper: 4, washBottle: 40, syringe: 8,
+  testTube: 6, beaker: 100, erlenmeyer: 120, reagentBottle: 150, dropper: 4, washBottle: 40, syringe: 8, electrolyzer: 100,
 }
 export const COOL_K: Partial<Record<EquipmentKind, number>> = {
-  testTube: 0.06, beaker: 0.4, erlenmeyer: 0.35, reagentBottle: 0.3, dropper: 0.02, washBottle: 0.3, syringe: 0.02,
+  testTube: 0.06, beaker: 0.4, erlenmeyer: 0.35, reagentBottle: 0.3, dropper: 0.02, washBottle: 0.3, syringe: 0.02, electrolyzer: 0.4,
 }
 /** Fraction of the flame power a vessel absorbs: test tube in the flame ≈ 40 W of 250 W (content request). */
 export const HEAT_EFF: Partial<Record<EquipmentKind, number>> = { testTube: 0.16, beaker: 1, erlenmeyer: 0.9 }
@@ -257,4 +257,55 @@ export function reagentLabel(id: SubstanceId, molL?: number, decimalComma = true
   if (!m || phaseOf(id) !== 'aqueous') return s.formula
   const num = String(m).replace('.', decimalComma ? ',' : '.')
   return `${s.formula} ${num} M`
+}
+
+// ─── electrolysis and equilibrium (grade 11) ───
+/** Faraday constant, C/mol. */
+export const FARADAY = 96485
+/** Current through the electrolysis cell, A (fixed in the labs). */
+export const CELL_CURRENT_A = 2
+
+const REVERSED = new Map<ReactionDef, ReactionDef>()
+/** The same reaction written backwards (products → reactants); cached so object identity is stable. */
+export function reverseOf(r: ReactionDef): ReactionDef {
+  let rev = REVERSED.get(r)
+  if (!rev) {
+    rev = { ...r, reactants: r.products, products: r.reactants }
+    REVERSED.set(r, rev)
+  }
+  return rev
+}
+
+/** Reaction quotient over the aqueous species at extent x (mol); L = liquid volume in litres. */
+function quotientAt(c: Contents, r: ReactionDef, x: number, L: number): number {
+  let num = 1
+  let den = 1
+  for (const p of r.products) {
+    if (phaseOf(p.substance) !== 'aqueous') continue
+    num *= Math.pow(Math.max(0, (c[p.substance] ?? 0) + p.coef * x) / L, p.coef)
+  }
+  for (const q of r.reactants) {
+    if (phaseOf(q.substance) !== 'aqueous') continue
+    den *= Math.pow(Math.max(0, (c[q.substance] ?? 0) - q.coef * x) / L, q.coef)
+  }
+  return den > 0 ? num / den : Infinity
+}
+
+/** Extent x (mol, may be negative) at which the reaction quotient equals K. The amounts present bound the search. */
+export function equilibriumExtent(c: Contents, r: ReactionDef, K: number): number {
+  const L = liquidMl(c) / 1000
+  if (L <= 0) return 0
+  let lo = -Infinity
+  let hi = Infinity
+  for (const p of r.products) lo = Math.max(lo, -(c[p.substance] ?? 0) / p.coef)
+  for (const q of r.reactants) hi = Math.min(hi, (c[q.substance] ?? 0) / q.coef)
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return 0
+  let a = lo
+  let b = hi
+  for (let i = 0; i < 80; i++) {
+    const m = (a + b) / 2
+    if (quotientAt(c, r, m, L) < K) a = m
+    else b = m
+  }
+  return (a + b) / 2
 }

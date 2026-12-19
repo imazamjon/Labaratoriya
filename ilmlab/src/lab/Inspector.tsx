@@ -72,6 +72,10 @@ function buildCard(it: LabItem, s: LabState, lang: Lang, t: (k: string, v?: Reco
       rows.push({ label: t('lab.insp.valve'), value: yes(!!it.flags.open), tone: it.flags.open ? 'warn' : 'muted' })
       sub(it.kind === 'gasCylinderH2' ? 'h2' : 'o2').hazards.forEach(h => hazards.add(h))
       break
+    case 'electrolyzer':
+      rows.push({ label: t('lab.insp.current'), value: t(it.flags.on ? 'lab.insp.currentOn' : 'lab.insp.currentOff'), tone: it.flags.on ? 'warn' : 'muted' })
+      rows.push({ label: t('lab.insp.charge'), value: `${formatNumber(lang, Math.round(it.flags.chargeC ?? 0), 0)} C`, tone: 'brand' })
+      break
     case 'splint':
       rows.push({ label: t('lab.insp.burning'), value: t(it.flags.on ? 'lab.insp.lit' : 'lab.insp.unlit'), tone: it.flags.on ? 'danger' : 'muted' })
       break

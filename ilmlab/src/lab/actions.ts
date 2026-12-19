@@ -65,6 +65,8 @@ export function itemActions(s: LabState, it: LabItem | undefined): ItemAction[] 
     }
     case 'washBottle':
       return [{ key: 'lab.act.squirt', run: use() }]
+    case 'electrolyzer':
+      return [{ key: it.flags.on ? 'lab.act.currentOff' : 'lab.act.currentOn', run: use(), active: !!it.flags.on }]
     case 'reagentBottle':
       // no pour button: a carried bottle held over a vessel pours by itself (see armPour in store.ts)
       return []

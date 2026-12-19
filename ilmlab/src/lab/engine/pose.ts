@@ -10,7 +10,7 @@ import { anchorLocal, anchorWorld, burnerMouth, def, HEATERS, isDescendant, LIQU
 import { isGasBurner } from './burners'
 import type { LabItem } from './types'
 
-export const POUR_TOOLS: EquipmentKind[] = ['reagentBottle', 'washBottle', 'beaker', 'erlenmeyer', 'testTube']
+export const POUR_TOOLS: EquipmentKind[] = ['reagentBottle', 'washBottle', 'beaker', 'erlenmeyer', 'testTube', 'electrolyzer']
 /** pour flow while tilted, mL per real second */
 export const POUR_ML_S: Partial<Record<EquipmentKind, number>> = { reagentBottle: 0.25, washBottle: 3 }
 
@@ -26,7 +26,7 @@ export const POUR_DWELL_SLOP = 14
 export const POUR_REACH_OPEN = 300
 /** Sideways slack for an open vessel's spout over the mouth. Straight above, the lip sits ~60 px off centre, so this must cover that. */
 export const POUR_REACH_X_OPEN = 75
-const OPEN_VESSELS: EquipmentKind[] = ['beaker', 'erlenmeyer', 'testTube']
+const OPEN_VESSELS: EquipmentKind[] = ['beaker', 'erlenmeyer', 'testTube', 'electrolyzer']
 
 export function tiltDeg(kind: EquipmentKind): number {
   return kind === 'washBottle' ? 100 : 110
@@ -174,7 +174,7 @@ export const HEATER_ROT_MAX = 45
 /** A vessel held by turned tongs pours once it is tilted at least this much (mouth below the bottom). */
 export const HELD_POUR_DEG = 95
 /** pour flow from a vessel tipped by tongs, mL per real second */
-export const HELD_POUR_ML_S: Partial<Record<EquipmentKind, number>> = { testTube: 1, beaker: 4, erlenmeyer: 3 }
+export const HELD_POUR_ML_S: Partial<Record<EquipmentKind, number>> = { testTube: 1, beaker: 4, erlenmeyer: 3, electrolyzer: 4 }
 
 export function clampRot(deg: number, kind?: EquipmentKind): number {
   const lim = kind && HEATERS.includes(kind) ? HEATER_ROT_MAX : ROT_MAX

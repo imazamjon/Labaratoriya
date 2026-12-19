@@ -14,6 +14,7 @@ import { BEAKER_ANCHORS, BEAKER_INTERIOR, BeakerView } from './Beaker'
 import { BURNER_ANCHORS, BunsenBurnerView } from './BunsenBurner'
 import { DROPPER_ANCHORS, DROPPER_INTERIOR, DropperView } from './Dropper'
 import { ERLENMEYER_ANCHORS, ERLENMEYER_INTERIOR, ErlenmeyerView } from './Erlenmeyer'
+import { ELECTROLYZER_ANCHORS, ELECTROLYZER_INTERIOR, ElectrolyzerView } from './Electrolyzer'
 import { CYLINDER_ANCHORS, GasCylinderH2View, GasCylinderO2View } from './GasCylinder'
 import { IGNITER_ANCHORS, IgniterView } from './Igniter'
 import { MICRO_BURNER_ANCHORS, MICRO_BURNER_H, MICRO_BURNER_W, MicroBurnerView } from './MicroBurner'
@@ -85,6 +86,12 @@ const base: Record<EquipmentKind, Base> = {
     anchors: ERLENMEYER_ANCHORS, draggable: true, z: 20,
     accepts: [{ anchor: 'mouth', kinds: ['thermometer', 'dropper', 'splint'], childAnchor: 'tip' }],
     View: ErlenmeyerView,
+  },
+  electrolyzer: {
+    size: { w: 120, h: 150 }, isVessel: true, capacityMl: 250, interiorPath: ELECTROLYZER_INTERIOR,
+    anchors: ELECTROLYZER_ANCHORS, draggable: true, z: 20,
+    accepts: [{ anchor: 'mouth', kinds: ['dropper'], childAnchor: 'tip' }],
+    View: ElectrolyzerView,
   },
   reagentBottle: {
     size: { w: 80, h: 150 }, isVessel: true, capacityMl: 100, interiorPath: REAGENT_BOTTLE_INTERIOR,

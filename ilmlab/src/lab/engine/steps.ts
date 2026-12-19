@@ -92,6 +92,8 @@ export function goalMet(s: LabState, goal: StepGoal): boolean {
       return items.some(i => i.kind === goal.kind && i.tempC >= goal.toC - 0.05)
     case 'reaction':
       return s.reactionsDone.includes(goal.reaction)
+    case 'charge':
+      return items.some(i => i.kind === 'electrolyzer' && (i.flags.chargeC ?? 0) >= goal.minC - 1e-6)
     case 'hold':
       if (goal.with === 'tongs') return items.some(i => i.kind === goal.kind && i.flags.heldBy === 'tongs')
       return items.some(i => i.kind === goal.kind && (i.flags.heldBy === 'hand' || s.dragId === i.id))

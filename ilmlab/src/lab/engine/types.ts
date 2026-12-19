@@ -29,6 +29,8 @@ export interface ItemFlags {
   sparkLeft?: number
   /** igniter: the user straightened it (visual override of the automatic lean; cleared when moved away from the flame) */
   straight?: boolean
+  /** electrolyzer: coulombs passed so far (step goal 'charge') */
+  chargeC?: number
   /** PPE item already worn */
   worn?: boolean
   /** printed label (bottle / tube) */

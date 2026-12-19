@@ -397,6 +397,15 @@ export function useItem(w: Work, id: string, opts: UseOpts = {}): void {
     case 'igniter':
       spark(w, it)
       return
+    case 'electrolyzer': {
+      const m = w.mut(id)
+      m.flags.on = !it.flags.on
+      sound.play('click')
+      w.log(m.flags.on ? 'ok' : 'info', undefined, undefined, m.flags.on
+        ? { uz: 'Tok yoqildi (2 A).', ru: 'Ток включён (2 А).', en: 'Current on (2 A).' }
+        : { uz: 'Tok o‘chirildi.', ru: 'Ток выключен.', en: 'Current off.' })
+      return
+    }
     case 'dropper':
       dropperUse(w, it, !!opts.repeat)
       return

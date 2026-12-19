@@ -6,6 +6,8 @@
 import type { ComponentType } from 'react'
 import type { Grade8LessonId, Grade8ReactionId, Grade8SubstanceId } from './grade8'
 import type { Grade9LessonId, Grade9ReactionId, Grade9SubstanceId } from './grade9'
+import type { Grade10LessonId, Grade10ReactionId, Grade10SubstanceId } from './grade10'
+import type { Grade11LessonId, Grade11ReactionId, Grade11SubstanceId } from './grade11'
 import type { DemoLessonId, DemoReactionId, DemoSubstanceId } from './demos'
 
 // ───────────────────────── i18n ─────────────────────────
@@ -25,7 +27,7 @@ export type CoreSubstanceId =
   | 'na2co3' | 'co2' | 'agno3' | 'agcl' | 'nano3' | 'sand' | 'red-cabbage' | 'cu2oh2co3'
   // (added by content, grade-7 practicals: oxygen, hydrogen, oxides)
   | 'h2o2' | 'mno2' | 'zn' | 'zncl2' | 'cu' | 'cucl2'
-export type SubstanceId = CoreSubstanceId | Grade8SubstanceId | Grade9SubstanceId | DemoSubstanceId
+export type SubstanceId = CoreSubstanceId | Grade8SubstanceId | Grade9SubstanceId | Grade10SubstanceId | Grade11SubstanceId | DemoSubstanceId
 
 export type Hazard = 'flammable' | 'explosive' | 'corrosive' | 'toxic' | 'oxidizer' | 'irritant' | 'hot'
 export type MatterState = 'solid' | 'liquid' | 'gas' | 'aqueous'
@@ -60,7 +62,7 @@ export type CoreReactionId =
   | 'cuso4-na2co3-precipitation'
   // (added by content, grade-7 practicals)
   | 'h2o2-decomposition' | 'o2-splint-flare' | 'zn-hcl-gas' | 'h2-air-pop' | 'cu-oxidation' | 'cuo-hcl'
-export type ReactionId = CoreReactionId | Grade8ReactionId | Grade9ReactionId | DemoReactionId
+export type ReactionId = CoreReactionId | Grade8ReactionId | Grade9ReactionId | Grade10ReactionId | Grade11ReactionId | DemoReactionId
 
 export interface ReactionDef {
   id: ReactionId
@@ -68,7 +70,16 @@ export interface ReactionDef {
   reactants: { substance: SubstanceId; coef: number }[]
   products: { substance: SubstanceId; coef: number }[]
   /** rate (added by content): share of the limiting reactant converted per simulated second for thermal (minTempC) reactions; default 0.08. */
-  conditions: { ignition?: boolean; minTempC?: number; inSolution?: boolean; rate?: number }
+  conditions: {
+    ignition?: boolean; minTempC?: number; inSolution?: boolean; rate?: number
+    /** (added by content, grade 11) runs only in an 'electrolyzer' while its current is on. The charge passed (2 A × time)
+     *  sets the extent: extent = Q / (electrons · F). `electrons` = electrons transferred per extent as written.
+     *  When several reactions can run, the lowest `priority` wins (default 9). `requires`: electrolyte that must be present. */
+    electrolysis?: { electrons: number; priority?: number; requires?: SubstanceId }
+    /** (added by content, grade 11) reversible reaction: aqueous species only, Q = Π[products]^n / Π[reactants]^n in mol/l
+     *  approaches K (the value for the equation as written). `rate`: share of the way to equilibrium per second (default 0.3). */
+    equilibrium?: { K: number; rate?: number }
+  }
   /** Enthalpy per mole of reaction as written, kJ (negative = exothermic). */
   deltaH_kJ: number
   effects: ('pop' | 'flash' | 'heat' | 'colorChange' | 'precipitate' | 'gas' | 'condensation' | 'steam')[]
@@ -88,6 +99,7 @@ export type EquipmentKind =
   | 'testTubeRack'     // probirka tagligi (6 slots)
   | 'beaker'           // kimyoviy stakan 250 mL
   | 'erlenmeyer'       // konussimon kolba 250 mL
+  | 'electrolyzer'     // elektroliz vannasi 250 mL: 2 ta grafit elektrod + tok kaliti (2 A), grade-11 labs
   | 'reagentBottle'    // reagent shishasi (tomizgichli qopqoq), label = substance
   | 'dropper'          // tomizgich / pipetka
   | 'thermometer'      // laboratoriya termometri −10…110 °C
@@ -184,7 +196,7 @@ export type CoreLessonId = 'safety-and-tools' | 'heating-water' | 'indicators' |
   | 'practical-test'
   // (added by content) grade-7 textbook practicals
   | 'oxygen-preparation' | 'hydrogen-preparation' | 'oxides'
-export type LessonId = CoreLessonId | Grade8LessonId | Grade9LessonId | DemoLessonId
+export type LessonId = CoreLessonId | Grade8LessonId | Grade9LessonId | Grade10LessonId | Grade11LessonId | DemoLessonId
 export type PPE = 'goggles' | 'gloves' | 'labCoat'
 
 /** Machine-checkable goal of a lesson step. The engine evaluates it every tick. */
@@ -197,6 +209,7 @@ export type StepGoal =
   | { type: 'measure'; minTempC?: number; maxTempC?: number }                     // thermometer in a vessel reads in range
   | { type: 'heat'; kind: EquipmentKind; toC: number }
   | { type: 'reaction'; reaction: ReactionId }
+  | { type: 'charge'; minC: number }                                              // (added by content, grade 11) electrolyzer has passed at least minC coulombs
   | { type: 'hold'; kind: EquipmentKind; with: 'tongs' | 'hand' }
   | { type: 'sugarPhase'; phase: 'beetPositioned' | 'warm' | 'positioned' | 'syrup' | 'cooled' | 'collected' }
   | { type: 'bring'; tool: string; target: string }
@@ -237,7 +250,7 @@ export interface BenchItem {
 }
 
 /** School grade a lab belongs to (subject page → grade → labs). */
-export type Grade = 7 | 8 | 9
+export type Grade = 7 | 8 | 9 | 10 | 11
 
 /**
  * Homework task, checked automatically on the homework page.
