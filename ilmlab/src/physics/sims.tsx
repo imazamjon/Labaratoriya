@@ -12,7 +12,7 @@ import {
 } from '../content/physics'
 import { useLang } from '../i18n'
 import type { Lang } from '../contracts/types'
-import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F } from '../content/physics/grade8'
+import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0 } from '../content/physics/grade8'
 import { CART_F, CART_S, COLLISION_M1, COLLISION_V1, INCLINE_L, INCLINE_MU, OSC_K } from '../content/physics/grade9'
 import { C_WATER } from '../content/physics/shared'
 
@@ -1052,6 +1052,42 @@ function Vapor({ value, reduce, has }: { value: number; reduce: boolean; has: Ha
   )
 }
 
+/** Fuel combustion (lab "combustion"): a spirit lamp heats a beaker of water. The water warms while the lamp burns; the thermometer shows its temperature. */
+function Fuel({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const lit = has('burner') && has('beaker') && has('water')
+  // the heat of the burnt alcohol warms the water by ΔT = q·Δm / (c·m_water)
+  const dT = (FUEL_Q * (value / 1000)) / (C_WATER * FUEL_MW)
+  const rise = useSpringValue(lit ? dT : 0, reduce, 8, 7)
+  const temp = FUEL_T0 + rise
+  const warm = Math.max(0, Math.min(1, rise / 80))
+  const bottom = 312 // inside bottom of the beaker
+  const mercuryTop = 306 - temp * 1.76 // 0 °C at y 306, 100 °C at y 130
+  return (
+    <g>
+      <Floor />
+      {has('burner') && <g>
+        <rect x="262" y="346" width="76" height="26" rx="5" fill={STEEL_DARK} />
+        <rect x="292" y="334" width="16" height="14" fill={STEEL} />
+        {lit && <path d="M292 346 C292 332 306 330 300 318 C314 330 310 338 308 346 Z" fill="#5fb3f2" opacity="0.9" />}
+      </g>}
+      {has('water') && has('beaker') && <g>
+        <rect x="220" y={bottom - 62} width="160" height="62" fill={TILE.turquoiseLight} opacity="0.55" />
+        {/* the water turns warmer (orange) as it heats up */}
+        <rect x="220" y={bottom - 62} width="160" height="62" fill="rgb(238 130 90)" opacity={0.5 * warm} />
+      </g>}
+      {has('beaker') && <path d="M212 170 V318 H388 V170" fill="none" stroke={TILE.glass} strokeWidth="4" strokeLinejoin="round" />}
+      {has('water') && has('beaker') && <Label x={300} y={156} size={14}>{q(value, 1, 'g')}</Label>}
+      {has('thermometer') && has('beaker') && <g>
+        <rect x="346" y="110" width="14" height="200" rx="7" fill="#fbfcfd" stroke={STEEL_DARK} strokeWidth="2" />
+        <rect x="350" y={mercuryTop} width="6" height={306 - mercuryTop} fill={TILE.terracotta} />
+        <circle cx="353" cy="312" r="8" fill={TILE.terracotta} />
+        <Label x={372} y={124} anchor="start" size={13}>{q(temp, 0, 'C')}</Label>
+      </g>}
+    </g>
+  )
+}
+
 function Joule({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
   const q = useQ()
   const I = value / JOULE_R
@@ -1350,6 +1386,13 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         water: { x: 226, y: 236, w: 148, h: 70 },
         thermometer: { x: 340, y: 104, w: 26, h: 214 },
       }
+    case 'fuel':
+      return {
+        burner: { x: 258, y: 326, w: 84, h: 50 },
+        beaker: { x: 206, y: 164, w: 188, h: 156 },
+        water: { x: 226, y: 236, w: 148, h: 70 },
+        thermometer: { x: 340, y: 104, w: 26, h: 214 },
+      }
     case 'lamp':
       return {
         battery: { x: 82, y: 208, w: 76, h: 74 },
@@ -1525,6 +1568,7 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'joule' && <Joule value={value} reduce={reduce} has={has} />}
       {sim === 'melt' && <Melt value={value} reduce={reduce} has={has} />}
       {sim === 'vapor' && <Vapor value={value} reduce={reduce} has={has} />}
+      {sim === 'fuel' && <Fuel value={value} reduce={reduce} has={has} />}
       {sim === 'incline' && <Incline value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'cart' && <Cart value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'collision' && <Collision value={value} runKey={dropKey} reduce={reduce} has={has} />}

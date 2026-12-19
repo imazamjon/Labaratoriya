@@ -25,6 +25,10 @@ const MELT_LAMBDA = 330
 const MELT_P = 250
 /** Vaporization lab ("vaporization"): heat of vaporization of water, J per gram (= kJ/kg). */
 const VAPOR_L = 2260
+/** Combustion lab ("combustion"): heat of combustion of alcohol, J/kg; mass of the water (kg) and its start temperature (°C). */
+export const FUEL_Q = 27e6
+export const FUEL_MW = 0.1
+export const FUEL_T0 = 20
 
 const DEG = Math.PI / 180
 
@@ -1096,6 +1100,125 @@ export const grade8Labs: PhysicsLab[] = [
       'Suv massasi qancha katta bo‘lsa, bug‘lanish vaqti shuncha uzun. Q / m nisbat hamma o‘lchashlarda bir xil: bug‘lanish issiqligi L ≈ 2260 kJ/kg.',
       'Чем больше масса воды, тем дольше она выкипает. Отношение Q / m одинаково во всех опытах: теплота парообразования L ≈ 2260 кДж/кг.',
       'The larger the water mass, the longer it takes to evaporate. The ratio Q / m is the same in all measurements: the heat of vaporization L ≈ 2260 kJ/kg.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'combustion',
+    sim: 'fuel',
+    group: 'extra',
+    grade: 8,
+    order: 10,
+    title: L('Spirtning solishtirma yonish issiqligi', 'Удельная теплота сгорания спирта', 'Specific heat of combustion of alcohol'),
+    summary: L(
+      'Spirt lampani suv stakani ostida yoqing. Yonilg‘i massasi turlicha bo‘lganda suv haroratining ortishini o‘lchab, spirtning yonish issiqligini hisoblang.',
+      'Зажгите спиртовку под стаканом с водой. Измеряя рост температуры воды при разной массе сгоревшего спирта, вычислите теплоту сгорания спирта.',
+      'Light the spirit lamp under a beaker of water. Measuring the rise of the water temperature for different masses of burnt alcohol, calculate the heat of combustion of alcohol.',
+    ),
+    task: L(
+      'Yonilg‘ining kamida 3 xil massasida suv haroratining ortishini o‘lchang va q = Q / m formula bilan yonish issiqligini hisoblang.',
+      'Измерьте рост температуры воды хотя бы при 3 массах сгоревшего топлива и вычислите теплоту сгорания q = Q / m.',
+      'Measure the rise of the water temperature for at least 3 masses of burnt fuel and calculate the heat of combustion q = Q / m.',
+    ),
+    goals: [
+      L('Yonish paytida ajraladigan issiqlik suvga o‘tishini tajribada ko‘rish', 'Увидеть на опыте, что выделившееся при горении тепло передаётся воде', 'See on the experiment that the heat released in burning passes to the water'),
+      L('Solishtirma yonish issiqligini q = Q / m formula orqali topish', 'Находить удельную теплоту сгорания по формуле q = Q / m', 'Find the specific heat of combustion from q = Q / m'),
+    ],
+    theory: [
+      L(
+        '**Yonish issiqligi** — yonilg‘ining 1 kg massasi to‘liq yonganda ajraladigan issiqlik. Spirt uchun q = 27 MJ/kg (27 · 10⁶ J/kg).',
+        '**Теплота сгорания** — количество теплоты, которое выделяется при полном сгорании 1 кг топлива. Для спирта q = 27 МДж/кг (27 · 10⁶ Дж/кг).',
+        '**Heat of combustion** is the heat released when 1 kg of fuel burns completely. For alcohol q = 27 MJ/kg (27 · 10⁶ J/kg).',
+      ),
+      L(
+        'Ajralgan issiqlik suvga o‘tadi va uni isitadi. Masalan, 1 g spirt yonganda 100 g suv ≈ 64 °C ga isiydi (ideal holat: issiqlik yo‘qotilishi hisobga olinmagan).',
+        'Выделившаяся теплота передаётся воде и нагревает её. Например, при сгорании 1 г спирта 100 г воды нагреются примерно на 64 °C (идеальный случай: потери теплоты не учитываются).',
+        'The heat released goes into the water and warms it. For example, when 1 g of alcohol burns, 100 g of water warms by about 64 °C (ideal case: heat losses are not counted).',
+      ),
+    ],
+    formula: 'q = Q / m',
+    formulas: [
+      fx('q = Q / m', L(
+        'q — solishtirma yonish issiqligi (J/kg), Q — ajralgan issiqlik (J), m — yonilg‘i massasi (kg). 1 g spirt uchun Q = 27 kJ.',
+        'q — удельная теплота сгорания (Дж/кг), Q — выделившаяся теплота (Дж), m — масса топлива (кг). Для 1 г спирта Q = 27 кДж.',
+        'q — specific heat of combustion (J/kg), Q — heat released (J), m — fuel mass (kg). For 1 g of alcohol, Q = 27 kJ.',
+      )),
+      fx('Q = c·m·Δt', L(
+        'Suvga o‘tgan issiqlik: c = 4200 J/(kg·°C), m — suv massasi (kg), Δt — harorat o‘zgarishi (°C). 100 g suv 64 °C ga isisa, Q = 4200 · 0,1 · 64 ≈ 27 kJ.',
+        'Теплота, переданная воде: c = 4200 Дж/(кг·°C), m — масса воды (кг), Δt — изменение температуры (°C). Если 100 г воды нагрелись на 64 °C, Q = 4200 · 0,1 · 64 ≈ 27 кДж.',
+        'Heat passed to the water: c = 4200 J/(kg·°C), m — water mass (kg), Δt — temperature change (°C). If 100 g of water warms by 64 °C, Q = 4200 · 0.1 · 64 ≈ 27 kJ.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Yonish issiqligi qaysi formula bilan hisoblanadi?',
+        'По какой формуле вычисляется теплота сгорания?',
+        'Which formula gives the heat of combustion?',
+      ), [
+        L('q = Q / m', 'q = Q / m', 'q = Q / m'),
+        L('q = m / Q', 'q = m / Q', 'q = m / Q'),
+        L('q = Q·m', 'q = Q·m', 'q = Q·m'),
+        L('q = c·m·Δt', 'q = c·m·Δt', 'q = c·m·Δt'),
+      ], 0, L(
+        'q = Q / m: 1 kg yonilg‘i to‘liq yonganda ajraladigan issiqlik. q = c·m·Δt — suvga o‘tgan issiqlik, u yonish issiqligi emas.',
+        'q = Q / m: теплота, выделяющаяся при полном сгорании 1 кг топлива. q = c·m·Δt — теплота, переданная воде, а не теплота сгорания.',
+        'q = Q / m: the heat released when 1 kg of fuel burns completely. q = c·m·Δt is the heat passed to the water, not the heat of combustion.',
+      )),
+      hwNum('hw2', L(
+        '2 kg spirt to‘liq yonganda necha MJ issiqlik ajraladi? (q = 27 MJ/kg)',
+        'Сколько МДж теплоты выделится при полном сгорании 2 кг спирта? (q = 27 МДж/кг)',
+        'How many MJ of heat are released when 2 kg of alcohol burns completely? (q = 27 MJ/kg)',
+      ), 54, 'MJ', 0.1, L(
+        'Q = q·m = 27 · 2 = 54 MJ.',
+        'Q = q·m = 27 · 2 = 54 МДж.',
+        'Q = q·m = 27 · 2 = 54 MJ.',
+      )),
+      hwNum('hw3', L(
+        '10 g spirt to‘liq yonganda necha kJ issiqlik ajraladi? (q = 27 MJ/kg)',
+        'Сколько кДж теплоты выделится при полном сгорании 10 г спирта? (q = 27 МДж/кг)',
+        'How many kJ of heat are released when 10 g of alcohol burns completely? (q = 27 MJ/kg)',
+      ), 270, 'kJ', 1, L(
+        'Q = q·m = 27 · 10⁶ · 0,01 = 270 000 J = 270 kJ.',
+        'Q = q·m = 27 · 10⁶ · 0,01 = 270 000 Дж = 270 кДж.',
+        'Q = q·m = 27 · 10⁶ · 0.01 = 270 000 J = 270 kJ.',
+      )),
+      hwNum('hw4', L(
+        '200 g suv 27 kJ issiqlik oldi. Suv necha °C ga isiydi? (c = 4200 J/(kg·°C))',
+        'Воде массой 200 г передали 27 кДж теплоты. На сколько °C нагреется вода? (c = 4200 Дж/(кг·°C))',
+        'The water of mass 200 g received 27 kJ of heat. By how many °C does it warm up? (c = 4200 J/(kg·°C))',
+      ), 32.1, '°C', 0.1, L(
+        'Δt = Q / (c·m) = 27 000 / (4200 · 0,2) ≈ 32,1 °C.',
+        'Δt = Q / (c·m) = 27 000 / (4200 · 0,2) ≈ 32,1 °C.',
+        'Δt = Q / (c·m) = 27 000 / (4200 · 0.2) ≈ 32.1 °C.',
+      )),
+      hwOpen('hw5', L(
+        'Nega haqiqiy tajribada topilgan yonish issiqligi jadvaldagidan kichik chiqadi?',
+        'Почему в реальном опыте найденная теплота сгорания получается меньше табличной?',
+        'Why does a real experiment give a heat of combustion smaller than the table value?',
+      ), L(
+        'Alanganing bir qismi idish va havoga tarqalib ketadi, shuning uchun suvga faqat bir qismi o‘tadi. Modelda yo‘qotish hisobga olinmagan, shuning uchun natija 27 MJ/kg ga teng chiqadi.',
+        'Часть пламени тепла уходит в стакан и в воздух, поэтому воде передаётся только часть теплоты. В модели потери не учитываются, поэтому результат равен 27 МДж/кг.',
+        'Part of the flame’s heat is lost to the beaker and the air, so only part of it goes into the water. The model does not count these losses, so the result is 27 MJ/kg.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Yonilg‘i massasi Δm', 'Масса сгоревшего топлива Δm', 'Mass of burnt fuel Δm'), symbol: 'Δm', unit: U.g, min: 0.2, max: 1, step: 0.2, initial: 0.4, digits: 1 },
+    columns: [
+      { key: 'dm', symbol: 'Δm', unit: U.g, digits: 1 },
+      { key: 'dT', symbol: 'ΔT', unit: U.C, digits: 1 },
+      { key: 'Q', symbol: 'Q', unit: U.kJ, digits: 1 },
+      { key: 'q', symbol: 'q', unit: L('MJ/kg', 'МДж/кг', 'MJ/kg'), digits: 1 },
+    ],
+    measure: m => {
+      const dT = (FUEL_Q * (m / 1000)) / (C_WATER * FUEL_MW) // rise of the water temperature, °C
+      const Qw = C_WATER * FUEL_MW * dT // J, heat taken by the water
+      return { dm: m, dT, Q: Qw / 1000, q: Qw / (m / 1000) / 1e6 }
+    },
+    conclusion: L(
+      'Yonilg‘i massasi ortgani sari suv harorati shuncha ko‘p ortadi, lekin Q / m nisbat hamma o‘lchashlarda bir xil: spirtning yonish issiqligi q ≈ 27 MJ/kg.',
+      'С ростом массы топлива температура воды растёт, но отношение Q / m одинаково во всех опытах: теплота сгорания спирта q ≈ 27 МДж/кг.',
+      'As the fuel mass grows, the water temperature rises more, but the ratio Q / m is the same in all measurements: the heat of combustion of alcohol q ≈ 27 MJ/kg.',
     ),
     minRows: 3,
   },
