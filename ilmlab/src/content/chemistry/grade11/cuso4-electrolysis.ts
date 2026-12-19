@@ -86,13 +86,13 @@ export const cuso4Electrolysis: Lesson = {
     step({
       id: 'charge',
       title: t('965 C zaryad o‘tkazing', 'Пропустите заряд 965 Кл', 'Pass a charge of 965 C'),
-      instruction: t('Inspektorda «O‘tgan zaryad» 965 C ga yetguncha tokni o‘chirmang. Kutishni qisqartirish uchun vaqt tezligini ×20 qiling.', 'Не выключайте ток, пока «Прошедший заряд» в инспекторе не достигнет 965 Кл. Чтобы не ждать долго, поставьте скорость времени ×20.', 'Keep the current on until “Charge passed” in the inspector reaches 965 C. To wait less, set the time speed to ×20.'),
+      instruction: t('Ma’lumot oynasida «O‘tgan zaryad» 965 C ga yetguncha tokni o‘chirmang. Kutishni qisqartirish uchun vaqt tezligini ×20 qiling.', 'Не выключайте ток, пока «Прошедший заряд» в карточке электролизёра не достигнет 965 Кл. Чтобы не ждать долго, поставьте скорость времени ×20.', 'Keep the current on until “Charge passed” in the inspector card reaches 965 C. To wait less, set the time speed to ×20.'),
       safety: [t('Ish tugagach tokni o‘chiring.', 'После работы выключите ток.', 'Switch the current off when you finish.')],
       hint: t('Q = I · t: 2 A tokda 965 C uchun 482,5 s kerak; ×20 tezlikda bu taxminan 24 s.', 'Q = I · t: при токе 2 А для 965 Кл нужно 482,5 с; на скорости ×20 это около 24 с.', 'Q = I · t: at 2 A, 965 C take 482.5 s; at ×20 speed that is about 24 s.'),
       observation: t(
         '965 C o‘tdi: n(e⁻) = 965 / 96 485 = 0,01 mol. Katodda n(Cu) = 0,005 mol, ya’ni 0,005 · 63,5 ≈ 0,32 g mis ajraldi. Eritmada CuSO₄ kamaydi (0,015 → 0,010 mol), rangi xiralashdi.',
         'Прошло 965 Кл: n(e⁻) = 965 / 96 485 = 0,01 моль. На катоде выделилось n(Cu) = 0,005 моль, т. е. 0,005 · 63,5 ≈ 0,32 г меди. CuSO₄ в растворе стало меньше (0,015 → 0,010 моль), цвет побледнел.',
-        '965 C have passed: n(e⁻) = 965 / 96 485 = 0.01 mol. The cathode gained n(Cu) = 0.005 mol, i.e. 0.005 · 63.5 ≈ 0.32 g of copper. The CuSO₄ in solution fell (0.015 → 0.010 mol) and the colour faded.',
+        '965 C have passed: n(e⁻) = 965 / 96 485 = 0.01 mol. The cathode gained n(Cu) = 0.005 mol, i.e. 0.005 · 63.5 ≈ 0.32 g of copper. The amount of CuSO₄ in solution fell (0.015 → 0.010 mol) and the colour faded.',
       ),
       goal: { type: 'charge', minC: 965 },
     }),
@@ -134,7 +134,7 @@ export const cuso4Electrolysis: Lesson = {
     hwOpen('hw5', t('Nega CuSO₄ eritmasi elektrolizida katodda vodorod emas, mis ajraladi? Tushuntiring.', 'Почему при электролизе раствора CuSO₄ на катоде выделяется медь, а не водород? Объясните.', 'Why does copper, not hydrogen, form at the cathode in the electrolysis of CuSO₄ solution? Explain.'),
       t(
         'Mis metallarning kuchlanish qatorida vodoroddan keyin turadi, shuning uchun Cu²⁺ ionlari suv molekulalari va H⁺ ionlariga qaraganda osonroq elektron qabul qiladi. Katodda avval mis qaytariladi; Cu²⁺ tugagandan keyingina vodorod chiqa boshlaydi.',
-        'Медь стоит в ряду напряжений после водорода, поэтому ионы Cu²⁺ принимают электроны легче, чем молекулы воды и ионы H⁺. На катоде сначала восстанавливается медь; водород начинает выделяться только когда ионы Cu²⁺ закончатся.',
+        'Медь стоит в ряду напряжений после водорода, поэтому ионы Cu²⁺ принимают электроны легче, чем молекулы воды и ионы H⁺. На катоде сначала восстанавливается медь; водород начинает выделяться, только когда ионы Cu²⁺ закончатся.',
         'Copper comes after hydrogen in the reactivity series, so Cu²⁺ ions accept electrons more easily than water molecules and H⁺ ions. Copper is reduced at the cathode first; hydrogen starts to form only once the Cu²⁺ ions run out.',
       )),
   ],

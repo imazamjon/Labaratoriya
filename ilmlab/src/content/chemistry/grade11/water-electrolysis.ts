@@ -39,7 +39,7 @@ export const waterElectrolysis: Lesson = {
     t(
       '**Bu darsda.** Tok kuchi 2 A. Elektrolizyorda gaz yig‘uvchi naychalar yo‘q: gazlar pufakcha bo‘lib havoga chiqadi, 2 : 1 nisbat pufakchalar sonida ko‘rinadi va hisob bilan tekshiriladi.',
       '**В этой работе.** Сила тока 2 А. В электролизёре нет трубок для сбора газов: газы уходят пузырьками в воздух, соотношение 2 : 1 видно по числу пузырьков и проверяется расчётом.',
-      '**In this lab.** The current is 2 A. The cell has no gas-collecting tubes: the gases escape as bubbles, the 2 : 1 ratio shows in the number of bubbles and is checked by calculation.',
+      '**In this lab.** The current is 2 A. The cell has no gas-collecting tubes: the gases escape as bubbles; the 2 : 1 ratio shows in the number of bubbles and is checked by calculation.',
     ),
   ],
   equations: [
@@ -78,7 +78,7 @@ export const waterElectrolysis: Lesson = {
       title: t('Suvga sulfat kislota qo‘shing', 'Добавьте в воду серную кислоту', 'Add sulfuric acid to the water'),
       instruction: t('Tomizgichni H₂SO₄ shishasida to‘ldiring va elektrolizyordagi suvga 20 tomchi tomizing.', 'Наберите H₂SO₄ в пипетку и добавьте 20 капель в воду в электролизёре.', 'Fill the dropper from the H₂SO₄ bottle and add 20 drops to the water in the cell.'),
       safety: [t('Kislotani doim suvga qo‘shing, aksincha emas.', 'Всегда добавляйте кислоту в воду, а не наоборот.', 'Always add acid to water, never the other way round.')],
-      hint: t('Tomizgich bir marta to‘ldirilganda taxminan 2 ml oladi — bu 40 tomchi.', 'Пипетка за один раз набирает около 2 мл — это 40 капель.', 'One filling of the dropper holds about 2 mL — that is 40 drops.'),
+      hint: t('Tomizgich bir marta to‘ldirilganda 1 ml oladi — bu 20 tomchi: bitta to‘la tomizgich yetadi.', 'Пипетка за один раз набирает 1 мл — это 20 капель: хватит одной полной пипетки.', 'One filling of the dropper holds 1 mL — that is 20 drops: one full dropper is enough.'),
       observation: t(
         'Suvga 1 ml H₂SO₄ 1 M (0,001 mol) qo‘shildi. Endi eritmada H⁺ va SO₄²⁻ ionlari ko‘p — u tok o‘tkaza oladi.',
         'В воду добавлен 1 мл H₂SO₄ 1 М (0,001 моль). Теперь в растворе много ионов H⁺ и SO₄²⁻ — он может проводить ток.',
@@ -102,7 +102,7 @@ export const waterElectrolysis: Lesson = {
     step({
       id: 'charge',
       title: t('965 C zaryad o‘tkazing', 'Пропустите заряд 965 Кл', 'Pass a charge of 965 C'),
-      instruction: t('Inspektorda «O‘tgan zaryad» 965 C ga yetguncha kuting. Vaqt tezligini ×20 qilib, kutishni qisqartiring.', 'Подождите, пока «Прошедший заряд» в инспекторе не достигнет 965 Кл. Поставьте скорость времени ×20, чтобы не ждать долго.', 'Wait until “Charge passed” in the inspector reaches 965 C. Set the time speed to ×20 to wait less.'),
+      instruction: t('Ma’lumot oynasida «O‘tgan zaryad» 965 C ga yetguncha kuting. Vaqt tezligini ×20 qilib, kutishni qisqartiring.', 'Подождите, пока «Прошедший заряд» в карточке электролизёра не достигнет 965 Кл. Поставьте скорость времени ×20, чтобы не ждать долго.', 'Wait until “Charge passed” in the inspector card reaches 965 C. Set the time speed to ×20 to wait less.'),
       safety: [t('Ish tugagach tokni o‘chiring.', 'После работы выключите ток.', 'Switch the current off when you finish.')],
       hint: t('2 A tokda 965 C uchun 482,5 s kerak; ×20 tezlikda bu taxminan 24 s.', 'При токе 2 А для 965 Кл нужно 482,5 с; на скорости ×20 это около 24 с.', 'At 2 A, 965 C take 482.5 s; at ×20 speed that is about 24 s.'),
       observation: t(

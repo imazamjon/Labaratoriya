@@ -448,7 +448,7 @@ export const useLab = create<LabStore>()((rawSet, get) => {
     // hand poses: bottles tilt over a vessel (spout pulled above its mouth), dropper tip aligned over the mouth
     if (POUR_TOOLS.includes(m.kind)) {
       const cur = m.flags.pour
-      const f = findPour(w.items, m, cur?.target)
+      const f = findPour(w.items, m, cur?.target, cur?.dir)
       if (f && cur && f.target === cur.target) {
         // already pouring: follow the mouth
         m.x += f.dx

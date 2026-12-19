@@ -16,8 +16,12 @@ export const POUR_ML_S: Partial<Record<EquipmentKind, number>> = { reagentBottle
 
 /**
  * Pouring needs intent (user report: a beaker carried past another open vessel tipped over and emptied itself):
- * the carried vessel must be lifted above the target's mouth and held still there for POUR_DWELL_MS before it tips.
- * Open vessels (no spout) also need their rim right above the mouth; bottles keep the wider "magnet" window.
+ * the carried vessel must be held still over the target for POUR_DWELL_MS before it tips, and it must be either
+ * - lifted clear above the target's mouth (its base above the rim: pouring from a height, from the side), or
+ * - held over the target, "ustma-ust" (user report: bringing one vessel over another no longer mixed them):
+ *   its body above the target's mouth and its rim POUR_LIFT higher than the target's rim. A tube just lifted out of
+ *   a rack, or a beaker parked beside another one, is not over the neighbour's mouth, so it does not tip.
+ * Open vessels (no spout) poured from a height also need their rim right above the mouth; bottles keep the wider "magnet" window.
  */
 export const POUR_DWELL_MS = 350
 /** Pointer may wander this far (stage units) during the dwell. */
@@ -26,7 +30,15 @@ export const POUR_DWELL_SLOP = 14
 export const POUR_REACH_OPEN = 300
 /** Sideways slack for an open vessel's spout over the mouth. Straight above, the lip sits ~60 px off centre, so this must cover that. */
 export const POUR_REACH_X_OPEN = 75
+/** Held over the target: its rim must be at least this much higher than the target's rim (stage units). */
+export const POUR_LIFT = 24
+/** Held over the target: the target's mouth may lie this far outside the carried body, sideways (stage units). */
+export const POUR_OVER_SLACK = 10
+/** The tilted spout may start this far below the target's rim: the hand then lifts it just above the mouth. */
+const POUR_BELOW = 50
 const OPEN_VESSELS: EquipmentKind[] = ['beaker', 'erlenmeyer', 'testTube', 'electrolyzer']
+/** Vessels a carried bottle or vessel (or one tipped by tongs) pours into. */
+export const POUR_TARGETS: EquipmentKind[] = [...SAMPLE_VESSELS, 'electrolyzer']
 
 export function tiltDeg(kind: EquipmentKind): number {
   return kind === 'washBottle' ? 100 : 110
@@ -103,37 +115,60 @@ export function spoutWorld(it: LabItem, dir: number): Point | null {
 export interface PourFind { target: string; dir: 1 | -1; dx: number; dy: number }
 
 /**
- * Vessel to pour into from a carried bottle or vessel: the tilted spout is near and above its mouth.
- * `keep` = the vessel it is already pouring into: that one keeps the wide window (no flicker while pouring).
+ * Vessel to pour into from a carried bottle or vessel: the tilted spout is near and above its mouth,
+ * or the carried vessel is held over it (see POUR_LIFT).
+ * `keep` / `keepDir` = the vessel it is already pouring into and its tilt: while that vessel stays in the wide window
+ * no other vessel takes the stream over, and the tilt only flips when the other side is clearly closer (no flicker).
  */
-export function findPour(items: Record<string, LabItem>, it: LabItem, keep?: string): PourFind | null {
+export function findPour(items: Record<string, LabItem>, it: LabItem, keep?: string, keepDir?: 1 | -1): PourFind | null {
   if (!POUR_TOOLS.includes(it.kind)) return null
   const open = OPEN_VESSELS.includes(it.kind)
-  const bottom = it.y + def(it.kind).size.h // base of the carried item, upright
+  const size = def(it.kind).size
+  const bottom = it.y + size.h // base of the carried item, upright
+  const rim = it.y + (spoutLocal(it.kind)?.y ?? 0) // its mouth, upright
+  const cx = it.x + size.w / 2
   let best: PourFind | null = null
-  let bestD = 80
+  let bestD = Infinity
+  let bestKept = false
   for (const dir of [1, -1] as const) {
     const sp = spoutWorld(it, dir)
     if (!sp) continue
     for (const k in items) {
       const v = items[k]
-      if (v.id === it.id || !SAMPLE_VESSELS.includes(v.kind) || isDescendant(items, v.id, it.id)) continue
+      if (v.id === it.id || !POUR_TARGETS.includes(v.kind) || isDescendant(items, v.id, it.id)) continue
       const m = anchorWorld(v, 'mouth')
       if (!m) continue
       const ddx = m.x - sp.x
       const ddy = m.y - sp.y // > 0: mouth below the spout
       // every pourer (bottle, washBottle, beaker…) may hang its spout this high above the mouth
-      const maxDy = POUR_REACH_OPEN
-      if (v.id === keep) {
-        if (ddy < -50 || ddy > maxDy) continue
-      } else {
-        // a new pour starts only when the carried item is lifted above the target's mouth…
-        if (bottom > m.y + 8 || ddy > maxDy) continue
-        // …and, for a beaker / flask / tube, its spout is over the mouth (it may hang high above, as when pouring from a height)
-        if (open ? ddy < 0 || Math.abs(ddx) > POUR_REACH_X_OPEN : ddy < -50) continue
-      }
+      if (ddy > POUR_REACH_OPEN) continue
       const d = Math.abs(ddx) + Math.max(0, -ddy) * 0.6
-      if (d < bestD) { bestD = d; best = { target: v.id, dir, dx: ddx, dy: ddy < 16 ? ddy - 16 : 0 } }
+      // the tilted spout is near the mouth (the "magnet" window) / the carried body is over the mouth
+      const near = d < 80
+      const over = Math.abs(m.x - cx) <= size.w / 2 + POUR_OVER_SLACK
+      const kept = v.id === keep
+      let rank = d
+      if (kept) {
+        // already pouring into it: the wide window, so the stream does not flicker
+        if (ddy < -POUR_BELOW || !(near || over)) continue
+        if (keepDir && dir !== keepDir) rank += 40
+      } else if (bestKept) {
+        continue
+      } else if (bottom <= m.y + 8) {
+        // lifted clear above the target's mouth: for a beaker / flask / tube the spout must be over the mouth
+        // (it may hang high above, as when pouring from a height)
+        if (!near || (open ? ddy < 0 || Math.abs(ddx) > POUR_REACH_X_OPEN : ddy < -POUR_BELOW)) continue
+      } else {
+        // held over the target, its rim higher than the target's rim
+        if (!over || rim > m.y - POUR_LIFT || ddy < -POUR_BELOW) continue
+        // the vessel right under the carried body wins; of its two tilts, the one that needs the shorter slide
+        rank = Math.abs(m.x - cx) + Math.abs(ddx) * 0.1
+      }
+      if ((kept && !bestKept) || rank < bestD) {
+        bestD = rank
+        bestKept = kept
+        best = { target: v.id, dir, dx: ddx, dy: ddy < 16 ? ddy - 16 : 0 }
+      }
     }
   }
   return best
@@ -191,7 +226,7 @@ export function findHeldPour(items: Record<string, LabItem>, v: LabItem): { targ
   let bestD = Infinity
   for (const k in items) {
     const u = items[k]
-    if (u.id === v.id || !SAMPLE_VESSELS.includes(u.kind) || u.flags.heldBy === 'tongs' || isDescendant(items, u.id, v.id)) continue
+    if (u.id === v.id || !POUR_TARGETS.includes(u.kind) || u.flags.heldBy === 'tongs' || isDescendant(items, u.id, v.id)) continue
     const m = anchorWorld(u, 'mouth')
     if (!m) continue
     const dy = m.y - sp.y
