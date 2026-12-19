@@ -7,3 +7,4 @@
 /tsconfig.tsbuildinfo
 /.sentry-sourcemaps/
 /server/
+/HANDOFF*.md
