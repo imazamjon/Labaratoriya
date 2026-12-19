@@ -14,13 +14,14 @@ import { useLang } from '../i18n'
 import type { Lang } from '../contracts/types'
 import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ } from '../content/physics/grade8'
 import { CART_F, CART_S, COLLISION_M1, COLLISION_V1, INCLINE_L, INCLINE_MU, OSC_K } from '../content/physics/grade9'
-import { GAS_P0, GAS_T0, GAS_V0 } from '../content/physics/grade10'
+import { EFF_L, EMF_E, EMF_R, GAS_P0, GAS_T0, GAS_V0, PEND_N, PROJ_V0, diodeCurrent, inclinePull, projectile } from '../content/physics/grade10'
 import { IND_K, IND_N, IND_V } from '../content/physics/grade11'
 import { C_WATER } from '../content/physics/shared'
 
-type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV'
+type UnitKey = 'N' | 'V' | 's' | 'm' | 'g' | 'cm' | 'Ohm' | 'ml' | 'C' | 'deg' | 'A' | 'kJ' | 'kg' | 'ms' | 'kgms' | 'kPa' | 'mV' | 'mA'
 const UNITS: Record<UnitKey, Record<Lang, string>> = {
   A: { uz: 'A', ru: 'А', en: 'A' },
+  mA: { uz: 'mA', ru: 'мА', en: 'mA' },
   kJ: { uz: 'kJ', ru: 'кДж', en: 'kJ' },
   kg: { uz: 'kg', ru: 'кг', en: 'kg' },
   ms: { uz: 'm/s', ru: 'м/с', en: 'm/s' },
@@ -155,21 +156,50 @@ function Dial({ cx, cy, r, letter, value, max, color }: { cx: number; cy: number
 /** Is this apparatus part on the bench? (all parts are present when the lab has no assembly step) */
 type Has = (id: string) => boolean
 
-function Pendulum({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
-  const t = useClock(!reduce)
+/**
+ * count = 0: the bob swings all the time (period lab).
+ * count = N (grade 10, topic 24): the bob hangs still; every run pulls it aside, releases it and times N full swings
+ * with the stopwatch (a measuring tape hangs from the arm).
+ */
+function Pendulum({ value, reduce, has, runKey = 0, count = 0 }: { value: number; reduce: boolean; has: Has; runKey?: number; count?: number }) {
+  const q = useQ()
+  const counting = count > 0
+  const t = useClock(!reduce && !counting)
   const len = useSpringValue(value, reduce, 30, 10)
   const px = 380
   const py = 58
   const Lpx = len * 230
   const T = 2 * Math.PI * Math.sqrt(Math.max(0.05, len) / g)
-  const theta0 = (14 * Math.PI) / 180
-  const th = theta0 * Math.cos((2 * Math.PI * t) / T)
+  const Tv = 2 * Math.PI * Math.sqrt(value / g)
+  const run = useRun(runKey, count * Tv, reduce, value)
+  const theta0 = ((counting ? 10 : 14) * Math.PI) / 180
+  const th = counting
+    ? (run.started ? theta0 * Math.cos((2 * Math.PI * run.elapsed) / Tv) : 0)
+    : theta0 * Math.cos((2 * Math.PI * t) / T)
+  const swings = counting ? Math.min(count, Math.floor(run.elapsed / Tv + 1e-6)) : 0
   const bx = px + Lpx * Math.sin(th)
   const by = py + Lpx * Math.cos(th)
+  const tapeX = px - 118
   return (
     <g>
       <Floor />
       {has('stand') && <Stand x={200} armY={py} armX={px} />}
+      {counting && has('stand') && has('ruler') && <g>
+        {/* measuring tape hanging from the arm; the dashed line marks the centre of the bob at rest */}
+        <rect x={tapeX} y={py + 4} width="18" height={Lpx + 14} fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: Math.floor(len * 10 + 1e-6) + 1 }, (_, i) => (
+          <g key={i}>
+            <line x1={tapeX} y1={py + i * 23} x2={tapeX + (i % 2 === 0 ? 10 : 6)} y2={py + i * 23} stroke={INK} strokeWidth="1.1" />
+            {i % 2 === 0 && i > 0 && <Label x={tapeX - 4} y={py + i * 23 + 4} anchor="end" size={10}>{q(i / 10, 1, 'm')}</Label>}
+          </g>
+        ))}
+        {has('bob') && <line x1={tapeX + 18} y1={py + Lpx} x2={px - 16} y2={py + Lpx} stroke={TILE.terracotta} strokeWidth="1.2" strokeDasharray="4 4" />}
+        <Label x={tapeX + 9} y={py + Lpx + 34} size={13} color={TILE.goldDeep}>{`l = ${q(value, 1, 'm')}`}</Label>
+      </g>}
+      {counting && has('stopwatch') && <g>
+        <Timer x={470} y={44} seconds={run.elapsed} />
+        <Label x={530} y={118} size={15}>{`N = ${swings}`}</Label>
+      </g>}
       {has('bob') && <g>
       {/* swing arc + vertical reference */}
       <line x1={px} y1={py} x2={px} y2={py + Lpx + 30} stroke={TILE.lapis} strokeWidth="1.2" strokeDasharray="5 5" opacity="0.45" />
@@ -182,12 +212,12 @@ function Pendulum({ value, reduce, has }: { value: number; reduce: boolean; has:
       <circle cx={bx} cy={by} r="15" fill={TILE.lapis} />
       <circle cx={bx - 5} cy={by - 5} r="4.5" fill="#fff" opacity="0.35" />
       {/* length ruler */}
-      <g opacity="0.9">
+      {!counting && <g opacity="0.9">
         <line x1={px + 150} y1={py} x2={px + 150} y2={py + Lpx} stroke={TILE.goldDeep} strokeWidth="1.5" />
         <line x1={px + 142} y1={py} x2={px + 158} y2={py} stroke={TILE.goldDeep} strokeWidth="1.5" />
         <line x1={px + 142} y1={py + Lpx} x2={px + 158} y2={py + Lpx} stroke={TILE.goldDeep} strokeWidth="1.5" />
         <Label x={px + 166} y={py + Lpx / 2 + 5} anchor="start" color={TILE.goldDeep}>l</Label>
-      </g>
+      </g>}
       </g>}
     </g>
   )
@@ -1434,6 +1464,289 @@ function SpringOsc({ value, reduce, has }: { value: number; reduce: boolean; has
   )
 }
 
+/* ───────────────────────── 18. Projectile launched at an angle (grade 10, topic 8) ───────────────────────── */
+/** Muzzle x, table top y, ball radius, px per metre. The ball leaves the muzzle and lands on the table top, level with it. */
+const PROJ = { ox: 104, ty: 320, r: 8, px: 500 }
+
+function Projectile({ value, runKey, reduce, has }: { value: number; runKey: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { ox, ty, r, px } = PROJ
+  const oy = ty - r
+  const a = (value * Math.PI) / 180
+  const { t: tFlight, H, L: range } = projectile(value)
+  const vx = PROJ_V0 * Math.cos(a), vy = PROJ_V0 * Math.sin(a)
+  const { started, elapsed } = useRun(runKey, tFlight, reduce, value)
+  const at = (s: number): [number, number] => [ox + vx * s * px, oy - (vy * s - 0.5 * g * s * s) * px]
+  const [bx, by] = started ? at(elapsed) : [ox, oy]
+  const landed = started && elapsed >= tFlight - 1e-9
+  const ghosts: [number, number][] = []
+  if (started) for (let s = 0.04; s < elapsed - 0.005; s += 0.04) ghosts.push(at(s))
+  const xl = ox + range * px
+  const apexX = ox + (range / 2) * px, apexY = oy - H * px
+  const ex = ox - 58 * Math.cos(a), ey = oy + 58 * Math.sin(a) // back end of the barrel
+  return (
+    <g>
+      <Floor />
+      {/* lab table */}
+      <rect x="112" y={ty} width="510" height="14" rx="3" fill={WOOD} />
+      <rect x="112" y={ty + 14} width="510" height="20" fill={WOOD_DARK} />
+      <rect x="128" y={ty + 34} width="14" height={FLOOR - ty - 34} fill={WOOD_DARK} />
+      <rect x="592" y={ty + 34} width="14" height={FLOOR - ty - 34} fill={WOOD_DARK} />
+      {/* measuring tape along the table edge, zero under the muzzle */}
+      {has('ruler') && <g>
+        <rect x={ox} y={ty + 15} width={1.02 * px} height="17" fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: 11 }, (_, i) => (
+          <g key={i}>
+            <line x1={ox + i * 0.1 * px} y1={ty + 15} x2={ox + i * 0.1 * px} y2={ty + (i % 2 === 0 ? 23 : 20)} stroke={INK} strokeWidth="1.2" />
+            {i % 2 === 0 && i > 0 && <Label x={ox + i * 0.1 * px} y={ty + 31} size={9}>{q(i / 10, 1, 'm')}</Label>}
+          </g>
+        ))}
+      </g>}
+      {/* paper under carbon paper: the landing ball leaves a mark */}
+      {has('paper') && <g>
+        <rect x={ox + 0.35 * px} y={ty - 3} width={0.65 * px} height="4" rx="1" fill="#fbfcfd" stroke={STEEL} strokeWidth="1" />
+        {landed && has('ball') && <ellipse cx={xl} cy={ty - 1} rx="6" ry="2.5" fill={INK} />}
+      </g>}
+      {/* ballistic launcher on a stand: the barrel turns about its muzzle; the scale shows the launch angle */}
+      {has('launcher') && <g>
+        <Stand x={52} armY={oy} armX={ox - 6} />
+        <path d={`M${ox + 44} ${oy} A44 44 0 0 0 ${ox} ${oy - 44}`} fill="none" stroke={TILE.goldDeep} strokeWidth="1.4" />
+        {[0, 15, 30, 45, 60, 75, 90].map(d => {
+          const ra = (d * Math.PI) / 180
+          return <line key={d} x1={ox + 44 * Math.cos(ra)} y1={oy - 44 * Math.sin(ra)} x2={ox + 37 * Math.cos(ra)} y2={oy - 37 * Math.sin(ra)} stroke={TILE.goldDeep} strokeWidth="1.2" />
+        })}
+        <line x1={ox} y1={oy} x2={ox + 62 * Math.cos(a)} y2={oy - 62 * Math.sin(a)} stroke={TILE.lapis} strokeWidth="1.3" strokeDasharray="4 4" />
+        <Label x={ox + 56 * Math.cos(a / 2)} y={oy - 56 * Math.sin(a / 2) + 5} size={13} color={TILE.lapis}>α</Label>
+        <line x1={ex} y1={ey} x2={ox} y2={oy} stroke={STEEL_DARK} strokeWidth="16" strokeLinecap="round" />
+        <line x1={ex} y1={ey} x2={ox} y2={oy} stroke={STEEL} strokeWidth="10" strokeLinecap="round" />
+        <circle cx={ox} cy={oy} r="5" fill={STEEL_DARK} />
+      </g>}
+      {/* the ball with a stroboscope trail every 0.04 s */}
+      {has('launcher') && has('ball') && <g>
+        {ghosts.map(([gx, gy], i) => <circle key={i} cx={gx} cy={gy} r={r} fill={TILE.lapis} opacity="0.14" />)}
+        <circle cx={bx} cy={by} r={r} fill={TILE.terracotta} />
+        <circle cx={bx - 3} cy={by - 3} r="2.6" fill="#fff" opacity="0.45" />
+      </g>}
+      {/* the height once the ball has passed the top, the range once it has landed */}
+      {started && elapsed >= tFlight / 2 && <g>
+        <line x1={apexX} y1={apexY} x2={apexX} y2={oy} stroke={TILE.goldDeep} strokeWidth="1.3" strokeDasharray="4 4" />
+        <Label x={apexX + 8} y={(apexY + oy) / 2 + 5} anchor="start" size={13} color={TILE.goldDeep}>{`H = ${q(H, 2, 'm')}`}</Label>
+      </g>}
+      {landed && <Label x={xl} y={ty - 26} size={13} color={TILE.terracotta}>{`L = ${q(range, 2, 'm')}`}</Label>}
+      {has('stopwatch') && <Timer x={470} y={44} seconds={elapsed} />}
+    </g>
+  )
+}
+
+/* ───────────────────────── 19. Efficiency of an inclined plane: steady pull with a spring scale (grade 10, topic 15) ───────────────────────── */
+const EFF_PX = 400 // px per metre along the board
+const EFF_X0 = 96 // lower end of the board (its top surface)
+const EFF_Y0 = FLOOR - 6
+const EFF_RUN = 2.6 // s, the steady pull
+const EFF_S0 = 0.1, EFF_S1 = 0.5 // m along the board: the block centre before and after the pull
+
+function InclinePull({ value, runKey, reduce, has }: { value: number; runKey: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { sin, cos, F } = inclinePull(value)
+  const deg = (Math.asin(sin) * 180) / Math.PI
+  const len = EFF_L * EFF_PX
+  const tx = EFF_X0 + len * cos, ty = EFF_Y0 - len * sin // upper end of the board, on the stand
+  const { started, elapsed } = useRun(runKey, EFF_RUN, reduce, value)
+  const sp = (EFF_S0 + (EFF_S1 - EFF_S0) * (started ? elapsed / EFF_RUN : 0)) * EFF_PX
+  const reading = started ? F : 0
+  const d0 = sp + 34 // the spring scale body starts here (board coordinates)
+  const pointer = d0 + 10 + (reading / 2.5) * 56
+  return (
+    <g>
+      <Floor />
+      {has('incline') && <g>
+        {/* stand holding the upper end of the board */}
+        <rect x={tx - 30} y={FLOOR - 10} width="60" height="10" rx="3" fill={STEEL_DARK} />
+        <rect x={tx - 3} y={ty} width="6" height={FLOOR - ty - 8} fill={STEEL} />
+        <rect x={tx - 9} y={ty - 4} width="18" height="14" rx="3" fill={STEEL_DARK} />
+      </g>}
+      {/* board coordinates: x up the board, y < 0 above its surface */}
+      <g transform={`translate(${EFF_X0} ${EFF_Y0}) rotate(${-deg})`}>
+        {has('incline') && <g>
+          <rect x="0" y="0" width={len} height="11" rx="2" fill={WOOD} stroke={WOOD_DARK} strokeWidth="1.5" />
+          <Label x={len / 2} y="30" size={13} color={WOOD_DARK}>{`l = ${q(EFF_L, 0, 'm')}`}</Label>
+        </g>}
+        {has('incline') && has('block') && <g>
+          <rect x={sp - 24} y="-28" width="48" height="28" rx="3" fill={TILE.lapis} />
+          <rect x={sp - 24} y="-28" width="48" height="5" rx="2" fill="#fff" opacity="0.35" />
+          <text x={sp} y="-9" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff" fontFamily="Manrope Variable, sans-serif">P</text>
+        </g>}
+        {has('incline') && has('block') && has('dynamometer') && <g>
+          <line x1={sp + 24} y1="-14" x2={d0} y2="-14" stroke={INK} strokeWidth="1.6" />
+          <rect x={d0} y="-21" width="80" height="14" rx="7" fill="#fbfcfd" stroke={STEEL_DARK} strokeWidth="1.6" />
+          {Array.from({ length: 6 }, (_, i) => <line key={i} x1={d0 + 10 + i * 11.2} y1="-21" x2={d0 + 10 + i * 11.2} y2="-16" stroke={INK} strokeWidth="1" />)}
+          <rect x={pointer - 1.5} y="-21" width="3" height="14" fill={TILE.terracotta} />
+          <line x1={d0 + 80} y1="-14" x2={d0 + 91} y2="-14" stroke={INK} strokeWidth="2" />
+          <circle cx={d0 + 96} cy="-14" r="5" fill="none" stroke={INK} strokeWidth="2" />
+          {started && <path d={`M${d0 + 106} -14 h26 m-7 -5 l7 5 l-7 5`} fill="none" stroke={TILE.terracotta} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />}
+        </g>}
+      </g>
+      {has('ruler') && <g>
+        {/* ruler beside the stand: the height of the upper end of the board above its lower end */}
+        <rect x={tx + 18} y={ty} width="16" height={EFF_Y0 - ty} fill="#fbf2dd" stroke={TILE.goldDeep} strokeWidth="1" />
+        {Array.from({ length: Math.round(value * 10) + 1 }, (_, i) => (
+          <line key={i} x1={tx + 18} y1={EFF_Y0 - i * 0.1 * EFF_PX} x2={tx + (i % 2 === 0 ? 29 : 25)} y2={EFF_Y0 - i * 0.1 * EFF_PX} stroke={INK} strokeWidth="1.1" />
+        ))}
+        <Label x={tx + 42} y={(ty + EFF_Y0) / 2 + 5} anchor="start" size={13} color={TILE.goldDeep}>{`h = ${q(value, 1, 'm')}`}</Label>
+      </g>}
+      {has('dynamometer') && <g>
+        <rect x="456" y="44" width="140" height="48" rx="10" fill={INK} />
+        <text x="526" y="75" textAnchor="middle" fontSize="18" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{`F = ${q(reading, 2, 'N')}`}</text>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 20. EMF and internal resistance of a source (grade 10, topic 40) ───────────────────────── */
+/** The voltmeter is across the source terminals: with the switch open (no current) it shows the EMF. */
+function EmfCircuit({ value, open, reduce, has }: { value: number; open: boolean; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const x0 = 230, y0 = 130, x1 = 540, y1 = 330
+  const cy = (y0 + y1) / 2
+  const closed = !open && has('battery') && has('rheostat') && has('ammeter') && has('key')
+  const I = closed ? EMF_E / (value + EMF_R) : 0
+  const Uv = has('battery') ? EMF_E - I * EMF_R : 0
+  const t = useClock(!reduce && closed)
+  const perim = 2 * ((x1 - x0) + (y1 - y0))
+  const electrons = Array.from({ length: 24 }, (_, i) => loopPoint((i * perim) / 24 + t * I * 40, x0, y0, x1, y1))
+  const glow = Math.min(1, I / 1.5)
+  const slider = (value - 1.5) / 10.5
+  return (
+    <g>
+      <rect x="40" y="20" width="560" height="372" rx="18" fill="#fffaf0" stroke="#e5d7bb" />
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {closed && electrons.map(([ex, ey], i) => <circle key={i} cx={ex} cy={ey} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />)}
+      {/* gaps in the wire where a part is still missing */}
+      {!has('battery') && <rect x={x0 - 40} y={cy - 64} width="80" height="128" fill="#fffaf0" />}
+      {!has('rheostat') && <rect x="322" y={y0 - 16} width="126" height="32" fill="#fffaf0" />}
+      {!has('ammeter') && <rect x={x1 - 44} y={cy - 46} width="88" height="92" fill="#fffaf0" />}
+      {/* source: the cell and its internal resistance r inside one dashed case */}
+      {has('battery') && <g>
+        <rect x={x0 - 36} y={cy - 60} width="72" height="120" rx="8" fill="#fffaf0" stroke={STEEL} strokeWidth="1.6" strokeDasharray="5 4" />
+        <line x1={x0} y1={cy - 60} x2={x0} y2={cy - 34} stroke={INK} strokeWidth="3" />
+        <line x1={x0 - 22} y1={cy - 34} x2={x0 + 22} y2={cy - 34} stroke={INK} strokeWidth="3.5" />
+        <line x1={x0 - 12} y1={cy - 22} x2={x0 + 12} y2={cy - 22} stroke={INK} strokeWidth="6" />
+        <line x1={x0} y1={cy - 22} x2={x0} y2={cy - 2} stroke={INK} strokeWidth="3" />
+        <rect x={x0 - 9} y={cy - 2} width="18" height="38" rx="3" fill="#efe3c9" stroke={INK} strokeWidth="2.2" />
+        <line x1={x0} y1={cy + 36} x2={x0} y2={cy + 60} stroke={INK} strokeWidth="3" />
+        <Label x={x0 - 26} y={cy - 38} anchor="end" size={14} color={TILE.terracotta}>+</Label>
+        <Label x={x0 + 26} y={cy - 22} anchor="start" size={15} color={TILE.lapis}>ε</Label>
+        <Label x={x0 + 18} y={cy + 23} anchor="start" size={14}>r</Label>
+      </g>}
+      {/* voltmeter across the source terminals */}
+      {has('battery') && has('voltmeter') && <g>
+        <path d={`M${x0} ${cy - 76} H${x0 - 130} V${cy - 36} M${x0 - 130} ${cy + 36} V${cy + 76} H${x0}`} fill="none" stroke={INK} strokeWidth="2.4" />
+        <circle cx={x0} cy={cy - 76} r="4" fill={INK} />
+        <circle cx={x0} cy={cy + 76} r="4" fill={INK} />
+        <Dial cx={x0 - 130} cy={cy} r={34} letter="V" value={Uv} max={6} color={TILE.lapis} />
+      </g>}
+      {/* rheostat: the external resistance R */}
+      {has('rheostat') && <g>
+        <rect x="333" y={y0 - 12} width="104" height="24" rx="4" fill="#efe3c9" stroke={INK} strokeWidth="2.4" />
+        {Array.from({ length: 16 }, (_, i) => <line key={i} x1={339 + i * 6} y1={y0 - 10} x2={339 + i * 6} y2={y0 + 10} stroke={TILE.goldDeep} strokeWidth="1.6" />)}
+        <path d={`M${337 + slider * 96} ${y0 - 30} v14 l-5 -6 m5 6 l5 -6`} fill="none" stroke={TILE.terracotta} strokeWidth="2.6" strokeLinecap="round" />
+        <rect x={329 + slider * 96} y={y0 - 40} width="16" height="10" rx="2" fill={TILE.terracotta} />
+        <Label x="385" y={y0 + 34} size={13}>{`R = ${q(value, 1, 'Ohm')}`}</Label>
+      </g>}
+      {has('ammeter') && <g>
+        <rect x={x1 - 44} y={cy - 46} width="88" height="92" fill="#fffaf0" />
+        <Dial cx={x1} cy={cy} r={38} letter="A" value={I} max={2} color={TILE.terracotta} />
+      </g>}
+      {/* switch: open (lever up) or closed */}
+      <rect x="361" y={y1 - 6} width="48" height="12" fill="#fffaf0" />
+      <circle cx="365" cy={y1} r="5" fill={INK} />
+      <circle cx="405" cy={y1} r="5" fill={INK} />
+      {has('key') && (open
+        ? <g>
+          <line x1="365" y1={y1} x2="398" y2={y1 - 24} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+          <rect x="376" y={y1 - 31} width="12" height="12" rx="3" fill={TILE.terracotta} />
+        </g>
+        : <g>
+          <line x1="365" y1={y1} x2="405" y2={y1 - 3} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+          <rect x="379" y={y1 - 16} width="12" height="12" rx="3" fill={TILE.terracotta} />
+        </g>)}
+      {has('battery') && <g>
+        <rect x="462" y="34" width="132" height="62" rx="10" fill={INK} />
+        <text x="528" y="60" textAnchor="middle" fontSize="16" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{`U = ${q(has('voltmeter') ? Uv : 0, 2, 'V')}`}</text>
+        <text x="528" y="84" textAnchor="middle" fontSize="16" fontWeight="700" fill="#f2b8a0" fontFamily="ui-monospace, monospace">{`I = ${q(has('ammeter') ? I : 0, 2, 'A')}`}</text>
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 21. Current–voltage curve of a diode (grade 10, topic 45) ───────────────────────── */
+/** value = voltage across the diode; a negative value reverses the source (reverse bias). */
+function DiodeCircuit({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const x0 = 120, y0 = 150, x1 = 520, y1 = 340
+  const closed = has('battery') && has('diode') && has('ammeter') && has('key')
+  const reverse = value < 0
+  const I = closed ? diodeCurrent(value) : 0 // mA; negative = reverse current
+  const t = useClock(!reduce && closed)
+  const perim = 2 * ((x1 - x0) + (y1 - y0))
+  const electrons = Array.from({ length: 22 }, (_, i) => loopPoint((i * perim) / 22 + t * I * 2.4, x0, y0, x1, y1))
+  const glow = Math.min(1, Math.abs(I) / 50)
+  return (
+    <g>
+      <rect x="40" y="20" width="560" height="372" rx="18" fill="#fffaf0" stroke="#e5d7bb" />
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {closed && electrons.map(([ex, ey], i) => <circle key={i} cx={ex} cy={ey} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />)}
+      {!has('battery') && <rect x={x0 - 26} y="218" width="52" height="54" fill="#fffaf0" />}
+      {!has('diode') && <rect x="262" y={y0 - 16} width="116" height="32" fill="#fffaf0" />}
+      {!has('ammeter') && <rect x={x1 - 44} y="200" width="88" height="90" fill="#fffaf0" />}
+      {/* adjustable source: its poles swap for a reverse voltage */}
+      {has('battery') && <g>
+        <rect x={x0 - 26} y="218" width="52" height="54" fill="#fffaf0" />
+        <line x1={x0 - 22} y1="232" x2={x0 + 22} y2="232" stroke={INK} strokeWidth="3.5" />
+        <line x1={x0 - 12} y1="246" x2={x0 + 12} y2="246" stroke={INK} strokeWidth="6" />
+        <line x1={x0 - 22} y1="260" x2={x0 + 22} y2="260" stroke={INK} strokeWidth="3.5" />
+        <Label x={x0 - 38} y="236" anchor="end" size={14} color={reverse ? INK : TILE.terracotta}>{reverse ? '−' : '+'}</Label>
+        <Label x={x0 - 38} y="266" anchor="end" size={14} color={reverse ? TILE.terracotta : INK}>{reverse ? '+' : '−'}</Label>
+        <Label x={x0 + 34} y="252" anchor="start" size={14} color={TILE.lapis}>{q(Math.abs(value), 1, 'V')}</Label>
+      </g>}
+      {/* diode: p-side (triangle) towards the source's upper pole */}
+      {has('diode') && <g>
+        <rect x="290" y={y0 - 18} width="60" height="36" fill="#fffaf0" />
+        <line x1="290" y1={y0} x2="306" y2={y0} stroke={INK} strokeWidth="3" />
+        <line x1="331" y1={y0} x2="350" y2={y0} stroke={INK} strokeWidth="3" />
+        <path d={`M306 ${y0 - 14} L306 ${y0 + 14} L330 ${y0} Z`} fill={closed && !reverse ? `rgb(42 169 163 / ${0.2 + glow * 0.6})` : '#efe3c9'} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+        <line x1="331" y1={y0 - 14} x2="331" y2={y0 + 14} stroke={INK} strokeWidth="3" />
+        <Label x="303" y={y0 + 32} size={12} color={TILE.terracotta}>p</Label>
+        <Label x="336" y={y0 + 32} size={12} color={TILE.lapis}>n</Label>
+      </g>}
+      {/* voltmeter across the diode */}
+      {has('diode') && has('voltmeter') && <g>
+        <path d={`M262 ${y0} V72 H286 M354 72 H378 V${y0}`} fill="none" stroke={INK} strokeWidth="2.4" />
+        <circle cx="262" cy={y0} r="4" fill={INK} />
+        <circle cx="378" cy={y0} r="4" fill={INK} />
+        <Dial cx={320} cy={72} r={32} letter="V" value={closed ? Math.abs(value) : 0} max={1} color={TILE.lapis} />
+      </g>}
+      {/* milliammeter in series */}
+      {has('ammeter') && <g>
+        <rect x={x1 - 44} y="200" width="88" height="90" fill="#fffaf0" />
+        <Dial cx={x1} cy={245} r={38} letter="mA" value={Math.abs(I)} max={50} color={TILE.terracotta} />
+      </g>}
+      <rect x="296" y={y1 - 6} width="48" height="12" fill="#fffaf0" />
+      <circle cx="300" cy={y1} r="5" fill={INK} />
+      <circle cx="340" cy={y1} r="5" fill={INK} />
+      {has('key') && <g>
+        <line x1="300" y1={y1} x2="340" y2={y1 - 3} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+        <rect x="314" y={y1 - 16} width="12" height="12" rx="3" fill={TILE.terracotta} />
+      </g>}
+      {has('battery') && <g>
+        <rect x="458" y="34" width="140" height="62" rx="10" fill={INK} />
+        <text x="528" y="60" textAnchor="middle" fontSize="16" fontWeight="700" fill={TILE.turquoiseLight} fontFamily="ui-monospace, monospace">{`U = ${q(closed ? value : 0, 2, 'V')}`}</text>
+        <text x="528" y="84" textAnchor="middle" fontSize="16" fontWeight="700" fill="#f2b8a0" fontFamily="ui-monospace, monospace">{`I = ${q(I, 3, 'mA')}`}</text>
+      </g>}
+    </g>
+  )
+}
+
 /* ───────────────────────── Assembly slots ───────────────────────── */
 export interface SlotRect { x: number; y: number; w: number; h: number }
 
@@ -1653,6 +1966,56 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         cylinder: { x: 404, y: 100, w: 92, h: FLOOR - 92 },
         water: { x: 416, y: 250, w: 68, h: 120 },
       }
+    case 'projectile': {
+      const { ox, ty, r, px } = PROJ
+      return {
+        launcher: { x: 20, y: ty - 64, w: 100, h: FLOOR - ty + 64 },
+        ball: { x: ox - 18, y: ty - r - 18, w: 36, h: 36 },
+        paper: { x: ox + 0.35 * px, y: ty - 28, w: 0.65 * px, h: 32 },
+        ruler: { x: ox + 24, y: ty + 12, w: 1.02 * px - 24, h: 24 },
+        stopwatch: { x: 464, y: 38, w: 132, h: 60 },
+      }
+    }
+    case 'incline-eff': {
+      const { sin, cos } = inclinePull(value)
+      const len = EFF_L * EFF_PX
+      const tx = EFF_X0 + len * cos, ty = EFF_Y0 - len * sin
+      // a point s metres up the board, lifted off its surface along the outward normal
+      const pt = (s: number, lift: number): [number, number] => [EFF_X0 + cos * s * EFF_PX - sin * lift, EFF_Y0 - sin * s * EFF_PX - cos * lift]
+      const [bx, by] = pt(EFF_S0, 14)
+      const [dx, dy] = pt(EFF_S0 + 0.185, 14)
+      return {
+        incline: { x: EFF_X0 - 10, y: ty - 16, w: tx - EFF_X0 + 16, h: EFF_Y0 - ty + 22 },
+        block: { x: bx - 32, y: by - 28, w: 64, h: 56 },
+        dynamometer: { x: dx - 46, y: dy - 26, w: 92, h: 52 },
+        ruler: { x: tx + 14, y: ty - 6, w: 30, h: EFF_Y0 - ty + 6 },
+      }
+    }
+    case 'pendulum-g': {
+      const Lpx = value * 230
+      return {
+        stand: { x: 140, y: 36, w: 136, h: FLOOR - 30 },
+        bob: { x: 352, y: 58 + Lpx - 28, w: 56, h: 56 },
+        ruler: { x: 254, y: 64, w: 34, h: Lpx },
+        stopwatch: { x: 464, y: 38, w: 132, h: 60 },
+      }
+    }
+    case 'emf':
+      return {
+        battery: { x: 186, y: 164, w: 88, h: 132 },
+        rheostat: { x: 323, y: 84, w: 124, h: 70 },
+        ammeter: { x: 494, y: 184, w: 92, h: 92 },
+        voltmeter: { x: 58, y: 188, w: 84, h: 84 },
+        key: { x: 349, y: 306, w: 72, h: 40 },
+      }
+    case 'diode':
+      return {
+        battery: { x: 82, y: 208, w: 76, h: 74 },
+        diode: { x: 272, y: 118, w: 96, h: 62 },
+        ammeter: { x: 472, y: 197, w: 96, h: 96 },
+        voltmeter: { x: 280, y: 32, w: 80, h: 80 },
+        key: { x: 284, y: 316, w: 72, h: 40 },
+      }
   }
 }
 
@@ -1686,9 +2049,9 @@ function Slots({ slots, open, hint, onSlot }: { slots: Record<string, SlotRect>;
 export interface PhysicsStageProps {
   sim: PhysicsSimId
   value: number
-  /** Archimedes / density: body lowered into the water. */
+  /** Archimedes / density: body lowered into the water. EMF lab: the switch is open. */
   dipped?: boolean
-  /** Free fall / chute: increments on every run. */
+  /** Free fall / chute / other motion sims: increments on every run. */
   dropKey?: number
   label: string
   /** Parts already on the bench; undefined = everything is set up. */
@@ -1733,6 +2096,11 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'cart' && <Cart value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'collision' && <Collision value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'springosc' && <SpringOsc value={value} reduce={reduce} has={has} />}
+      {sim === 'projectile' && <Projectile value={value} runKey={dropKey} reduce={reduce} has={has} />}
+      {sim === 'incline-eff' && <InclinePull value={value} runKey={dropKey} reduce={reduce} has={has} />}
+      {sim === 'pendulum-g' && <Pendulum value={value} reduce={reduce} has={has} runKey={dropKey} count={PEND_N} />}
+      {sim === 'emf' && <EmfCircuit value={value} open={dipped} reduce={reduce} has={has} />}
+      {sim === 'diode' && <DiodeCircuit value={value} reduce={reduce} has={has} />}
       {openSlots.length > 0 && <Slots slots={partSlots(sim, value)} open={openSlots} hint={hintSlot} onSlot={onSlot} />}
     </svg>
   )

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { reportProgress } from '../account/sync'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, CheckCircle2, FlaskConical, Lightbulb, Lock, Play, Plus, Sigma, Target, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, CheckCircle2, FlaskConical, Lightbulb, Lock, Play, Plus, Sigma, Target, ToggleLeft, ToggleRight, Trash2 } from 'lucide-react'
 import type { Lang, LocalizedText } from '../contracts/types'
 import { LAB_PARTS, physicsGradeOf, physicsLabsOfGrade, physicsLabs, physicsProgressId, type PhysicsLab } from '../content/physics'
 import { PartsShelf, useAssembly } from '../physics/Assembly'
@@ -19,7 +19,7 @@ import {
 type Row = Record<string, number>
 type Tab = 'lab' | 'theory' | 'homework'
 /** Sims with a run button: the stage animates a motion and the table row is recorded with it. */
-const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision', 'induction', 'induction-turns'])
+const RUN_SIMS = new Set<string>(['freefall', 'chute', 'incline', 'cart', 'collision', 'induction', 'induction-turns', 'projectile', 'incline-eff', 'pendulum-g'])
 
 const rowsKey = (id: string) => `zehnup-physics-${id}`
 function loadRows(id: string): Row[] {
@@ -111,6 +111,8 @@ function Lab({ lab }: { lab: PhysicsLab }) {
     const row = lab.measure(value)
     if (RUN_SIMS.has(lab.sim)) setDropKey(k => k + 1)
     if (lab.sim === 'archimedes' || lab.sim === 'density' || lab.sim === 'mixing') setDipped(true)
+    // EMF lab: the row is the closed-circuit reading, so the switch closes
+    if (lab.sim === 'emf') setDipped(false)
     if (rows.some(r => Math.abs(r[pKey] - row[pKey]) < 1e-9)) { setDup(true); return }
     const nextRows = [...rows, row].sort((a, b) => a[pKey] - b[pKey])
     setRows(nextRows)
@@ -240,6 +242,20 @@ function Lab({ lab }: { lab: PhysicsLab }) {
               )}
               {lab.sim === 'collision' && (
                 <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.push')}</Button>
+              )}
+              {lab.sim === 'projectile' && (
+                <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.launch')}</Button>
+              )}
+              {lab.sim === 'incline-eff' && (
+                <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.pullBlock')}</Button>
+              )}
+              {lab.sim === 'pendulum-g' && (
+                <Button variant="secondary" icon={<Play aria-hidden="true" />} onClick={() => setDropKey(k => k + 1)}>{t('physics.sim.swing')}</Button>
+              )}
+              {lab.sim === 'emf' && (
+                <Button variant="secondary" icon={dipped ? <ToggleLeft aria-hidden="true" /> : <ToggleRight aria-hidden="true" />} onClick={() => setDipped(d => !d)}>
+                  {t(dipped ? 'physics.sim.keyClose' : 'physics.sim.keyOpen')}
+                </Button>
               )}
               <Button icon={<Plus aria-hidden="true" />} onClick={measure}>{t('physics.measure')}</Button>
             </div>

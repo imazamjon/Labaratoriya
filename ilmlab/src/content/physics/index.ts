@@ -1,8 +1,9 @@
 /**
  * Physics virtual labs. Each lab: one control parameter → a simulation on the stage → the student records
  * measurements into a table → conclusion.
- * Two groups: 'grade7' = the four laboratoriya ishi of the 7th-grade textbook (Fizika 7, 2022: topics 12, 18, 51, 57),
- * 'extra' = additional labs (pendulum, spring, buoyancy, free fall).
+ * Three groups: 'grade7' = the lab works and practicals of the 7th-grade textbook (Fizika 7, 2022: topics 12–62),
+ * 'textbook' = the laboratoriya ishlari of the 8th–11th-grade textbooks (topic = the textbook topic number),
+ * 'extra' = additional labs (pendulum, spring, buoyancy, free fall, …).
  * Physics is self-contained: content here, page in pages/Physics*.tsx, stage art in physics/sims.tsx.
  */
 import type { FormulaNote, Grade, HomeworkTask, LocalizedText } from '../../contracts/types'
@@ -14,7 +15,8 @@ import { grade11Labs } from './grade11'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
   | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance' | 'gas' | 'isobar' | 'induction' | 'induction-turns'
-export type PhysicsGroup = 'grade7' | 'extra'
+  | 'projectile' | 'incline-eff' | 'pendulum-g' | 'emf' | 'diode'
+export type PhysicsGroup = 'grade7' | 'textbook' | 'extra'
 
 export interface PhysicsColumn {
   key: string
@@ -227,6 +229,40 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('weight', 'weight', L('Yuk', 'Груз', 'Load'), 'spring'),
     P('stopwatch', 'stopwatch', PART_NAMES.stopwatch),
   ],
+  // ---- grade 10 textbook labs ----
+  projectile: [
+    P('launcher', 'chute', L('Ballistik to‘pponcha', 'Баллистический пистолет', 'Ballistic launcher')),
+    P('ball', 'ball', L('Po‘lat sharcha', 'Стальной шарик', 'Steel ball'), 'launcher'),
+    P('paper', 'paper', L('Qog‘oz va kopirka', 'Бумага и копирка', 'Paper and carbon paper')),
+    P('ruler', 'ruler', L('O‘lchov lentasi', 'Измерительная лента', 'Measuring tape')),
+    P('stopwatch', 'stopwatch', L('Elektron sekundomer', 'Электронный секундомер', 'Electronic stopwatch')),
+  ],
+  'incline-eff': [
+    P('incline', 'chute', L('Qiya tekislik (taxta, l = 1 m)', 'Наклонная плоскость (доска, l = 1 м)', 'Inclined plane (board, l = 1 m)')),
+    P('block', 'body', L('Brusok (P = 2 N)', 'Брусок (P = 2 Н)', 'Block (P = 2 N)'), 'incline'),
+    P('dynamometer', 'dynamometer', L('Dinamometr', 'Динамометр', 'Spring scale'), 'block'),
+    P('ruler', 'ruler', L('Chizg‘ich', 'Линейка', 'Ruler')),
+  ],
+  'pendulum-g': [
+    P('stand', 'stand', PART_NAMES.stand),
+    P('bob', 'ball', L('Ipdagi sharcha', 'Шарик на нити', 'Ball on a string'), 'stand'),
+    P('ruler', 'ruler', L('O‘lchov lentasi', 'Измерительная лента', 'Measuring tape'), 'stand'),
+    P('stopwatch', 'stopwatch', PART_NAMES.stopwatch),
+  ],
+  emf: [
+    P('battery', 'battery', L('Tok manbai (ε, r)', 'Источник тока (ε, r)', 'Power source (ε, r)')),
+    P('rheostat', 'rheostat', L('Reostat', 'Реостат', 'Rheostat')),
+    P('ammeter', 'meter', PART_NAMES.ammeter),
+    P('voltmeter', 'meter', L('Voltmetr (manba qisqichlariga)', 'Вольтметр (к зажимам источника)', 'Voltmeter (across the source)'), 'battery'),
+    P('key', 'key', PART_NAMES.key),
+  ],
+  diode: [
+    P('battery', 'battery', L('Rostlanadigan tok manbai', 'Регулируемый источник тока', 'Adjustable power supply')),
+    P('diode', 'resistor', L('Yarim o‘tkazgichli diod', 'Полупроводниковый диод', 'Semiconductor diode')),
+    P('ammeter', 'meter', L('Milliampermetr', 'Миллиамперметр', 'Milliammeter')),
+    P('voltmeter', 'meter', PART_NAMES.voltmeter, 'diode'),
+    P('key', 'key', PART_NAMES.key),
+  ],
 }
 
 export interface PhysicsLab {
@@ -239,7 +275,7 @@ export interface PhysicsLab {
   formulas?: FormulaNote[]
   /** Homework, 3–6 auto-checked tasks (shared HomeworkTask type with chemistry). */
   homework?: HomeworkTask[]
-  /** Topic number in the 7th-grade textbook (grade7 labs only). */
+  /** Topic number in the grade's textbook (grade7 and textbook labs only). */
   topic?: number
   /** Textbook "amaliy mashg‘ulot" (practical) rather than a "laboratoriya ishi". */
   practice?: boolean
@@ -1618,8 +1654,11 @@ export const physicsLabs: PhysicsLab[] = [...grade7Labs, ...extraLabs, ...grade8
 /** Grade of the older extra labs (free fall and the pendulum are 9th-grade mechanics). */
 const EXTRA_GRADE: Record<string, Grade> = { pendulum: 9, freefall: 9, spring: 7, archimedes: 7 }
 export const physicsGradeOf = (lab: PhysicsLab): Grade => lab.grade ?? (lab.group === 'grade7' ? 7 : EXTRA_GRADE[lab.id] ?? 7)
+/** Textbook labs first, in textbook (topic) order; then the extra experiments by `order`. */
+const fromBook = (l: PhysicsLab) => l.group !== 'extra'
 export const physicsLabsOfGrade = (g: Grade): PhysicsLab[] =>
-  physicsLabs.filter(l => physicsGradeOf(l) === g).sort((a, b) => (a.group === b.group ? a.order - b.order : a.group === 'grade7' ? -1 : 1))
+  physicsLabs.filter(l => physicsGradeOf(l) === g).sort((a, b) =>
+    fromBook(a) !== fromBook(b) ? (fromBook(a) ? -1 : 1) : fromBook(a) ? (a.topic ?? a.order) - (b.topic ?? b.order) : a.order - b.order)
 
 /** Progress ids are prefixed so they never collide with chemistry lesson ids. */
 export const physicsProgressId = (labId: string) => `physics-${labId}`

@@ -3,9 +3,9 @@ import type { LocalizedText } from '../../contracts/types'
 
 export default {
   'physics.lead': {
-    uz: '7-sinf darsligidagi barcha laboratoriya ishlari va qo‘shimcha tajribalar: asboblarni sozlang, o‘lchang, jadvalga yozing va qonuniyatni o‘zingiz toping.',
-    ru: 'Все лабораторные работы учебника 7 класса и дополнительные опыты: настраивайте приборы, измеряйте, заносите в таблицу и находите закономерность сами.',
-    en: 'Every lab of the 7th-grade textbook plus extra experiments: set up the apparatus, measure, fill in the table and find the law yourself.',
+    uz: 'Darsliklardagi laboratoriya ishlari va qo‘shimcha tajribalar: asboblarni sozlang, o‘lchang, jadvalga yozing va qonuniyatni o‘zingiz toping.',
+    ru: 'Лабораторные работы из учебников и дополнительные опыты: настраивайте приборы, измеряйте, заносите в таблицу и находите закономерность сами.',
+    en: 'The lab works from the textbooks plus extra experiments: set up the apparatus, measure, fill in the table and find the law yourself.',
   },
   'physics.group.grade7': {
     uz: '7-sinf laboratoriya ishlari va amaliy mashg‘ulotlar',
@@ -118,5 +118,10 @@ export default {
   'physics.sim.label': { uz: 'Tajriba sahnasi: {name}', ru: 'Сцена опыта: {name}', en: 'Experiment stage: {name}' },
   'physics.sim.pull': { uz: 'Aravachani tortish', ru: 'Тянуть тележку', en: 'Pull the cart' },
   'physics.sim.push': { uz: 'Aravachani itarish', ru: 'Толкнуть тележку', en: 'Push the cart' },
+  'physics.sim.launch': { uz: 'Otish', ru: 'Выстрелить', en: 'Launch' },
+  'physics.sim.pullBlock': { uz: 'Brusokni tortish', ru: 'Тянуть брусок', en: 'Pull the block' },
+  'physics.sim.swing': { uz: 'Og‘dirib qo‘yib yuborish', ru: 'Отклонить и отпустить', en: 'Pull aside and release' },
+  'physics.sim.keyOpen': { uz: 'Kalitni ochish', ru: 'Разомкнуть ключ', en: 'Open the switch' },
+  'physics.sim.keyClose': { uz: 'Kalitni yopish', ru: 'Замкнуть ключ', en: 'Close the switch' },
   'physics.homework': { uz: 'Uyga vazifa', ru: 'Домашнее задание', en: 'Homework' },
 } satisfies Record<string, LocalizedText>

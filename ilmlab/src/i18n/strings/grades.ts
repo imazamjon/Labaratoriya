@@ -23,7 +23,7 @@ export default {
   'grade.phys.9': { uz: 'Mexanika: kuch, tezlanish, impuls, energiya, tebranishlar', ru: 'Механика: сила, ускорение, импульс, энергия, колебания', en: 'Mechanics: force, acceleration, momentum, energy, oscillations' },
   'grade.chem.10': { uz: 'Organik kimyo: uglevodorodlar, spirtlar, karbon kislotalar', ru: 'Органическая химия: углеводороды, спирты, карбоновые кислоты', en: 'Organic chemistry: hydrocarbons, alcohols, carboxylic acids' },
   'grade.chem.11': { uz: 'Umumiy kimyo: elektroliz, tezlik va muvozanat, metallar', ru: 'Общая химия: электролиз, скорость и равновесие, металлы', en: 'General chemistry: electrolysis, rate and equilibrium, metals' },
-  'grade.phys.10': { uz: 'Molekulyar fizika: gazlar qonunlari, bug‘lanish, issiqlik mashinalari', ru: 'Молекулярная физика: газовые законы, испарение, тепловые машины', en: 'Molecular physics: gas laws, evaporation, heat engines' },
+  'grade.phys.10': { uz: 'Mexanika, tebranishlar, gaz qonunlari, o‘zgarmas tok va yarim o‘tkazgichlar', ru: 'Механика, колебания, газовые законы, постоянный ток и полупроводники', en: 'Mechanics, oscillations, gas laws, direct current and semiconductors' },
   'grade.phys.11': { uz: 'Elektrodinamika: magnit maydon, induksiya, optika', ru: 'Электродинамика: магнитное поле, индукция, оптика', en: 'Electrodynamics: magnetic field, induction, optics' },
 
   'demo.title': { uz: 'Qiziqarli tajribalar', ru: 'Занимательные опыты', en: 'Fun experiments' },
