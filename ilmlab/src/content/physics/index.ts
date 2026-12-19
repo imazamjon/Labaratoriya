@@ -16,7 +16,7 @@ import { grade11Labs } from './grade11'
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
   | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance' | 'gas' | 'isobar' | 'induction' | 'induction-turns'
   | 'projectile' | 'incline-eff' | 'pendulum-g' | 'emf' | 'diode' | 'resonance' | 'grating' | 'illuminance'
-  | 'oil-film' | 'drops' | 'psychrometer'
+  | 'oil-film' | 'drops' | 'psychrometer' | 'cells' | 'electromagnet'
 export type PhysicsGroup = 'grade7' | 'textbook' | 'extra'
 
 export interface PhysicsColumn {
@@ -300,6 +300,21 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('wet', 'thermometer', L('Nam termometr (pilik o‘ralgan)', 'Влажный термометр (с фитилём)', 'Wet thermometer (with a wick)'), 'board'),
     P('water', 'water', L('Suvli idishcha', 'Сосуд с водой', 'Water cup'), 'wet'),
     P('table', 'paper', L('Psixrometrik jadval', 'Психрометрическая таблица', 'Psychrometric table')),
+  ],
+  cells: [
+    P('cells', 'battery', L('Galvanik elementlar (har biri 1,5 V)', 'Гальванические элементы (по 1,5 В)', 'Dry cells (1.5 V each)')),
+    P('lamp', 'lamp', L('Lampochka (R = 10 Om)', 'Лампочка (R = 10 Ом)', 'Lamp (R = 10 Ω)')),
+    P('voltmeter', 'meter', PART_NAMES.voltmeter, 'lamp'),
+    P('ammeter', 'meter', PART_NAMES.ammeter),
+    P('key', 'key', PART_NAMES.key),
+  ],
+  electromagnet: [
+    P('coil', 'spring', L('Shtativdagi temir o‘zakli g‘altak', 'Катушка с железным сердечником на штативе', 'Coil on an iron core, on a stand')),
+    P('nails', 'body', L('Mayda temir mixchalar (har biri 1 g)', 'Мелкие железные гвоздики (по 1 г)', 'Small iron nails (1 g each)'), 'coil'),
+    P('battery', 'battery', L('Batareya (4,5 V)', 'Батарейка (4,5 В)', 'Battery (4.5 V)')),
+    P('key', 'key', PART_NAMES.key),
+    P('rheostat', 'rheostat', L('Reostat', 'Реостат', 'Rheostat')),
+    P('ammeter', 'meter', PART_NAMES.ammeter),
   ],
 }
 

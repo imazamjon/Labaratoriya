@@ -1,9 +1,10 @@
 /**
- * Grade 8 physics labs: optics (refraction, lens), electric circuits (series, parallel) and heat of the current.
+ * Grade 8 physics labs: the textbook works on current sources and the electromagnet, and extra experiments in
+ * optics (refraction, lens), electric circuits (series, parallel), heat of the current and thermal phenomena.
  * Stage art for these sims lives in physics/sims.tsx; apparatus lists in index.ts (LAB_PARTS).
  */
 import type { PhysicsLab } from './index'
-import { C_WATER, F as fx, L, U, hwChoice, hwNum, hwOpen } from './shared'
+import { C_WATER, F as fx, L, U, g, hwChoice, hwNum, hwOpen } from './shared'
 
 /** Refractive index of the glass block (lab "refraction"). */
 export const GLASS_N = 1.5
@@ -35,9 +36,303 @@ export const BAL_MW = 0.1
 export const BAL_TW = 20
 export const BAL_TJ = 100
 
+/** Current sources (topic 23): identical cells of CELL_E volts feed a lamp of CELL_R ohms, connected in one of five ways. */
+export const CELL_E = 1.5
+export const CELL_R = 10
+export const CELL_MODES = [
+  { n: 1, series: true, name: L('1 ta element', '1 элемент', '1 cell') },
+  { n: 2, series: true, name: L('2 ta ketma-ket', '2 последовательно', '2 in series') },
+  { n: 3, series: true, name: L('3 ta ketma-ket', '3 последовательно', '3 in series') },
+  { n: 2, series: false, name: L('2 ta parallel', '2 параллельно', '2 in parallel') },
+  { n: 3, series: false, name: L('3 ta parallel', '3 параллельно', '3 in parallel') },
+]
+/** Bank voltage (V), lamp current (A) and the current through one cell (A) for connection i. */
+export function cellBank(i: number) {
+  const m = CELL_MODES[Math.round(i)] ?? CELL_MODES[0]
+  const U = m.series ? m.n * CELL_E : CELL_E
+  const I = U / CELL_R
+  return { n: m.n, series: m.series, U, I, I1: m.series ? I : I / m.n }
+}
+
+/** Electromagnet (topic 58): the core holds EM_K·I² nails of EM_M grams; battery EM_U volts, coil EM_RC ohms. */
+export const EM_K = 4
+export const EM_M = 1
+export const EM_U = 4.5
+export const EM_RC = 2
+/** Number of nails the electromagnet holds at the current I (A). */
+export const emNails = (I: number) => Math.floor(EM_K * I * I + 1e-9)
+
+const PCS = L('dona', 'шт.', 'pcs')
+const MN = L('mN', 'мН', 'mN')
+
 const DEG = Math.PI / 180
 
 export const grade8Labs: PhysicsLab[] = [
+  // ───────────── laboratory and practical works of the textbook ─────────────
+  {
+    id: 'current-sources',
+    sim: 'cells',
+    group: 'textbook',
+    grade: 8,
+    topic: 23,
+    practice: true,
+    order: 1,
+    title: L('Tok manbalarini ulash', 'Соединение источников тока', 'Connecting current sources'),
+    summary: L(
+      'Bir xil galvanik elementlarni ketma-ket va parallel ulab, lampaga beriladigan kuchlanish va tok kuchini o‘lchang. Qaysi ulanish kuchlanishni oshirishini, qaysisi batareya xizmat muddatini uzaytirishini aniqlang.',
+      'Соедините одинаковые гальванические элементы последовательно и параллельно и измерьте напряжение на лампе и силу тока. Выясните, какое соединение повышает напряжение, а какое продлевает работу батареи.',
+      'Connect identical cells in series and in parallel and measure the voltage across the lamp and the current. Find out which connection raises the voltage and which makes the battery last longer.',
+    ),
+    task: L(
+      'Kamida 3 xil ulanishda voltmetr va ampermetr ko‘rsatishlarini yozing. Bitta elementdan o‘tadigan tok I₁ ni hisoblang va ketma-ket hamda parallel ulanishlarni taqqoslang.',
+      'Запишите показания вольтметра и амперметра для трёх и более соединений. Вычислите ток через один элемент I₁ и сравните последовательное и параллельное соединения.',
+      'Record the voltmeter and ammeter readings for at least 3 connections. Calculate the current through one cell I₁ and compare the series and parallel connections.',
+    ),
+    goals: [
+      L('Tok manbalarini ketma-ket va parallel ulashni o‘rganish', 'Научиться соединять источники тока последовательно и параллельно', 'Learn to connect current sources in series and in parallel'),
+      L('Ulanish usuli kuchlanish va tok kuchiga qanday ta’sir qilishini aniqlash', 'Выяснить, как способ соединения влияет на напряжение и силу тока', 'Find out how the connection affects the voltage and the current'),
+    ],
+    theory: [
+      L(
+        'Galvanik element yoki akkumulyator — **tok manbai**: unda kimyoviy energiya elektr energiyasiga aylanadi. Bitta elementning kuchlanishi kichik (masalan, 1,5 V), shuning uchun ko‘pincha bir nechta element birlashtirilib **batareya** hosil qilinadi.',
+        'Гальванический элемент или аккумулятор — **источник тока**: в нём химическая энергия превращается в электрическую. Напряжение одного элемента невелико (например, 1,5 В), поэтому несколько элементов часто соединяют в **батарею**.',
+        'A dry cell or an accumulator is a **current source**: it turns chemical energy into electrical energy. One cell gives a small voltage (1.5 V, for example), so several cells are often joined into a **battery**.',
+      ),
+      L(
+        '**Ketma-ket ulashda** bir elementning musbat qutbi keyingisining manfiy qutbiga ulanadi. Batareya kuchlanishi elementlar kuchlanishlari yig‘indisiga teng: U = U₁ + U₂ + … = n·U₁, barcha elementlardan bir xil tok o‘tadi. Cho‘ntak fonari, pult va o‘yinchoqlarda elementlar shunday ulanadi.',
+        'При **последовательном соединении** положительный полюс одного элемента соединяют с отрицательным полюсом следующего. Напряжение батареи равно сумме напряжений элементов: U = U₁ + U₂ + … = n·U₁, через все элементы идёт один и тот же ток. Так соединяют элементы в фонарике, пульте и игрушках.',
+        'In a **series connection** the positive terminal of one cell is joined to the negative terminal of the next. The battery voltage is the sum of the cell voltages: U = U₁ + U₂ + … = n·U₁, and the same current flows through every cell. Cells are connected this way in torches, remote controls and toys.',
+      ),
+      L(
+        '**Parallel ulashda** barcha musbat qutblar bir nuqtaga, manfiy qutblar esa boshqa nuqtaga ulanadi. Batareya kuchlanishi bitta elementnikiga teng: U = U₁, umumiy tok esa elementlar orasida taqsimlanadi: I = I₁ + I₂ + … . Har bir element kamroq yuklanadi, shuning uchun batareya uzoqroq xizmat qiladi.',
+        'При **параллельном соединении** все положительные полюсы соединяют в одной точке, а отрицательные — в другой. Напряжение батареи равно напряжению одного элемента: U = U₁, а общий ток делится между элементами: I = I₁ + I₂ + … . Каждый элемент нагружен меньше, поэтому батарея служит дольше.',
+        'In a **parallel connection** all positive terminals are joined at one point and all negative terminals at another. The battery voltage equals that of one cell: U = U₁, while the total current is shared between the cells: I = I₁ + I₂ + … . Each cell carries less load, so the battery lasts longer.',
+      ),
+    ],
+    formula: 'U = n·U₁',
+    formulas: [
+      fx('U = U₁ + U₂ + … = n·U₁', L(
+        'Ketma-ket ulash: uchta 1,5 V li element 4,5 V beradi.',
+        'Последовательное соединение: три элемента по 1,5 В дают 4,5 В.',
+        'Series connection: three 1.5 V cells give 4.5 V.',
+      )),
+      fx('U = U₁,  I₁ = I / n', L(
+        'Parallel ulash: kuchlanish bitta elementnikiday, har bir elementdan umumiy tokning n dan bir qismi o‘tadi. Uchta element parallel ulansa, I = 0,15 A da I₁ = 0,05 A.',
+        'Параллельное соединение: напряжение как у одного элемента, через каждый элемент идёт n-я часть общего тока. Для трёх элементов при I = 0,15 А I₁ = 0,05 А.',
+        'Parallel connection: the voltage is that of one cell, and each cell carries 1/n of the total current. For three cells with I = 0.15 A, I₁ = 0.05 A.',
+      )),
+      fx('I = U / R', L(
+        'Om qonuni: lampa qarshiligi R = 10 Om; 4,5 V da I = 0,45 A, 1,5 V da I = 0,15 A.',
+        'Закон Ома: сопротивление лампы R = 10 Ом; при 4,5 В I = 0,45 А, при 1,5 В I = 0,15 А.',
+        'Ohm’s law: the lamp has R = 10 Ω; at 4.5 V I = 0.45 A, at 1.5 V I = 0.15 A.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Qaysi ulanishda batareya kuchlanishi elementlar soni necha marta ortsa, shuncha marta ortadi?',
+        'При каком соединении напряжение батареи растёт во столько раз, во сколько растёт число элементов?',
+        'In which connection does the battery voltage grow as many times as the number of cells?',
+      ), [
+        L('Ketma-ket ulashda', 'При последовательном', 'In series'),
+        L('Parallel ulashda', 'При параллельном', 'In parallel'),
+        L('Ikkalasida ham', 'При обоих', 'In both'),
+        L('Hech birida', 'Ни при каком', 'In neither'),
+      ], 0, L(
+        'Ketma-ket ulashda kuchlanishlar qo‘shiladi: U = n·U₁. Parallel ulashda kuchlanish bitta elementnikiga teng qoladi.',
+        'При последовательном соединении напряжения складываются: U = n·U₁. При параллельном напряжение остаётся как у одного элемента.',
+        'In series the voltages add up: U = n·U₁. In parallel the voltage stays that of one cell.',
+      )),
+      hwNum('hw2', L(
+        'To‘rtta 1,5 V li element ketma-ket ulanib, qarshiligi 12 Om bo‘lgan lampaga ulangan. Zanjirdagi tok kuchini toping (A).',
+        'Четыре элемента по 1,5 В соединены последовательно и подключены к лампе сопротивлением 12 Ом. Найдите силу тока в цепи (А).',
+        'Four 1.5 V cells in series feed a 12 Ω lamp. Find the current in the circuit (A).',
+      ), 0.5, 'A', 0.005, L(
+        'U = 4 · 1,5 = 6 V, I = U / R = 6 / 12 = 0,5 A.',
+        'U = 4 · 1,5 = 6 В, I = U / R = 6 / 12 = 0,5 А.',
+        'U = 4 · 1.5 = 6 V, I = U / R = 6 / 12 = 0.5 A.',
+      )),
+      hwNum('hw3', L(
+        'Uchta bir xil element parallel ulangan, lampadagi tok 0,6 A. Har bir elementdan qancha tok o‘tadi (A)?',
+        'Три одинаковых элемента соединены параллельно, ток в лампе 0,6 А. Какой ток идёт через каждый элемент (А)?',
+        'Three identical cells are connected in parallel, and the lamp current is 0.6 A. What current flows through each cell (A)?',
+      ), 0.2, 'A', 0.005, L(
+        'Umumiy tok elementlar orasida teng taqsimlanadi: I₁ = I / n = 0,6 / 3 = 0,2 A.',
+        'Общий ток делится между элементами поровну: I₁ = I / n = 0,6 / 3 = 0,2 А.',
+        'The total current is shared equally: I₁ = I / n = 0.6 / 3 = 0.2 A.',
+      )),
+      hwNum('hw4', L(
+        '9 V kuchlanish olish uchun 1,5 V li nechta elementni ketma-ket ulash kerak?',
+        'Сколько элементов по 1,5 В нужно соединить последовательно, чтобы получить 9 В?',
+        'How many 1.5 V cells must be connected in series to get 9 V?',
+      ), 6, '', 0.01, L(
+        'n = U / U₁ = 9 / 1,5 = 6 ta element.',
+        'n = U / U₁ = 9 / 1,5 = 6 элементов.',
+        'n = U / U₁ = 9 / 1.5 = 6 cells.',
+      )),
+      hwOpen('hw5', L(
+        'Nima uchun elementlarni parallel ulash foydali bo‘lishi mumkin, garchi kuchlanish ortmasa ham?',
+        'Почему параллельное соединение элементов бывает полезно, хотя напряжение не растёт?',
+        'Why can a parallel connection of cells be useful, even though the voltage does not grow?',
+      ), L(
+        'Parallel ulashda umumiy tok elementlar orasida taqsimlanadi: har bir elementdan I / n tok o‘tadi. Element kamroq yuklanadi va sekinroq zaryadsizlanadi, shuning uchun batareya n marta uzoqroq ishlaydi. Bundan tashqari, bunday batareya kattaroq tok bera oladi.',
+        'При параллельном соединении общий ток делится между элементами: через каждый идёт ток I / n. Элемент нагружен меньше и медленнее разряжается, поэтому батарея работает в n раз дольше. Кроме того, такая батарея может дать больший ток.',
+        'In parallel the total current is shared: each cell carries I / n. Each cell is loaded less and runs down more slowly, so the battery works n times longer. Such a battery can also deliver a larger current.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'basic',
+    param: {
+      label: L('Ulanish usuli', 'Способ соединения', 'Connection'), symbol: '', unit: L('', '', ''), min: 0, max: CELL_MODES.length - 1, step: 1, initial: 0, digits: 0,
+      labels: CELL_MODES.map(m => m.name),
+    },
+    columns: [
+      { key: 'idx', symbol: '', unit: L('Ulanish', 'Соединение', 'Connection'), digits: 0 },
+      { key: 'U', symbol: 'U', unit: U.V, digits: 1 },
+      { key: 'I', symbol: 'I', unit: U.A, digits: 2 },
+      { key: 'I1', symbol: 'I₁', unit: U.A, digits: 3 },
+    ],
+    measure: i => {
+      const k = Math.round(i)
+      const { U: u, I, I1 } = cellBank(k)
+      return { idx: k, U: u, I, I1 }
+    },
+    conclusion: L(
+      'Ketma-ket ulashda kuchlanish elementlar soniga proporsional ortadi: 1,5 V → 3,0 V → 4,5 V; lampadagi tok ham 0,15 A dan 0,45 A gacha ortadi va lampa yorqinroq yonadi. Parallel ulashda kuchlanish 1,5 V ligicha qoladi va lampadan bitta elementdagidek 0,15 A tok o‘tadi, lekin har bir elementdan faqat I / n (0,075 A yoki 0,05 A) tok o‘tadi — batareya uzoqroq xizmat qiladi.',
+      'При последовательном соединении напряжение растёт пропорционально числу элементов: 1,5 В → 3,0 В → 4,5 В; ток в лампе тоже растёт от 0,15 А до 0,45 А, и лампа горит ярче. При параллельном соединении напряжение остаётся 1,5 В и через лампу идёт тот же ток 0,15 А, что и от одного элемента, но через каждый элемент идёт лишь I / n (0,075 А или 0,05 А) — батарея служит дольше.',
+      'In series the voltage grows in proportion to the number of cells: 1.5 V → 3.0 V → 4.5 V; the lamp current also rises from 0.15 A to 0.45 A and the lamp glows brighter. In parallel the voltage stays 1.5 V and the lamp carries the same 0.15 A as with one cell, but each cell carries only I / n (0.075 A or 0.05 A) — the battery lasts longer.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'electromagnet',
+    sim: 'electromagnet',
+    group: 'textbook',
+    grade: 8,
+    topic: 58,
+    order: 2,
+    title: L('Eng oddiy elektromagnitni yig‘ish va sinash', 'Сборка простейшего электромагнита и его испытание', 'Assembling and testing a simple electromagnet'),
+    summary: L(
+      'Temir o‘zakka o‘ralgan g‘altakdan elektromagnit yasang va uni reostat orqali tok manbaiga ulang. Tok kuchini o‘zgartirib, elektromagnit nechta temir mixchani ko‘tara olishini sanang.',
+      'Соберите электромагнит из катушки на железном сердечнике и подключите его к источнику тока через реостат. Меняя силу тока, считайте, сколько железных гвоздиков он удерживает.',
+      'Make an electromagnet from a coil on an iron core and connect it to a battery through a rheostat. Change the current and count how many iron nails it can hold.',
+    ),
+    task: L(
+      'Reostat yordamida tok kuchini 0,5 A dan 2 A gacha o‘zgartiring va har safar elektromagnit ushlab turgan mixchalar sonini N ni sanang. Mixchalar og‘irligi P = N·m·g (m = 1 g) va N / I² nisbatni hisoblang.',
+      'Меняйте силу тока реостатом от 0,5 А до 2 А и каждый раз считайте число удерживаемых гвоздиков N. Вычислите вес гвоздиков P = N·m·g (m = 1 г) и отношение N / I².',
+      'Use the rheostat to set the current from 0.5 A to 2 A and count the nails N the electromagnet holds each time. Calculate their weight P = N·m·g (m = 1 g) and the ratio N / I².',
+    ),
+    goals: [
+      L('Oddiy elektromagnitni yig‘ishni o‘rganish', 'Научиться собирать простейший электромагнит', 'Learn to assemble a simple electromagnet'),
+      L('Elektromagnitning ko‘tarish kuchi tok kuchiga qanday bog‘liqligini aniqlash', 'Выяснить, как подъёмная сила электромагнита зависит от силы тока', 'Find out how the lifting force of an electromagnet depends on the current'),
+    ],
+    theory: [
+      L(
+        'Tokli o‘tkazgich atrofida **magnit maydoni** hosil bo‘ladi. Simni g‘altak qilib o‘rasak, o‘ramlarning maydonlari qo‘shilib, g‘altak polosali magnitga o‘xshab qoladi: uning bir uchi shimoliy (N), ikkinchisi janubiy (S) qutb bo‘ladi.',
+        'Вокруг проводника с током возникает **магнитное поле**. Если свернуть провод в катушку, поля витков складываются, и катушка становится похожей на полосовой магнит: один её конец — северный полюс (N), другой — южный (S).',
+        'A current-carrying wire is surrounded by a **magnetic field**. When the wire is wound into a coil, the fields of the turns add up and the coil behaves like a bar magnet: one end is a north pole (N), the other a south pole (S).',
+      ),
+      L(
+        'G‘altak ichiga temir o‘zak kiritilsa, temir magnitlanadi va magnit ta’sir ko‘p marta kuchayadi. Ichida temir o‘zagi bo‘lgan g‘altak **elektromagnit** deyiladi. Tok uzilishi bilan yumshoq temir o‘zak magnitsizlanadi — elektromagnitni bir zumda «yoqish» va «o‘chirish» mumkin.',
+        'Если внутрь катушки вставить железный сердечник, железо намагничивается и магнитное действие усиливается во много раз. Катушка с железным сердечником внутри называется **электромагнитом**. Когда ток выключают, сердечник из мягкого железа размагничивается — электромагнит можно мгновенно «включать» и «выключать».',
+        'If an iron core is put inside the coil, the iron becomes magnetised and the magnetic action grows many times. A coil with an iron core is an **electromagnet**. When the current is switched off, the soft-iron core loses its magnetism — an electromagnet can be switched on and off at once.',
+      ),
+      L(
+        'Elektromagnitning ta’siri **tok kuchi**, **o‘ramlar soni** va o‘zak materialiga bog‘liq. Tok kuchi ortishi bilan ko‘tarish kuchi tez ortadi: u taxminan tok kuchining kvadratiga proporsional — tok 2 marta ortsa, ko‘tariladigan mixchalar soni 4 marta ortadi. Elektromagnitlar elektr qo‘ng‘iroq, rele va ko‘tarish kranlarida ishlatiladi.',
+        'Действие электромагнита зависит от **силы тока**, **числа витков** и материала сердечника. С ростом силы тока подъёмная сила быстро растёт: она примерно пропорциональна квадрату силы тока — при увеличении тока в 2 раза число удерживаемых гвоздиков растёт в 4 раза. Электромагниты применяют в электрических звонках, реле и подъёмных кранах.',
+        'The action of an electromagnet depends on the **current**, the **number of turns** and the core material. The lifting force grows quickly with the current: it is roughly proportional to the square of the current — doubling the current makes the magnet hold 4 times as many nails. Electromagnets are used in electric bells, relays and lifting cranes.',
+      ),
+    ],
+    formula: 'P = N·m·g',
+    formulas: [
+      fx('P = N·m·g', L(
+        'Elektromagnit ushlab turgan mixchalar og‘irligi: N = 9 ta, m = 1 g bo‘lsa, P = 9 · 0,001 · 9,8 ≈ 0,088 N = 88 mN.',
+        'Вес удерживаемых гвоздиков: при N = 9, m = 1 г P = 9 · 0,001 · 9,8 ≈ 0,088 Н = 88 мН.',
+        'The weight of the nails held: for N = 9 and m = 1 g, P = 9 · 0.001 · 9.8 ≈ 0.088 N = 88 mN.',
+      )),
+      fx('N / I² ≈ const', L(
+        'Ko‘tariladigan mixchalar soni tok kuchining kvadratiga proporsional: I = 1 A da N = 4, I = 2 A da N = 16.',
+        'Число удерживаемых гвоздиков пропорционально квадрату силы тока: при I = 1 А N = 4, при I = 2 А N = 16.',
+        'The number of nails held is proportional to the square of the current: N = 4 at I = 1 A and N = 16 at I = 2 A.',
+      )),
+      fx('I = U / (R_g + R_r)', L(
+        'Tok kuchi reostat bilan rostlanadi: U = 4,5 V, g‘altak qarshiligi R_g = 2 Om. I = 1,5 A bo‘lishi uchun reostat qarshiligi R_r = 4,5 / 1,5 − 2 = 1 Om.',
+        'Сила тока регулируется реостатом: U = 4,5 В, сопротивление катушки R_g = 2 Ом. Чтобы I = 1,5 А, сопротивление реостата R_r = 4,5 / 1,5 − 2 = 1 Ом.',
+        'The current is set with the rheostat: U = 4.5 V, the coil has R_g = 2 Ω. For I = 1.5 A the rheostat needs R_r = 4.5 / 1.5 − 2 = 1 Ω.',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'G‘altak ichidagi temir o‘zak nima uchun kerak?',
+        'Для чего нужен железный сердечник внутри катушки?',
+        'What is the iron core inside the coil for?',
+      ), [
+        L('Magnit ta’sirni kuchaytiradi', 'Усиливает магнитное действие', 'It makes the magnetic action stronger'),
+        L('Tok kuchini oshiradi', 'Увеличивает силу тока', 'It increases the current'),
+        L('G‘altakni sovitadi', 'Охлаждает катушку', 'It cools the coil'),
+        L('Simni izolyatsiya qiladi', 'Изолирует провод', 'It insulates the wire'),
+      ], 0, L(
+        'G‘altak maydonida temir o‘zak magnitlanadi va o‘zi ham magnit maydon hosil qiladi, shuning uchun elektromagnitning ta’siri ko‘p marta kuchayadi.',
+        'В поле катушки железный сердечник намагничивается и сам создаёт магнитное поле, поэтому действие электромагнита усиливается во много раз.',
+        'In the field of the coil the iron core becomes magnetised and adds its own field, so the electromagnet becomes many times stronger.',
+      )),
+      hwNum('hw2', L(
+        'Elektromagnit 12 ta mixchani ushlab turibdi, har birining massasi 2 g. Mixchalar og‘irligi necha mN?',
+        'Электромагнит удерживает 12 гвоздиков массой по 2 г. Каков их вес (мН)?',
+        'An electromagnet holds 12 nails of 2 g each. What is their weight (mN)?',
+      ), 235.2, 'mN', 0.5, L(
+        'P = N·m·g = 12 · 0,002 · 9,8 = 0,2352 N ≈ 235 mN.',
+        'P = N·m·g = 12 · 0,002 · 9,8 = 0,2352 Н ≈ 235 мН.',
+        'P = N·m·g = 12 · 0.002 · 9.8 = 0.2352 N ≈ 235 mN.',
+      )),
+      hwNum('hw3', L(
+        '1 A tokda elektromagnit 5 ta mixchani ko‘taradi. Ko‘tarish kuchi tok kuchining kvadratiga proporsional bo‘lsa, 2 A tokda u nechta mixchani ko‘taradi?',
+        'При токе 1 А электромагнит поднимает 5 гвоздиков. Сколько гвоздиков он поднимет при 2 А, если подъёмная сила пропорциональна квадрату силы тока?',
+        'At 1 A an electromagnet lifts 5 nails. How many will it lift at 2 A if the lifting force is proportional to the square of the current?',
+      ), 20, '', 0.01, L(
+        'Tok 2 marta ortdi, kuch 2² = 4 marta ortadi: N = 5 · 4 = 20 ta mixcha.',
+        'Ток вырос в 2 раза, сила — в 2² = 4 раза: N = 5 · 4 = 20 гвоздиков.',
+        'The current doubled, so the force grows 2² = 4 times: N = 5 · 4 = 20 nails.',
+      )),
+      hwNum('hw4', L(
+        'Batareya kuchlanishi 6 V, g‘altak qarshiligi 2 Om. Zanjirda 1,5 A tok bo‘lishi uchun reostat qarshiligi necha Om bo‘lishi kerak?',
+        'Напряжение батареи 6 В, сопротивление катушки 2 Ом. Каким должно быть сопротивление реостата (Ом), чтобы в цепи шёл ток 1,5 А?',
+        'The battery gives 6 V and the coil has 2 Ω. What rheostat resistance (Ω) gives a current of 1.5 A?',
+      ), 2, 'Ω', 0.05, L(
+        'Zanjirning umumiy qarshiligi R = U / I = 6 / 1,5 = 4 Om, reostatniki R_r = 4 − 2 = 2 Om.',
+        'Общее сопротивление цепи R = U / I = 6 / 1,5 = 4 Ом, сопротивление реостата R_r = 4 − 2 = 2 Ом.',
+        'The whole circuit needs R = U / I = 6 / 1.5 = 4 Ω, so the rheostat needs R_r = 4 − 2 = 2 Ω.',
+      )),
+      hwOpen('hw5', L(
+        'Nima uchun temir-tersak ortadigan kranlarda doimiy magnit emas, elektromagnit ishlatiladi?',
+        'Почему в кранах для погрузки металлолома используют не постоянный магнит, а электромагнит?',
+        'Why do scrap-metal cranes use an electromagnet rather than a permanent magnet?',
+      ), L(
+        'Elektromagnitni tok bilan yoqib-o‘chirish mumkin: tok ulansa, u temir yukni ko‘taradi, tok uzilsa, yukni kerakli joyga tashlaydi. Doimiy magnitdan yukni ajratib olish qiyin. Bundan tashqari, tok kuchini o‘zgartirib, elektromagnitning kuchini rostlash mumkin.',
+        'Электромагнит можно включать и выключать током: при включённом токе он поднимает железный груз, а при выключенном — опускает его в нужном месте. Снять груз с постоянного магнита трудно. Кроме того, силу электромагнита можно регулировать силой тока.',
+        'An electromagnet can be switched on and off: with the current on it lifts the iron load, and with the current off it drops the load where needed. It is hard to pull a load off a permanent magnet. The strength of an electromagnet can also be adjusted with the current.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'basic',
+    param: { label: L('Tok kuchi', 'Сила тока', 'Current'), symbol: 'I', unit: U.A, min: 0.5, max: 2, step: 0.5, initial: 1, digits: 1 },
+    columns: [
+      { key: 'I', symbol: 'I', unit: U.A, digits: 1 },
+      { key: 'N', symbol: 'N', unit: PCS, digits: 0 },
+      { key: 'P', symbol: 'P', unit: MN, digits: 1 },
+      { key: 'k', symbol: 'N / I²', unit: L('dona/A²', 'шт./А²', 'pcs/A²'), digits: 1 },
+    ],
+    measure: I => {
+      const N = emNails(I)
+      return { I, N, P: N * (EM_M / 1000) * g * 1000, k: N / (I * I) }
+    },
+    conclusion: L(
+      'Tok kuchi ortishi bilan elektromagnit ko‘proq mixcha ko‘taradi: 0,5 A da 1 ta, 1 A da 4 ta, 1,5 A da 9 ta, 2 A da 16 ta. N / I² nisbat o‘zgarmaydi (4 dona/A²): ko‘tarish kuchi tok kuchining kvadratiga proporsional — tok 2 marta ortsa, kuch 4 marta ortadi. Tok uzilsa, mixchalar tushib ketadi: yumshoq temir o‘zak magnitsizlanadi.',
+      'С ростом силы тока электромагнит удерживает больше гвоздиков: при 0,5 А — 1, при 1 А — 4, при 1,5 А — 9, при 2 А — 16. Отношение N / I² не меняется (4 шт./А²): подъёмная сила пропорциональна квадрату силы тока — при увеличении тока в 2 раза сила растёт в 4 раза. При размыкании цепи гвоздики падают: сердечник из мягкого железа размагничивается.',
+      'The larger the current, the more nails the electromagnet holds: 1 at 0.5 A, 4 at 1 A, 9 at 1.5 A and 16 at 2 A. The ratio N / I² stays the same (4 pcs/A²): the lifting force is proportional to the square of the current — doubling the current makes the force 4 times larger. When the circuit is broken the nails drop: the soft-iron core loses its magnetism.',
+    ),
+    minRows: 3,
+  },
+  // ───────────── extra labs ─────────────
   {
     id: 'refraction',
     sim: 'refraction',

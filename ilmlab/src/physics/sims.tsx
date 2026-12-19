@@ -12,7 +12,10 @@ import {
 } from '../content/physics'
 import { useLang } from '../i18n'
 import type { Lang } from '../contracts/types'
-import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ } from '../content/physics/grade8'
+import {
+  CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ,
+  CELL_E, CELL_R, cellBank, emNails,
+} from '../content/physics/grade8'
 import {
   CART_F, CART_S, COLLISION_M1, COLLISION_V1, DROP_LIQUIDS, DROP_N, INCLINE_L, INCLINE_MU, OSC_K, dropsMass, oilFilm, satPressure, wetBulb,
 } from '../content/physics/grade9'
@@ -2201,6 +2204,231 @@ function Psychrometer({ value, reduce, has }: { value: number; reduce: boolean; 
   )
 }
 
+/* ───────────────────────── 28. Connecting current sources (grade 8, topic 23) ───────────────────────── */
+/** Circuit rectangle; the bank of cells sits on the left side (nodes at `top` and `bot`), branches `gap` apart. */
+const CEL = { x0: 230, y0: 150, x1: 540, y1: 340, cy: 245, top: 200, bot: 290, gap: 50 }
+
+function CellBank({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { x0, y0, x1, y1, cy, top, bot, gap } = CEL
+  const { n, series, U, I } = cellBank(value)
+  const closed = has('cells') && has('lamp') && has('ammeter') && has('key')
+  const t = useClock(!reduce && closed)
+  const Ion = closed ? I : 0
+  const lx = (x0 + x1) / 2
+  const perim = 2 * (x1 - x0 + (y1 - y0))
+  const pointAt = (d: number): [number, number] => {
+    let s = ((d % perim) + perim) % perim
+    const w = x1 - x0, h = y1 - y0
+    if (s < w) return [x0 + s, y0]
+    s -= w
+    if (s < h) return [x1, y0 + s]
+    s -= h
+    if (s < w) return [x1 - s, y1]
+    s -= w
+    return [x0, y1 - s]
+  }
+  const speed = Ion * 120 // px per second, proportional to the current
+  // in parallel the left side splits into branches: those carry their own, slower dots
+  const electrons = Array.from({ length: 24 }, (_, i) => pointAt((i * perim) / 24 + t * speed))
+    .filter(([ex, ey]) => series || !(ex === x0 && ey > top && ey < bot))
+  const Pmax = 3 * CELL_E * ((3 * CELL_E) / CELL_R)
+  const glow = closed ? Math.min(1, (U * I) / Pmax) : 0
+  const cell = (x: number, y: number, key: number) => (
+    <g key={key}>
+      <rect x={x - 24} y={y - 12} width="48" height="24" fill="#fffaf0" />
+      <line x1={x - 20} y1={y - 5} x2={x + 20} y2={y - 5} stroke={INK} strokeWidth="3.5" />
+      <line x1={x - 11} y1={y + 5} x2={x + 11} y2={y + 5} stroke={INK} strokeWidth="6" />
+    </g>
+  )
+  const cellsY = Array.from({ length: n }, (_, k) => cy + (k - (n - 1) / 2) * 30)
+  const branchX = Array.from({ length: n }, (_, k) => x0 - k * gap)
+  return (
+    <g>
+      <rect x="40" y="20" width="560" height="372" rx="18" fill="#fffaf0" stroke="#e5d7bb" />
+      {/* wires */}
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {closed && electrons.map(([ex, ey], i) => <circle key={i} cx={ex} cy={ey} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />)}
+      {/* the bank of cells on the left side */}
+      {(!has('cells') || series) && <rect x={x0 - 26} y={top} width="52" height={bot - top} fill="#fffaf0" />}
+      {has('cells') && series && <g>
+        <line x1={x0} y1={top} x2={x0} y2={bot} stroke={INK} strokeWidth="3" />
+        {closed && Array.from({ length: 3 }, (_, j) => {
+          const y = bot - ((t * speed + (j * (bot - top)) / 3) % (bot - top))
+          return <circle key={j} cx={x0} cy={y} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />
+        })}
+        {cellsY.map((y, k) => cell(x0, y, k))}
+        <Label x={x0 - 30} y={cellsY[0] - 1} anchor="end" size={14} color={TILE.terracotta}>+</Label>
+        <Label x={x0 - 30} y={cellsY[n - 1] + 12} anchor="end" size={14}>−</Label>
+      </g>}
+      {has('cells') && !series && <g>
+        <line x1={branchX[n - 1]} y1={top} x2={x0} y2={top} stroke={INK} strokeWidth="3" />
+        <line x1={branchX[n - 1]} y1={bot} x2={x0} y2={bot} stroke={INK} strokeWidth="3" />
+        {branchX.map((bx, k) => <line key={k} x1={bx} y1={top} x2={bx} y2={bot} stroke={INK} strokeWidth="3" />)}
+        {closed && branchX.map((bx, k) => Array.from({ length: 3 }, (_, j) => {
+          const y = bot - (((t * speed) / n + (j * (bot - top)) / 3) % (bot - top))
+          return <circle key={`${k}-${j}`} cx={bx} cy={y} r="3.2" fill={TILE.turquoise} opacity={0.35 + glow * 0.6} />
+        }))}
+        {branchX.map((bx, k) => cell(bx, cy, k))}
+        {branchX.map((bx, k) => <g key={`n${k}`}><circle cx={bx} cy={top} r="4" fill={INK} /><circle cx={bx} cy={bot} r="4" fill={INK} /></g>)}
+        <Label x={branchX[n - 1] - 12} y={top + 5} anchor="end" size={14} color={TILE.terracotta}>+</Label>
+        <Label x={branchX[n - 1] - 12} y={bot + 5} anchor="end" size={14}>−</Label>
+      </g>}
+      {/* lamp on the top wire */}
+      <rect x={lx - 36} y={y0 - 30} width="72" height="52" fill="#fffaf0" />
+      {has('lamp') && <g>
+        {closed && <circle cx={lx} cy={y0 - 4} r={18 + glow * 30} fill={TILE.gold} opacity={0.12 + glow * 0.4} />}
+        <line x1={lx - 36} y1={y0} x2={lx - 10} y2={y0} stroke={INK} strokeWidth="3" />
+        <line x1={lx + 10} y1={y0} x2={lx + 36} y2={y0} stroke={INK} strokeWidth="3" />
+        <circle cx={lx} cy={y0 - 4} r="17" fill={closed ? `rgb(250 ${200 + glow * 40} ${80 + glow * 60})` : '#f3ede0'} stroke={INK} strokeWidth="2.4" />
+        <path d={`M${lx - 9} ${y0 + 4} l6 -14 l3 6 l3 -6 l6 14`} fill="none" stroke={closed ? TILE.terracotta : STEEL_DARK} strokeWidth="1.8" strokeLinejoin="round" />
+        <Label x={lx} y={y0 + 40} size={12}>{`R = ${q(CELL_R, 0, 'Ohm')}`}</Label>
+      </g>}
+      {/* voltmeter across the lamp */}
+      {has('voltmeter') && <g>
+        <path d={`M${lx - 58} ${y0} V72 H${lx - 32} M${lx + 32} 72 H${lx + 58} V${y0}`} fill="none" stroke={INK} strokeWidth="2.4" />
+        <circle cx={lx - 58} cy={y0} r="4" fill={INK} />
+        <circle cx={lx + 58} cy={y0} r="4" fill={INK} />
+        <Dial cx={lx} cy={72} r={32} letter="V" value={closed ? U : 0} max={6} color={TILE.lapis} />
+        <Label x={lx + 70} y={77} anchor="start" size={14} color={TILE.lapis}>{q(closed ? U : 0, 1, 'V')}</Label>
+      </g>}
+      {/* ammeter on the right side */}
+      <rect x={x1 - 44} y={cy - 45} width="88" height="90" fill="#fffaf0" />
+      {has('ammeter') && <g>
+        <Dial cx={x1} cy={cy} r={38} letter="A" value={Ion} max={0.6} color={TILE.terracotta} />
+        <Label x={x1 - 50} y={cy + 5} anchor="end" size={14} color={TILE.terracotta}>{q(Ion, 2, 'A')}</Label>
+      </g>}
+      {/* key at the bottom */}
+      <rect x={lx - 24} y={y1 - 6} width="48" height="12" fill="#fffaf0" />
+      <circle cx={lx - 20} cy={y1} r="5" fill={INK} />
+      <circle cx={lx + 20} cy={y1} r="5" fill={INK} />
+      {has('key') && <g>
+        <line x1={lx - 20} y1={y1} x2={lx + 20} y2={y1 - 3} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+        <rect x={lx - 6} y={y1 - 16} width="12" height="12" rx="3" fill={TILE.terracotta} />
+      </g>}
+    </g>
+  )
+}
+
+/* ───────────────────────── 29. A simple electromagnet (grade 8, topic 58) ───────────────────────── */
+/** Core axis x, bottom end of the core y, stand rod x; the external circuit runs from the top lead round to the bottom lead. */
+const EMG = { cx: 260, bottom: 236, rod: 150 }
+const EMG_PATH: [number, number][] = [[284, 104], [560, 104], [560, 330], [330, 330], [330, 210], [284, 210]]
+/** Nails lying in the dish: fixed positions and angles. */
+const EMG_PILE = Array.from({ length: 11 }, (_, i) => ({
+  x: 222 + frac(Math.sin(i * 91.7) * 1e4) * 76,
+  y: FLOOR - 13 + frac(Math.sin(i * 37.1) * 1e4) * 6,
+  a: -35 + frac(Math.sin(i * 13.3) * 1e4) * 70,
+}))
+
+function Electromagnet({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const { cx, bottom, rod } = EMG
+  const closed = has('coil') && has('battery') && has('key') && has('rheostat') && has('ammeter')
+  const I = closed ? value : 0
+  const t = useClock(!reduce && closed)
+  const N = closed && has('nails') ? emNails(value) : 0
+  // dots moving along the external circuit, speed ∝ current
+  const segs = EMG_PATH.slice(1).map((b, i) => ({ a: EMG_PATH[i], b, len: Math.hypot(b[0] - EMG_PATH[i][0], b[1] - EMG_PATH[i][1]) }))
+  const total = segs.reduce((s, sg) => s + sg.len, 0)
+  const along = (d: number): [number, number] => {
+    let s = ((d % total) + total) % total
+    for (const sg of segs) {
+      if (s <= sg.len) return [sg.a[0] + ((sg.b[0] - sg.a[0]) * s) / sg.len, sg.a[1] + ((sg.b[1] - sg.a[1]) * s) / sg.len]
+      s -= sg.len
+    }
+    return EMG_PATH[EMG_PATH.length - 1]
+  }
+  const electrons = Array.from({ length: 22 }, (_, i) => along((i * total) / 22 + t * I * 60))
+  // nails hanging in chains under the core, fanned out a little
+  const cols = Math.ceil(Math.sqrt(N))
+  const chains = Array.from({ length: cols }, (_, c) => Math.floor(N / cols) + (c < N % cols ? 1 : 0))
+  const slider = (2 - value) / 1.5 // rheostat slider: less resistance — more current
+  const strength = I / 2
+  return (
+    <g>
+      <Floor />
+      {/* external circuit wires */}
+      <polyline points={EMG_PATH.map(p => p.join(',')).join(' ')} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      {closed && electrons.map(([ex, ey], i) => <circle key={i} cx={ex} cy={ey} r="3" fill={TILE.turquoise} opacity={0.35 + strength * 0.6} />)}
+      {/* rheostat on the top wire */}
+      <rect x="364" y="90" width="112" height="28" fill="#fffaf0" />
+      {has('rheostat') && <g>
+        <line x1="364" y1="104" x2="368" y2="104" stroke={INK} strokeWidth="3" />
+        <line x1="472" y1="104" x2="476" y2="104" stroke={INK} strokeWidth="3" />
+        <rect x="368" y="92" width="104" height="24" rx="4" fill="#efe3c9" stroke={INK} strokeWidth="2.4" />
+        {Array.from({ length: 16 }, (_, i) => <line key={i} x1={374 + i * 6} y1="94" x2={374 + i * 6} y2="114" stroke={TILE.goldDeep} strokeWidth="1.6" />)}
+        <path d={`M${372 + slider * 96} 74 v14 l-5 -6 m5 6 l5 -6`} fill="none" stroke={TILE.terracotta} strokeWidth="2.6" strokeLinecap="round" />
+        <rect x={364 + slider * 96} y="64" width="16" height="10" rx="2" fill={TILE.terracotta} />
+      </g>}
+      {/* ammeter on the right */}
+      <rect x="522" y="179" width="76" height="76" fill="#fffaf0" />
+      {has('ammeter') && <g>
+        <Dial cx={560} cy={217} r={34} letter="A" value={I} max={2.5} color={TILE.terracotta} />
+        <Label x={516} y={222} anchor="end" size={14} color={TILE.terracotta}>{q(I, 1, 'A')}</Label>
+      </g>}
+      {/* battery and key on the bottom wire */}
+      <rect x="452" y="306" width="52" height="48" fill="#fffaf0" />
+      {has('battery') && <g>
+        <line x1="452" y1="330" x2="470" y2="330" stroke={INK} strokeWidth="3" />
+        <line x1="486" y1="330" x2="504" y2="330" stroke={INK} strokeWidth="3" />
+        <line x1="470" y1="310" x2="470" y2="350" stroke={INK} strokeWidth="3.5" />
+        <line x1="482" y1="319" x2="482" y2="341" stroke={INK} strokeWidth="6" />
+        <Label x={464} y={304} anchor="end" size={13} color={TILE.terracotta}>+</Label>
+        <Label x={490} y={304} anchor="start" size={13}>−</Label>
+        <Label x={476} y={372} size={12} color={TILE.lapis}>{q(4.5, 1, 'V')}</Label>
+      </g>}
+      <rect x="380" y="324" width="40" height="12" fill="#fffaf0" />
+      <circle cx="384" cy="330" r="5" fill={INK} />
+      <circle cx="416" cy="330" r="5" fill={INK} />
+      {has('key') && <g>
+        <line x1="384" y1="330" x2="416" y2="327" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+        <rect x="394" y="314" width="12" height="12" rx="3" fill={TILE.terracotta} />
+      </g>}
+      {/* stand with the electromagnet */}
+      {has('coil') && <g>
+        <rect x={rod - 50} y={FLOOR - 12} width="100" height="12" rx="3" fill={STEEL_DARK} />
+        <rect x={rod - 4} y="40" width="8" height={FLOOR - 52} fill={STEEL} />
+        <rect x={rod} y="80" width={cx - rod - 8} height="8" rx="2" fill={STEEL_DARK} />
+        {closed && <g fill="none" stroke={TILE.lapis} strokeWidth="1.4" strokeDasharray="5 5" opacity={0.12 + strength * 0.45}>
+          <path d={`M${cx - 8} 70 C${cx - 70} 80 ${cx - 70} ${bottom - 10} ${cx - 8} ${bottom}`} />
+          <path d={`M${cx - 8} 70 C${cx - 108} 66 ${cx - 108} ${bottom + 4} ${cx - 8} ${bottom}`} />
+          <path d={`M${cx + 8} 70 C${cx + 46} 76 ${cx + 46} ${bottom - 6} ${cx + 8} ${bottom}`} />
+        </g>}
+        <rect x={cx - 14} y="62" width="28" height="10" rx="2" fill={STEEL_DARK} />
+        <rect x={cx - 8} y="70" width="16" height={bottom - 70} fill="#9aa6b2" stroke={STEEL_DARK} strokeWidth="1.4" />
+        <rect x={cx - 24} y="100" width="48" height="114" rx="6" fill="#c8773a" stroke="#8a4a1f" strokeWidth="1.6" />
+        {Array.from({ length: 22 }, (_, i) => <line key={i} x1={cx - 23} y1={104 + i * 5} x2={cx + 23} y2={102 + i * 5} stroke="#8a4a1f" strokeWidth="1" opacity="0.7" />)}
+      </g>}
+      {/* nails held by the core */}
+      {chains.map((len, c) => {
+        const x = cx + (c - (cols - 1) / 2) * 7
+        return (
+          <g key={c} transform={`rotate(${(c - (cols - 1) / 2) * 11} ${x} ${bottom})`}>
+            {Array.from({ length: len }, (_, k) => (
+              <g key={k}>
+                <rect x={x - 4} y={bottom + k * 21} width="8" height="3" rx="1" fill={STEEL_DARK} />
+                <line x1={x} y1={bottom + 2 + k * 21} x2={x} y2={bottom + 20 + k * 21} stroke="#66717d" strokeWidth="3" strokeLinecap="round" />
+              </g>
+            ))}
+          </g>
+        )
+      })}
+      {/* dish with the rest of the nails */}
+      {has('nails') && <g>
+        <ellipse cx={cx} cy={FLOOR - 7} rx="56" ry="9" fill="#dfe5ea" stroke={STEEL} strokeWidth="2" />
+        {EMG_PILE.map((p, i) => (
+          <g key={i} transform={`rotate(${p.a} ${p.x} ${p.y})`}>
+            <line x1={p.x - 8} y1={p.y} x2={p.x + 8} y2={p.y} stroke="#7d8894" strokeWidth="2.2" strokeLinecap="round" />
+            <rect x={p.x - 9.5} y={p.y - 2.2} width="2.6" height="4.4" fill={STEEL_DARK} />
+          </g>
+        ))}
+        <Label x={cx} y={356} size={15} color={TILE.lapis}>{`N = ${N}`}</Label>
+      </g>}
+    </g>
+  )
+}
+
 /* ───────────────────────── Assembly slots ───────────────────────── */
 export interface SlotRect { x: number; y: number; w: number; h: number }
 
@@ -2527,6 +2755,28 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         table: { x: 428 + ox, y: 36, w: 182, h: 198 },
       }
     }
+    case 'cells': {
+      const { x0, y0, x1, y1, cy, top, bot } = CEL
+      const lx = (x0 + x1) / 2
+      return {
+        cells: { x: x0 - 130, y: top - 14, w: 160, h: bot - top + 28 },
+        lamp: { x: lx - 38, y: y0 - 32, w: 76, h: 58 },
+        voltmeter: { x: lx - 64, y: 34, w: 128, h: 78 },
+        ammeter: { x: x1 - 44, y: cy - 44, w: 88, h: 88 },
+        key: { x: lx - 30, y: y1 - 22, w: 60, h: 34 },
+      }
+    }
+    case 'electromagnet': {
+      const { cx, rod } = EMG
+      return {
+        coil: { x: rod - 54, y: 40, w: cx + 30 - (rod - 54), h: 200 },
+        nails: { x: cx - 64, y: FLOOR - 26, w: 128, h: 30 },
+        battery: { x: 448, y: 302, w: 60, h: 56 },
+        key: { x: 376, y: 312, w: 48, h: 30 },
+        rheostat: { x: 360, y: 60, w: 120, h: 62 },
+        ammeter: { x: 522, y: 179, w: 76, h: 76 },
+      }
+    }
   }
 }
 
@@ -2618,6 +2868,8 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'oil-film' && <OilFilm value={value} reduce={reduce} has={has} />}
       {sim === 'drops' && <Drops value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'psychrometer' && <Psychrometer value={value} reduce={reduce} has={has} />}
+      {sim === 'cells' && <CellBank value={value} reduce={reduce} has={has} />}
+      {sim === 'electromagnet' && <Electromagnet value={value} reduce={reduce} has={has} />}
       {openSlots.length > 0 && <Slots slots={partSlots(sim, value)} open={openSlots} hint={hintSlot} onSlot={onSlot} />}
     </svg>
   )
