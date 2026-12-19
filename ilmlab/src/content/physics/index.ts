@@ -11,7 +11,7 @@ import { grade8Labs } from './grade8'
 import { grade9Labs } from './grade9'
 
 export type PhysicsSimId = 'pendulum' | 'spring' | 'ohm' | 'rheostat' | 'archimedes' | 'freefall' | 'chute' | 'density' | 'mixing' | 'lamp' | 'mirror'
-  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel'
+  | 'refraction' | 'lens' | 'series' | 'parallel' | 'joule' | 'incline' | 'cart' | 'collision' | 'springosc' | 'melt' | 'vapor' | 'fuel' | 'balance'
 export type PhysicsGroup = 'grade7' | 'extra'
 
 export interface PhysicsColumn {
@@ -167,6 +167,12 @@ export const LAB_PARTS: Record<PhysicsSimId, PhysicsPart[]> = {
     P('beaker', 'beaker', L('Shisha stakan', 'Стеклянный стакан', 'Glass beaker')),
     P('water', 'water', L('Suv (100 g)', 'Вода (100 г)', 'Water (100 g)'), 'beaker'),
     P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'beaker'),
+  ],
+  balance: [
+    P('calorimeter', 'beaker', L('Kalorimetr', 'Калориметр', 'Calorimeter')),
+    P('water', 'water', L('Sovuq suv (100 g, 20 °C)', 'Холодная вода (100 г, 20 °C)', 'Cold water (100 g, 20 °C)'), 'calorimeter'),
+    P('body', 'body', L('Alyuminiy jism (100 °C)', 'Алюминиевое тело (100 °C)', 'Aluminium body (100 °C)'), 'water'),
+    P('thermometer', 'thermometer', L('Termometr', 'Термометр', 'Thermometer'), 'calorimeter'),
   ],
   joule: [
     P('battery', 'battery', PART_NAMES.battery),

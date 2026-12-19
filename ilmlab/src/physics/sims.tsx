@@ -12,7 +12,7 @@ import {
 } from '../content/physics'
 import { useLang } from '../i18n'
 import type { Lang } from '../contracts/types'
-import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0 } from '../content/physics/grade8'
+import { CIRCUIT_R1, CIRCUIT_U, GLASS_N, JOULE_R, JOULE_T, JOULE_T0, JOULE_M, LENS_F, FUEL_Q, FUEL_MW, FUEL_T0, BAL_C_AL, BAL_MW, BAL_TW, BAL_TJ } from '../content/physics/grade8'
 import { CART_F, CART_S, COLLISION_M1, COLLISION_V1, INCLINE_L, INCLINE_MU, OSC_K } from '../content/physics/grade9'
 import { C_WATER } from '../content/physics/shared'
 
@@ -1088,6 +1088,48 @@ function Fuel({ value, reduce, has }: { value: number; reduce: boolean; has: Has
   )
 }
 
+/** Heat balance (lab "balance"): a hot aluminium body is dropped into cold water in a calorimeter. The water and the body reach one temperature, which follows from Q1 = Q2. */
+function Balance({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
+  const q = useQ()
+  const dropped = has('body') && has('water')
+  const mKg = value / 1000
+  const tFinal = (C_WATER * BAL_MW * BAL_TW + BAL_C_AL * mKg * BAL_TJ) / (C_WATER * BAL_MW + BAL_C_AL * mKg)
+  const sink = useSpringValue(dropped ? 1 : 0, reduce, 8, 7) // the body sinks into the water
+  const rise = useSpringValue(dropped ? tFinal - BAL_TW : 0, reduce, 6, 6)
+  const temp = BAL_TW + rise
+  const warm = Math.max(0, Math.min(1, (temp - BAL_TW) / 20))
+  const calTop = 196, calBottom = FLOOR - 8, calW = 176
+  const waterTop = calBottom - 6 - 80
+  const side = 26 + value * 0.25 // side of the body, px: it grows with its mass
+  const bodyTop = (calTop - 64) + sink * ((calBottom - 16 - side) - (calTop - 64))
+  const mercuryTop = 306 - (temp - 0) * 1.76
+  const thermoX = CAL_X + 46
+  return (
+    <g>
+      <Floor />
+      {has('calorimeter') && <g>
+        <rect x={CAL_X - calW / 2 - 12} y={calTop - 8} width={calW + 24} height={calBottom - calTop + 16} rx="12" fill="#d9dee5" stroke={STEEL_DARK} strokeWidth="2" />
+        <rect x={CAL_X - calW / 2} y={calTop} width={calW} height={calBottom - calTop} rx="6" fill="#fbfcfd" stroke={STEEL} strokeWidth="2" />
+      </g>}
+      {has('water') && has('calorimeter') && <g>
+        <rect x={CAL_X - calW / 2 + 2} y={waterTop} width={calW - 4} height={calBottom - 2 - waterTop} rx="4" fill={TILE.turquoiseLight} opacity="0.4" />
+        {/* the water turns warmer as it takes up heat */}
+        <rect x={CAL_X - calW / 2 + 2} y={waterTop} width={calW - 4} height={calBottom - 2 - waterTop} rx="4" fill="rgb(238 130 90)" opacity={0.5 * warm} />
+      </g>}
+      {has('body') && has('water') && <g>
+        <rect x={CAL_X - side / 2} y={bodyTop} width={side} height={side} rx="4" fill="#b9c6d2" stroke={STEEL_DARK} strokeWidth="2" />
+        <Label x={CAL_X} y={calTop - 80} size={14}>{q(value, 0, 'g')}</Label>
+      </g>}
+      {has('thermometer') && has('calorimeter') && <g>
+        <rect x={thermoX} y="110" width="14" height="200" rx="7" fill="#fbfcfd" stroke={STEEL_DARK} strokeWidth="2" />
+        <rect x={thermoX + 4} y={mercuryTop} width="6" height={306 - mercuryTop} fill={TILE.terracotta} />
+        <circle cx={thermoX + 7} cy="312" r="8" fill={TILE.terracotta} />
+        <Label x={thermoX + 26} y={124} anchor="start" size={13}>{q(temp, 1, 'C')}</Label>
+      </g>}
+    </g>
+  )
+}
+
 function Joule({ value, reduce, has }: { value: number; reduce: boolean; has: Has }) {
   const q = useQ()
   const I = value / JOULE_R
@@ -1393,6 +1435,13 @@ export function partSlots(sim: PhysicsSimId, value: number): Record<string, Slot
         water: { x: 226, y: 236, w: 148, h: 70 },
         thermometer: { x: 340, y: 104, w: 26, h: 214 },
       }
+    case 'balance':
+      return {
+        calorimeter: { x: CAL_X - 102, y: 184, w: 204, h: FLOOR - 176 },
+        water: { x: CAL_X - 80, y: 320, w: 120, h: 56 },
+        body: { x: CAL_X - 50, y: 118, w: 100, h: 72 },
+        thermometer: { x: CAL_X + 36, y: 124, w: 40, h: 266 },
+      }
     case 'lamp':
       return {
         battery: { x: 82, y: 208, w: 76, h: 74 },
@@ -1569,6 +1618,7 @@ export function PhysicsStage({ sim, value, dipped = false, dropKey = 0, label, p
       {sim === 'melt' && <Melt value={value} reduce={reduce} has={has} />}
       {sim === 'vapor' && <Vapor value={value} reduce={reduce} has={has} />}
       {sim === 'fuel' && <Fuel value={value} reduce={reduce} has={has} />}
+      {sim === 'balance' && <Balance value={value} reduce={reduce} has={has} />}
       {sim === 'incline' && <Incline value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'cart' && <Cart value={value} runKey={dropKey} reduce={reduce} has={has} />}
       {sim === 'collision' && <Collision value={value} runKey={dropKey} reduce={reduce} has={has} />}

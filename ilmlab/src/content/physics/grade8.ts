@@ -29,6 +29,11 @@ const VAPOR_L = 2260
 export const FUEL_Q = 27e6
 export const FUEL_MW = 0.1
 export const FUEL_T0 = 20
+/** Heat balance lab ("heat-balance"): specific heat of aluminium (J/(kg·°C)); water mass (kg), its start temperature and the start temperature of the body (°C). */
+export const BAL_C_AL = 920
+export const BAL_MW = 0.1
+export const BAL_TW = 20
+export const BAL_TJ = 100
 
 const DEG = Math.PI / 180
 
@@ -1219,6 +1224,125 @@ export const grade8Labs: PhysicsLab[] = [
       'Yonilg‘i massasi ortgani sari suv harorati shuncha ko‘p ortadi, lekin Q / m nisbat hamma o‘lchashlarda bir xil: spirtning yonish issiqligi q ≈ 27 MJ/kg.',
       'С ростом массы топлива температура воды растёт, но отношение Q / m одинаково во всех опытах: теплота сгорания спирта q ≈ 27 МДж/кг.',
       'As the fuel mass grows, the water temperature rises more, but the ratio Q / m is the same in all measurements: the heat of combustion of alcohol q ≈ 27 MJ/kg.',
+    ),
+    minRows: 3,
+  },
+  {
+    id: 'heat-balance',
+    sim: 'balance',
+    group: 'extra',
+    grade: 8,
+    order: 11,
+    title: L('Issiqlik balansi: alyuminiy jism va sovuq suv', 'Тепловой баланс: алюминиевое тело и холодная вода', 'Heat balance: aluminium body and cold water'),
+    summary: L(
+      'Qaynoq suvda 100 °C gacha isitilgan alyuminiy jismni kalorimetrdagi sovuq suvga tushiring. Aralashma haroratini o‘lchab, issiqlik balansi tenglamasidan alyuminiyning solishtirma issiqlik sig‘imini toping.',
+      'Опустите алюминиевое тело, нагретое в кипящей воде до 100 °C, в холодную воду калориметра. Измерив температуру смеси, найдите удельную теплоёмкость алюминия из уравнения теплового баланса.',
+      'Drop an aluminium body heated to 100 °C in boiling water into the cold water of the calorimeter. Measuring the temperature of the mixture, find the specific heat capacity of aluminium from the heat balance equation.',
+    ),
+    task: L(
+      'Alyuminiy jismning kamida 3 xil massasida aralashma haroratini o‘lchang va Q₁ = Q₂ tenglamasidan c ni hisoblang.',
+      'Измерьте температуру смеси хотя бы при 3 массах алюминиевого тела и вычислите c из уравнения Q₁ = Q₂.',
+      'Measure the temperature of the mixture for at least 3 masses of the aluminium body and calculate c from Q₁ = Q₂.',
+    ),
+    goals: [
+      L('Issiqlik balansi tenglamasini tajribada tekshirish', 'Проверить уравнение теплового баланса на опыте', 'Check the heat balance equation by experiment'),
+      L('Noma’lum jismning solishtirma issiqlik sig‘imini topish', 'Найти удельную теплоёмкость неизвестного тела', 'Find the specific heat capacity of an unknown body'),
+    ],
+    theory: [
+      L(
+        '**Issiqlik balansi** — yopiq sistemada issiqlik issiq jismdan sovuq jismga o‘tadi. Harorat tenglashguncha issiq jism bergan issiqlik sovuq jism olgan issiqlikka teng: Q₁ = Q₂ (issiqlik yo‘qotilishi hisobga olinmasa).',
+        '**Тепловой баланс** — в замкнутой системе теплота переходит от горячего тела к холодному. До выравнивания температур теплота, отданная горячим телом, равна теплоте, полученной холодным: Q₁ = Q₂ (если потери не учитываются).',
+        '**Heat balance**: in a closed system heat passes from the hot body to the cold one. Until the temperatures equalise, the heat given up by the hot body equals the heat taken by the cold one: Q₁ = Q₂ (if losses are neglected).',
+      ),
+      L(
+        'Jism suvga tushgach, ikkalasining harorati t gacha tenglashadi. Alyuminiy (100 °C) sovuydi, suv (20 °C) isidi: c_al · m · (100 − t) = c_suv · m_suv · (t − 20).',
+        'Когда тело опущено в воду, их температуры выравниваются до t. Алюминий (100 °C) остывает, вода (20 °C) нагревается: c_al · m · (100 − t) = c_вода · m_вода · (t − 20).',
+        'When the body is in the water, both temperatures equalise at t. The aluminium (100 °C) cools and the water (20 °C) warms: c_al · m · (100 − t) = c_water · m_water · (t − 20).',
+      ),
+    ],
+    formula: 'Q₁ = Q₂',
+    formulas: [
+      fx('Q₁ = Q₂', L(
+        'Q₁ — issiq jism sovuganda bergan issiqlik, Q₂ — sovuq suv isiganda olgan issiqlik. Ularning tengligi issiqlik balansi tenglamasi.',
+        'Q₁ — теплота, отданная горячим телом при остывании, Q₂ — теплота, полученная водой при нагревании. Их равенство — уравнение теплового баланса.',
+        'Q₁ — heat given up by the hot body while it cools, Q₂ — heat taken by the water while it warms. Their equality is the heat balance equation.',
+      )),
+      fx('c = c_suv·m_suv·(t − 20) / (m·(100 − t))', L(
+        'c — jismning solishtirma issiqlik sig‘imi (J/(kg·°C)). Masalan, m_suv = 0,1 kg, m = 0,05 kg, t = 28 °C bo‘lsa, c = 4200 · 0,1 · 8 / (0,05 · 72) ≈ 930 J/(kg·°C).',
+        'c — удельная теплоёмкость тела (Дж/(кг·°C)). Например, при m_вода = 0,1 кг, m = 0,05 кг, t = 28 °C получаем c = 4200 · 0,1 · 8 / (0,05 · 72) ≈ 930 Дж/(кг·°C).',
+        'c — specific heat capacity of the body (J/(kg·°C)). For example, with m_water = 0.1 kg, m = 0.05 kg and t = 28 °C, c = 4200 · 0.1 · 8 / (0.05 · 72) ≈ 930 J/(kg·°C).',
+      )),
+    ],
+    homework: [
+      hwChoice('hw1', L(
+        'Issiqlik balansi tenglamasi qaysi?',
+        'Какое уравнение описывает тепловой баланс?',
+        'Which equation is the heat balance equation?',
+      ), [
+        L('Q₁ = Q₂', 'Q₁ = Q₂', 'Q₁ = Q₂'),
+        L('Q₁ = 2·Q₂', 'Q₁ = 2·Q₂', 'Q₁ = 2·Q₂'),
+        L('Q₁ · Q₂ = 1', 'Q₁ · Q₂ = 1', 'Q₁ · Q₂ = 1'),
+        L('Q₁ = 0', 'Q₁ = 0', 'Q₁ = 0'),
+      ], 0, L(
+        'Yo‘qotish bo‘lmasa, issiq jism bergan issiqlik sovuq jism olgan issiqlikka teng: Q₁ = Q₂.',
+        'Без потерь теплота, отданная горячим телом, равна теплоте, полученной холодным: Q₁ = Q₂.',
+        'Without losses the heat given up by the hot body equals the heat taken by the cold one: Q₁ = Q₂.',
+      )),
+      hwNum('hw2', L(
+        '0,1 kg suv 20 °C da. 0,2 kg metall jism 100 °C dan suvga tushirildi, aralashma harorati 25 °C bo‘ldi. Jismning solishtirma issiqlik sig‘imi (J/(kg·°C))?',
+        'В 0,1 кг воды при 20 °C опустили 0,2 кг металлического тела, нагретого до 100 °C. Температура смеси стала 25 °C. Удельная теплоёмкость тела (Дж/(кг·°C))?',
+        'A 0.2 kg metal body at 100 °C is dropped into 0.1 kg of water at 20 °C. The mixture reaches 25 °C. What is the specific heat capacity of the body (J/(kg·°C))?',
+      ), 140, 'J/(kg·°C)', 2, L(
+        'Q₂ = 4200 · 0,1 · 5 = 2100 J; Q₁ = c · 0,2 · 75; c = 2100 / 15 = 140 J/(kg·°C).',
+        'Q₂ = 4200 · 0,1 · 5 = 2100 Дж; Q₁ = c · 0,2 · 75; c = 2100 / 15 = 140 Дж/(кг·°C).',
+        'Q₂ = 4200 · 0.1 · 5 = 2100 J; Q₁ = c · 0.2 · 75; c = 2100 / 15 = 140 J/(kg·°C).',
+      )),
+      hwNum('hw3', L(
+        'Issiq (80 °C) va sovuq (20 °C) suvdan 0,5 kg dan aralashtirildi. Aralashma harorati necha °C?',
+        'Смешали по 0,5 кг горячей (80 °C) и холодной (20 °C) воды. Какова температура смеси (°C)?',
+        'Equal masses of 0.5 kg hot water (80 °C) and cold water (20 °C) are mixed. What is the temperature of the mixture (°C)?',
+      ), 50, '°C', 0.1, L(
+        't = (0,5 · 80 + 0,5 · 20) / (0,5 + 0,5) = 50 °C.',
+        't = (0,5 · 80 + 0,5 · 20) / (0,5 + 0,5) = 50 °C.',
+        't = (0.5 · 80 + 0.5 · 20) / (0.5 + 0.5) = 50 °C.',
+      )),
+      hwNum('hw4', L(
+        'Sovuq suv 10 °C dan 30 °C gacha isidi. Issiq suv 80 °C dan 60 °C gacha soviganda shuncha issiqlik berdi. Sovuq suv massasi 0,2 kg bo‘lsa, issiq suv massasi necha kg?',
+        'Холодная вода нагрелась с 10 °C до 30 °C. Горячая вода остыла с 80 °C до 60 °C, отдав столько же теплоты. Масса холодной воды 0,2 кг. Какова масса горячей воды (кг)?',
+        'Cold water warmed from 10 °C to 30 °C. Hot water cooled from 80 °C to 60 °C, giving the same amount of heat. The cold water is 0.2 kg. What is the mass of the hot water (kg)?',
+      ), 0.2, 'kg', 0.01, L(
+        'Q = 4200 · 0,2 · 20 = 16 800 J; m = Q / (4200 · 20) = 0,2 kg.',
+        'Q = 4200 · 0,2 · 20 = 16 800 Дж; m = Q / (4200 · 20) = 0,2 кг.',
+        'Q = 4200 · 0.2 · 20 = 16 800 J; m = Q / (4200 · 20) = 0.2 kg.',
+      )),
+      hwOpen('hw5', L(
+        'Nega aralashma haroratini o‘lchashda issiqlik yo‘qotishlarini hisobga olish kerak?',
+        'Почему при измерении температуры смеси нужно учитывать потери теплоты?',
+        'Why must heat losses be taken into account when measuring the temperature of the mixture?',
+      ), L(
+        'Idish va havoga issiqlik tarqaladi, shuning uchun issiq jism bergan issiqlikning bir qismi sovuq suvga o‘tmaydi. Shu sababli haqiqiy natija modeldagidan biroz farq qiladi; modelda yo‘qotish nol deb olingan.',
+        'Теплота уходит в стакан и в воздух, поэтому часть теплоты горячего тела не переходит к холодной воде. Поэтому реальный результат немного отличается от модельного, где потери приняты равными нулю.',
+        'Heat escapes to the vessel and the air, so part of the heat given up by the hot body does not reach the cold water. The real result therefore differs a little from the model, where losses are taken as zero.',
+      )),
+    ],
+    durationMin: 15,
+    level: 'intermediate',
+    param: { label: L('Alyuminiy jism massasi', 'Масса алюминиевого тела', 'Aluminium body mass'), symbol: 'm', unit: U.g, min: 20, max: 100, step: 20, initial: 40, digits: 0 },
+    columns: [
+      { key: 'm', symbol: 'm', unit: U.g, digits: 0 },
+      { key: 't', symbol: 't', unit: U.C, digits: 1 },
+      { key: 'c', symbol: 'c', unit: L('J/(kg·°C)', 'Дж/(кг·°C)', 'J/(kg·°C)'), digits: 0 },
+    ],
+    measure: m => {
+      const mKg = m / 1000
+      const t = (C_WATER * BAL_MW * BAL_TW + BAL_C_AL * mKg * BAL_TJ) / (C_WATER * BAL_MW + BAL_C_AL * mKg) // final temperature, °C
+      const c = (C_WATER * BAL_MW * (t - BAL_TW)) / (mKg * (BAL_TJ - t)) // from Q1 = Q2
+      return { m, t, c }
+    },
+    conclusion: L(
+      'Alyuminiy massasi qanday bo‘lmasin, hisoblangan c ≈ 920 J/(kg·°C) chiqdi: issiqlik balansi tenglamasi (Q₁ = Q₂) to‘g‘ri ishlaydi.',
+      'При любой массе алюминия получилось c ≈ 920 Дж/(кг·°C): уравнение теплового баланса Q₁ = Q₂ выполняется.',
+      'For any aluminium mass the calculated c ≈ 920 J/(kg·°C) came out: the heat balance equation Q₁ = Q₂ holds.',
     ),
     minRows: 3,
   },
